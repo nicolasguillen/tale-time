@@ -337,14 +337,21 @@ class Packager:
 
     def _converted(self, out: Path, files: dict, stem: str, ext: str, source: Path, how: str, convert) -> str:
         """The converted file, from the cache if this very source was converted the same way before."""
-        key = sha256(f"{self.encoder.version}|{how}|{sha256(source.read_bytes())}".encode())
-        cached = self.cache / f"{key}{ext}"
-        if not cached.is_file():
-            self.cache.mkdir(parents=True, exist_ok=True)
-            partial = cached.with_name(cached.name + ".part")
-            convert(partial)
-            os.replace(partial, cached)
-        return self._place(out, files, stem, ext, cached.read_bytes())
+        converted = cached(self.cache, self.encoder.version, how, ext, source, convert)
+        return self._place(out, files, stem, ext, converted.read_bytes())
+
+
+def cached(cache: Path, version: str, how: str, ext: str, source: Path, convert) -> Path:
+    """The converted file in the cache, converted first (`convert(dest)`) unless this very source was converted the same
+    way (`how`, the encoder's `version`) before. Shared by `story package` and `story studio`."""
+    key = sha256(f"{version}|{how}|{sha256(source.read_bytes())}".encode())
+    path = cache / f"{key}{ext}"
+    if not path.is_file():
+        cache.mkdir(parents=True, exist_ok=True)
+        partial = path.with_name(path.name + ".part")
+        convert(partial)
+        os.replace(partial, path)
+    return path
 
 
 def _write(path: Path, data: bytes) -> None:

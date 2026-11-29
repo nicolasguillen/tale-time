@@ -1,0 +1,61 @@
+rules_version = '2';
+
+// Tale Time Studio's text corrections (docs/studio.md). On the family's private website, a reader suggests a change to
+// a page's words; `uv run story corrections apply` writes the pending ones into content/stories/<id>/story/<lang>.json
+// (the master text) with the owner's gcloud login, which these rules don't apply to. Nothing else lives here.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The studio's readers, the same accounts as backend/storage.rules (tools/tests/test_studio.py keeps both lists the
+    // same): the SHA-256 of each one's email, in lowercase. An account's: printf %s 'name@gmail.com' | shasum -a 256
+    function isStudioReader() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && hashing.sha256(request.auth.token.email.lower()).toHexString().lower() in [
+          'a313546f242cf27dba03d1fb223528daca805d45edf1ad8c6a445da77ee75ff0',
+          'bffacae41139f107f836732fe875e76f5a6994b09b1bc6d03247f10528c03a20'
+        ];
+    }
+
+    function isText(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    function isChange(change) {
+      return change is map && change.keys().hasOnly(['before', 'after']) && isText(change.before, 5000)
+        && isText(change.after, 5000) && change.before != change.after;
+    }
+
+    // One correction: a page of a story in one language, its fields as they were and as they should be.
+    match /corrections/{id} {
+      allow read: if isStudioReader();
+      allow create: if isStudioReader()
+        && request.resource.data.keys().hasAll(['story', 'lang', 'node', 'changes', 'author', 'created', 'status'])
+        && request.resource.data.keys().hasOnly(['story', 'lang', 'node', 'changes', 'note', 'author', 'authorName',
+                                                 'created', 'status'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.author == request.auth.token.email
+        && request.resource.data.created == request.time
+        && isText(request.resource.data.story, 100)
+        && isText(request.resource.data.lang, 10)
+        && isText(request.resource.data.node, 100)
+        && (!('note' in request.resource.data) || isText(request.resource.data.note, 2000))
+        && (!('authorName' in request.resource.data) || isText(request.resource.data.authorName, 200))
+        && request.resource.data.changes is map
+        && request.resource.data.changes.size() > 0
+        && request.resource.data.changes.keys().hasOnly(['text', 'question', 'optionA', 'optionB', 'endingTitle'])
+        && (!('text' in request.resource.data.changes) || isChange(request.resource.data.changes.text))
+        && (!('question' in request.resource.data.changes) || isChange(request.resource.data.changes.question))
+        && (!('optionA' in request.resource.data.changes) || isChange(request.resource.data.changes.optionA))
+        && (!('optionB' in request.resource.data.changes) || isChange(request.resource.data.changes.optionB))
+        && (!('endingTitle' in request.resource.data.changes) || isChange(request.resource.data.changes.endingTitle));
+      // Whoever wrote a correction can take it back while it's pending.
+      allow delete: if isStudioReader() && resource.data.status == 'pending'
+        && resource.data.author == request.auth.token.email;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -14,6 +14,7 @@ from jsonschema import Draft202012Validator
 
 from . import graph
 from .budgets import BANDS, Budget
+from .recorded import out_of_date, unrecorded
 from .repo import (APP_CLIPS, ROOT, VOICE, audio_dir, find_audio, find_image, first_language, load_json, load_story,
                    style_dir, style_home, translation_file)
 
@@ -434,6 +435,17 @@ def _check_assets(story: dict, languages: list[str], folder: Path, strict: bool,
                                 f"narration '{lang}': {len(clips) - len(missing)} of {len(clips)} clips delivered "
                                 f"(see audio/{lang}/REQUESTED_AUDIO.md)"))
         # Timings are checked once narration exists (docs/archive/plan-v1.md §5.2, step 8).
+    old = out_of_date(folder)
+    for lang in languages:
+        if old.get(lang):
+            issues.append(Issue(WARNING, "audio-old-words",
+                                f"narration '{lang}': {len(old[lang])} clips say the old words ({', '.join(old[lang])}): "
+                                f"record them again (audio/{lang}/REQUESTED_AUDIO.md, 🔁)"))
+    for lang, clips_left in unrecorded(folder).items():
+        if lang in languages:
+            issues.append(Issue(WARNING, "audio-unrecorded",
+                                f"narration '{lang}': {len(clips_left)} delivered clips have no record of what they say: "
+                                "run `uv run story originals push`"))
     return issues
 
 

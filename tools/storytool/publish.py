@@ -21,6 +21,8 @@ import shutil
 import subprocess
 
 from .package import APP_FOLDER, CATALOG_FILE, Result, describe, host_folder, package
+from .recorded import out_of_date
+from .repo import CATALOG, STORIES, load_json
 
 BUCKET = "tale-time-b537d.firebasestorage.app"
 FOREVER = "public, max-age=31536000, immutable"
@@ -79,13 +81,13 @@ def stale(remote: list[str], result: Result) -> list[str]:
     return [u for u in remote if u.startswith(base) and u[len(base):] and u[len(base):] not in local]
 
 
-def _remote(channel: str) -> list[str]:
-    """Every object in the channel's folder on the host."""
-    done = subprocess.run(["gcloud", "storage", "ls", f"{_target(channel)}**"], capture_output=True, text=True)
+def _remote(target: str) -> list[str]:
+    """Every object under a folder of the bucket (a gs:// URL ending in /)."""
+    done = subprocess.run(["gcloud", "storage", "ls", f"{target}**"], capture_output=True, text=True)
     if done.returncode != 0:
         if "matched no objects" in done.stderr:
             return []
-        raise SystemExit(f"Couldn't list {_target(channel)}: {done.stderr.strip()}")
+        raise SystemExit(f"Couldn't list {target}: {done.stderr.strip()}")
     return [line.strip() for line in done.stdout.splitlines() if line.strip() and not line.strip().endswith("/")]
 
 
@@ -96,15 +98,31 @@ def prune(result: Result, dry_run: bool = False) -> int:
     if dry_run:
         print(f"  would delete the files in {_target(result.channel)} that this package doesn't use")
         return 0
-    old = stale(_remote(result.channel), result)
+    old = stale(_remote(_target(result.channel)), result)
     if old:
         _gcloud("rm", *old, dry_run=False)
     return len(old)
 
 
+def old_words(stories=STORIES, catalog=CATALOG) -> list[str]:
+    """Production's languages whose narration has clips that say the old words (recorded.py): production waits until
+    they're recorded again, so the app never says other words than it shows."""
+    found = []
+    for entry in load_json(catalog)["stories"]:
+        for lang, clips in out_of_date(stories / entry["id"]).items():
+            if lang in entry.get("approved", ()):
+                found.append(f"{entry['id']} ({lang}): {', '.join(clips)}")
+    return found
+
+
 def publish(channel: str, dry_run: bool = False) -> int:
     if not dry_run and not shutil.which("gcloud"):
         raise SystemExit("`gcloud` isn't installed or isn't on the PATH (and needs `gcloud auth login`).")
+    if channel == "production" and (old := old_words()):
+        print("Not published: these clips say the old words, record them again first (REQUESTED_AUDIO.md, 🔁):")
+        for line in old:
+            print(f"  {line}")
+        return 1
     result = package(channel)
     for line in describe(result):
         print(line)

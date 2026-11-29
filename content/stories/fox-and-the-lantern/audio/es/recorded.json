@@ -1,0 +1,160 @@
+{
+  "clips": {
+    "e1-big-splash": {
+      "sha256": "85ff5d1cea6a73f14602e9093d09de517820acc33b4011db352480ace3745a03",
+      "words": "Mia dio un salto enorme y... ¡SPLASH! Sus botas, sus calcetines y su colita cayeron justo en el arroyo. El agua saltó por el aire, llena de destellos dorados. ¡Las luciérnagas creyeron que el desfile había empezado! Bajaron zumbando, abrieron la puertita del farolito y llevaron a Chispita hasta el cielo. Mia se rio y se rio. Sus botas hicieron chuic, chuic todo el camino hasta la toalla tibia de la abuela."
+    },
+    "e2-sky-parade": {
+      "sha256": "933788ffe53a5b48eeabc70cbea87ba64d11dcf6803f2f2ae39095fe492d3461",
+      "words": "Mia levantó el farolito bien alto y guio el desfile alrededor del Estanque del Sauce y de vuelta por el jardín. Las ranas saltaban, Tuck brincaba, y mil luciérnagas los seguían. La abuela los esperaba en el porche con una manta. Mia abrió la puertita de vidrio. Chispita subió flotando, arriba, arriba, arriba, y titiló en su lugar en el cielo. Y desde esa noche, una estrellita le guiñaba un ojo a la ventana de Mia."
+    },
+    "e3-goodnight-glim": {
+      "sha256": "f4b714da9b7e4c6fd16035511f2875bf152d4dfbab301c3d44415f5116687209",
+      "words": "Mia se sentó junto al agua y abrió la puertita de vidrio. \"Buenas noches, Chispita\", susurró. Chispita salió flotando, le dio un besito tibio y brillante en la nariz y voló con las luciérnagas, cada vez más alto, hasta volver a ser una estrella. Mia y Tuck dijeron adiós con la mano una y otra vez. Entonces, allá arriba en el jardín, la luz del porche de la abuela parpadeó. Hora de dormir."
+    },
+    "e4-frog-chorus": {
+      "sha256": "c722bf9ca0e77a1c48742c555685a26efe8f71ecf39124ca1128ea1b980b80c3",
+      "words": "Mia y las ranas cantaron lo más fuerte que pudieron: \"¡LUCECITA, LUCECITA, CROAC-CROAC, CROAQUITO!\" Fue tan fuerte y tan chistoso que Chispita se rio, y se rio, y... ¡POP! La puertita se abrió de golpe, y Chispita salió disparada al cielo como una palomita de maíz. Tuck se rio tanto que rodó entre los juncos. Todo el camino a casa, Mia hizo croac. Y la abuela le contestó: croac."
+    },
+    "e5-windowsill": {
+      "sha256": "ff63e7406c1e35e4373cc64f158eb8f2cf1254826b39bca048711b0a31ab1ee9",
+      "words": "Mia tarareó la canción de la lucecita, bajito y despacio, y Chispita cerró los ojos. Las luciérnagas subieron sin ella, pero la luna sonrió desde arriba. \"Mañana en la noche, pequeñita\", parecía decir. Así que Mia llevó el farolito a casa. La abuela la arropó en la cama, y Chispita brilló junto a la ventana toda la noche: la lucecita de noche más acogedora del mundo entero."
+    },
+    "p01-meadow": {
+      "sha256": "6b8bf3799e7d585590f0f8805cf7eca49bc93e82e6a4642a8cf64c18a0f86e64",
+      "words": "En la parte salvaje del jardín de la abuela, el pasto crecía alto y susurrante. Mia buscaba su pelota roja perdida cuando encontró otra cosa: un farolito viejo que brillaba entre el pasto. Lo levantó. Estaba tibio, como un gato dormilón. Arriba, en el porche, la abuela tejía bajo la luz amarilla. La abuela la saludó con la mano, y Mia le devolvió el saludo."
+    },
+    "p02-glim": {
+      "sha256": "d868bc1b3ec343355ba6076a9573cb3200a68f45b4247d6ebc1cfea8decd1f3a",
+      "words": "Mia se asomó por el vidrio redondo. Adentro, hecha bolita como un gatito, ¡había una estrella chiquita! Tenía puntas doradas y suaves, y dos ojitos de puntito, llenos de sueño. Bostezó un bostecito. Luego tarareó bajito, triste, mmm-mmm, y miró hacia el cielo. \"¿Te caíste de allá arriba?\", susurró Mia. La estrella parpadeó para decir que sí. \"Entonces te voy a llamar Chispita\", dijo Mia."
+    },
+    "p03-tuck": {
+      "sha256": "0b12225680ba70331bc680e0698283a5f115efe6047c1606f362cad2ec6fee31",
+      "words": "¡Cris, cras! Del seto salió Tuck, el zorrito que vivía debajo del cobertizo de la abuela. \"¡Una estrella bebé!\", exclamó. \"Esta noche, cuando salga la luna, las luciérnagas del Estanque del Sauce vuelan hasta el cielo. ¡Chispita puede volver a casa con ellas!\" Tuck sacudió la cola y sonrió. \"¡Y yo conozco un atajo!\""
+    },
+    "p03-tuck-a": {
+      "sha256": "3b0c48def896836b687895d47b8fabda15b13e2e0e648bde90d9d79c8b1c5142",
+      "words": "El atajo de Tuck"
+    },
+    "p03-tuck-b": {
+      "sha256": "f861037efb6fd2d60bc62386b1940b49c8d2abf75d3e761d4e523032da57ee69",
+      "words": "El camino del jardín"
+    },
+    "p03-tuck-q": {
+      "sha256": "9e7d03547d9b8c16d4743732b1b009086bc4f84b21ba1b6a11108e54b8b6ee05",
+      "words": "¿Mia sigue el atajo de Tuck por el seto o toma el camino del jardín de la abuela?"
+    },
+    "p04a-hedge": {
+      "sha256": "520662cabdaaf498fd57299f16fb2513f57604be47bf34b2c53ff6601dac4d5f",
+      "words": "Tuck se metió en un túnel de hojas del seto, y Mia gateó detrás de él, empujando el farolito. El túnel iba a la izquierda. Iba a la derecha. Daba vueltas y más vueltas. \"¡Ya casi llegamos!\", dijo Tuck. Izquierda, derecha, vueltas y más vueltas. \"¡Ya casi llegamos!\", dijo Tuck otra vez. La luz de Chispita hacía brillar de verde cada hoja. Mia se rio: \"Tuck, ¿de verdad esto es un atajo?\""
+    },
+    "p04b-garden": {
+      "sha256": "2087d463b1b4a071bd0ab6075b35cf9e4f958fc7fff70319f3bff646c4e77513",
+      "words": "Mia tomó el camino del jardín, el que la abuela barría cada mañana. Pasaba junto a las varas de los frijoles y las calabazas gordas y anaranjadas. La luz de Chispita hacía brillar las calabazas como solecitos. Tuck trotaba a su lado. \"Mi atajo es más rápido\", dijo. \"El camino de la abuela es más bonito\", dijo Mia. Chispita tarareó, mmm-mmm, como si les diera la razón a los dos."
+    },
+    "p05a-moths": {
+      "sha256": "95dc537850d1ab8813e0d202b852d20ea8dde5e3705cd6de615c80729f28115f",
+      "words": "Por fin salieron rodando junto a los girasoles de la abuela. ¡Fiuuu! Una nube de polillas blancas y suaves llegó girando alrededor del farolito, como copos de nieve en verano. Le hacían cosquillas en la nariz a Mia. Chispita titilaba de risa. \"¡Lucecita, lucecita, alumbra mi caminito!\", cantó Mia. Las polillas bailaron delante de ella hasta el arroyo. Luego se fueron volando a dormir."
+    },
+    "p05b-bramble": {
+      "sha256": "62bb1bd5bca0e8ac103b2ee6b8be8c790a3da3cba7dc7176dd63077cc5ff6cb5",
+      "words": "Junto a las fresas, algo redondo daba vueltas, tambaleándose. ¡Era Zarza, la vecina erizo, con una manzana roja enorme pegada en las púas! \"No te muevas\", dijo Mia. Tomó una hoja ancha de repollo y, despacito, despacito, le sacó la manzana rodándola. \"¡Gracias!\", resopló Zarza. \"El arroyo está ahí abajo\". Y se fue trotando a dormir, mordisqueando su manzana."
+    },
+    "p06-brook": {
+      "sha256": "47850752866a3d654ed05dc8cea1310916e824603dce79f38b2925a3fa3b11e7",
+      "words": "Al fondo del jardín, el arroyo pasaba cantando. El agua solo llegaba a los tobillos, pero estaba muy fría. Del otro lado estaba el gran sauce, y detrás de él, el cielo se estaba poniendo plateado. \"¡Ya viene la luna!\", dijo Tuck. La luz de Chispita titiló, un poquito más débil, un poquito más dormida. Tres piedras redondas cruzaban el arroyo. Más allá estaba el puentecito de madera."
+    },
+    "p06-brook-a": {
+      "sha256": "94f6c7763ddc5e16b5a971f08c99b8dc6cec4974489f1193b0edf4125af352ed",
+      "words": "Saltar por las piedras"
+    },
+    "p06-brook-b": {
+      "sha256": "a514dba742328913f57c57595c3ab7150a2c774faa17f766d40ae8a4b72d0e1e",
+      "words": "Ir al puentecito"
+    },
+    "p06-brook-q": {
+      "sha256": "c5b7625ec6415e73c00fd55537d02635dfdcb723f80e7e38e1a46772af41b05f",
+      "words": "¿Mia cruza saltando por las piedras o camina hasta el puentecito?"
+    },
+    "p07a-stones": {
+      "sha256": "0a609014431b45f3fe478f862b5935183bf963c2e9363dfdebe012bf296caaa4",
+      "words": "¡Hop! Mia cayó en la primera piedra. ¡Hop! Cayó en la segunda. Pero la tercera piedra se tambaleaba. Se movía para acá. Se movía para allá. La luz de Chispita rebotaba por toda el agua. Tuck ya estaba del otro lado. \"¡Salta, Mia!\", gritó. \"¡O espera, y yo la sostengo quieta con las patas!\""
+    },
+    "p07a-stones-a": {
+      "sha256": "50cafe4efc0a0755d01890735698836e944badc6def14d3104d79dec25c59622",
+      "words": "¡Un gran salto!"
+    },
+    "p07a-stones-b": {
+      "sha256": "c67bcfbdbd7528b619c69ccf31a592c5e2debba62440a7745f8ce0abd0d1bffa",
+      "words": "Esperar a Tuck"
+    },
+    "p07a-stones-q": {
+      "sha256": "a9a5b735db57bef67e01ffdb7b15e492724ba2e3856a571c6dc4b2d3c72b6632",
+      "words": "¿Mia da un gran salto o espera a que Tuck sostenga la piedra?"
+    },
+    "p07b-bridge": {
+      "sha256": "84f03edaa6d18b9fc102ac7502a898732a2375e7da26b3b7e1b2852be0ee5586",
+      "words": "El puentecito crujía, cric-crac, bajo las botas de Mia. Justo en el medio había una gansa blanca y grande, profundamente dormida, con la cabeza metida debajo del ala. \"Es Gertrudis\", susurró Tuck. \"Se pone muy gruñona si la despiertas\". Mia levantó el farolito, y la luz de Chispita cayó suavecita sobre las plumas de Gertrudis. Gertrudis abrió un ojo."
+    },
+    "p08a-across": {
+      "sha256": "ee5aabf5f951b3bad154a48727f87d1ebfc4093a7c52f31fc90b4521b162cbee",
+      "words": "Mia esperó. Tuck apoyó las patas en la piedra que se tambaleaba y la sostuvo bien quieta. \"¡Ahora!\" ¡Hop! Mia cayó del otro lado, sana, salva y seca. \"¡Lo logramos juntos!\", festejó. Tuck infló el pecho. \"¿Ves? Mis atajos siempre funcionan... a veces\". Mia se rio tanto que Chispita rebotó dentro del farolito. Y luego salieron corriendo hacia el sauce."
+    },
+    "p08b-goose": {
+      "sha256": "e399a09fe058b334473a83489f0dc97b2695071c6aaec7b86cc70abfe01cae6d",
+      "words": "Mia sonrió con su mejor sonrisa. \"Con permiso, Gertrudis. Estamos llevando a Chispita a su casa en el cielo\". Gertrudis miró a la estrellita, y su cara gruñona se puso tierna. \"¡Cuaaac!\", dijo, que quiere decir: \"Vayan, vayan, pequeños\". Se hizo a un lado, bamboleándose, y les hizo una reverencia. Mia cruzó el puente a saltitos, y Tuck trotó detrás de ella, hacia el sauce."
+    },
+    "p09-willow": {
+      "sha256": "5b630f336126669236f9bb27371b54008cf0763c40ccc025d897179a42efdfc9",
+      "words": "Debajo del gran sauce, el Estanque del Sauce se estaba despertando. Las ranas estaban sentadas en sus hojas de nenúfar. Las luciérnagas subían como puntitos de oro. Y detrás de la colina, se asomó la luna redonda. Pero Chispita estaba tan cansada que su luz era apenas un brillito dormilón. \"Brilla muy poquito para volar\", dijo Tuck. Mia abrazó el farolito y se puso a pensar con todas sus fuerzas."
+    },
+    "p09-willow-a": {
+      "sha256": "f03e08a5ce30222b8106a67a896454fac78d876762b30e3402c84bc0d1d7862c",
+      "words": "Pedir ayuda"
+    },
+    "p09-willow-b": {
+      "sha256": "e2da01e1c7e32cacafecf96fc6e3e95c31cd13af11201077205c0e273dda061c",
+      "words": "Cantar la canción"
+    },
+    "p09-willow-q": {
+      "sha256": "f96213043805dbcdad0886fb8ee4f0bab81dc9b0957f1b2ab359500685563e11",
+      "words": "¿Mia les pide ayuda a todos los amigos del estanque o le canta a Chispita la canción de la lucecita?"
+    },
+    "p10a-friends": {
+      "sha256": "8bd77c3064339a5e8c84cfc88af537f0dfa35e58380552bcdd29b7bb39a6edad",
+      "words": "\"¡Amigos!\", llamó Mia. \"¡Chispita necesita ayuda para volver a casa!\" Las ranas hicieron croac-croac, como un tambor alegre. Las luciérnagas giraron alrededor del farolito. Tuck levantó el hocico y aulló un aullido chiquitito: \"¡Auuu!\". Y Chispita empezó a brillar, más, y más, y MÁS, hasta que todo el estanque resplandeció. Las luciérnagas se pusieron en fila en un desfile largo y titilante."
+    },
+    "p10a-friends-a": {
+      "sha256": "3b70fe5763637adad298f96b479fe31d1680dd2e57bf6c021e1ffbb9685d2375",
+      "words": "Guiar el desfile"
+    },
+    "p10a-friends-b": {
+      "sha256": "b4346f2473f7efddc71fffc49c804becef4ce4d6e73c3b2a8868381eef2a9102",
+      "words": "Decir adiós desde la orilla"
+    },
+    "p10a-friends-q": {
+      "sha256": "3ec9e1d470c6ac3536feb0a1565c1a420362fb899c571f21f691d278e9df8336",
+      "words": "¿Mia guía el desfile con el farolito o dice adiós desde la orilla?"
+    },
+    "p10b-song": {
+      "sha256": "a1a6a5375d7f5b5615ee7cd47feb9a468d1cdb68db6ebc4e5f54840aa8d7c4d5",
+      "words": "Mia abrazó el farolito y cantó, bajito y dulce: \"¡Lucecita, lucecita, alumbra mi caminito!\" El brillo de Chispita se puso un poquito más tibio. Alrededor del estanque, las ranas se callaron para escuchar. Entonces la rana más grande infló la garganta. \"¿Podemos cantar también?\", preguntó con voz ronca. Todas las ranas de todas las hojas de nenúfar miraron a Mia, esperando."
+    },
+    "p10b-song-a": {
+      "sha256": "9ca88859d93b5c53fa88f3fbb8f4ffd98fd3fe87cfc7777cafb13bd4ad537cc4",
+      "words": "Fuerte con las ranas"
+    },
+    "p10b-song-b": {
+      "sha256": "97322dbceffde0d466ab7fae8239e68634d87df723325a4bc276f0ec4cd9af51",
+      "words": "Bajito y despacio"
+    },
+    "p10b-song-q": {
+      "sha256": "5fc1489a68caff837eacc9aca64c8bc17e05e8d84a18d53a7071732f63a5a86f",
+      "words": "¿Mia la canta fuerte con las ranas o la tararea bajito y despacio?"
+    },
+    "title": {
+      "sha256": "a4799973350edec23cde6aa3ed33d3d12adbbc4d1dba6a0a03409fc3ae180292",
+      "words": "El zorro y el farolito"
+    }
+  }
+}

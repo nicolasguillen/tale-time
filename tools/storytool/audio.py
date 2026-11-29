@@ -17,6 +17,7 @@ from pathlib import Path
 from . import graph
 from .audio_text import TEXT
 from .check import word_count
+from .recorded import out_of_date
 from .repo import (APP_CLIPS, APP_NARRATION, REQUESTED_ASSETS, REQUESTED_AUDIO, ROOT, STORIES, VOICE, audio_dir,
                    find_audio, has_story, load_json, load_story, story_ids, translation_file)
 
@@ -125,6 +126,12 @@ class Story:
     def delivered(self, lang: str, clip_id: str) -> Path | None:
         return find_audio(self.audio_dir(lang), clip_id)
 
+    def again(self, lang: str, clip_id: str) -> bool:
+        """A delivered clip that says the old words (recorded.py): requested again."""
+        if not hasattr(self, "_old"):
+            self._old = out_of_date(self.folder)
+        return clip_id in self._old.get(lang, [])
+
     def translation(self, lang: str) -> dict | None:
         """The translation sheet of a language after the first, or None (the first, or not translated yet)."""
         if lang not in self._sheets:
@@ -206,7 +213,7 @@ def _counts(s: Story, lang: str) -> dict[str, list[int]]:
     counts = {k: [0, 0] for k in KINDS}
     for clip in clips(s.text(lang)):
         counts[clip.kind][1] += 1
-        counts[clip.kind][0] += s.delivered(lang, clip.id) is not None
+        counts[clip.kind][0] += s.delivered(lang, clip.id) is not None and not s.again(lang, clip.id)
     return counts
 
 
@@ -406,9 +413,12 @@ def _render_clip(s: Story, w: Words, lang: str, clip: Clip, narrator: dict, wpm:
         kind_label = w["page-fork"]
     elif clip.kind == "page" and graph.kind(node) == graph.ENDING:
         kind_label = w["page-ending"]
-    out = [f"### {'✅' if found else '⬜'} `{clip.id}`: {kind_label}", ""]
+    again = found is not None and s.again(lang, clip.id)
+    out = [f"### {'🔁' if again else '✅' if found else '⬜'} `{clip.id}`: {kind_label}", ""]
     file = f"`{_rel(found)}`" if found else f"`{_rel(s.audio_dir(lang) / clip.id)}.wav` {w['file-or']}"
     out.append(f"- **{w['file']}:** {file}")
+    if again:
+        out.append(f"- {w['again']}")
 
     directions = narrator["clips"]
     if clip.kind == "page":

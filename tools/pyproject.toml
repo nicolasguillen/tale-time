@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "The Tale Time content pipeline: the `story` CLI."
 requires-python = ">=3.12"
 dependencies = [
+    "certifi>=2026.11.20",
     "jsonschema>=4.23",
     "pillow>=13.0.0",
 ]

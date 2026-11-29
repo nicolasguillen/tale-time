@@ -7,10 +7,27 @@ rules_version = '2';
 // rules don't apply to.
 // originals/ holds the delivered pictures and narration (`story originals`, not in git): private, the owner's gcloud
 // login only.
+// studio/ is what the family's private website shows (docs/studio.md, `story studio publish`): readable only by the
+// Google accounts below, signed in on it.
 service firebase.storage {
   match /b/{bucket}/o {
+    // The studio's readers: the SHA-256 of each one's email, in lowercase (the repo is public, so the emails aren't
+    // written here). An account's: printf %s 'name@gmail.com' | shasum -a 256
+    function isStudioReader() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && hashing.sha256(request.auth.token.email.lower()).toHexString().lower() in [
+          'a313546f242cf27dba03d1fb223528daca805d45edf1ad8c6a445da77ee75ff0',
+          'bffacae41139f107f836732fe875e76f5a6994b09b1bc6d03247f10528c03a20'
+        ];
+    }
+
     match /stories/{path=**} {
       allow get;
+    }
+    match /studio/{path=**} {
+      allow get: if isStudioReader();
     }
     match /{path=**} {
       allow read, write: if false;

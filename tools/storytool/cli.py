@@ -6,7 +6,7 @@ in Claude Code by the /new-story skill, following tools/prompts/. This CLI does 
 import argparse
 import sys
 
-from . import assets, audio, graph, icons, originals, package, publish
+from . import assets, audio, corrections, graph, icons, originals, package, publish, recorded, studio
 from .check import (ERROR, REQUEST, STAGES, WARNING, Issue, check_app_assets, check_app_narration, check_catalog,
                     check_folder, check_style, check_voice)
 from .repo import (APP, APP_ASSETS, APP_NARRATION, APP_STYLE, CATALOG, ROOT, STORIES, VOICE, characters_dir, find_image,
@@ -245,16 +245,41 @@ def cmd_package(args) -> int:
     return 0
 
 
+def _record_what_clips_say() -> None:
+    """After a delivery: each new take is recorded with the words the text has now (recorded.py)."""
+    for sid in story_ids():
+        for path in recorded.sync(STORIES / sid):
+            print(f"Recorded what the clips say: {path.relative_to(ROOT).as_posix()}")
+
+
 def cmd_publish(args) -> int:
     originals.ensure_here()
     if originals.push(dry_run=args.dry_run) != 0:
         return 1
+    if not args.dry_run:
+        _record_what_clips_say()
     return publish.publish(args.channel, dry_run=args.dry_run)
+
+
+def cmd_studio(args) -> int:
+    originals.ensure_here()
+    if args.action == "publish":
+        return studio.publish(dry_run=args.dry_run)
+    for line in studio.describe(studio.build()):
+        print(line)
+    return 0
+
+
+def cmd_corrections(args) -> int:
+    return corrections.run(args.action, args.ids, dry_run=args.dry_run)
 
 
 def cmd_originals(args) -> int:
     if args.action == "push":
-        return originals.push(dry_run=args.dry_run, forget=args.forget)
+        done = originals.push(dry_run=args.dry_run, forget=args.forget)
+        if not args.dry_run:
+            _record_what_clips_say()
+        return done
     if args.action == "pull":
         return originals.pull(dry_run=args.dry_run)
     return originals.status(verbose=args.verbose)
@@ -305,6 +330,23 @@ def main(argv: list[str] | None = None) -> int:
                    "builds)")
     p.add_argument("--dry-run", action="store_true", help="package and show what would be uploaded, upload nothing")
     p.set_defaults(func=cmd_publish)
+
+    p = sub.add_parser("studio", help="the family's private website (studio/): build what it shows into "
+                       "content/.build/studio/, or publish it to Firebase Storage, studio/ (only when the user asks)")
+    p.add_argument("action", nargs="?", choices=("build", "publish"), default="build",
+                   help="build (the default) or publish (build, then upload to studio/ and delete what it doesn't use)")
+    p.add_argument("--dry-run", action="store_true", help="publish: build and show what would be uploaded, upload "
+                   "nothing")
+    p.set_defaults(func=cmd_studio)
+
+    p = sub.add_parser("corrections", help="the text corrections suggested on the studio website: list them, approve "
+                       "them into story/<lang>.json (the master text) or reject them")
+    p.add_argument("action", nargs="?", choices=("list", "approve", "reject"), default="list",
+                   help="list (the default: the pending ones, word by word), approve (into the story files, then list "
+                   "the narration clips to record again) or reject")
+    p.add_argument("ids", nargs="*", help="approve or reject only these (default for approve: every pending one)")
+    p.add_argument("--dry-run", action="store_true", help="show what would change, change nothing")
+    p.set_defaults(func=cmd_corrections)
 
     p = sub.add_parser("originals", help="the delivered pictures and narration, which aren't in git: kept in Firebase "
                        "Storage (originals/, private) and listed in content/originals.json")

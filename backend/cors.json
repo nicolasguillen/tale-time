@@ -1,0 +1,7 @@
+[
+  {
+    "origin": ["https://tale-time-studio.web.app", "https://tale-time-studio.firebaseapp.com"],
+    "method": ["GET"],
+    "maxAgeSeconds": 3600
+  }
+]

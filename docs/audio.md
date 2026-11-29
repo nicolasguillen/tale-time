@@ -69,6 +69,25 @@ With retakes (say 10–15%), about **58,000 credits** for the launch in all thre
 
 **Terms:** the Creator plan allows commercial use. Keep its terms on file, as the provenance notes ask.
 
+## When the words change
+
+Every language folder keeps `audio/<lang>/recorded.json` (in git, written by `tools/storytool/recorded.py`): for each
+delivered clip, its file's hash and the exact words it was recorded from. `story originals push` (after every delivery)
+records each new take with the words the text has then; a new take of a clip replaces its file and its record. A clip
+whose file is still the take recorded, but whose words the text has since changed, **says the old words**:
+
+- `story check` warns (`audio-old-words`), and the language's `REQUESTED_AUDIO.md` asks for it again (🔁, with the new
+  script);
+- the studio marks its ▶ with a **!** ("dice el texto anterior");
+- `story publish production` stops until it's recorded again, so the app never says other words than it shows (the
+  draft channel keeps the old take meanwhile).
+
+**Corrections from the studio** ([studio.md](studio.md)) are the usual way words change. `uv run story corrections
+approve` applies them to `story/<lang>.json` and prints the batch to record again, with its credits. Then, as for any
+batch: confirm it, record those clips (the recipe above, one take each, the 🔁 scripts in `REQUESTED_AUDIO.md`),
+deliver them below, and `uv run story originals push`. A correction to the story's first language may need the same
+change in the other languages first, so their clips go in the same batch.
+
 ## Checks before delivery
 
 - **Pace:** words per minute close to the category's (above); German by ear, against the Spanish.
@@ -83,8 +102,9 @@ With retakes (say 10–15%), about **58,000 credits** for the launch in all thre
 3. Write a mono 24-bit WAV at 44.1 kHz.
 4. Save it as `content/stories/<id>/audio/<lang>/<clip id>.wav`, or `content/app/audio/<lang>/<clip id>.wav` for the end of every story.
 5. Add a `narration` step to the story's `provenance.json` with its `language`, `via` (`elevenlabs`), `model`, `voice`, `date`, `clips` and notes (tags used, respellings, the flow id). The end of every story has none.
-6. Run `cd tools && uv run story assets` (the ⬜ entries turn ✅).
-7. Run `uv run story originals push` (a private backup, no ask needed).
+6. Run `cd tools && uv run story originals push` (a private backup, no ask needed; it also records what each new take
+   says, in `recorded.json`).
+7. Run `uv run story assets` (the ⬜ and 🔁 entries turn ✅).
 8. Only if you ask, run `uv run story publish draft` so debug builds get the clips, then listen in the app with the words appearing.
 
 Packaging converts the delivered WAV to mono AAC at 64 kbps and −16 LUFS, and measures each page's word timings from it (docs/story-format.md, "Word timings"). Nothing else touches the sound.

@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "tale-time-b537d"
+  },
+  "targets": {
+    "tale-time-b537d": {
+      "hosting": {
+        "public": [
+          "tale-time-b537d"
+        ],
+        "studio": [
+          "tale-time-studio"
+        ]
+      }
+    }
   }
 }
