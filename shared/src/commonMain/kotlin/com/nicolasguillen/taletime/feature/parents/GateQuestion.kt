@@ -3,7 +3,7 @@ package com.nicolasguillen.taletime.feature.parents
 import kotlin.random.Random
 
 /**
- * The parental gate's question (plan.md §9): a multiplication written out in words (`Strings.times`, in the app's
+ * The parental gate's question (docs/archive/plan-v1.md §9): a multiplication written out in words (`Strings.times`, in the app's
  * language), answered on a number pad. A child who can't read yet can't solve it, and random tapping almost never
  * gets a two-digit answer right.
  */

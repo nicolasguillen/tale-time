@@ -109,7 +109,7 @@ sealed interface CoverEvent {
  * A book's cover: read or continue it once it's downloaded, in any of its languages; before that, what it costs, one
  * download for all of its languages, and how far that download is. A paid book asks for a grown-up first, and downloads
  * as soon as it's bought. Once it's downloaded, the narrator reads its title, if
- * that clip is delivered (plan.md §3.1): when the cover opens, and again when the book switches to another language.
+ * that clip is delivered (docs/archive/plan-v1.md §3.1): when the cover opens, and again when the book switches to another language.
  */
 class CoverViewModel(
     private val storyId: String,

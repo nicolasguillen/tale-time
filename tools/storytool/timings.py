@@ -1,4 +1,4 @@
-"""When each word of a narrated page is said, measured from its delivered clip (plan.md §7.4).
+"""When each word of a narrated page is said, measured from its delivered clip (docs/archive/plan-v1.md §7.4).
 
 The app reveals a page's words as the narrator says them. `story package` measures when that is, from the clip and the
 page's text, and ships it next to the clips (docs/story-format.md, "Published stories"). Nothing here makes or changes

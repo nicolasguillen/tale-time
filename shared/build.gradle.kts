@@ -16,7 +16,7 @@ plugins {
  * static placeholders from `content/placeholders/`, and `files/shelf.json`, the shelf the app shows until it has been
  * online once: every story in `content/catalog.json`, in order, with its access, its age band, how many endings it has
  * and its title in its first language and each approved translation. No story ships inside the app: a reader downloads
- * each one (data/HostedStoryLibrary.kt), and the catalog fetched at launch replaces this copy (plan.md §7.3).
+ * each one (data/HostedStoryLibrary.kt), and the catalog fetched at launch replaces this copy (docs/archive/plan-v1.md §7.3).
  */
 abstract class BundleContent : DefaultTask() {
     @get:InputDirectory
@@ -81,7 +81,7 @@ abstract class BundleContent : DefaultTask() {
 /**
  * Writes the story format's shared fixtures into a Kotlin file for commonTest: `schema/fixtures/<name>/story/<lang>.json`,
  * every `content/stories/<id>/story/<lang>.json` and `content/catalog.json`. The app's tests then read the very files
- * the pipeline's tests read (plan.md §10), on the JVM and on iOS alike.
+ * the pipeline's tests read (docs/archive/plan-v1.md §10), on the JVM and on iOS alike.
  */
 abstract class GenerateFixtures : DefaultTask() {
     @get:InputFiles

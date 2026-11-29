@@ -5,8 +5,8 @@ characters' reference sheets (characters/). Stories share a style or a character
 story with a link to its file, how to make and deliver the images, and the app's own images.
 
 The images are generated with AI by the user, outside the repo: each one is requested here with its size, the
-images to attach and a prompt to paste into an AI image tool that takes reference images (ChatGPT or the GPT Image
-API), then dropped into the folder named in its entry. Nothing in this repo calls an image model. Until then the app and the previewer show a static placeholder from content/placeholders/.
+images to attach and a prompt to paste into an AI image tool that takes reference images (ChatGPT; see
+docs/assets.md), then dropped into the folder named in its entry. Nothing in this repo calls an image model. Until then the app and the previewer show a static placeholder from content/placeholders/.
 
 The prompts follow one method, so the cast and the style stay the same from picture to picture:
 - anchors first: the story's style anchor picture, then a reference sheet for each recurring character and prop;
@@ -510,8 +510,8 @@ def render(stories: list[Story] | None = None) -> str:
     out += [
         "Every image the app needs, with its size, the images to attach and a prompt to paste. **The images are "
         "generated with AI, outside the repo:** you paste each prompt into an AI image tool that takes reference images "
-        "(ChatGPT or the GPT Image API), attach the listed images, and drop the result into the folder in its entry, "
-        "named exactly as shown. Nothing in this repo or its pipeline calls an image model. Until an image arrives, "
+        "(ChatGPT, see [docs/assets.md](docs/assets.md)), attach the listed images, and drop the result into the "
+        "folder in its entry, named exactly as shown. Nothing in this repo or its pipeline calls an image model. Until an image arrives, "
         f"the app and the previewer show a static placeholder from `{_rel(PLACEHOLDERS)}/`.",
         "",
         f"**Each story is requested in its own file,** next to its folders (`content/stories/<id>/{FILE}`, linked "
@@ -560,7 +560,7 @@ def render(stories: list[Story] | None = None) -> str:
         "proportions. To change a description, change its source and run `story assets`, so every prompt changes "
         "together.",
         "4. **Edit, don't start over,** where an entry says *Edit from*: it's the same place, light and framing as an "
-        "earlier picture, so edit that one (reply to it in ChatGPT, or send it to the image edit endpoint) and keep "
+        "earlier picture, so edit that one (reply to it in ChatGPT) and keep "
         "its background and light. Other pictures in a place already painted attach its first picture as the "
         "location reference.",
         f"5. **Build crowded scenes in layers.** With {CROWDED} or more named characters in one picture, faces and "
@@ -619,7 +619,7 @@ def render_story(s: Story) -> str:
     out: list[str] = [STORY_HEADER, "", f"# Requested assets: {title}", ""]
     out += [
         f"Every image *{title}* needs, with its size, the images to attach and a prompt to paste into an AI image tool "
-        "that takes reference images (ChatGPT or the GPT Image API). Nothing in this repo calls an image model. Until "
+        "that takes reference images (ChatGPT). Nothing in this repo calls an image model. Until "
         f"an image arrives, the app shows a static placeholder from `{_rel(PLACEHOLDERS)}/`.",
         "",
         f"**Before you start:** make and approve {first}, then this story's reference sheets, then its images in the "

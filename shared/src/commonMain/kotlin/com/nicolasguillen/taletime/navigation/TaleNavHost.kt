@@ -21,7 +21,7 @@ import com.nicolasguillen.taletime.feature.shelf.ShelfRoute
 import com.nicolasguillen.taletime.platform.AgentFlags
 import org.koin.compose.koinInject
 
-/** Shelf → cover → reader, and the parents area behind the gate (plan.md §3.1). */
+/** Shelf → cover → reader, and the parents area behind the gate (docs/archive/plan-v1.md §3.1). */
 @Composable
 fun TaleNavHost(modifier: Modifier = Modifier) {
     val nav = rememberNavController()

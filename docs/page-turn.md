@@ -175,7 +175,7 @@ moment, even during a turn or the magic.
 - **The next page beneath the fold** comes from a new `ReaderUiState.upcoming: ReaderPage?`: what `reading.next()`
   would show, set when the current node is a `Page`, null otherwise. `Reading` is immutable, so this doesn't move
   anything.
-- **Auto mode** (later, plan.md §3.2) turns the page by itself with the same tap turn.
+- **Auto mode** (later, docs/archive/plan-v1.md §3.2) turns the page by itself with the same tap turn.
 - **No sound.** A page-turn sound would be an audio file the user delivers; out of scope here.
 
 ## 9. Accessibility, reduced motion, system gestures
@@ -282,7 +282,7 @@ back. Never commit that.
 
 ## 12. Docs to update with the change
 
-- `plan.md` §3.2: items 3 and 5 and the "Back and next arrows" paragraph (the folded corner, no back arrow, the quiet
+- `docs/archive/plan-v1.md` §3.2: items 3 and 5 and the "Back and next arrows" paragraph (the folded corner, no back arrow, the quiet
   home button, the choice's magic); Phase 5: tick the page-turn animation, keep the sounds open.
 - `AGENTS.md`, "App": `reader/ (pages, forks, endings, back)` loses "back"; a line on the page turn pointing here.
 

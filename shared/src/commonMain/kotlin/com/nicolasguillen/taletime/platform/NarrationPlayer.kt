@@ -1,7 +1,7 @@
 package com.nicolasguillen.taletime.platform
 
 /**
- * Plays a story's narration clips (plan.md §7.4), one at a time, from the files the story downloaded. Each screen that
+ * Plays a story's narration clips (docs/archive/plan-v1.md §7.4), one at a time, from the files the story downloaded. Each screen that
  * reads aloud gets its own ([platformModule] makes a new one each time) and [release]s it when it's done.
  *
  * Every call happens on the main thread.

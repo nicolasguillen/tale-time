@@ -41,7 +41,7 @@ One narrator for every English story in the app: a warm, unhurried grown-up read
 
 - **Name** each file after its clip id, in this folder: `<clip id>.wav` (or `.flac` / `.m4a`).
 - **One narrator** for a whole story, in one session if possible, so every clip sounds the same.
-- **Word timings aren't needed.** The pipeline will align each clip with its text to light up the words (plan.md §5.2, step 8).
+- **Word timings aren't needed.** The pipeline will align each clip with its text to light up the words (docs/archive/plan-v1.md §5.2, step 8).
 - **Packaging** turns the delivered files into mono AAC `.m4a` at about 64 kbps and evens out the loudness. Nothing else changes: no edits, no effects.
 - **Licenses**: keep the release or license for every voice next to the files (a recorded person's written release, or a voice tool's terms that allow commercial distribution in an app), and note the source in the story's `provenance.json`.
 

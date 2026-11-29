@@ -7,7 +7,7 @@ What children in each age band can follow, feel and enjoy. Used by every writing
 Adapted from the kids-book-writer skill ([jamesrochabrun/skills](https://github.com/jamesrochabrun/skills/tree/main/skills/kids-book-writer), MIT), with three changes:
 - Its finer ages (2 to 9) are mapped onto the app's three bands.
 - Its reading levels became **listening** levels. The app narrates every page, and the child may read along with the word highlight. Phonics and decodable text are left out.
-- Where it allows more than this project does, **the project's rules win**: plan.md §5.3 and §5.5, and the bible's "never" list.
+- Where it allows more than this project does, **the project's rules win**: docs/archive/plan-v1.md §5.3 and §5.5, and the bible's "never" list.
 
 ## Quick reference
 
@@ -78,7 +78,7 @@ These numbers fit together. The skill's word counts per book match the budgets p
 
 **Shapes.** `problem-solver`, `surprise-twist`, `quest`, `day-in-the-life`, and `rule-of-three` with a growth arc.
 
-**The guide allows more than this project.** It suggests loss handled gently, historical hardship and social issues for 8–9. This project keeps peril mild (plan.md §5.3): no death, injury or abandonment. Grief, illness, divorce and real-world politics only appear if the user asks for that story, and then they're a judgment call in `review.md`.
+**The guide allows more than this project.** It suggests loss handled gently, historical hardship and social issues for 8–9. This project keeps peril mild (docs/archive/plan-v1.md §5.3): no death, injury or abandonment. Grief, illness, divorce and real-world politics only appear if the user asks for that story, and then they're a judgment call in `review.md`.
 
 ## Feelings
 

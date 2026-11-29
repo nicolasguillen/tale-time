@@ -1,1 +1,1 @@
-"""The Tale Time content pipeline. See plan.md §5 and docs/story-format.md."""
+"""The Tale Time content pipeline. See docs/archive/plan-v1.md §5 and docs/story-format.md."""

@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
-/** One light, warm theme. Bedtime mode (warmer, dimmer) comes later (plan.md §3.4). */
+/** One light, warm theme. Bedtime mode (warmer, dimmer) comes later (docs/archive/plan-v1.md §3.4). */
 @Composable
 fun TaleTheme(content: @Composable () -> Unit) {
     val typography = taleTypography()

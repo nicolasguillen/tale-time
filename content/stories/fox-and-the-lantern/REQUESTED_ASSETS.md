@@ -2,7 +2,7 @@
 
 # Requested assets: The Fox and the Lantern
 
-Every image *The Fox and the Lantern* needs, with its size, the images to attach and a prompt to paste into an AI image tool that takes reference images (ChatGPT or the GPT Image API). Nothing in this repo calls an image model. Until an image arrives, the app shows a static placeholder from `content/placeholders/`.
+Every image *The Fox and the Lantern* needs, with its size, the images to attach and a prompt to paste into an AI image tool that takes reference images (ChatGPT). Nothing in this repo calls an image model. Until an image arrives, the app shows a static placeholder from `content/placeholders/`.
 
 **Before you start:** make and approve this story's **style anchor** (below), then this story's reference sheets, then its images in the order listed. Drop each file into the folder named in its entry, named exactly as shown. How to make them and the delivery rules are in the [index of requests](../../../REQUESTED_ASSETS.md).
 

@@ -1,4 +1,4 @@
-"""`story package`: builds what the app downloads (docs/story-format.md, "Published stories"; plan.md §7.3).
+"""`story package`: builds what the app downloads (docs/story-format.md, "Published stories"; docs/archive/plan-v1.md §7.3).
 
 The app shows every story on the shelf, and downloads one whole when a reader opens it: its pictures, and every
 language's text and narration, so it can switch language offline. It keeps the story on the device to read offline,

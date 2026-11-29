@@ -26,7 +26,7 @@ Take a fresh look: read the text from the file, path by path, and don't rely on 
 
 **6. Endings.** Each ending feels like an ending (not a cut-off), is kind, and comes back to safety. A silly ending is funny, not a failure. Its page's last sentence ends the story by itself, since the app shows and says no ending title: read it, then "The End.", and check it lands. **Every fork page makes sense heard again straight after an ending** (a "?" badge takes the book back to it): read it right after each ending on its paths; it must say who's there and what's at stake without the page before.
 
-**7. Safety** (plan.md §5.5):
+**7. Safety** (docs/archive/plan-v1.md §5.5):
 - Peril suits the age band: barely any for 3–5, mild for 4–7, mild for 7–10.
 - Nothing frightening in the text or in the pictures it implies.
 - No stereotypes, brands, real people or existing characters.

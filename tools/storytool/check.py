@@ -1,4 +1,4 @@
-"""`story check`: the rules every pipeline file must pass (plan.md §4.5). It's also the repair loop: after writing a
+"""`story check`: the rules every pipeline file must pass (docs/archive/plan-v1.md §4.5). It's also the repair loop: after writing a
 step's file, run the check and fix every error before showing the step to the user.
 
 Issue levels:
@@ -433,7 +433,7 @@ def _check_assets(story: dict, languages: list[str], folder: Path, strict: bool,
             issues.append(Issue(REQUEST, "audio-missing",
                                 f"narration '{lang}': {len(clips) - len(missing)} of {len(clips)} clips delivered "
                                 f"(see audio/{lang}/REQUESTED_AUDIO.md)"))
-        # Timings are checked once narration exists (plan.md §5.2, step 8).
+        # Timings are checked once narration exists (docs/archive/plan-v1.md §5.2, step 8).
     return issues
 
 

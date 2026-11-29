@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Tale Time's content host (plan.md §7.3), bucket tale-time-b537d.firebasestorage.app.
+// Tale Time's content host (docs/archive/plan-v1.md §7.3), bucket tale-time-b537d.firebasestorage.app.
 // The app only downloads: the catalog and the story packages under stories/ (stories/production/ for release builds,
 // stories/draft/ for debug builds). Single files can be read by anyone, but nobody can list the bucket or write
 // through the API. `story publish` uploads with the owner's own credentials (gcloud or the Admin SDK), which these

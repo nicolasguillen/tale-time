@@ -24,7 +24,7 @@ import kotlin.coroutines.resumeWithException
 
 /**
  * Narration with AVAudioPlayer. The audio session is for spoken audio that plays even with the ring switch on silent,
- * like an audiobook: reading aloud is what the app does (plan.md §1, "No reading required to play").
+ * like an audiobook: reading aloud is what the app does (docs/archive/plan-v1.md §1, "No reading required to play").
  */
 @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
 class IosNarrationPlayer : NarrationPlayer {

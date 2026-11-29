@@ -43,7 +43,7 @@ Una sola voz para todos los cuentos en español de la app: una persona adulta, c
 
 - **Nombra** cada archivo con el id de su clip, en esta carpeta: `<id del clip>.wav` (o `.flac` / `.m4a`).
 - **Una sola voz** para todo el cuento, en una sola sesión si se puede, para que todos los clips suenen igual.
-- **No hacen falta los tiempos de cada palabra.** El proceso alinea cada clip con su texto para iluminar las palabras (plan.md §5.2, paso 8).
+- **No hacen falta los tiempos de cada palabra.** El proceso alinea cada clip con su texto para iluminar las palabras (docs/archive/plan-v1.md §5.2, paso 8).
 - **Al empaquetar**, los archivos entregados se convierten a AAC mono `.m4a`, a unos 64 kbps, y se empareja el volumen. Nada más cambia: ni cortes, ni efectos.
 - **Licencias**: guarda la autorización o la licencia de cada voz junto a los archivos (la autorización escrita de la persona grabada, o los términos de una herramienta de voz que permitan distribuirla en una app comercial), y anota el origen en el `provenance.json` del cuento.
 

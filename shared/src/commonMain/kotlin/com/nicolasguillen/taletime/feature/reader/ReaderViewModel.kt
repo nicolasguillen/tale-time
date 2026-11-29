@@ -183,7 +183,7 @@ private enum class Voice { WAITING, READING, DONE }
  * same page. There's no going back a page: forward, and back to a fork from an ending (a "?" badge, or "Try another
  * path"), only ever to a page this path has read.
  *
- * Everything with a delivered clip is read aloud (plan.md §3.2): a page's text, as its words appear; a fork's
+ * Everything with a delivered clip is read aloud (docs/archive/plan-v1.md §3.2): a page's text, as its words appear; a fork's
  * question, then its two labels, as its cards come out; an ending's closing ([Closing]): "The End" and the closing
  * line, which every story shares (the catalog's, [StoryLibrary]). The page's words come as
  * the narrator says them, from its clip's timings. A text without its clip (narration isn't delivered yet, in this

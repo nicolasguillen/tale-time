@@ -43,7 +43,7 @@ import com.nicolasguillen.taletime.designsystem.TaleIcons
 import com.nicolasguillen.taletime.i18n.LocalStrings
 
 /**
- * Stands in front of everything a child shouldn't open alone: the parents area and purchases (plan.md §9).
+ * Stands in front of everything a child shouldn't open alone: the parents area and purchases (docs/archive/plan-v1.md §9).
  * A full-screen overlay, not a system dialog.
  */
 @Composable

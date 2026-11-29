@@ -1,4 +1,4 @@
-"""Size budgets per age band (plan.md §4.2). Ranges are inclusive. "Pages" counts every node: pages, forks, endings."""
+"""Size budgets per age band (docs/archive/plan-v1.md §4.2). Ranges are inclusive. "Pages" counts every node: pages, forks, endings."""
 from dataclasses import dataclass
 
 

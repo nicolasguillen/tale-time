@@ -773,7 +773,7 @@ private class PageLayout(
 /**
  * The page's reading clock: milliseconds since its first word (from the start of its clip when it's narrated),
  * negative during the breath before it. While the page is read aloud, it's where the narrator is in the clip
- * ([narrationMillis]), so the words come as they're said and wait while the narration pauses (plan.md §7.4).
+ * ([narrationMillis]), so the words come as they're said and wait while the narration pauses (docs/archive/plan-v1.md §7.4).
  * Otherwise it runs on frames, so it stops while the app is in the background. It runs only while the page is
  * [running]: in front and lying flat. It's saved, so turning the device doesn't start the page over.
  */
@@ -1191,7 +1191,7 @@ private fun rise(
     }
 
 /**
- * The page's illustration, cropped to fill its box, with a slow zoom so it feels alive (plan.md §3.2). The zoom stays
+ * The page's illustration, cropped to fill its box, with a slow zoom so it feels alive (docs/archive/plan-v1.md §3.2). The zoom stays
  * inside the box, and the edge toward the text melts into the paper: the bottom one when [meltsDown], else the end one.
  * Until it's [shown] the box is bare: nothing is loaded, drawn or zoomed. Then it fades in once it's loaded.
  */

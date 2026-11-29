@@ -44,7 +44,7 @@ TEXT: dict[str, dict] = {
             "**Name** each file after its clip id, in this folder: `<clip id>.wav` (or `.flac` / `.m4a`).",
             "**One narrator** for a whole story, in one session if possible, so every clip sounds the same.",
             "**Word timings aren't needed.** The pipeline will align each clip with its text to light up the words "
-            "(plan.md §5.2, step 8).",
+            "(docs/archive/plan-v1.md §5.2, step 8).",
             "**Packaging** turns the delivered files into mono AAC `.m4a` at about 64 kbps and evens out the loudness. "
             "Nothing else changes: no edits, no effects.",
             "**Licenses**: keep the release or license for every voice next to the files (a recorded person's written "
@@ -158,7 +158,7 @@ TEXT: dict[str, dict] = {
             "**Una sola voz** para todo el cuento, en una sola sesión si se puede, para que todos los clips suenen "
             "igual.",
             "**No hacen falta los tiempos de cada palabra.** El proceso alinea cada clip con su texto para iluminar "
-            "las palabras (plan.md §5.2, paso 8).",
+            "las palabras (docs/archive/plan-v1.md §5.2, paso 8).",
             "**Al empaquetar**, los archivos entregados se convierten a AAC mono `.m4a`, a unos 64 kbps, y se empareja "
             "el volumen. Nada más cambia: ni cortes, ni efectos.",
             "**Licencias**: guarda la autorización o la licencia de cada voz junto a los archivos (la autorización "

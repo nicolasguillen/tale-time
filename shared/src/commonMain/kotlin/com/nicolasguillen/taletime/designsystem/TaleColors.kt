@@ -3,7 +3,7 @@ package com.nicolasguillen.taletime.designsystem
 import androidx.compose.ui.graphics.Color
 
 /**
- * The app's quiet UI palette: warm paper and ink, so the illustrations stand out (plan.md §6). Most of it comes from
+ * The app's quiet UI palette: warm paper and ink, so the illustrations stand out (docs/archive/plan-v1.md §6). Most of it comes from
  * the house style's base palette (content/style/style.json). Features use these, never raw hex values.
  */
 object TaleColors {

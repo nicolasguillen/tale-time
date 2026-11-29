@@ -1,6 +1,6 @@
 # Review: The Fox and the Lantern
 
-**Status:** v1 draft. The English text is complete and passes `story check`. It's **waiting for your read-through** (the one gate that can't be skipped, plan.md §5.5). Images are requested in [REQUESTED_ASSETS.md](REQUESTED_ASSETS.md), next to this file, and placeholders are in use until they arrive. Narration hasn't started because the voice isn't chosen yet.
+**Status:** v1 draft. The English text is complete and passes `story check`. It's **waiting for your read-through** (the one gate that can't be skipped, docs/archive/plan-v1.md §5.5). Images are requested in [REQUESTED_ASSETS.md](REQUESTED_ASSETS.md), next to this file, and placeholders are in use until they arrive. Narration hasn't started because the voice isn't chosen yet.
 
 This is the Phase 0 **story spike**: written by hand with Claude (bible → outline → text → editor pass, then shots), with no pipeline scripts, to learn what the prompts need.
 
@@ -55,7 +55,7 @@ Also handled: Mia moves the hedgehog's apple with a cabbage leaf and never touch
 - **The best ending's choices must come after the last merge.** The outline prompt has to say so, or the "right choices" do nothing.
 - **Write the bible's "never" list before the story.** It caught three problems early: a child alone at night (moved into the garden, with Grandma there), a stranger animal (made a known neighbor), and touching a hedgehog (a leaf instead).
 - **Choice cards:** leave the hero out, or show only part of them (boots, a sleeve). The two cards of a fork need a different main color and shape. The asset doc now shows each card's partner.
-- **Covering paths, not every path.** 18 play-throughs, but 5 paths cover every page and every choice. `story paths` prints them. Update plan.md §5.2's "5–8 distinct paths" to match.
+- **Covering paths, not every path.** 18 play-throughs, but 5 paths cover every page and every choice. `story paths` prints them. Update docs/archive/plan-v1.md §5.2's "5–8 distinct paths" to match.
 - **Word budget:** 40–80 words suits this voice. Pages landed at 54–70 without forcing it.
 
 ## Your read-through

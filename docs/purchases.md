@@ -39,7 +39,7 @@ App ── Purchases (domain) ── RevenueCatPurchases (common) ── StoreCl
 - **Family Sharing**: on for every non-consumable in App Store Connect, so one purchase covers the family. RevenueCat grants and revokes it with no extra setup. It can't be turned off once on, which is fine for books.
 - **Offline**: RevenueCat keeps the last customer info on the device and answers from it offline. Lifetime entitlements (no expiry date) stay active in that cache however long the device stays offline (verified in the Android SDK's code; check iOS in testing).
 - **Configure once, at launch**, before the shelf asks anything: purchases that finish while the app is closed (Ask to Buy approved, a Play payment cleared, an interrupted purchase) are delivered at launch, and RevenueCat has to be listening.
-- **What's still public**: paid stories' files stay public-read on Firebase Storage, as today; the lock is in the app. Enough for v1 (plan.md §7.5). If copying ever matters, a Cloud Function can ask RevenueCat's REST API whether the anonymous ID owns the story before handing out a signed URL.
+- **What's still public**: paid stories' files stay public-read on Firebase Storage, as today; the lock is in the app. Enough for v1 (docs/archive/plan-v1.md §7.5). If copying ever matters, a Cloud Function can ask RevenueCat's REST API whether the anonymous ID owns the story before handing out a signed URL.
 
 ## The SDK: RevenueCat's native SDKs, not the KMP one
 
@@ -155,7 +155,7 @@ RevenueCat's AI Toolkit lets Claude create and check the project, apps, products
 - the **plugin** (an MCP server and skills; restart Claude Code after installing): `claude plugins marketplace add RevenueCat/ai-toolkit`, then `claude plugins install revenuecat`;
 - or the **CLI** `rc` (works in the running session): `brew install RevenueCat/tap/rc`, then `rc auth login` (browser). `rc setup apple <app id>` and `rc setup google <app id>` upload the store credentials.
 
-OAuth gets your account's permissions across all its projects; revoke it under Account → Security. If a secret API v2 key is ever needed (scripts, CI), keep it in the Keychain like the Gemini key (docs/narration.md), never in the repo or a chat. Anything that changes the stores themselves (RevenueCat can push products to App Store Connect and submit them for review) happens only when you ask.
+OAuth gets your account's permissions across all its projects; revoke it under Account → Security. If a secret API v2 key is ever needed (scripts, CI), keep it in the macOS Keychain, never in the repo or a chat. Anything that changes the stores themselves (RevenueCat can push products to App Store Connect and submit them for review) happens only when you ask.
 
 ## Adding a paid story
 
@@ -233,7 +233,7 @@ Update before the version ships, and change the date at the top:
 ### The repo's own rules
 
 - **AGENTS.md**: "Collect nothing" becomes "collect nothing about the child", with RevenueCat as the one exception and its limits (anonymous ID, device identifiers off, no attributes, no integrations), and the permissions line lists what the SDK adds.
-- **plan.md**: §7.5, §9, Phase 4, open question 6.
+- **docs/archive/plan-v1.md**: §7.5, §9, Phase 4, open question 6.
 - **docs/releases.md**: "What still needs the stores' consoles" points here.
 
 ## Costs
