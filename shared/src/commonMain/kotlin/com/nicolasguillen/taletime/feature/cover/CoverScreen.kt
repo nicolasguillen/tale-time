@@ -308,7 +308,9 @@ private fun Actions(
         val side = maxWidth >= 460.dp
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             when {
-                book.downloaded -> {
+                // A downloaded book that isn't open any more (it became paid, or a purchase was refunded) asks for a
+                // grown-up like any locked book, below.
+                book.downloaded && book.open -> {
                     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(strings.endingsFoundOf(book.endingsFound.size, book.endings.size), style = Tale.type.label)
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -465,8 +467,11 @@ private fun UnlockSheet(
     onEvent: (CoverEvent) -> Unit,
 ) {
     val strings = LocalStrings.current
+    val appLanguage = LocalLanguage.current.code
+    // Once bought, the book downloads at once, to read in the app's language when it's published in it.
+    val language = book.entry.firstChoice(appLanguage)
     Sheet {
-        Text(strings.unlock(book.title(LocalLanguage.current.code)), style = Tale.type.heading)
+        Text(strings.unlock(book.title(appLanguage)), style = Tale.type.heading)
         Text(strings.unlockExplained, style = Tale.type.body)
         when (unlock.notice) {
             UnlockNotice.STORE_UNAVAILABLE -> strings.storeUnavailable
@@ -477,13 +482,13 @@ private fun UnlockSheet(
         }?.let { Text(it, style = Tale.type.label, color = TaleColors.EarthBrown) }
         PillButton(
             unlock.price?.let(strings.buyFor) ?: strings.buy,
-            onClick = { onEvent(CoverEvent.Buy) },
+            onClick = { onEvent(CoverEvent.Buy(language)) },
             enabled = unlock.price != null && !unlock.busy,
             modifier = Modifier.fillMaxWidth(),
         )
         PillButton(
             strings.restorePurchases,
-            onClick = { onEvent(CoverEvent.Restore) },
+            onClick = { onEvent(CoverEvent.Restore(language)) },
             primary = false,
             enabled = !unlock.busy,
             modifier = Modifier.fillMaxWidth(),

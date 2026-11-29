@@ -29,11 +29,14 @@ data class ShelfUiState(
     val picked: ShelfTab? = null,
     val prices: Map<String, String> = emptyMap(),
 ) {
-    /** The downloaded books, ready to read offline. */
-    val myBooks: List<Book> get() = books.filter { it.downloaded }
+    /** The downloaded books, ready to read offline, and the bought ones (downloading, or to download again). */
+    val myBooks: List<Book> get() = books.filter { it.mine }
 
-    /** Every other book in the catalog: free ones to download, paid ones to unlock. A download stays here until it's done. */
-    val store: List<Book> get() = books.filterNot { it.downloaded }
+    /**
+     * Every other book in the catalog: free ones to download, paid ones to unlock. A free book's download stays here
+     * until it's done.
+     */
+    val store: List<Book> get() = books.filterNot { it.mine }
 
     /**
      * The tab picked, or until one is: My Books, or the Store while My Books is empty. Null while the shelf is read,
@@ -96,7 +99,7 @@ sealed interface ShelfEvent {
     ) : ShelfEvent
 }
 
-/** The bookshelf: every story in the catalog, in My Books once downloaded and in the Store until then. */
+/** The bookshelf: every story in the catalog, in My Books once downloaded or bought, and in the Store until then. */
 class ShelfViewModel(
     library: StoryLibrary,
     purchases: Purchases,
@@ -109,9 +112,18 @@ class ShelfViewModel(
                 shelf(lib, bundles, owned, saved)
             }.collect { books ->
                 setState {
+                    // A book just bought (on its cover, or restored in the parents area) went to My Books: the shelf
+                    // shows it there.
+                    val bought = books.any { book -> book.open && this.books.any { it.id == book.id && !it.open } }
                     // Once the last book is deleted, the shelf goes back to opening on the Store.
-                    val emptied = myBooks.isNotEmpty() && books.none { it.downloaded }
-                    copy(loading = false, books = books, picked = picked.takeUnless { emptied })
+                    val emptied = myBooks.isNotEmpty() && books.none { it.mine }
+                    val tab =
+                        when {
+                            bought -> ShelfTab.MY_BOOKS
+                            emptied -> null
+                            else -> picked
+                        }
+                    copy(loading = false, books = books, picked = tab)
                 }
             }
         }

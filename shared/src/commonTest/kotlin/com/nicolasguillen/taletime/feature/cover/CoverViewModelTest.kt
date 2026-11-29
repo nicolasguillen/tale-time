@@ -63,7 +63,7 @@ class CoverViewModelTest {
             vm.state.value.unlock
                 ?.price,
         )
-        vm.onEvent(CoverEvent.Buy)
+        vm.onEvent(CoverEvent.Buy("en"))
         assertTrue(
             vm.state.value.book!!
                 .open,
@@ -96,7 +96,7 @@ class CoverViewModelTest {
         val purchases = FakePurchases(prices = mapOf("story.tiny" to "$2.99"), result = PurchaseResult.Cancelled)
         val vm = CoverViewModel("tiny", tinyLibrary(access = "paid"), purchases, progress, FakeNarrationPlayer())
         vm.onEvent(CoverEvent.OpenUnlock)
-        vm.onEvent(CoverEvent.Buy)
+        vm.onEvent(CoverEvent.Buy("en"))
         assertFalse(
             vm.state.value.book!!
                 .open,
@@ -110,7 +110,7 @@ class CoverViewModelTest {
             vm.state.value.unlock!!
                 .notice,
         )
-        vm.onEvent(CoverEvent.Restore)
+        vm.onEvent(CoverEvent.Restore("en"))
         assertEquals(1, purchases.restored)
         assertEquals(
             UnlockNotice.NOTHING_TO_RESTORE,
@@ -126,7 +126,7 @@ class CoverViewModelTest {
         val purchases = FakePurchases(prices = mapOf("story.tiny" to "CHF 2.00"), result = PurchaseResult.Pending)
         val vm = CoverViewModel("tiny", tinyLibrary(access = "paid"), purchases, progress, FakeNarrationPlayer())
         vm.onEvent(CoverEvent.OpenUnlock)
-        vm.onEvent(CoverEvent.Buy)
+        vm.onEvent(CoverEvent.Buy("en"))
         assertEquals(
             UnlockNotice.PENDING,
             vm.state.value.unlock
@@ -146,7 +146,7 @@ class CoverViewModelTest {
         val purchases = FakePurchases(prices = mapOf("story.tiny" to "CHF 2.00"), onTheAccount = setOf("tiny"))
         val vm = CoverViewModel("tiny", tinyLibrary(access = "paid"), purchases, progress, FakeNarrationPlayer())
         vm.onEvent(CoverEvent.OpenUnlock)
-        vm.onEvent(CoverEvent.Restore)
+        vm.onEvent(CoverEvent.Restore("en"))
         assertTrue(
             vm.state.value.book!!
                 .open,
@@ -155,12 +155,79 @@ class CoverViewModelTest {
     }
 
     @Test
+    fun aBoughtBookDownloadsAtOnceInTheLanguagePicked() {
+        val library = tinyLibrary(access = "paid", downloaded = emptyList())
+        val vm = CoverViewModel("tiny", library, FakePurchases(prices = mapOf("story.tiny" to "CHF 3.00")), progress, FakeNarrationPlayer())
+        vm.onEvent(CoverEvent.OpenUnlock)
+        vm.onEvent(CoverEvent.Buy("es"))
+        assertEquals(listOf("tiny" to "es"), library.downloaded)
+        assertEquals(
+            "es",
+            vm.state.value.book!!
+                .bundle
+                ?.reading,
+        )
+    }
+
+    @Test
+    fun aPendingPurchaseDownloadsOnceApproved() {
+        val library = tinyLibrary(access = "paid", downloaded = emptyList())
+        val purchases = FakePurchases(prices = mapOf("story.tiny" to "CHF 3.00"), result = PurchaseResult.Pending)
+        val vm = CoverViewModel("tiny", library, purchases, progress, FakeNarrationPlayer())
+        vm.onEvent(CoverEvent.OpenUnlock)
+        vm.onEvent(CoverEvent.Buy("en"))
+        assertEquals(emptyList(), library.downloaded, "nothing to download until it's approved")
+        purchases.owned.value = setOf("tiny")
+        assertEquals(listOf("tiny" to "en"), library.downloaded)
+    }
+
+    @Test
+    fun aRestoredBookDownloadsAtOnce() {
+        val library = tinyLibrary(access = "paid", downloaded = emptyList())
+        val purchases = FakePurchases(prices = mapOf("story.tiny" to "CHF 3.00"), onTheAccount = setOf("tiny"))
+        val vm = CoverViewModel("tiny", library, purchases, progress, FakeNarrationPlayer())
+        vm.onEvent(CoverEvent.OpenUnlock)
+        vm.onEvent(CoverEvent.Restore("en"))
+        assertEquals(listOf("tiny" to "en"), library.downloaded)
+    }
+
+    @Test
+    fun aCancelledPurchaseDownloadsNothingEvenIfTheBookOpensLater() {
+        val library = tinyLibrary(access = "paid", downloaded = emptyList())
+        val purchases = FakePurchases(prices = mapOf("story.tiny" to "CHF 3.00"), result = PurchaseResult.Cancelled)
+        val vm = CoverViewModel("tiny", library, purchases, progress, FakeNarrationPlayer())
+        vm.onEvent(CoverEvent.OpenUnlock)
+        vm.onEvent(CoverEvent.Buy("en"))
+        // Bought some other way (another device): the cover shows Download, and waits for a tap.
+        purchases.owned.value = setOf("tiny")
+        assertTrue(
+            vm.state.value.book!!
+                .open,
+        )
+        assertEquals(emptyList(), library.downloaded)
+    }
+
+    @Test
+    fun aBookOnTheDeviceAlreadyIsntDownloadedAgainOnceBought() {
+        // Downloaded while it was free, then it became paid.
+        val library = tinyLibrary(access = "paid", downloaded = listOf("en"))
+        val vm = CoverViewModel("tiny", library, FakePurchases(prices = mapOf("story.tiny" to "CHF 3.00")), progress, FakeNarrationPlayer())
+        vm.onEvent(CoverEvent.OpenUnlock)
+        vm.onEvent(CoverEvent.Buy("en"))
+        assertTrue(
+            vm.state.value.book!!
+                .open,
+        )
+        assertEquals(emptyList(), library.downloaded)
+    }
+
+    @Test
     fun purchasesTurnedOffOnTheDeviceSaySo() {
         val purchases =
             FakePurchases(prices = mapOf("story.tiny" to "CHF 2.00"), result = PurchaseResult.Unavailable(notAllowed = true))
         val vm = CoverViewModel("tiny", tinyLibrary(access = "paid"), purchases, progress, FakeNarrationPlayer())
         vm.onEvent(CoverEvent.OpenUnlock)
-        vm.onEvent(CoverEvent.Buy)
+        vm.onEvent(CoverEvent.Buy("en"))
         assertEquals(
             UnlockNotice.NOT_ALLOWED,
             vm.state.value.unlock
@@ -216,7 +283,7 @@ class CoverViewModelTest {
         val vm = CoverViewModel("tiny", paid, purchases, progress, FakeNarrationPlayer())
         assertEquals(Price.Paid("CHF 3.00"), vm.state.value.price)
         vm.onEvent(CoverEvent.OpenUnlock)
-        vm.onEvent(CoverEvent.Buy)
+        vm.onEvent(CoverEvent.Buy("en"))
         assertNull(vm.state.value.price, "bought: nothing to pay")
         assertNull(
             CoverViewModel("tiny", paid, UnavailablePurchases(), progress, FakeNarrationPlayer()).state.value.price,

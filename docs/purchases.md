@@ -1,6 +1,6 @@
 # In-app purchases (RevenueCat)
 
-**Status (2026-11-29): built in the app, not on the stores yet.** RevenueCat is set up with both stores' credentials ("What exists in RevenueCat"). The app buys, restores and waits for approval through RevenueCat on both platforms: from the Test Store in debug builds, from the real stores in release builds. Apple's Paid Apps Agreement and Google's payments profile are being processed. Not yet: *Noelia and the Baby Squirrel*, the first paid story, as `paid` in the catalog; its products on both stores; the sandbox tests; the stores' privacy answers. This file is the plan and the reference. Facts about RevenueCat and the stores were checked on 2026-11-29 (sources at the end); check them again before relying on a version number.
+**Status (2026-11-29): built in the app, not on the stores yet.** RevenueCat is set up with both stores' credentials ("What exists in RevenueCat"). The app buys, restores and waits for approval through RevenueCat on both platforms: from the Test Store in debug builds, from the real stores in release builds. Apple's Paid Apps Agreement and Google's payments profile are being processed. *Noelia and the Baby Squirrel* is `paid` in the catalog and on the draft channel (2026-11-29), and buying it from the Test Store works in a debug build. Not yet: its products on both stores, the sandbox tests, the stores' privacy answers. This file is the plan and the reference. Facts about RevenueCat and the stores were checked on 2026-11-29 (sources at the end); check them again before relying on a version number.
 
 ## What we're building
 
@@ -31,7 +31,7 @@ App ── Purchases (domain) ── RevenueCatPurchases (common) ── StoreCl
 - **Buy**: `buy(productId)` buys that store product through RevenueCat. The result maps to `PurchaseResult`:
   - bought → `Bought` (the entitlement is active, `owned` updates);
   - the grown-up cancelled → `Cancelled`;
-  - **waiting for approval → `Pending` (new)**: Ask to Buy on a child's Apple account in a Family Sharing group, or a Play payment that clears later (cash, some local methods). The sheet says it's waiting for a grown-up's approval; when the purchase goes through, RevenueCat updates `owned` and the book opens by itself. A family that gives the child their own Apple ID gets Ask to Buy on every purchase, so this path is common in a kids' app;
+  - **waiting for approval → `Pending` (new)**: Ask to Buy on a child's Apple account in a Family Sharing group, or a Play payment that clears later (cash, some local methods). The sheet says it's waiting for a grown-up's approval; when the purchase goes through, RevenueCat updates `owned` and the book opens by itself (and downloads, if the cover is still open). A family that gives the child their own Apple ID gets Ask to Buy on every purchase, so this path is common in a kids' app;
   - purchases not allowed (Screen Time, Play parental controls), not sold in this country, store or network problem → `Unavailable(reason)`.
 - **Restore**: `restore()` asks RevenueCat to restore the store account's purchases, **only when a grown-up taps the button** (it can bring up the store's sign-in; Apple says never to restore by itself). It returns what happened (new: restored, nothing to restore, unavailable), so the sheet can say "Nothing to restore on this store account" instead of closing silently. Apple requires a restore mechanism: it's in the unlock sheet, and the parents area gets one too.
 - **Who the buyer is**: RevenueCat's **anonymous app user ID** only. Never `logIn`, never set attributes, never call `collectDeviceIdentifiers` (RevenueCat's own docs say not to in apps for children), no attribution or integrations. A new device or a reinstall gets a new anonymous ID, and Restore moves the purchases to it ("Transfer to new App User ID", the default restore behavior for new projects).
@@ -177,7 +177,7 @@ Every time a story goes on sale. Pick one price and use the closest price point 
 ## Building it, step by step
 
 1. ~~**Setup**~~: RevenueCat, its Test Store and both stores' credentials (done 2026-11-29); the store paperwork is being processed.
-2. **The first paid story: *Noelia and the Baby Squirrel*** (decided 2026-11-29), product `story.noelia_and_the_baby_squirrel` (it can't change once it's created in a store), entitlement `noelia-and-the-baby-squirrel` (both on the Test Store already). Switch it to `paid` in `content/catalog.json` and `story publish draft` (with your OK) to buy it in debug builds.
+2. ~~**The first paid story: *Noelia and the Baby Squirrel***~~ (done 2026-11-29): `paid` in `content/catalog.json` with product `story.noelia_and_the_baby_squirrel` (it can't change once it's created in a store), entitlement `noelia-and-the-baby-squirrel`, published to the draft channel. Production gets it at the next `story publish production`, once its store products exist.
 3. ~~**Domain**~~ (done): `PurchaseResult.Pending` and `Unavailable(notAllowed)`; `restore()` returns what's owned; `owned` holds story ids and `isOpen` checks the story id; the unlock sheet's notices (`UnlockNotice`) and the strings in both languages.
 4. ~~**Common**~~ (done): `StoreClient`, `StoreOutcome`, `RevenueCatPurchases`, `RevenueCatKeys` and their tests.
 5. ~~**Android**~~ (done): the dependency, `PlayStoreClient`, the Activity hand-over, the manifest (`AD_ID` removed). The merged manifest has INTERNET, ACCESS_NETWORK_STATE and BILLING.
@@ -189,8 +189,9 @@ Every time a story goes on sale. Pick one price and use the closest price point 
 
 ## Testing
 
-- **commonTest**: `RevenueCatPurchases` with a fake `StoreClient` (every outcome, owned updates, restore results); the cover with `Pending` (the sheet waits, then the book opens when `owned` changes) and restore messages.
+- **commonTest**: `RevenueCatPurchases` with a fake `StoreClient` (every outcome, owned updates, restore results); the cover with `Pending` (the sheet waits, then the book opens when `owned` changes) and restore messages; a book bought or restored on its cover downloads at once; the shelf puts a bought book on My Books and switches there.
 - **iOS UI test** `WalkthroughTests.testRestorePurchasesInTheParentsArea`: passes the gate, taps Restore purchases and waits for RevenueCat's answer (the Test Store has nothing to restore, and says so). Passed on iPhone and iPad simulators, 2026-11-29.
+- **iOS UI test** `WalkthroughTests.testBuyAPaidStoryFromTheTestStore`: buys Noelia from the Test Store (cover, gate, unlock sheet, the Test Store's dialog) and checks the book opens and starts downloading. It skips itself once that simulator owns Noelia. Passed 2026-11-29.
 - **Debug builds** (Test Store): buy, cancel, fail, on emulators and simulators. Check the Test Store handles non-consumables and restore; if it doesn't, use the sandboxes below.
 - **TestFlight** (App Store sandbox): buy; cancel; restore after a reinstall and on a second device; Ask to Buy with a sandbox family, approved and declined; Family Sharing on a family member's device; Screen Time "In-app purchases: Don't allow" → unavailable; a sandbox refund → the book locks again.
 - **Play internal track** (license testers): buy; cancel; "slow test card" approved and declined (the pending path); restore after a reinstall; a refund from Order management.

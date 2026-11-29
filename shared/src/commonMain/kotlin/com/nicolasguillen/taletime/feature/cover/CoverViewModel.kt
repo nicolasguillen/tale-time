@@ -76,9 +76,18 @@ sealed interface CoverEvent {
     /** The gate was passed: show the price and the buy button. */
     data object OpenUnlock : CoverEvent
 
-    data object Buy : CoverEvent
+    /**
+     * Buy the book. Once it's bought (or approved, while the cover is open), it downloads at once, to read in
+     * [language] first; null when the catalog has no language for it yet.
+     */
+    data class Buy(
+        val language: String?,
+    ) : CoverEvent
 
-    data object Restore : CoverEvent
+    /** Restore purchases. If the book was bought, it downloads at once, like after [Buy]. */
+    data class Restore(
+        val language: String?,
+    ) : CoverEvent
 
     data object CloseUnlock : CoverEvent
 
@@ -98,7 +107,8 @@ sealed interface CoverEvent {
 
 /**
  * A book's cover: read or continue it once it's downloaded, in any of its languages; before that, what it costs, one
- * download for all of its languages, and how far that download is. A paid book asks for a grown-up first. Once it's downloaded, the narrator reads its title, if
+ * download for all of its languages, and how far that download is. A paid book asks for a grown-up first, and downloads
+ * as soon as it's bought. Once it's downloaded, the narrator reads its title, if
  * that clip is delivered (plan.md §3.1): when the cover opens, and again when the book switches to another language.
  */
 class CoverViewModel(
@@ -113,6 +123,9 @@ class CoverViewModel(
     /** The language the title was last read in. */
     private var titleReadIn: String? = null
 
+    /** A purchase or restore under way here: the language to download the book in once it opens. */
+    private var downloadOnceOpen: String? = null
+
     init {
         viewModelScope.launch {
             val ready = library.state.filter { it.ready }
@@ -123,6 +136,7 @@ class CoverViewModel(
                     setState { copy(loading = false, missing = true, book = null) }
                 } else {
                     setState { copy(loading = false, missing = false, book = book, unlock = unlock.takeIf { !book.open }) }
+                    downloadOnceBought(book)
                     readTitle(book)
                 }
             }
@@ -139,6 +153,14 @@ class CoverViewModel(
                     setState { copy(prices = prices) }
                 }
         }
+    }
+
+    /** A book bought or restored here downloads at once, unless it's on the device already. */
+    private fun downloadOnceBought(book: Book) {
+        val language = downloadOnceOpen ?: return
+        if (!book.open) return
+        downloadOnceOpen = null
+        if (!book.downloaded && !book.downloading) library.download(storyId, language)
     }
 
     private fun readTitle(book: Book) {
@@ -186,13 +208,16 @@ class CoverViewModel(
                 }
             }
 
-            CoverEvent.Buy -> {
+            is CoverEvent.Buy -> {
                 if (product == null) return
+                downloadOnceOpen = event.language
                 setState { copy(unlock = unlock?.copy(busy = true, notice = null)) }
                 viewModelScope.launch {
-                    // Bought: the story opens and the sheet closes, as soon as `owned` says so.
+                    // Bought: the story opens, the sheet closes and the download starts, as soon as `owned` says so.
+                    val result = purchases.buy(product)
+                    if (result == PurchaseResult.Cancelled || result is PurchaseResult.Unavailable) downloadOnceOpen = null
                     val notice =
-                        when (val result = purchases.buy(product)) {
+                        when (result) {
                             PurchaseResult.Bought, PurchaseResult.Cancelled -> {
                                 null
                             }
@@ -209,12 +234,15 @@ class CoverViewModel(
                 }
             }
 
-            CoverEvent.Restore -> {
+            is CoverEvent.Restore -> {
+                downloadOnceOpen = event.language
                 setState { copy(unlock = unlock?.copy(busy = true, notice = null)) }
                 viewModelScope.launch {
-                    // Restored: the story opens and the sheet closes, as soon as `owned` says so.
+                    // Restored: the story opens, the sheet closes and the download starts, as soon as `owned` says so.
+                    val owned = purchases.restore()
+                    if (owned == null || storyId !in owned) downloadOnceOpen = null
                     val notice =
-                        when (val owned = purchases.restore()) {
+                        when (owned) {
                             null -> UnlockNotice.STORE_UNAVAILABLE
                             else -> UnlockNotice.NOTHING_TO_RESTORE.takeIf { storyId !in owned }
                         }

@@ -42,7 +42,28 @@ class ShelfViewModelTest {
 
         purchases.owned.value = setOf("tiny")
         val bought = vm.state.value
-        assertEquals(null, bought.price(bought.store.single()))
+        assertEquals(null, bought.price(bought.myBooks.single()))
+    }
+
+    @Test
+    fun aBookBoughtWhileTheStoreIsPickedTakesTheShelfToMyBooks() {
+        val purchases = FakePurchases()
+        val vm = ShelfViewModel(tinyLibrary(access = "paid", downloaded = emptyList()), purchases, FakeProgress())
+        vm.onEvent(ShelfEvent.Pick(ShelfTab.STORE))
+        assertEquals(
+            listOf("tiny"),
+            vm.state.value.store
+                .map { it.id },
+        )
+
+        purchases.owned.value = setOf("tiny")
+        assertEquals(ShelfTab.MY_BOOKS, vm.state.value.tab)
+        assertEquals(
+            listOf("tiny"),
+            vm.state.value.shown
+                .map { it.id },
+            "on My Books before it's downloaded",
+        )
     }
 
     @Test

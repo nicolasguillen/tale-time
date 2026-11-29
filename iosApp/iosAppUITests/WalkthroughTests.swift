@@ -106,6 +106,45 @@ final class WalkthroughTests: XCTestCase {
         add(screenshot)
     }
 
+    /// Buys *Noelia and the Baby Squirrel*, paid on the draft channel, from RevenueCat's Test Store (a debug build pays
+    /// nothing): the cover's Buy forever, the gate, the unlock sheet with the store's price, then the Test Store's own
+    /// dialog. The book opens and downloads at once. Once bought, this simulator owns it, so the test skips itself after its first run.
+    func testBuyAPaidStoryFromTheTestStore() throws {
+        // In My Books once bought (or downloaded while it was free), else in the Store.
+        XCTAssertTrue(element("Mis libros").waitForExistence(timeout: 20), "No shelf")
+        // The book's tile: its title, after "Bloqueado" (Locked) while it isn't bought.
+        let noelia = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Noelia y la ardillita'")).firstMatch
+        if !(noelia.waitForExistence(timeout: 5) && noelia.isHittable) { tap("Tienda") }
+        XCTAssertTrue(noelia.waitForExistence(timeout: 10), "Noelia isn't on the shelf")
+        noelia.tap()
+        let buyForever = element("Comprar para siempre")
+        guard buyForever.waitForExistence(timeout: 10) else {
+            throw XCTSkip("Noelia is already bought on this simulator (or isn't paid on the draft channel)")
+        }
+        buyForever.tap()
+        passTheGate()
+        let buy = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Comprar por'")).firstMatch
+        XCTAssertTrue(buy.waitForExistence(timeout: 20), "No price from the store")
+        buy.tap()
+        let dialog = app.alerts["Test Store Purchase"]
+        XCTAssertTrue(dialog.waitForExistence(timeout: 20), "No Test Store dialog")
+        dialog.buttons["Test valid purchase"].tap()
+        let open = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label IN %@", ["Descargando", "Leer", "Continuar"])).firstMatch
+        XCTAssertTrue(open.waitForExistence(timeout: 30), "The book didn't open and download after the purchase")
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Bought"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        // Back on the shelf, it's on My Books, which the shelf now shows.
+        tap("Volver a los cuentos")
+        XCTAssertTrue(noelia.waitForExistence(timeout: 10) && noelia.isHittable, "Noelia isn't on My Books")
+        let shelf = XCTAttachment(screenshot: app.screenshot())
+        shelf.name = "My Books"
+        shelf.lifetime = .keepAlways
+        add(shelf)
+    }
+
     /// Answers the parental gate: a multiplication written in Spanish words, typed on its number pad.
     private func passTheGate() {
         let question = app.staticTexts.matching(NSPredicate(format: "label CONTAINS ' por '")).firstMatch

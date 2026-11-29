@@ -24,6 +24,10 @@ data class Book(
     val id: String get() = entry.id
     val downloaded: Boolean get() = bundle != null
     val downloading: Boolean get() = download is Download.Running
+
+    /** On My Books: downloaded, or bought (a bought book stays the family's while it downloads, or after it's deleted). */
+    val mine: Boolean get() = downloaded || (entry.access == Access.PAID && open)
+
     val endings: List<Ending> get() = bundle?.story?.endings.orEmpty()
 
     /** The languages it can be read in, its first language first: the ones it's published in, and any other on the device. */
