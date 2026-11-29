@@ -7,6 +7,8 @@ import android.os.Build
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.room3.Room
+import com.nicolasguillen.taletime.data.PlayStoreClient
+import com.nicolasguillen.taletime.data.StoreClient
 import com.nicolasguillen.taletime.data.local.DATABASE_FILE_NAME
 import com.nicolasguillen.taletime.data.local.SETTINGS_FILE_NAME
 import com.nicolasguillen.taletime.data.local.TaleTimeDatabase
@@ -42,6 +44,8 @@ actual val platformModule =
         }
         // A new one for each screen that reads aloud: it releases its own.
         factory<NarrationPlayer> { AndroidNarrationPlayer(androidContext()) }
+        // RevenueCat, for paid stories (docs/purchases.md).
+        single<StoreClient> { PlayStoreClient(androidContext()) }
         single {
             val context = androidContext()
             BuildInfo(

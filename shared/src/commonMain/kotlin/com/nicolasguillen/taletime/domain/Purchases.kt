@@ -16,38 +16,45 @@ sealed interface PurchaseResult {
     data object Cancelled : PurchaseResult
 
     /**
-     * The store can't sell right now (no store connection yet, offline, parental controls).
+     * Waiting for a grown-up's approval (Ask to Buy on a child's Apple account) or for a payment that clears later
+     * (some Google Play payment methods). The story unlocks by itself once the purchase goes through: [Purchases.owned]
+     * changes.
+     */
+    data object Pending : PurchaseResult
+
+    /**
+     * The store can't sell right now: offline, the store not reachable, the product not sold in this country.
      *
-     * @property reason what the store said, in the device's language, or null: the app then says the store isn't
-     *   available, in its own language.
+     * @property notAllowed purchases are turned off on this device (Screen Time, Google Play's parental controls).
      */
     data class Unavailable(
-        val reason: String? = null,
+        val notAllowed: Boolean = false,
     ) : PurchaseResult
 }
 
 /**
- * The App Store and Google Play, for paid stories: one-time purchases, never subscriptions or consumables.
- * Every call starts behind the parental gate. Nothing about the family is sent anywhere by the app itself:
- * the stores handle the payment and remember what this account owns.
+ * The App Store and Google Play, through RevenueCat (docs/purchases.md), for paid stories: one-time purchases, never
+ * subscriptions or consumables. Every call starts behind the parental gate. RevenueCat knows the family only by a
+ * random ID; it validates each purchase with the store and keeps what this store account owns.
  */
 interface Purchases {
-    /** Product ids this account owns. */
+    /** The stories this store account owns: the ids of its active entitlements, one per paid story, named after it. */
     val owned: Flow<Set<String>>
 
-    /** Prices for [ids]; products the store doesn't know are left out. */
+    /** Prices for the products [ids]; products the store doesn't know are left out. */
     suspend fun products(ids: List<String>): List<Product>
 
     suspend fun buy(productId: String): PurchaseResult
 
-    /** Asks the store again what this account owns (a new device, a reinstall). */
-    suspend fun restore()
+    /**
+     * Asks the store again what this account owns (a new device, a reinstall), only when a grown-up taps the button.
+     *
+     * @return the stories owned now, or null when the store couldn't answer.
+     */
+    suspend fun restore(): Set<String>?
 }
 
-/**
- * Until StoreKit and Google Play Billing are wired in (plan.md §11, Phase 4): nothing is owned and nothing can be
- * bought, so paid stories stay locked. Free stories don't need the store.
- */
+/** No store at all (tests): nothing is owned and nothing can be bought, so paid stories stay locked. */
 class UnavailablePurchases : Purchases {
     private val none = MutableStateFlow(emptySet<String>())
     override val owned: StateFlow<Set<String>> = none
@@ -56,5 +63,5 @@ class UnavailablePurchases : Purchases {
 
     override suspend fun buy(productId: String): PurchaseResult = PurchaseResult.Unavailable()
 
-    override suspend fun restore() = Unit
+    override suspend fun restore(): Set<String>? = null
 }

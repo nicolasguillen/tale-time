@@ -232,10 +232,14 @@ class FakeSettings(
     override suspend fun update(transform: (Settings) -> Settings) = state.update(transform)
 }
 
-/** A store that sells [prices] and remembers what was bought. */
+/**
+ * A store that sells [prices] and remembers what was bought, by story id: product `story.<id>` unlocks story `<id>`.
+ * A restore finds [onTheAccount] (null: the store can't answer).
+ */
 class FakePurchases(
     private val prices: Map<String, String> = emptyMap(),
     private val result: PurchaseResult = PurchaseResult.Bought,
+    private val onTheAccount: Set<String>? = emptySet(),
 ) : Purchases {
     override val owned = MutableStateFlow(emptySet<String>())
     var restored = 0
@@ -243,11 +247,13 @@ class FakePurchases(
     override suspend fun products(ids: List<String>): List<Product> = ids.mapNotNull { id -> prices[id]?.let { Product(id, it) } }
 
     override suspend fun buy(productId: String): PurchaseResult {
-        if (result == PurchaseResult.Bought) owned.update { it + productId }
+        if (result == PurchaseResult.Bought) owned.update { it + productId.removePrefix("story.") }
         return result
     }
 
-    override suspend fun restore() {
+    override suspend fun restore(): Set<String>? {
         restored++
+        onTheAccount?.let { found -> owned.update { it + found } }
+        return onTheAccount?.let { owned.value }
     }
 }

@@ -57,6 +57,11 @@ data class Strings(
     val restorePurchases: String,
     val notNow: String,
     val storeUnavailable: String,
+    /** A purchase waits for a grown-up's approval (Ask to Buy) or for its payment to clear. */
+    val purchasePending: String,
+    /** Purchases are turned off on the device (Screen Time, Google Play's parental controls). */
+    val purchasesNotAllowed: String,
+    val nothingToRestore: String,
     // Parental gate
     val forGrownUps: String,
     val close: String,
@@ -83,6 +88,9 @@ data class Strings(
     val yesDelete: String,
     val deleteDownloads: String,
     val downloadsDeleted: String,
+    val purchases: String,
+    val purchasesExplained: String,
+    val purchasesRestored: String,
     val aboutTaleTime: String,
     val aboutStories: String,
     val aboutPrivacy: String,
@@ -143,6 +151,9 @@ val EnglishStrings =
         restorePurchases = "Restore purchases",
         notNow = "Not now",
         storeUnavailable = "The store isn't available right now.",
+        purchasePending = "Waiting for approval. The story unlocks by itself once the purchase goes through.",
+        purchasesNotAllowed = "Purchases are turned off on this device, in its parental controls.",
+        nothingToRestore = "There's nothing to restore on this store account.",
         forGrownUps = "For grown-ups",
         close = "Close",
         gateAsk = "To continue, type the answer:",
@@ -172,13 +183,18 @@ val EnglishStrings =
         yesDelete = "Yes, delete",
         deleteDownloads = "Delete downloaded stories",
         downloadsDeleted = "Done: each story downloads again when it's opened.",
+        purchases = "Purchases",
+        purchasesExplained =
+            "Paid stories are bought once, in the store, and stay unlocked. On a new device or after reinstalling the " +
+                "app, restore them here.",
+        purchasesRestored = "Purchases restored.",
         aboutTaleTime = "About Tale Time",
         aboutStories =
             "Every story is written ahead of time with the help of AI tools, then read and reviewed by a person, " +
                 "path by path, before it's published. Nothing is generated while your child reads.",
         aboutPrivacy =
-            "Tale Time collects nothing: no accounts, no ads, no analytics, no tracking. Progress and settings " +
-                "never leave this device.",
+            "Tale Time collects nothing about your child: no accounts, no ads, no analytics, no tracking. Progress " +
+                "and settings never leave this device. Purchases are checked with RevenueCat under a random ID.",
         version = { version -> "Version $version" },
     )
 
@@ -225,6 +241,9 @@ val SpanishStrings =
         restorePurchases = "Restaurar compras",
         notNow = "Ahora no",
         storeUnavailable = "La tienda no está disponible en este momento.",
+        purchasePending = "Esperando la aprobación. El cuento se desbloquea solo cuando se complete la compra.",
+        purchasesNotAllowed = "Las compras están desactivadas en este dispositivo, en sus controles parentales.",
+        nothingToRestore = "No hay compras para restaurar en esta cuenta de la tienda.",
         forGrownUps = "Para adultos",
         close = "Cerrar",
         gateAsk = "Para seguir, escribe la respuesta:",
@@ -256,13 +275,19 @@ val SpanishStrings =
         yesDelete = "Sí, borrar",
         deleteDownloads = "Borrar los cuentos descargados",
         downloadsDeleted = "Listo: cada cuento se vuelve a descargar al abrirlo.",
+        purchases = "Compras",
+        purchasesExplained =
+            "Los cuentos de pago se compran una sola vez, en la tienda, y quedan desbloqueados. En un dispositivo " +
+                "nuevo o después de reinstalar la app, restáuralos aquí.",
+        purchasesRestored = "Compras restauradas.",
         aboutTaleTime = "Sobre Tale Time",
         aboutStories =
             "Cada cuento se escribe con anticipación, con ayuda de herramientas de IA, y luego una persona lo lee y lo " +
                 "revisa, camino por camino, antes de publicarlo. Nada se genera mientras tu hijo o hija lee.",
         aboutPrivacy =
-            "Tale Time no recopila nada: ni cuentas, ni anuncios, ni analíticas, ni rastreo. El progreso y los " +
-                "ajustes nunca salen de este dispositivo.",
+            "Tale Time no recopila nada sobre tu hijo o hija: ni cuentas, ni anuncios, ni analíticas, ni rastreo. El " +
+                "progreso y los ajustes nunca salen de este dispositivo. Las compras se verifican con RevenueCat con " +
+                "un identificador aleatorio.",
         version = { version -> "Versión $version" },
     )
 

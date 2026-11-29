@@ -3,6 +3,8 @@ package com.nicolasguillen.taletime.platform
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.room3.Room
+import com.nicolasguillen.taletime.data.StoreClient
+import com.nicolasguillen.taletime.data.appleStore
 import com.nicolasguillen.taletime.data.local.DATABASE_FILE_NAME
 import com.nicolasguillen.taletime.data.local.SETTINGS_FILE_NAME
 import com.nicolasguillen.taletime.data.local.TaleTimeDatabase
@@ -42,6 +44,8 @@ actual val platformModule =
         }
         // A new one for each screen that reads aloud: it releases its own.
         factory<NarrationPlayer> { IosNarrationPlayer() }
+        // RevenueCat, for paid stories (docs/purchases.md): written in Swift, handed over by MainViewController.
+        single<StoreClient> { checkNotNull(appleStore) { "MainViewController(store:) sets the store" } }
         single { BuildInfo(debug = isDebugBinary(), version = appVersion()) }
         // An agent's switches come as launch arguments (XCUIApplication.launchArguments, `devicectl … --`), only in a
         // debug build.

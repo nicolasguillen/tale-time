@@ -7,12 +7,22 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
+packages:
+  # RevenueCat's iOS SDK, for paid stories (docs/purchases.md): RevenueCatStore.swift hands it to the Kotlin side. An
+  # exact version keeps release builds reproducible; bump it on purpose. Never add purchases-kmp as well: it contains
+  # purchases-ios, and linking it twice crashes at launch.
+  RevenueCat:
+    url: https://github.com/RevenueCat/purchases-ios-spm.git
+    exactVersion: 5.105.0
 targets:
   iosApp:
     type: application
     platform: iOS
     sources:
       - path: iosApp
+    dependencies:
+      - package: RevenueCat
+        product: RevenueCat
     info:
       path: iosApp/Info.plist
       properties:

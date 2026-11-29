@@ -50,7 +50,7 @@ class ShelfTest {
     @Test
     fun aPaidBookIsLockedUntilBought() {
         assertFalse(shelf(paid, downloaded, emptySet(), emptyMap()).single().open)
-        assertTrue(shelf(paid, downloaded, setOf("story.tiny"), emptyMap()).single().open)
+        assertTrue(shelf(paid, downloaded, setOf("tiny"), emptyMap()).single().open)
     }
 
     @Test

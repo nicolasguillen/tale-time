@@ -13,6 +13,7 @@ import coil3.svg.SvgDecoder
 import com.nicolasguillen.taletime.designsystem.TaleTheme
 import com.nicolasguillen.taletime.di.appModules
 import com.nicolasguillen.taletime.domain.Language
+import com.nicolasguillen.taletime.domain.Purchases
 import com.nicolasguillen.taletime.domain.SettingsRepository
 import com.nicolasguillen.taletime.domain.StoryLibrary
 import com.nicolasguillen.taletime.i18n.ProvideLanguage
@@ -44,6 +45,9 @@ fun App() {
         // Every time the app opens, when it's online: the shelf from the host, and downloaded stories brought up to date.
         val library = koinInject<StoryLibrary>()
         val appScope = koinInject<CoroutineScope>()
+        // RevenueCat starts listening at launch: purchases that went through while the app was closed (Ask to Buy
+        // approved, a payment cleared) arrive now.
+        koinInject<Purchases>()
         LifecycleEventEffect(Lifecycle.Event.ON_START) { appScope.launch { library.refresh() } }
         TaleTheme {
             ProvideLanguage(language) {

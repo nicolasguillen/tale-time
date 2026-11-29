@@ -112,5 +112,8 @@ object CatalogParser {
         }
 }
 
-/** Whether a child can open this book now: free, or its product has been bought on this account. */
-fun CatalogEntry.isOpen(owned: Set<String>): Boolean = access == Access.FREE || product in owned
+/**
+ * Whether a child can open this book now: free, or bought on this store account ([owned] holds the stories owned, by
+ * id: each paid story's entitlement in RevenueCat is named after it).
+ */
+fun CatalogEntry.isOpen(owned: Set<String>): Boolean = access == Access.FREE || id in owned

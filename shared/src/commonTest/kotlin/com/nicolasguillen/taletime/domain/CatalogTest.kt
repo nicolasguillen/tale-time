@@ -69,8 +69,9 @@ class CatalogTest {
         assertEquals(CatalogEntry("b", Access.PAID, "story.b"), paid)
         assertNull(paid.manifest)
         assertFalse(paid.isOpen(owned = emptySet()))
-        assertFalse(paid.isOpen(owned = setOf("story.other")))
-        assertTrue(paid.isOpen(owned = setOf("story.b")))
+        assertFalse(paid.isOpen(owned = setOf("other")))
+        assertFalse(paid.isOpen(owned = setOf("story.b")), "owned holds story ids, not products")
+        assertTrue(paid.isOpen(owned = setOf("b")))
     }
 
     @Test

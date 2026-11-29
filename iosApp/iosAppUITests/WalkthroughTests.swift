@@ -75,15 +75,44 @@ final class WalkthroughTests: XCTestCase {
         tap("Volver a los cuentos")
 
         tap("Para adultos")
+        passTheGate()
+        tap("Borrar todo el progreso", timeout: 10)
+        tap("Sí, olvidar")
+        tap("Volver a los cuentos")
+        XCTAssertTrue(element("Mis libros").waitForExistence(timeout: 5))
+    }
+
+    /// Restore purchases, in the parents area, asks RevenueCat (its Test Store, in a debug build) and says what the
+    /// store account owns (docs/purchases.md).
+    func testRestorePurchasesInTheParentsArea() {
+        tap("Para adultos", timeout: 20)
+        passTheGate()
+        XCTAssertTrue(element("Compras").waitForExistence(timeout: 10), "No Purchases section")
+        // Below the fold on a phone, and the button is only exposed once it's on screen.
+        let restore = element("Restaurar compras")
+        for _ in 0..<6 where !(restore.exists && restore.isHittable) { app.swipeUp() }
+        XCTAssertTrue(restore.exists, "No Restore purchases button")
+        let answers = ["Compras restauradas.", "No hay compras para restaurar en esta cuenta de la tienda."]
+        let answer = app.staticTexts.matching(NSPredicate(format: "label IN %@", answers)).firstMatch
+        // A tap while the page still glides only stops it, so tap again until RevenueCat answers.
+        for _ in 0..<4 where !answer.exists {
+            restore.tap()
+            _ = answer.waitForExistence(timeout: 10)
+        }
+        XCTAssertTrue(answer.exists, "RevenueCat didn't answer the restore")
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Restored"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+    /// Answers the parental gate: a multiplication written in Spanish words, typed on its number pad.
+    private func passTheGate() {
         let question = app.staticTexts.matching(NSPredicate(format: "label CONTAINS ' por '")).firstMatch
         XCTAssertTrue(question.waitForExistence(timeout: 5))
         let words = ["tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9]
         let parts = question.label.components(separatedBy: " por ")
         let answer = String(words[parts[0]]! * words[parts[1]]!)
         for digit in answer { tap(String(digit)) }
-        tap("Borrar todo el progreso", timeout: 10)
-        tap("Sí, olvidar")
-        tap("Volver a los cuentos")
-        XCTAssertTrue(element("Mis libros").waitForExistence(timeout: 5))
     }
 }

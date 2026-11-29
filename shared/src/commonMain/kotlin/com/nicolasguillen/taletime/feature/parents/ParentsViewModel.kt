@@ -3,6 +3,7 @@ package com.nicolasguillen.taletime.feature.parents
 import androidx.lifecycle.viewModelScope
 import com.nicolasguillen.taletime.domain.Language
 import com.nicolasguillen.taletime.domain.ProgressRepository
+import com.nicolasguillen.taletime.domain.Purchases
 import com.nicolasguillen.taletime.domain.SettingsRepository
 import com.nicolasguillen.taletime.domain.StoryLibrary
 import com.nicolasguillen.taletime.domain.TextSize
@@ -22,7 +23,19 @@ data class ParentsUiState(
     val downloadedBytes: Long = 0,
     val confirmingDelete: Boolean = false,
     val deleteDone: Boolean = false,
+    val restoring: Boolean = false,
+    /** How the last restore went, or null before one. */
+    val restored: Restored? = null,
 )
+
+enum class Restored {
+    /** The store account owns at least one story, now unlocked here. */
+    SOME,
+    NOTHING,
+
+    /** The store couldn't answer. */
+    UNAVAILABLE,
+}
 
 sealed interface ParentsEvent {
     /** The app and its stories speak this language from now on. */
@@ -45,16 +58,20 @@ sealed interface ParentsEvent {
     data object ConfirmDelete : ParentsEvent
 
     data object CancelDelete : ParentsEvent
+
+    /** Asks the store what this account bought: a new device, a reinstall. */
+    data object RestorePurchases : ParentsEvent
 }
 
 /**
  * The parents area (behind the gate): language, reading settings, forgetting progress, deleting the downloaded stories,
- * and what Tale Time is made of.
+ * restoring purchases, and what Tale Time is made of.
  */
 class ParentsViewModel(
     private val settings: SettingsRepository,
     private val progress: ProgressRepository,
     private val library: StoryLibrary,
+    private val purchases: Purchases,
     buildInfo: BuildInfo,
 ) : StateViewModel<ParentsUiState, ParentsEvent>(ParentsUiState(version = buildInfo.version)) {
     init {
@@ -100,6 +117,19 @@ class ParentsViewModel(
                     library.deleteAll()
                     val bytes = library.bytesOnDevice()
                     setState { copy(confirmingDelete = false, deleteDone = true, downloadedBytes = bytes) }
+                }
+            }
+
+            ParentsEvent.RestorePurchases -> {
+                if (currentState.restoring) return
+                setState { copy(restoring = true, restored = null) }
+                viewModelScope.launch {
+                    val restored =
+                        when (val owned = purchases.restore()) {
+                            null -> Restored.UNAVAILABLE
+                            else -> if (owned.isEmpty()) Restored.NOTHING else Restored.SOME
+                        }
+                    setState { copy(restoring = false, restored = restored) }
                 }
             }
 

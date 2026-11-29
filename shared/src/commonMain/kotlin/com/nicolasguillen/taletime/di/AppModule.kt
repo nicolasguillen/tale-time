@@ -2,6 +2,8 @@ package com.nicolasguillen.taletime.di
 
 import com.nicolasguillen.taletime.data.ContentSource
 import com.nicolasguillen.taletime.data.HostedStoryLibrary
+import com.nicolasguillen.taletime.data.RevenueCatKeys
+import com.nicolasguillen.taletime.data.RevenueCatPurchases
 import com.nicolasguillen.taletime.data.local.DataStoreSettingsRepository
 import com.nicolasguillen.taletime.data.local.RoomProgressRepository
 import com.nicolasguillen.taletime.data.local.TaleTimeDatabase
@@ -9,7 +11,6 @@ import com.nicolasguillen.taletime.domain.ProgressRepository
 import com.nicolasguillen.taletime.domain.Purchases
 import com.nicolasguillen.taletime.domain.SettingsRepository
 import com.nicolasguillen.taletime.domain.StoryLibrary
-import com.nicolasguillen.taletime.domain.UnavailablePurchases
 import com.nicolasguillen.taletime.feature.cover.CoverViewModel
 import com.nicolasguillen.taletime.feature.parents.ParentsViewModel
 import com.nicolasguillen.taletime.feature.reader.ReaderViewModel
@@ -44,8 +45,8 @@ val dataModule =
         }
         single<ProgressRepository> { RoomProgressRepository(get<TaleTimeDatabase>().progress()) }
         single<SettingsRepository> { DataStoreSettingsRepository(get()) }
-        // Paid stories stay locked until StoreKit and Google Play Billing are wired in (plan.md Phase 4).
-        single<Purchases> { UnavailablePurchases() }
+        // RevenueCat (docs/purchases.md): its Test Store in debug builds, the App Store or Google Play in release builds.
+        single<Purchases> { RevenueCatPurchases(get(), RevenueCatKeys.forBuild(debug = get<BuildInfo>().debug)) }
     }
 
 val featureModule =

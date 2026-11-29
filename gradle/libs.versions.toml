@@ -19,12 +19,15 @@ datastore = "1.3.0"
 okio = "3.18.2"
 ktor = "3.6.1"
 coil = "3.6.3"
+# RevenueCat's Android SDK, in androidMain (docs/purchases.md). iOS uses purchases-ios through SPM (iosApp/project.yml).
+revenuecat = "11.5.0"
 
 android-compileSdk = "37"
 android-targetSdk = "37"
 android-minSdk = "26"
 
 [libraries]
+revenuecat-purchases = { module = "com.revenuecat.purchases:purchases", version.ref = "revenuecat" }
 kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }

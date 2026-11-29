@@ -40,7 +40,7 @@ class ShelfViewModelTest {
         val forSale = vm.state.value
         assertEquals(Price.Paid("CHF 3.00"), forSale.price(forSale.store.single()))
 
-        purchases.owned.value = setOf("story.tiny")
+        purchases.owned.value = setOf("tiny")
         val bought = vm.state.value
         assertEquals(null, bought.price(bought.store.single()))
     }

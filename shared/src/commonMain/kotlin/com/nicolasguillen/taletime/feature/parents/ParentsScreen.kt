@@ -138,6 +138,23 @@ fun ParentsScreen(
                 }
             }
 
+            Section(strings.purchases) {
+                Text(strings.purchasesExplained, style = Tale.type.body)
+                PillButton(
+                    strings.restorePurchases,
+                    onClick = { onEvent(ParentsEvent.RestorePurchases) },
+                    icon = TaleIcons.Store,
+                    primary = false,
+                    enabled = !state.restoring,
+                )
+                when (state.restored) {
+                    Restored.SOME -> strings.purchasesRestored
+                    Restored.NOTHING -> strings.nothingToRestore
+                    Restored.UNAVAILABLE -> strings.storeUnavailable
+                    null -> null
+                }?.let { Text(it, style = Tale.type.small) }
+            }
+
             Section(strings.aboutTaleTime) {
                 Text(strings.aboutStories, style = Tale.type.body)
                 Text(strings.aboutPrivacy, style = Tale.type.body)

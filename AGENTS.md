@@ -21,7 +21,7 @@ A picture-book choose-your-own-adventure app for kids (Android + iOS, Kotlin/Com
 ## Other rules
 
 - **No runtime AI in the app.** Every story is made ahead of time and reviewed by a person.
-- **Collect nothing.** No accounts, ads, analytics or crash SDKs, no Firebase SDK. The only permission is INTERNET, to download the catalog and the stories; nothing is sent.
+- **Collect nothing about the child.** No accounts, ads, analytics or crash SDKs, no Firebase SDK. Permissions: INTERNET (the catalog and the stories), plus BILLING and ACCESS_NETWORK_STATE from RevenueCat; `AD_ID` is removed in the manifest. **The one exception is RevenueCat, for purchases** ([docs/purchases.md](docs/purchases.md)): an anonymous ID and the purchase records. Device identifier collection stays off (`MANUAL_ONLY`, `.manualOnly`), and never `logIn`, attributes, integrations or `collectDeviceIdentifiers`. Anything that changes what RevenueCat or anyone else receives changes `web/privacy.html` and the stores' privacy answers first.
 - **Free and paid stories.** `content/catalog.json` is the shelf: each story is `free` or `paid` (a one-time purchase with a `product` id, the same on both stores). The first story, *The Fox and the Lantern*, is free. No story ships inside the app: each one is downloaded (below). Anything that buys, restores or leaves the app goes behind the **parental gate**.
 - **No text inside images.** The app draws all titles and labels.
 - **Node ids never change** once a story version is published.
@@ -35,7 +35,8 @@ tools/             the `story` CLI (Python, uv): storytool/, tests/, prompts/ (o
 .claude/skills/new-story/  the skill that runs the writing steps, with review gates
 content/catalog.json   the shelf: order, free or paid, product ids, which stories ship in the app
 content/style/     voice.json: one narrator per language (written in that language), each proposed until the user approves it
-content/app/       assets.json and style.json: the app icon request and the app's own look; delivered icon files go here
+content/app/       assets.json and style.json: the app icon and Play feature graphic requests and the app's own look;
+                   delivered files go here
                    (`story icons` puts them into androidApp/src/main/res/mipmap-*/ and iosApp's AppIcon set).
                    narration.json: the lines said at the end of every story, per language; audio/<lang>/ (their delivered
                    clips, and REQUESTED_AUDIO.md, generated, written in that language)
@@ -50,12 +51,16 @@ content/stories/<id>/  bible.json, style/ (style.json: the story's own art style
                        REQUESTED_AUDIO.md, generated: the clips still needed in that language, written in it)
 shared/            the one KMP module: every layer of the app and its Compose UI (see "App" below)
 androidApp/        Android host (MainActivity calls App()). Keep it thin.
-iosApp/            iOS host (SwiftUI wraps MainViewController()). project.yml is the source of truth (XcodeGen).
+iosApp/            iOS host (SwiftUI wraps MainViewController(store:); RevenueCatStore.swift, the one piece of app logic in
+                   Swift: purchases-ios is a Swift package). project.yml is the source of truth (XcodeGen).
 backend/           storage.rules (Firebase Storage, project tale-time-b537d)
 content/.build/    (ignored) what `story package` builds: stories/draft/ and stories/production/, laid out like the bucket, and cache/
 docs/              story-format.md, narration.md (how the clips are made: English with Gemini, Spanish with ElevenLabs),
-                   releases.md (store releases with fastlane)
+                   releases.md (store releases with fastlane), purchases.md (in-app purchases with RevenueCat: plan, setup,
+                   adding a paid story, privacy)
 fastlane/          Appfile, Fastfile: the App Store and Google Play release lanes (docs/releases.md)
+web/               the website on Firebase Hosting (see "Firebase"): privacy.html, support.html, 404.html, style.css, the
+                   app's icon and its font (Andika as WOFF2, with its OFL)
 REQUESTED_ASSETS.md    generated: the index of image requests (status, method, app icon), linking each story's own file
 REQUESTED_AUDIO.md     generated: the index of narration requests (status per story and language, the narrators), linking each
                        story's audio/<lang>/REQUESTED_AUDIO.md and content/app/audio/<lang>/REQUESTED_AUDIO.md
@@ -113,7 +118,7 @@ navigation/    Routes + TaleNavHost        di/  Koin modules
 - **Narration:** every text with a delivered clip is read aloud (`feature/reader/ReaderViewModel`, the cover's title in `CoverViewModel`): a page's words appear as the narrator says them (the reading clock follows the player's position, through the timings `story package` measures), a fork reads its question then each label. A text without its clip reads at the narrator's pace (`story/Pacing`). Each screen that reads aloud gets its own `NarrationPlayer` and releases it; narration pauses while the app is in the background. Nothing is synthesized: no clip, no voice.
 - **The end of a story** (`Closing` in `feature/reader/ReaderViewModel`, docs/page-turn.md §5): after a longer pause, "The End" rises (the narrator says it), then every ending's badge (a new one turns from "?" into its picture), then the closing line (endings left to find: tap a question mark, and more stories to discover; or every one found, and the narrator hopes they loved them), then the buttons. The ending's name is never shown or said (it's only its badge's label for a screen reader). "The End" and the closing lines are the same for every story: recorded once per language (`content/app/narration.json`), published with the catalog (`narration`, `stories/<channel>/app/`) and kept in `filesDir/library/app/` (`Library.narration`). A part without its clip waits a moment instead. **A "?" badge** flips the book back (blank leaves, never a page not read) to the latest fork read on the way whose other card can lead to that ending (`Reading.toward`), reads that page again, and a gold arrow points at the card that leads there at every fork on the way (`StoryGraph.wayTo`). "Try another path" flips back to the last fork the same way, with no mark.
 - **Page turn** ([docs/page-turn.md](docs/page-turn.md)): once a plain page is read, its corner folds up over the next page (`ReaderUiState.upcoming`, laid out beneath it without its picture, which fades in once the page is in front); a tap or a drag turns it, and the screen sends `Next` once the turn is over. A card picked makes the book flip by itself (`landing` until `Landed`). The fold's geometry is pure and tested (`feature/reader/PageFold.kt`); the stack, the touch and the drawing are in `PageTurn.kt`, the sparkles in `Sparkles.kt`. No going back a page. With reduced motion (`platform/reduceMotion()`) pages cross-fade. Draw it with fills, rectangles and images, never stroked or text-outline paths: older iPads render those on the CPU every frame (docs/page-turn.md, "Drawing it cheaply"). Measure performance on physical devices only, with the agent switches below rather than a UI test (its accessibility queries cost the app frames), and judge smoothness on a Release build: a debug build's unoptimized Kotlin drops frames a Release build doesn't (numbers and how in docs/page-turn.md, "Drawing it cheaply").
-- **Paid stories:** `domain/Purchases` is bound to `UnavailablePurchases` until StoreKit and Google Play Billing are wired in, so paid stories show a lock and the unlock sheet says the store isn't connected.
+- **Paid stories** ([docs/purchases.md](docs/purchases.md): the setup, adding a paid story, privacy): `domain/Purchases` is `data/RevenueCatPurchases`, on a small `StoreClient` per platform: `data/PlayStoreClient` (purchases-android, androidMain; `MainActivity` attaches itself for Play's purchase sheet) and `iosApp/iosApp/RevenueCatStore.swift` (purchases-ios through SPM, handed over by `MainViewController(store:)`). Never add RevenueCat's KMP SDK as well. Debug builds buy from RevenueCat's Test Store (nothing is paid), release builds from the real store (`RevenueCatKeys`). `owned` is the active entitlements: one per paid story, named after the story id. A pending purchase (Ask to Buy) opens the book by itself once approved. `UnavailablePurchases` is for tests.
 - **New screen:** `feature/<name>/` with `<Name>Screen.kt` (stateless `<Name>Screen(state, onEvent, …)` plus a `<Name>Route` that gets the ViewModel with `koinViewModel()`) and `<Name>ViewModel.kt` extending `feature/StateViewModel`. Register it in `di/AppModule.kt` and `navigation/`.
 - **Database change:** edit `data/local/TaleTimeDatabase.kt` and bump `version`. Room exports the schema to `shared/schemas/` (commit it) and needs a migration for existing installs.
 - Visual tokens live only in `designsystem`. Keep the native hosts thin.
@@ -165,6 +170,7 @@ fastlane android build [version_code:N] | beta [status:draft] | promote [from:in
 
 - Project **`tale-time-b537d`** (`.firebaserc`), Storage bucket `tale-time-b537d.firebasestorage.app` (us-east1). No apps are registered and the app uses no Firebase SDK: downloads will be plain HTTPS.
 - `backend/storage.rules`: anyone can read single files under `stories/` (both channels: the catalogs, the manifests and the story files), nobody can list or write. `story publish` uploads with `gcloud` (the owner's login), files first and the catalog last. `originals/` (the delivered files, `story originals`) is private: nobody can read it through the API, only the owner's gcloud login. Deploy with `firebase deploy --only storage --project tale-time-b537d`, only when the user asks. Check the project first: the CLI's default has pointed at other projects.
+- **Hosting** (`web/`, `firebase.json`): the privacy policy (https://tale-time-b537d.web.app/privacy, also `/` redirects there) and the support page (`/support`), English only, contact `tale-time-admin@proton.me`. Both store listings link to them. No cookies, no analytics, nothing loaded from other sites (a Content-Security-Policy keeps it that way), so the policy's "This website" section stays true. **The policy must match the app**: anything that changes what the app stores, sends or asks for (a new SDK, a permission, a network call, how purchases work) updates `web/privacy.html` and its date before that version ships. Preview with `firebase serve --only hosting --port 5055 --project tale-time-b537d` (port 5000 is macOS's AirPlay receiver); deploy with `firebase deploy --only hosting --project tale-time-b537d`, only when the user asks.
 
 ## Git
 

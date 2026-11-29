@@ -27,16 +27,27 @@ import kotlinx.coroutines.launch
  * The unlock sheet for a paid story, shown once a grown-up passed the gate.
  *
  * @property price as the store shows it, or null while it's loading or when the store has no price.
- * @property storeUnavailable the store has no price for it: the sheet says the store isn't available, in the app's
- *   language.
- * @property message what the store said (in the device's language), when a purchase didn't go through.
+ * @property notice what the sheet says about the store, in the app's language, or null.
  */
 data class UnlockUiState(
     val price: String? = null,
     val busy: Boolean = false,
-    val storeUnavailable: Boolean = false,
-    val message: String? = null,
+    val notice: UnlockNotice? = null,
 )
+
+enum class UnlockNotice {
+    /** The store has no price for the story, or couldn't sell or restore. */
+    STORE_UNAVAILABLE,
+
+    /** Purchases are turned off on the device. */
+    NOT_ALLOWED,
+
+    /** Waiting for a grown-up's approval or a payment: the sheet closes by itself once the story unlocks. */
+    PENDING,
+
+    /** Restore found no purchase of this story on the store account. */
+    NOTHING_TO_RESTORE,
+}
 
 /** @property prices product id → the price the store shows, for this book once the store knows it. */
 data class CoverUiState(
@@ -170,34 +181,44 @@ class CoverViewModel(
                 setState { copy(unlock = UnlockUiState()) }
                 viewModelScope.launch {
                     val price = purchases.products(listOf(product)).firstOrNull()?.price
-                    setState { copy(unlock = unlock?.copy(price = price, storeUnavailable = price == null)) }
+                    val notice = UnlockNotice.STORE_UNAVAILABLE.takeIf { price == null }
+                    setState { copy(unlock = unlock?.copy(price = price, notice = notice)) }
                 }
             }
 
             CoverEvent.Buy -> {
                 if (product == null) return
-                setState { copy(unlock = unlock?.copy(busy = true, message = null, storeUnavailable = false)) }
+                setState { copy(unlock = unlock?.copy(busy = true, notice = null)) }
                 viewModelScope.launch {
-                    val result = purchases.buy(product)
-                    val unavailable = result as? PurchaseResult.Unavailable
-                    setState {
-                        copy(
-                            unlock =
-                                unlock?.copy(
-                                    busy = false,
-                                    message = unavailable?.reason,
-                                    storeUnavailable = unavailable != null && unavailable.reason == null,
-                                ),
-                        )
-                    }
+                    // Bought: the story opens and the sheet closes, as soon as `owned` says so.
+                    val notice =
+                        when (val result = purchases.buy(product)) {
+                            PurchaseResult.Bought, PurchaseResult.Cancelled -> {
+                                null
+                            }
+
+                            PurchaseResult.Pending -> {
+                                UnlockNotice.PENDING
+                            }
+
+                            is PurchaseResult.Unavailable -> {
+                                if (result.notAllowed) UnlockNotice.NOT_ALLOWED else UnlockNotice.STORE_UNAVAILABLE
+                            }
+                        }
+                    setState { copy(unlock = unlock?.copy(busy = false, notice = notice)) }
                 }
             }
 
             CoverEvent.Restore -> {
-                setState { copy(unlock = unlock?.copy(busy = true, message = null, storeUnavailable = false)) }
+                setState { copy(unlock = unlock?.copy(busy = true, notice = null)) }
                 viewModelScope.launch {
-                    purchases.restore()
-                    setState { copy(unlock = unlock?.copy(busy = false)) }
+                    // Restored: the story opens and the sheet closes, as soon as `owned` says so.
+                    val notice =
+                        when (val owned = purchases.restore()) {
+                            null -> UnlockNotice.STORE_UNAVAILABLE
+                            else -> UnlockNotice.NOTHING_TO_RESTORE.takeIf { storyId !in owned }
+                        }
+                    setState { copy(unlock = unlock?.copy(busy = false, notice = notice)) }
                 }
             }
 

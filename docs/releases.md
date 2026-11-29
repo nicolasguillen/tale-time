@@ -56,9 +56,9 @@ fastlane android promote to:production [rollout:0.2]    # production, all at onc
 ## What still needs the stores' consoles
 
 - **Families / Kids:** Play's target audience (children: the app falls under the Families policy and the Teacher Approved program is optional) and App Store's Kids category with its age band. Both forbid third-party analytics and ads, which the app doesn't have.
-- **Privacy:** nothing is collected (App Store "Data Not Collected", Play Data safety: no data collected or shared), a privacy policy URL, content rating questionnaires.
+- **Privacy:** nothing is collected (App Store "Data Not Collected", Play Data safety: no data collected or shared), content rating questionnaires. This changes with purchases: the answers for RevenueCat are in [purchases.md](purchases.md), "Privacy and the stores". Privacy policy URL: https://tale-time-b537d.web.app/privacy; Support URL (App Store): https://tale-time-b537d.web.app/support (the site is `web/`, see AGENTS.md "Firebase").
 - **Listing:** text, screenshots (phone and tablet), icon, Play's feature graphic.
-- **Paid stories:** in-app products need StoreKit and Play Billing in the app first (`domain/Purchases` is `UnavailablePurchases`).
+- **Paid stories:** the app sells through RevenueCat (built 2026-11-29). Each product's steps are in [purchases.md](purchases.md), "Adding a paid story". The first in-app purchases go to App Review with an app version, and Play lets you create products only after a build with RevenueCat is on a track.
 - **Production access on Play:** a personal developer account created after November 2023 needs a closed test with at least 12 testers opted in for 14 days in a row before it can apply for production.
 
 ## Gotchas

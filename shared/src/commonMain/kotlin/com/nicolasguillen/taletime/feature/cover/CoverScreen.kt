@@ -468,9 +468,13 @@ private fun UnlockSheet(
     Sheet {
         Text(strings.unlock(book.title(LocalLanguage.current.code)), style = Tale.type.heading)
         Text(strings.unlockExplained, style = Tale.type.body)
-        (unlock.message ?: strings.storeUnavailable.takeIf { unlock.storeUnavailable })?.let {
-            Text(it, style = Tale.type.label, color = TaleColors.EarthBrown)
-        }
+        when (unlock.notice) {
+            UnlockNotice.STORE_UNAVAILABLE -> strings.storeUnavailable
+            UnlockNotice.NOT_ALLOWED -> strings.purchasesNotAllowed
+            UnlockNotice.PENDING -> strings.purchasePending
+            UnlockNotice.NOTHING_TO_RESTORE -> strings.nothingToRestore
+            null -> null
+        }?.let { Text(it, style = Tale.type.label, color = TaleColors.EarthBrown) }
         PillButton(
             unlock.price?.let(strings.buyFor) ?: strings.buy,
             onClick = { onEvent(CoverEvent.Buy) },
