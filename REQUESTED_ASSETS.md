@@ -15,7 +15,7 @@ This file is generated. To change a request, edit the story's `bible.json`, `sho
 | [The Fox and the Lantern](content/stories/fox-and-the-lantern/REQUESTED_ASSETS.md) | Gouache picture book (proposed, not yet approved) | 1/1 | 5/5 | 1/1 | 15/15 | 5/5 | 12/12 | **39/39** |
 | [Noelia and the Baby Squirrel](content/stories/noelia-and-the-baby-squirrel/REQUESTED_ASSETS.md) | Cut-paper collage (proposed, not yet approved) | 1/1 | 4/4 | 1/1 | 16/16 | 4/4 | 10/10 | **36/36** |
 
-App images (icon): **3/3**
+App images (icon): **4/4**
 
 ## How to make them
 
@@ -49,7 +49,7 @@ Image models make every picture from scratch and drift from page to page; there'
 
 ## App images (proposed, not yet approved)
 
-The app's own pictures, outside any story, in the app's own style (Gouache app icon, proposed, not yet approved, from `content/app/style.json`). Deliver them into `content/app/`. The Android launcher icon is built from the two layers, iOS and the stores use `app-icon`. Once they're delivered, `story icons` puts them into both apps.
+The app's own pictures, outside any story, in the app's own style (Gouache app icon, proposed, not yet approved, from `content/app/style.json`). Deliver them into `content/app/`. The Android launcher icon is built from the two layers, iOS and the stores use `app-icon`. Once they're delivered, `story icons` puts them into both apps. The feature graphic is uploaded by hand in the Play Console (Store presence → Main store listing).
 
 #### ✅ `app-icon`: App icon
 
@@ -113,4 +113,29 @@ Format: 1:1 square. PNG, opaque, edge to edge. No subject: it sits behind the fo
 
 Subject: The background of app-icon alone, edge to edge: flat warm night blue, faint dry-brush texture, a few tiny cream stars.
 Avoid here: the book or the star.
+```
+
+#### ✅ `feature-graphic`: Google Play feature graphic
+
+- **File:** `content/app/feature-graphic.png`
+- **Size:** 1024:500 wide (about 2:1), exactly 1024×500 px
+- **Before delivering:** image tools make 3:2 at most, so ask for 1536×1024, then crop the top and bottom to 1536×750 and scale it to exactly 1024×500 (in Preview: Tools → Crop, then Tools → Adjust Size).
+- **Edit from:** `app-icon`, so it matches it.
+- **Attach, in this order:**
+  1. `content/app/app-icon.png` (the picture to edit)
+
+```text
+Image 1 is the picture to edit (`app-icon`), and the style reference: keep its style, and everything the description below doesn't change, exactly as it is.
+
+Style: App icon painted in opaque, matte gouache on warm off-white paper, with a visible dry-brush texture and paper grain. One bold, chunky, rounded subject with a clear silhouette and almost no small details, so it reads at the size of a fingertip; flat areas of color, no outlines, edges made by color and value. One clear light idea: a warm gold glow with a soft halo against cool blues, never black.
+Palette: paper #F3EAD8, cream #FFF6E3, night blue #2E3F66, twilight lilac #B9A3D0, meadow green #7FA65A, hedge green #3F6B4A, earth brown #8A5A3C, lantern gold #F6C453.
+
+Keep the brush texture, paper grain, edges and palette of the style reference.
+Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
+Format: 1024:500 wide (about 2:1). Opaque, full bleed, no border, no text. As wide as possible, with everything that matters in the middle half of the height and well away from the left and right edges: it gets cropped into a long banner, and Google Play may lay its buttons over the edges.
+
+Subject: The app icon widened into a long banner: the same open picture book and glowing lantern-gold star, unchanged and centered, on the icon's sky stretching wide to both sides. (Delivered 2026-11-27, composed with the user's OK from the two Android layers: the top of app-icon-background, app-icon-foreground centered on it.).
+Background: The icon's flat warm night blue with its faint dry-brush texture and a few tiny cream stars far apart.
+Must show: the open book and the star in the middle, the warmest and brightest spot.
+Avoid here: characters from any story, people or animals; letters, words, numbers or a logo: Google Play shows the app's name next to it; anything that matters near the edges.
 ```

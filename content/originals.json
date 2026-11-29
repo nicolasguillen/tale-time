@@ -25,6 +25,10 @@
       "bytes": 198552,
       "sha256": "d9d10aceb36c043adac75a7aa4e6ff4137fa193d5521f892f827129627d89a03"
     },
+    "app/feature-graphic.png": {
+      "bytes": 623052,
+      "sha256": "2eddeb8f3afa8fa4d98bd0f238695bfee90bca7e3b5c2a16aef695db635c0d48"
+    },
     "stories/fox-and-the-lantern/audio/es/e1-big-splash-end.wav": {
       "bytes": 309286,
       "sha256": "8cb94f5b31444bd7acd9fe60d5768a70345bf26bf27c07a12e1a8237a9e495a6"
