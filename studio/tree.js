@@ -1,5 +1,6 @@
 // The tree of choices: every page of a story laid out top to bottom, one row per step from the first page. A page
 // that several paths reach (a merge) sits below the longest of them. Pure layout, then HTML and SVG for the page.
+// A draft's tree (draft.js) also has ＋ nodes ({ghost: {from, slot}}) where a page or a choice doesn't go on yet.
 import { esc } from "./markdown.js";
 
 export const NODE_W = 184;
@@ -7,13 +8,15 @@ export const NODE_H = 88;
 const GAP_X = 228;
 const GAP_Y = 132;
 const PAD = 28;
+// How far an edge that skips rows bows out to pass between the columns, around the pages in its way.
+const BOW = GAP_X * 0.75;
 
 export function kind(node) {
-  return node.ending ? "ending" : node.options ? "fork" : "page";
+  return node.ghost ? "ghost" : node.ending ? "ending" : node.options ? "fork" : "page";
 }
 
 export function successors(node) {
-  if (node.ending) return [];
+  if (node.ending || node.ghost) return [];
   if (node.options) return node.options.map((o) => o.target);
   return [node.next];
 }
@@ -108,7 +111,7 @@ export function around(doc, lay, id) {
   return { up, down };
 }
 
-function excerpt(text, max = 70) {
+export function excerpt(text, max = 70) {
   const t = String(text).replace(/\s+/g, " ").trim();
   return t.length <= max ? t : t.slice(0, t.slice(0, max).lastIndexOf(" ") > 40 ? t.slice(0, max).lastIndexOf(" ") : max) + "…";
 }
@@ -121,13 +124,24 @@ function edgePath(lay, e) {
   const x2 = b.left + NODE_W / 2;
   const y2 = b.top - 6;
   const dy = Math.max(40, (y2 - y1) / 2);
-  // A choice's label sits on its curve nearer the page it leads to, so a fork's two labels stay apart.
-  const at = 0.7;
-  const a1 = (1 - at) ** 3 + 3 * (1 - at) ** 2 * at;
-  const along = (p0, c0, c1, p1) => (1 - at) ** 3 * p0 + 3 * (1 - at) ** 2 * at * c0 + 3 * (1 - at) * at ** 2 * c1 + at ** 3 * p1;
+  // An edge to a page further down than the next row (a merge) bows around any page in its straight way.
+  let bow = 0;
+  for (const [id, p] of lay.pos) {
+    if (id === e.from || id === e.to || p.top <= a.top || p.top >= b.top) continue;
+    const cx = p.left + NODE_W / 2;
+    const lineX = x1 + (x2 - x1) * ((p.top + NODE_H / 2 - y1) / (y2 - y1));
+    if (Math.abs(cx - lineX) < NODE_W / 2 + 12) bow = cx > lineX || (cx === lineX && e.option === 0) ? -BOW : BOW;
+  }
+  const c1 = { x: x1 + bow, y: y1 + dy };
+  const c2 = { x: x2 + bow, y: y2 - dy };
+  // A choice's label sits on its curve nearer the page it leads to, so a fork's two labels stay apart; on a bowed edge,
+  // at the bow, on its outer side.
+  const at = bow ? 0.5 : 0.7;
+  const along = (p0, k0, k1, p1) => (1 - at) ** 3 * p0 + 3 * (1 - at) ** 2 * at * k0 + 3 * (1 - at) * at ** 2 * k1 + at ** 3 * p1;
   return {
-    d: `M${x1} ${y1} C${x1} ${y1 + dy} ${x2} ${y2 - dy} ${x2} ${y2}`,
-    mid: { x: a1 * x1 + (1 - a1) * x2, y: along(y1, y1 + dy, y2 - dy, y2) },
+    d: `M${x1} ${y1} C${c1.x} ${c1.y} ${c2.x} ${c2.y} ${x2} ${y2}`,
+    mid: { x: along(x1, c1.x, c2.x, x2), y: along(y1, c1.y, c2.y, y2) },
+    bow,
   };
 }
 
@@ -136,18 +150,24 @@ function edgePath(lay, e) {
 export function treeHtml(doc, lay, t) {
   const edges = lay.edges.map((e, i) => {
     const { d } = edgePath(lay, e);
-    return `<path class="edge${e.option !== undefined ? " choice" : ""}" data-edge="${i}" d="${d}" marker-end="url(#arrow)"/>`;
+    const ghost = doc.nodes[e.to].ghost ? " ghost" : "";
+    return `<path class="edge${e.option !== undefined ? " choice" : ""}${ghost}" data-edge="${i}" d="${d}" marker-end="url(#arrow)"/>`;
   }).join("");
   const labels = lay.edges.map((e, i) => {
     if (e.option === undefined) return "";
-    const { mid } = edgePath(lay, e);
-    return `<span class="elabel" data-edge="${i}" data-x="${mid.x}" data-y="${mid.y}" title="${esc(e.label)}"><b>${"AB"[e.option]}</b>${esc(excerpt(e.label, 34))}</span>`;
+    const { mid, bow } = edgePath(lay, e);
+    return `<span class="elabel${bow < 0 ? " bow-l" : bow > 0 ? " bow-r" : ""}" data-edge="${i}" data-x="${mid.x}" data-y="${mid.y}" title="${esc(e.label)}"><b>${"AB"[e.option]}</b>${esc(excerpt(e.label, 34)) || "…"}</span>`;
   }).join("");
   const nodes = lay.order.map((id) => {
     const node = doc.nodes[id];
     const k = kind(node);
     const p = lay.pos.get(id);
-    const body = node.ending ? `<span class="tx end">${esc(node.ending.title)}</span>` : `<span class="tx">${esc(excerpt(node.text))}</span>`;
+    if (node.ghost) {
+      return `<button type="button" class="tn ghost" data-ghost="${esc(node.ghost.from)}" data-slot="${esc(node.ghost.slot)}" data-x="${p.left}" data-y="${p.top}">` +
+        `<span class="plus">＋</span><span>${esc(t.addHere)}</span></button>`;
+    }
+    const words = node.ending?.title || excerpt(node.text || "");
+    const body = `<span class="tx${node.ending?.title ? " end" : ""}${words ? "" : " empty"}">${esc(words || t.empty)}</span>`;
     const badge = k === "fork" ? `<i class="kb">?</i>` : k === "ending" ? `<i class="kb">★</i>` : "";
     const tag = k === "ending" ? `${t.endingKinds[node.ending.kind] || node.ending.kind}` : k === "fork" ? t.fork : id === doc.start ? t.start : "";
     return `<button type="button" class="tn k-${k}${node.ending ? ` e-${esc(node.ending.kind)}` : ""}" data-node="${esc(id)}" data-x="${p.left}" data-y="${p.top}">` +

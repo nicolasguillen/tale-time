@@ -16,6 +16,14 @@ You are the pipeline's writer and editor. The user is the editor-in-chief and ar
 
 ## Starting
 - **A new story:** take the user's idea, or run step 0 to offer seeds. Unless the user says otherwise, use ages 4–7 and English, and say so in one line. Pick the id, a slug of the working title, and create `content/stories/<id>/` with empty `images/.gitkeep` and `characters/.gitkeep`. Every story has its own art style and characters: never reuse another story's unless the user asks.
+- **From a studio draft** ("write the story from the draft …"): the family drafts stories on Tale Time Studio
+  (docs/studio.md, "Drafts"). `uv run story drafts` lists them and `uv run story drafts show <code or title>` prints
+  one: its idea, category, character, and every page in reading order (words, choices, endings), plus what isn't
+  finished. It's the user's own seed and shape: skip step 0, keep its category, character, choices and endings, and
+  write the bible and outline from it (pick the story id from its title). Where the draft's pages have words, keep
+  their sense and voice at step 3, inside the category's budget. Say in one line what you changed from the draft and
+  why (a loose end, a budget, a rule of the craft guides), and stop at the gates as usual. Only names go into the repo
+  (provenance `notes`: "from the studio draft <code> by <name>"), never an email.
 - **An existing story:** run `uv run story status <id>`. It shows which steps are done and what's next.
 - **A new language for a story:** step 6, once the story's first language is approved (step 4). Spanish means Latin American Spanish. The app speaks English and Spanish; another language also needs a narrator in `content/style/voice.json`, its closing lines in `content/app/narration.json` ("The End" and the lines after it, recorded once for every story), its wording in `tools/storytool/audio_text.py`, and the app's strings (`shared/.../i18n/`): say so before starting.
 

@@ -1,12 +1,13 @@
 # Tale Time Studio
 
 The family's private website: **https://tale-time-studio.web.app**. It shows `content/` as it is, to two Google
-accounts only, and lets them suggest corrections to the stories' words. It's never part of what the app downloads, and
-it changes nothing the app does.
+accounts only, lets them suggest corrections to the stories' words, and lets them draft new stories as a tree of
+choices. It's never part of what the app downloads, and it changes nothing the app does.
 
 ## What it shows
 
-- **Historias / Stories:** every story that has started the pipeline, the shelf's first. Each one has:
+- **Historias / Stories:** **＋ Nueva historia** (a new draft, below), the drafts, then every story that has started
+  the pipeline, the shelf's first. Each story has:
   - its cover, its title in every language, and its pitch;
   - the first page's picture and narration, in the language being read, and a ▶ next to every text that has its clip
     (the title, each page, each question and each choice), to hear it while reading or correcting;
@@ -28,7 +29,8 @@ The page opens in Spanish; the button at the top switches to English and remembe
 | The pages (plain HTML, CSS and JavaScript modules, no build step; Firebase's SDK from gstatic) | `studio/` |
 | What they show: `data.json` and `media/` (covers, first pages and sheets as WebP, every delivered clip as AAC, the placeholders) | built by `uv run story studio` into `content/.build/studio/`, uploaded by `uv run story studio publish` to `studio/` in the bucket |
 | Who can read it | `backend/storage.rules` (`studio/`) |
-| The corrections | Firestore, collection `corrections`; `backend/firestore.rules` |
+| The corrections and the drafts | Firestore, collections `corrections` and `drafts`; `backend/firestore.rules` |
+| A draft's tree (pure functions: adding, joining, deleting pages, the measures, the ＋ nodes) | `studio/draft.js`; drawn by `studio/tree.js`, like a story's |
 | The site | Firebase Hosting, site `tale-time-studio` (target `studio` in `.firebaserc`), with its own Content-Security-Policy in `firebase.json` |
 | Sign-in | Firebase Authentication, Google only; the web app "Tale Time Studio" (`studio/config.js`, not secret) |
 | Reading from the bucket in the browser | the bucket's CORS (`backend/cors.json`) |
@@ -67,6 +69,39 @@ Claude to "approve the corrections": it runs `approve`, shows you the batch and 
 yes, delivers the clips, runs `story originals push`, `story assets` and `story studio publish`, and shows you
 `git diff` to commit.
 
+## Drafts
+
+**＋ Nueva historia** on **Historias** starts a draft: a story imagined by hand, before the pipeline. It's only for the
+family: it's never published and never reaches the app. Both accounts can open, change and delete every draft:
+**🗑 Borrar el borrador**, at the top of a draft or on its card, deletes it for good once it's confirmed.
+
+A draft has a title, a category (Intro, Principiante, Avanzado or Muy avanzado, with the plan's budgets: plan.md §4), a
+character (a recurring one, or another), what it's about, and its **tree of choices**, drawn like a story's. Tapping a
+page opens it next to the tree, to write its words (with its word count against the category's budget) and to shape
+the story:
+
+- **Página / Decisión / Final:** a page goes on to one page; a choice asks a question and its two cards (A and B) lead
+  to two pages; an ending ends a path (happy, cozy, silly or best; its name is optional, the app never shows it).
+- Each **＋** in the tree is a path that doesn't go on yet: tapping it adds a page there. **Página en medio** puts a
+  page between two.
+- **Unir con otra página** makes a path lead to a page that's already there (a merge): tap it in the tree, or pick it
+  from the list. A path never goes back to a page it came through, and a choice's two cards lead to two different pages.
+- **Borrar** deletes a page (never the first). A plain page taken out of a chain leaves it joined; what led to a choice
+  or an ending deleted goes nowhere. It can also delete the pages only that page leads to.
+
+Above the tree, the measures: pages, choices, endings, complete paths and their length, words, and what isn't finished
+(paths that don't go on, pages no path reaches), green or amber against the category's budget. **Texto completo** reads
+every page in order.
+
+Everything is saved a moment after the typing stops ("Guardado" at the top). Each change is made in a Firestore
+transaction on the draft as it is at that moment, so two people working on different pages don't undo each other's
+work (two people typing on the same page: the last one wins). The page reads the draft again when it comes back to the
+front.
+
+**From a draft to a story.** Ask Claude in Claude Code to write the story from the draft (by its title, or its code at
+the bottom of its page). `uv run story drafts show <draft>` prints it as Markdown, and the `/new-story` skill takes its
+idea, category, character and tree as the seed and the shape of the outline, through the usual steps and gates.
+
 ## Commands
 
 From `tools/`:
@@ -75,6 +110,8 @@ From `tools/`:
 uv run story studio                  build what the website shows (content/.build/studio/)
 uv run story studio publish          build it and upload it (studio/ in the bucket), deleting what it no longer uses
 uv run story corrections …           the corrections (above): list, approve, reject
+uv run story drafts                  the drafts, the last changed first
+uv run story drafts show <draft>     one draft as Markdown (its code, the start of it, or its title)
 ```
 
 From the repo root, only when asked:
@@ -96,5 +133,6 @@ cd studio && python3 -m http.server 5056 --bind 127.0.0.1
 
 Upload `content/.build/studio/` into the Storage emulator (`POST http://127.0.0.1:9199/v0/b/tale-time-b537d.firebasestorage.app/o?name=studio%2F<path>`
 with `Authorization: Bearer owner`), then open http://127.0.0.1:5056/?emulators. The emulator's Google window takes any
-email ("Add new account"); `studioTest.signInAs('<email>')` in the console does the same. The corrections command talks
-to the emulator with `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080`, and to a copy of the repo with `STORY_ROOT=<copy>`.
+email ("Add new account"); `studioTest.signInAs('<email>')` in the console does the same (the rules still let in only
+the two accounts). The corrections and drafts commands talk to the emulator with
+`FIRESTORE_EMULATOR_HOST=127.0.0.1:8080`, and to a copy of the repo with `STORY_ROOT=<copy>`.

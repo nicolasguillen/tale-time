@@ -1,18 +1,25 @@
 // Tale Time Studio: the family's private window into content/ (docs/studio.md). Sign in with Google; the data is in
 // Firebase Storage (studio/, built by `uv run story studio publish`), readable only by the accounts the storage rules
 // allow. A reader can suggest corrections to a page's words: they wait in Firestore (`corrections`) until
-// `uv run story corrections apply` writes them into the master text. The site itself keeps only the language picked.
+// `uv run story corrections approve` writes them into the master text. "+ Nueva historia" starts a draft: a story's tree
+// of pages built by hand, kept in Firestore (`drafts`, draft.js) and never published; `uv run story drafts` reads it.
+// The site itself keeps only the language picked.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
 import {
   GoogleAuthProvider, connectAuthEmulator, getAuth, onAuthStateChanged, signInWithCredential, signInWithPopup, signOut,
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
 import { connectStorageEmulator, getBlob, getStorage, ref } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-storage.js";
 import {
-  addDoc, collection, connectFirestoreEmulator, deleteDoc, doc as docRef, getDocs, getFirestore, query, serverTimestamp, where,
+  addDoc, collection, connectFirestoreEmulator, deleteDoc, doc as docRef, getDoc, getDocs, getFirestore, query, runTransaction,
+  serverTimestamp, where,
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore-lite.js";
 import { DATA_FOLDER, firebaseConfig } from "./config.js";
+import {
+  CATEGORIES, ENDING_KINDS, addPage, blank, canLink, content, drawn, link, measure, nodeKind, onlyThrough, parents, reachable,
+  remove, setField, setKind, target, unlink, words,
+} from "./draft.js";
 import { esc, markdown } from "./markdown.js";
-import { highlight, kind, layout, position, treeHtml } from "./tree.js";
+import { excerpt, highlight, kind, layout, position, treeHtml } from "./tree.js";
 
 // Words --------------------------------------------------------------------------------------------------------------
 
@@ -82,6 +89,41 @@ const STRINGS = {
     fields: { text: "Texto", question: "Pregunta", optionA: "Opción A", optionB: "Opción B", endingTitle: "Título del final" },
     nothingChanged: "Todavía no cambiaste nada.", saveFailed: "No se pudo guardar la corrección.",
     pending: "Corrección pendiente", pendingN: (n) => `${n} ${n === 1 ? "corrección pendiente" : "correcciones pendientes"}`,
+    drafts: "Borradores", books: "Libros", newStory: "Nueva historia", creating: "Creando…", untitled: "Historia sin título",
+    draft: "Borrador",
+    editedBy: (who, when) => `Editado${who ? ` por ${who}` : ""}${when ? ` el ${when}` : ""}`,
+    titlePlaceholder: "Título de la historia", category: "Categoría", character: "Personaje", noCharacter: "Sin elegir",
+    otherCharacter: "Otro personaje", introAges: "gratis, viene en la app", idea: "De qué se trata",
+    ideaPlaceholder: "La idea en pocas frases: quién, qué quiere, qué pasa.",
+    unsaved: "Sin guardar…", saved: "Guardado", saveError: "No se pudo guardar",
+    pagesN: (n) => `${n} ${n === 1 ? "página" : "páginas"}`, forksN: (n) => `${n} ${n === 1 ? "decisión" : "decisiones"}`,
+    wordsN: (n) => `${n} ${n === 1 ? "palabra" : "palabras"}`, pagesEach: (r) => `${range(r)} páginas cada uno`,
+    looseN: (n) => `${n} ${n === 1 ? "camino sin seguir" : "caminos sin seguir"}`,
+    lostN: (n) => `${n} ${n === 1 ? "página suelta" : "páginas sueltas"}`,
+    budget: (name, c) => `${name}: ${range(c.pages)} páginas, ${range(c.endings)} finales, ${range(c.perPath)} páginas y ` +
+      `${range(c.forksPerPath)} ${c.forksPerPath[1] === 1 ? "decisión" : "decisiones"} por camino, ${range(c.words)} palabras por página (la propuesta del plan)`,
+    draftTreeHint: "Toca una página para escribirla. Cada ＋ es un camino que todavía no sigue: tócalo para agregar una página.",
+    addHere: "Seguir aquí", empty: "(vacía)", looseLegend: "Sin seguir",
+    kind: "Tipo", pageText: "Texto", textPlaceholder: "Qué pasa en esta página…",
+    perPage: (c) => `${range(c.words)} por página`,
+    then: "Después", newPage: "Página nueva", insertPage: "Página en medio", linkTo: "Unir con otra página",
+    change: "Cambiar", cut: "Quitar", question: "Pregunta", questionPlaceholder: "Por ejemplo: ¿Y ahora qué hacemos?",
+    option: (i) => `Opción ${"AB"[i]}`, optionPlaceholder: "Lo que dice la tarjeta", endingKind: "Tipo de final",
+    endingTitle: "Nombre del final (opcional: la app no lo muestra)",
+    pickTarget: (ab) => `Toca en el árbol la página a la que lleva${ab ? ` la opción ${ab}` : ""}, o elígela aquí:`,
+    noTargets: "No hay otra página a la que pueda llevar: un camino nunca vuelve atrás.",
+    nowhere: "todavía no sigue", deletePage: "Borrar esta página",
+    deleteWith: (n) => `Borrar esta y ${n === 1 ? "la página que solo sigue de aquí" : `las ${n} páginas que solo siguen de aquí`}`,
+    deleteConfirm: (id, lost) => `¿Borrar ${id}?` + (lost.length ? ` ${lost.join(", ")} ${lost.length === 1 ? "queda suelta" : "quedan sueltas"}: no se llega desde el inicio.` : ""),
+    leavesLoose: (ids) => `Así ${ids.join(", ")} ${ids.length === 1 ? "queda suelta" : "quedan sueltas"}: no se llega desde el inicio. ¿Seguir?`,
+    editInTree: "Editar en el árbol", draftGone: "Este borrador ya no existe.",
+    nextTitle: "Y después",
+    nextBody: "Un borrador es solo para nosotros: no se publica y no llega a la app. Cuando esté listo, pídele a Claude en Claude Code que escriba la historia a partir de él: sigue los pasos de siempre (biblia, esquema, texto y revisión) y en cada uno pide tu visto bueno.",
+    askClaude: (title) => `Por ejemplo: «Escribe la historia del borrador “${title}”».`,
+    madeBy: (who, when) => `Empezado${who ? ` por ${who}` : ""}${when ? ` el ${when}` : ""}`,
+    draftCode: "Código del borrador",
+    deleteDraft: "Borrar el borrador", deleteDraftConfirm: (title) => `¿Borrar el borrador «${title}»? No se puede deshacer.`,
+    deleteFailed: "No se pudo borrar el borrador",
   },
   en: {
     stories: "Stories", characters: "Characters",
@@ -142,6 +184,41 @@ const STRINGS = {
     fields: { text: "Text", question: "Question", optionA: "Choice A", optionB: "Choice B", endingTitle: "Ending title" },
     nothingChanged: "Nothing has changed yet.", saveFailed: "The correction couldn't be saved.",
     pending: "Pending correction", pendingN: (n) => `${n} pending ${n === 1 ? "correction" : "corrections"}`,
+    drafts: "Drafts", books: "Books", newStory: "New story", creating: "Creating…", untitled: "Untitled story",
+    draft: "Draft",
+    editedBy: (who, when) => `Edited${who ? ` by ${who}` : ""}${when ? ` on ${when}` : ""}`,
+    titlePlaceholder: "The story's title", category: "Category", character: "Character", noCharacter: "Not chosen yet",
+    otherCharacter: "Another character", introAges: "free, comes with the app", idea: "What it's about",
+    ideaPlaceholder: "The idea in a few sentences: who, what they want, what happens.",
+    unsaved: "Not saved yet…", saved: "Saved", saveError: "Couldn't save",
+    pagesN: (n) => `${n} ${n === 1 ? "page" : "pages"}`, forksN: (n) => `${n} ${n === 1 ? "choice" : "choices"}`,
+    wordsN: (n) => `${n} ${n === 1 ? "word" : "words"}`, pagesEach: (r) => `${range(r)} pages each`,
+    looseN: (n) => `${n} ${n === 1 ? "loose end" : "loose ends"}`,
+    lostN: (n) => `${n} unreached ${n === 1 ? "page" : "pages"}`,
+    budget: (name, c) => `${name}: ${range(c.pages)} pages, ${range(c.endings)} endings, ${range(c.perPath)} pages and ` +
+      `${range(c.forksPerPath)} ${c.forksPerPath[1] === 1 ? "choice" : "choices"} per path, ${range(c.words)} words per page (the plan's proposal)`,
+    draftTreeHint: "Tap a page to write it. Each ＋ is a path that doesn't go on yet: tap it to add a page.",
+    addHere: "Go on here", empty: "(empty)", looseLegend: "Doesn't go on yet",
+    kind: "Kind", pageText: "Words", textPlaceholder: "What happens on this page…",
+    perPage: (c) => `${range(c.words)} per page`,
+    then: "Then", newPage: "New page", insertPage: "Page in between", linkTo: "Join another page",
+    change: "Change", cut: "Remove", question: "Question", questionPlaceholder: "For example: What should we do now?",
+    option: (i) => `Choice ${"AB"[i]}`, optionPlaceholder: "What the card says", endingKind: "Kind of ending",
+    endingTitle: "The ending's name (optional: the app doesn't show it)",
+    pickTarget: (ab) => `Tap the page it leads to in the tree${ab ? ` (choice ${ab})` : ""}, or pick it here:`,
+    noTargets: "There's no other page it can lead to: a path never goes back.",
+    nowhere: "doesn't go on yet", deletePage: "Delete this page",
+    deleteWith: (n) => `Delete it and the ${n === 1 ? "page" : `${n} pages`} only it leads to`,
+    deleteConfirm: (id, lost) => `Delete ${id}?` + (lost.length ? ` ${lost.join(", ")} won't be reached from the start any more.` : ""),
+    leavesLoose: (ids) => `${ids.join(", ")} won't be reached from the start any more. Go ahead?`,
+    editInTree: "Edit in the tree", draftGone: "This draft doesn't exist any more.",
+    nextTitle: "What next",
+    nextBody: "A draft is only for us: it isn't published and never reaches the app. When it's ready, ask Claude in Claude Code to write the story from it: it follows the usual steps (bible, outline, text and review) and asks for your OK at each one.",
+    askClaude: (title) => `For example: "Write the story from the draft ‘${title}’".`,
+    madeBy: (who, when) => `Started${who ? ` by ${who}` : ""}${when ? ` on ${when}` : ""}`,
+    draftCode: "Draft code",
+    deleteDraft: "Delete the draft", deleteDraftConfirm: (title) => `Delete the draft "${title}"? It can't be undone.`,
+    deleteFailed: "The draft couldn't be deleted",
   },
 };
 
@@ -172,8 +249,14 @@ const state = {
   lang: storedLang(), textLang: {}, selected: {}, shownRoute: null,
   corrections: {}, // story id -> its pending corrections
   editing: null, // { story, node, lang } while a page is being corrected
+  drafts: null, // the drafts (Firestore `drafts`), newest first, once loaded
+  draft: null, // the draft on screen: { id, ...its document }, or { id, missing } / { id, failed }
+  draftLoading: null, draftSel: {}, // draft id -> the page selected
+  linking: null, // { id, slot } while picking the page a page or a choice leads to
+  saveState: "saved", focusTitle: false,
 };
 let current = null; // the story on screen: { story, doc, lay }
+let currentDraft = null; // the draft's drawing on screen: { doc, lay }
 
 function storedLang() {
   try {
@@ -372,16 +455,20 @@ async function signIn() {
   }
 }
 
-// Routes: #/ (stories), #/story/<id>[/<node>], #/characters[/<story>], #/character/<story>/<id>.
+// Routes: #/ (stories), #/story/<id>[/<node>], #/draft/<id>[/<node>], #/characters[/<story>], #/character/<story>/<id>.
 function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
   if (parts[0] === "story" && parts[1]) return { view: "story", id: parts[1], node: parts[2] };
+  if (parts[0] === "draft" && parts[1]) return { view: "draft", id: parts[1], node: parts[2] };
   if (parts[0] === "characters") return { view: "characters", story: parts[1] };
   if (parts[0] === "character" && parts[1]) return { view: "character", key: parts.slice(1).join("/") };
   return { view: "stories" };
 }
 
-window.addEventListener("hashchange", () => render());
+window.addEventListener("hashchange", () => {
+  if (typed.size) save(); // what was typed in a draft, before leaving it
+  render();
+});
 
 // Rendering ------------------------------------------------------------------------------------------------------------
 
@@ -390,6 +477,7 @@ function render() {
   renderTop();
   const el = main();
   current = null;
+  currentDraft = null;
   if (!state.ready) { el.innerHTML = `<p class="loading">${t().loading}</p>`; return; }
   if (!state.user) { el.innerHTML = signInView(); return; }
   if (state.denied) { el.innerHTML = deniedView(); return; }
@@ -397,16 +485,27 @@ function render() {
   if (!state.data) { el.innerHTML = `<p class="loading">${t().loading}</p>`; return; }
   const r = route();
   const key = `${r.view}:${r.id || r.key || r.story || ""}`;
-  const views = { stories: storiesView, story: storyView, characters: charactersView, character: characterView };
+  const arriving = state.shownRoute !== key;
+  if (arriving && r.view === "draft") {
+    if (state.draft?.id === r.id && !state.focusTitle) state.draft = null; // read it again
+    if (r.node) state.draftSel[r.id] = r.node; // a link to one of its pages
+  }
+  if (arriving && r.view === "stories") loadDrafts();
+  const box = el.querySelector(".tree-scroll");
+  const scrolled = !arriving && box ? [box.scrollLeft, box.scrollTop] : null;
+  const views = { stories: storiesView, story: storyView, draft: draftView, characters: charactersView, character: characterView };
   el.innerHTML = views[r.view](r);
   hydrate(el);
   if (r.view === "story") mountStory(r);
-  if (state.shownRoute !== key) {
+  if (r.view === "draft") mountDraft(r);
+  const newBox = scrolled && el.querySelector(".tree-scroll");
+  if (newBox) [newBox.scrollLeft, newBox.scrollTop] = scrolled;
+  if (arriving) {
     state.shownRoute = key;
     window.scrollTo(0, 0);
   }
   markPlaying();
-  const title = el.querySelector("h1")?.textContent;
+  const title = r.view === "draft" ? state.draft?.title : el.querySelector("h1")?.textContent;
   document.title = title && r.view !== "stories" ? `${title} · Tale Time Studio` : "Tale Time Studio";
 }
 
@@ -415,7 +514,7 @@ function renderTop() {
   const r = route();
   tabs.hidden = !state.data;
   tabs.innerHTML = state.data
-    ? `<a href="#/" class="${r.view.startsWith("stor") ? "on" : ""}">${t().stories}</a>` +
+    ? `<a href="#/" class="${r.view.startsWith("stor") || r.view === "draft" ? "on" : ""}">${t().stories}</a>` +
       `<a href="#/characters" class="${r.view.startsWith("char") ? "on" : ""}">${t().characters}</a>`
     : "";
   const other = state.lang === "es" ? "en" : "es";
@@ -498,8 +597,12 @@ function storiesView() {
       </div>
     </a>`;
   }).join("");
-  return `<section class="intro"><h1>${t().stories}</h1>
-      <p class="lead">${esc(t().summary(d.stories.length, d.characters.filter((c) => c.recurring).length, fmtDate(d.built)))}</p></section>
+  const drafts = state.drafts || [];
+  return `<section class="intro with-action"><div><h1>${t().stories}</h1>
+      <p class="lead">${esc(t().summary(d.stories.length, d.characters.filter((c) => c.recurring).length, fmtDate(d.built)))}</p></div>
+      <button type="button" class="btn" data-action="new-draft">＋ ${t().newStory}</button></section>
+    ${drafts.length ? `<h2 class="group">${t().drafts}</h2><div class="draft-cards">${drafts.map(draftCard).join("")}</div>
+      <h2 class="group">${t().books}</h2>` : ""}
     <div class="books">${cards}</div>`;
 }
 
@@ -696,6 +799,10 @@ function mountStory(r) {
 }
 
 function select(id, { scroll = true } = {}) {
+  if (currentDraft) {
+    selectDraft(id, { scroll });
+    return;
+  }
   if (!current || !current.doc.nodes[id]) return;
   const { story, doc, lay } = current;
   state.selected[story.id] = id;
@@ -704,14 +811,16 @@ function select(id, { scroll = true } = {}) {
   $("#reader", root).innerHTML = readerHtml(doc, lay, id);
   markPlaying();
   history.replaceState(null, "", `#/story/${encodeURIComponent(story.id)}/${encodeURIComponent(id)}`);
-  if (scroll) {
-    const box = $(".tree-scroll", root);
-    const el = box?.querySelector(`[data-node="${CSS.escape(id)}"]`);
-    if (box && el) {
-      const left = el.offsetLeft - box.clientWidth / 2 + el.offsetWidth / 2;
-      const top = el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2;
-      box.scrollTo({ left, top, behavior: "smooth" });
-    }
+  if (scroll) scrollTreeTo(root, id);
+}
+
+function scrollTreeTo(root, id) {
+  const box = $(".tree-scroll", root);
+  const el = box?.querySelector(`[data-node="${CSS.escape(id)}"]`);
+  if (box && el) {
+    const left = el.offsetLeft - box.clientWidth / 2 + el.offsetWidth / 2;
+    const top = el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2;
+    box.scrollTo({ left, top, behavior: "smooth" });
   }
 }
 
@@ -775,6 +884,565 @@ function metaSection(story) {
       ${provenance ? `<details class="card"><summary>${t().made}</summary><ol class="timeline">${provenance}</ol></details>` : ""}
     </section>`;
 }
+
+// Drafts -------------------------------------------------------------------------------------------------------------------
+// A story being drafted (draft.js), in Firestore (`drafts`), written by both accounts. Every change is made in a
+// transaction on the draft as Firestore has it at that moment, so two people working on different pages don't undo each
+// other's work. What's typed is saved a moment after the typing stops.
+
+const draftDoc = (id) => docRef(db, "drafts", id);
+const typed = new Map(); // "<page>:<field>" (no page for the draft's own fields) -> typed, not saved yet
+let typingTimer = null;
+let saving = Promise.resolve();
+
+function me() {
+  return { email: state.user.email, name: state.user.displayName || "" };
+}
+
+function splitKey(key) {
+  const i = key.indexOf(":");
+  return [key.slice(0, i), key.slice(i + 1)];
+}
+
+function catLabel(key) {
+  const c = CATEGORIES[key];
+  if (!c) return key || "";
+  return `${c.name[state.lang] || c.name.es} · ${c.ages ? t().ages(c.ages) : t().introAges}`;
+}
+
+function charLabel(id) {
+  if (!id) return "";
+  if (id === "other") return t().otherCharacter;
+  const c = state.data.characters.find((x) => x.recurring && x.id === id);
+  return c ? charName(c) : id;
+}
+
+const inRange = (n, [a, b]) => n >= a && n <= b;
+const when = (stamp) => (stamp?.toDate ? fmtDate(stamp.toDate().toISOString()) : "");
+
+async function loadDrafts() {
+  try {
+    const found = await getDocs(collection(db, "drafts"));
+    state.drafts = found.docs.map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (b.updated?.seconds ?? 0) - (a.updated?.seconds ?? 0));
+  } catch (e) {
+    console.warn("Couldn't load the drafts:", e?.code || e);
+    return;
+  }
+  if (route().view === "stories") render();
+}
+
+async function openDraft(id) {
+  state.draftLoading = id;
+  try {
+    await saving; // what was typed before leaving it, first
+    const snap = await getDoc(draftDoc(id));
+    state.draft = snap.exists() ? { id, ...snap.data() } : { id, missing: true };
+  } catch (e) {
+    state.draft = { id, failed: e?.code || String(e) };
+  } finally {
+    state.draftLoading = null;
+  }
+  render();
+}
+
+async function newDraft(button) {
+  button.disabled = true;
+  button.textContent = t().creating;
+  const { email, name } = me();
+  try {
+    const made = await addDoc(collection(db, "drafts"), {
+      ...blank(t().untitled), author: email, ...(name ? { authorName: name } : {}), created: serverTimestamp(),
+      updatedBy: email, ...(name ? { updatedByName: name } : {}), updated: serverTimestamp(),
+    });
+    state.draft = null;
+    state.focusTitle = true;
+    location.hash = `#/draft/${encodeURIComponent(made.id)}`;
+  } catch (e) {
+    button.disabled = false;
+    button.textContent = `＋ ${t().newStory}`;
+    window.alert(`${t().saveError} (${e?.code || e})`);
+  }
+}
+
+// Deletes a draft, from its page or from its card on Historias, once it's confirmed. It can't be undone.
+async function deleteDraft(id) {
+  const d = state.draft?.id === id ? state.draft : (state.drafts || []).find((x) => x.id === id);
+  if (!d || !window.confirm(t().deleteDraftConfirm(d.title || t().untitled))) return;
+  const open = state.draft?.id === id;
+  if (open) {
+    clearTimeout(typingTimer);
+    typed.clear();
+  }
+  try {
+    await saving;
+    await deleteDoc(draftDoc(id));
+  } catch (e) {
+    window.alert(`${t().deleteFailed} (${e?.code || e})`);
+    return;
+  }
+  state.drafts = (state.drafts || []).filter((x) => x.id !== id);
+  if (open) {
+    state.draft = null;
+    location.hash = "#/";
+  } else {
+    render();
+  }
+}
+
+function saveText() {
+  return { typing: t().unsaved, saving: t().saving, saved: t().saved, error: t().saveError, gone: t().draftGone }[state.saveState] || "";
+}
+
+function showSave(status, detail = "") {
+  state.saveState = status;
+  const el = document.getElementById("save-state");
+  if (!el) return;
+  el.className = `save ${status}`;
+  el.textContent = saveText() + (detail ? ` (${detail})` : "");
+}
+
+// What's typed shows at once, and is saved once the typing stops.
+function type(node, field, value) {
+  const d = state.draft;
+  if (!d?.nodes || !setField(d, node, field, value)) return;
+  typed.set(`${node}:${field}`, value);
+  showSave("typing");
+  clearTimeout(typingTimer);
+  typingTimer = setTimeout(() => save(), 800);
+  live(node, field, value);
+}
+
+// Saves what was typed, and makes `change`'s change (a function of the draft), on the draft as Firestore has it now. One
+// save at a time. Resolves to { ok, result } (what `change` returned).
+function save(change) {
+  clearTimeout(typingTimer);
+  const id = state.draft?.id;
+  const edits = [...typed.entries()];
+  typed.clear();
+  if (!id || (!edits.length && !change)) return Promise.resolve({ ok: true });
+  const run = saving.then(() => commit(id, edits, change));
+  saving = run.catch(() => {});
+  return run;
+}
+
+async function commit(id, edits, change) {
+  showSave("saving");
+  const { email, name } = me();
+  let outcome;
+  try {
+    outcome = await runTransaction(db, async (tx) => {
+      const snap = await tx.get(draftDoc(id));
+      if (!snap.exists()) throw Object.assign(new Error("gone"), { code: "not-found" });
+      const d = content(snap.data());
+      for (const [key, value] of edits) setField(d, ...splitKey(key), value);
+      const result = change ? change(d) : undefined;
+      tx.update(draftDoc(id), { ...d, updatedBy: email, ...(name ? { updatedByName: name } : {}), updated: serverTimestamp() });
+      return { result, d };
+    });
+  } catch (e) {
+    for (const [key, value] of edits) if (!typed.has(key)) typed.set(key, value); // saved with the next change
+    if (e?.code === "not-found") showSave("gone"); // someone deleted it meanwhile
+    else showSave("error", e?.code || e?.message || "");
+    return { ok: false };
+  }
+  const draft = state.draft;
+  if (draft?.id === id) {
+    // What Firestore has now (someone else's changes too), and what was typed meanwhile.
+    Object.assign(draft, outcome.d, { updatedBy: email, updatedByName: name });
+    for (const [key, value] of typed) setField(draft, ...splitKey(key), value);
+    showSave(typed.size ? "typing" : "saved");
+    if (!change) refreshDrawing();
+  }
+  return { ok: true, result: outcome.result };
+}
+
+// A change to the tree. If it would leave pages that no path reaches, asks first. Then selects `pick` (or what `pick`
+// makes of the change's result) and draws it all again.
+async function reshape(change, pick, { ask = true, focus = false } = {}) {
+  const d = state.draft;
+  if (ask) {
+    const trial = content(d);
+    change(trial);
+    const still = reachable(trial);
+    const lost = [...reachable(d)].filter((id) => id in trial.nodes && !still.has(id));
+    if (lost.length && !window.confirm(t().leavesLoose(lost))) return;
+  }
+  const done = await save(change);
+  if (!done.ok || state.draft?.id !== d.id) return;
+  const chosen = typeof pick === "function" ? pick(done.result) : pick;
+  if (chosen && state.draft.nodes[chosen]) state.draftSel[d.id] = chosen;
+  state.linking = null;
+  render();
+  if (focus) $("#panel textarea[data-f=text]")?.focus();
+}
+
+// Someone else may have changed it while this page was in the background.
+async function refetchDraft() {
+  const id = state.draft?.id;
+  if (!id || !state.draft.nodes || typed.size) return;
+  await saving;
+  try {
+    const snap = await getDoc(draftDoc(id));
+    if (!snap.exists() || state.draft?.id !== id || typed.size) return;
+    const fresh = snap.data();
+    if (JSON.stringify(content(fresh)) === JSON.stringify(content(state.draft))) return;
+    state.draft = { id, ...fresh };
+  } catch {
+    return; // offline: next time
+  }
+  if (document.activeElement?.matches?.("[data-f]")) refreshDrawing();
+  else render();
+}
+
+// What's typed, everywhere it shows, without drawing the page again.
+function live(node, field, value) {
+  const fallback = field === "text" ? t().empty : "…";
+  for (const el of document.querySelectorAll(`[data-live="${CSS.escape(`${node}:${field}`)}"]`)) el.textContent = value || fallback;
+  if (field === "text" && node) {
+    const tx = document.querySelector(`.tn[data-node="${CSS.escape(node)}"] .tx:not(.end)`);
+    if (tx) {
+      tx.textContent = excerpt(value) || t().empty;
+      tx.classList.toggle("empty", !value);
+    }
+    const count = document.querySelector("#panel [data-words]");
+    if (count) {
+      const cat = CATEGORIES[state.draft.category];
+      const n = words(value);
+      count.textContent = wordsLine(n, cat);
+      count.classList.toggle("off", Boolean(cat && n && !inRange(n, cat.words)));
+    }
+  }
+}
+
+function wordsLine(n, cat) {
+  return `${t().wordsN(n)}${cat ? ` · ${t().perPage(cat)}` : ""}`;
+}
+
+function draftCard(dr) {
+  const m = dr.nodes ? measure(dr) : null;
+  const who = dr.updatedByName || dr.authorName || "";
+  const character = charLabel(dr.character);
+  return `<div class="draft-card"><a href="#/draft/${encodeURIComponent(dr.id)}">
+      <p class="eyebrow">✎ ${t().draft}</p>
+      <h3>${esc(dr.title || t().untitled)}</h3>
+      ${dr.idea ? `<p class="pitch">${esc(dr.idea)}</p>` : ""}
+      <div class="chips">${CATEGORIES[dr.category] ? chip(catLabel(dr.category)) : ""}${character ? chip(character) : ""}${m ? chip(t().pagesN(m.pages)) + (m.endings ? chip(t().endingsN(m.endings)) : "") : ""}</div>
+      <p class="small muted">${esc(t().editedBy(who, when(dr.updated)))}</p>
+    </a>${deleteButton(dr.id, true)}</div>`;
+}
+
+function deleteButton(id, iconOnly = false) {
+  return `<button type="button" class="del" data-action="delete-draft" data-id="${esc(id)}" title="${esc(t().deleteDraft)}" aria-label="${esc(t().deleteDraft)}">` +
+    `<span aria-hidden="true">🗑</span>${iconOnly ? "" : ` ${esc(t().deleteDraft)}`}</button>`;
+}
+
+function measuresHtml(d) {
+  const m = measure(d);
+  const cat = CATEGORIES[d.category];
+  const judged = (text, ok) => chip(text, cat ? (ok ? "ok" : "off") : "");
+  return [
+    judged(t().pagesN(m.pages), cat && inRange(m.pages, cat.pages)),
+    chip(t().forksN(m.forks)),
+    judged(t().endingsN(m.endings), cat && inRange(m.endings, cat.endings)),
+    m.paths ? judged(`${t().pathsN(m.paths)} · ${t().pagesEach(m.perPath)}`,
+      cat && inRange(m.perPath[0], cat.perPath) && inRange(m.perPath[1], cat.perPath)) : "",
+    chip(t().wordsN(m.words)),
+    m.loose.length ? chip(t().looseN(m.loose.length), "warn") : "",
+    m.lost.length ? chip(t().lostN(m.lost.length), "warn") : "",
+  ].join("");
+}
+
+function draftView(r) {
+  const back = `<nav class="crumbs"><a href="#/">← ${t().stories}</a></nav>`;
+  const d = state.draft;
+  if (!d || d.id !== r.id) {
+    if (state.draftLoading !== r.id) openDraft(r.id);
+    return back + `<p class="loading">${t().loading}</p>`;
+  }
+  if (d.missing || d.failed) return back + `<div class="notice"><p>${esc(d.missing ? t().draftGone : `${t().loadFailed} (${d.failed})`)}</p></div>`;
+  const T = t();
+  const cat = CATEGORIES[d.category];
+  const characters = [["", T.noCharacter], ...state.data.characters.filter((c) => c.recurring).map((c) => [c.id, charName(c)]),
+    ["other", T.otherCharacter]];
+  const option = ([value, label], chosen) => `<option value="${esc(value)}"${value === chosen ? " selected" : ""}>${esc(label)}</option>`;
+  const head = `<section class="draft-head">
+      <p class="eyebrow">✎ ${T.draft} <span id="save-state" class="save ${state.saveState}">${esc(saveText())}</span>${deleteButton(d.id)}</p>
+      <input class="title-input" data-n="" data-f="title" value="${esc(d.title || "")}" placeholder="${esc(T.titlePlaceholder)}" maxlength="200" aria-label="${esc(T.titlePlaceholder)}">
+      <div class="draft-meta">
+        <label>${T.category}<select data-n="" data-f="category">${Object.keys(CATEGORIES).map((k) => option([k, catLabel(k)], d.category)).join("")}</select></label>
+        <label>${T.character}<select data-n="" data-f="character">${characters.map((c) => option(c, d.character || "")).join("")}</select></label>
+        <span class="chip">${LANGS[d.lang]?.flag || ""} ${esc(LANGS[d.lang]?.name || d.lang)}</span>
+      </div>
+      <label class="field idea"><span>${T.idea}</span><textarea data-n="" data-f="idea" rows="2" maxlength="5000" placeholder="${esc(T.ideaPlaceholder)}">${esc(d.idea || "")}</textarea></label>
+      <div class="chips measures" id="measures">${measuresHtml(d)}</div>
+      ${cat ? `<p class="budget small muted">${esc(T.budget(catLabel(d.category), cat))}</p>` : ""}
+    </section>`;
+  const doc = drawn(d);
+  const lay = layout(doc);
+  currentDraft = { doc, lay };
+  const legend = ["page", "fork", "ending"].map((k) => `<span class="lg k-${k}"><i></i>${T.kinds[k]}</span>`).join("") +
+    Object.entries(T.endingKinds).map(([k, name]) => `<span class="lg e-${k}"><i></i>${esc(name)}</span>`).join("") +
+    `<span class="lg k-ghost"><i></i>${T.looseLegend}</span>`;
+  const tree = `<section class="block" id="tree"><h2>${T.tree}</h2>
+      <p class="hint">${T.draftTreeHint}</p>
+      <div class="legend">${legend}</div>
+      <div class="tree-wrap draft-wrap">
+        <div class="tree-scroll">${treeHtml(doc, lay, T)}</div>
+        <aside class="reader panel" id="panel"></aside>
+      </div></section>`;
+  const reading = lay.rows.flatMap((ids) => [...ids].sort((a, b) => lay.pos.get(a).left - lay.pos.get(b).left))
+    .filter((id) => !doc.nodes[id].ghost);
+  const text = `<section class="block" id="text"><h2>${T.fullText}</h2>
+      <div class="fulltext">${reading.map((id) => draftArticle(d, id)).join("")}</div></section>`;
+  const foot = `<section class="block" id="next"><h2>${T.nextTitle}</h2>
+      <div class="card next-card">
+        <p>${esc(T.nextBody)}</p>
+        <p>${esc(T.askClaude(d.title || T.untitled))}</p>
+        <p class="small muted">${esc(T.madeBy(d.authorName || "", when(d.created)))} · ${esc(T.editedBy(d.updatedByName || "", when(d.updated)))}
+          · ${T.draftCode} <code>${esc(d.id)}</code></p>
+      </div></section>`;
+  return back + head + tree + text + foot;
+}
+
+function draftArticle(d, id) {
+  const node = d.nodes[id];
+  const k = nodeKind(node);
+  const to = (x) => (x && x in d.nodes ? `<button type="button" class="link" data-goto="${esc(x)}">→ ${esc(x)}</button>` : `<span class="muted">→ ${t().nowhere}</span>`);
+  let after;
+  if (k === "fork") {
+    after = `<p class="question" data-live="${esc(id)}:question">${esc(node.question || "…")}</p>
+      <ul class="options">${node.options.map((o, i) => `<li><b>${"AB"[i]}</b> <span data-live="${esc(id)}:option${"AB"[i]}">${esc(o.label || "…")}</span> ${to(o.target)}</li>`).join("")}</ul>`;
+  } else if (k === "ending") {
+    after = `<p class="ending-title">★ ${esc(t().endingKinds[node.ending.kind] || node.ending.kind)}${node.ending.title ? ` · ${esc(node.ending.title)}` : ""}</p>`;
+  } else {
+    after = `<p class="then">${to(node.next)}</p>`;
+  }
+  return `<article class="node" id="n-${esc(id)}">
+      <header><code>${esc(id)}</code>${kindTag(d, id)}${id === d.start ? `<span class="tag start">${t().start}</span>` : ""}
+        <span class="tools"><button type="button" class="link small" data-select="${esc(id)}" data-scroll="tree">✎ ${t().editInTree}</button></span></header>
+      <p class="story-text" data-live="${esc(id)}:text">${esc(node.text || t().empty)}</p>${after}</article>`;
+}
+
+// The panel next to the tree: the selected page, to write and to shape.
+function panelHtml(id) {
+  const d = state.draft;
+  const node = d.nodes[id];
+  if (!node) return "";
+  const T = t();
+  const k = nodeKind(node);
+  const cat = CATEGORIES[d.category];
+  const at = `data-at="${esc(id)}"`;
+  const kinds = ["page", "fork", "ending"].map((x) =>
+    `<button type="button" class="seg${x === k ? " on" : ""}" data-d="kind" data-kind="${x}" ${at} aria-pressed="${x === k}">${T.kinds[x]}</button>`).join("");
+  const input = (field, value, placeholder, label) =>
+    `<input data-n="${esc(id)}" data-f="${field}" value="${esc(value || "")}" placeholder="${esc(placeholder)}" maxlength="2000"${label ? ` aria-label="${esc(label)}"` : ""}>`;
+  let after = "";
+  if (k === "page") after = `<div class="fgroup"><span class="flabel">${T.then}</span>${slotHtml(id, "next")}</div>`;
+  if (k === "fork") {
+    after = `<label class="field"><span>${T.question}</span>${input("question", node.question, T.questionPlaceholder)}</label>` +
+      [0, 1].map((i) => `<div class="fgroup option"><span class="flabel"><b class="ab">${"AB"[i]}</b>${T.option(i)}</span>
+        ${input(`option${"AB"[i]}`, node.options[i].label, T.optionPlaceholder, T.option(i))}${slotHtml(id, i)}</div>`).join("");
+  }
+  if (k === "ending") {
+    after = `<div class="fgroup"><span class="flabel">${T.endingKind}</span><div class="endkinds">${ENDING_KINDS.map((x) =>
+      `<button type="button" class="pill e-${x}${node.ending.kind === x ? " on" : ""}" data-d="endkind" data-kind="${x}" ${at}><i></i>${esc(T.endingKinds[x])}</button>`).join("")}</div></div>
+      <label class="field"><span>${T.endingTitle}</span>${input("endingTitle", node.ending.title, "")}</label>`;
+  }
+  const from = parents(d, id);
+  const tail = onlyThrough(d, id);
+  const n = words(node.text);
+  return `<div class="rhead"><code>${esc(id)}</code>${id === d.start ? `<span class="tag start">${T.start}</span>` : ""}
+      <div class="segs" role="group" aria-label="${esc(T.kind)}">${kinds}</div></div>
+    <label class="field"><span>${T.pageText}</span><textarea data-n="${esc(id)}" data-f="text" rows="5" maxlength="5000" placeholder="${esc(T.textPlaceholder)}">${esc(node.text || "")}</textarea></label>
+    <p class="wordcount small${cat && n && !inRange(n, cat.words) ? " off" : ""}" data-words>${esc(wordsLine(n, cat))}</p>
+    ${after}
+    ${from.length ? `<p class="from">${T.comesFrom}: ${from.map((p) => `<button type="button" class="link" data-select="${esc(p)}">${esc(p)}</button>`).join(" · ")}</p>` : ""}
+    ${id !== d.start ? `<p class="danger-zone"><button type="button" class="link small danger" data-d="delete" ${at}>${T.deletePage}</button>
+      ${tail.length ? `<button type="button" class="link small danger" data-d="delete-all" ${at}>${esc(T.deleteWith(tail.length))}</button>` : ""}</p>` : ""}`;
+}
+
+// Where a page (slot "next") or one of a choice's cards (0, 1) leads: the page, or what to do while it leads nowhere.
+function slotHtml(id, slot) {
+  const d = state.draft;
+  const T = t();
+  if (state.linking?.id === id && state.linking.slot === slot) return linkingHtml();
+  const to = target(d.nodes[id], slot);
+  const at = `data-at="${esc(id)}" data-slot="${slot}"`;
+  if (to && to in d.nodes) {
+    return `<div class="goes"><button type="button" class="goto" data-select="${esc(to)}">→ <code>${esc(to)}</code><span>${esc(excerpt(d.nodes[to].text || "", 48) || T.empty)}</span></button>
+      <span class="acts"><button type="button" class="link small" data-d="add" ${at}>＋ ${T.insertPage}</button>
+        <button type="button" class="link small" data-d="link" ${at}>${T.change}</button>
+        <button type="button" class="link small" data-d="unlink" ${at}>${T.cut}</button></span></div>`;
+  }
+  return `<div class="goes open"><button type="button" class="btn small" data-d="add" ${at}>＋ ${T.newPage}</button>
+    <button type="button" class="pill" data-d="link" ${at}>↪ ${T.linkTo}</button></div>`;
+}
+
+function linkingHtml() {
+  const d = state.draft;
+  const { id, slot } = state.linking;
+  const order = currentDraft ? currentDraft.lay.order.filter((n) => n in d.nodes) : Object.keys(d.nodes);
+  const can = order.filter((n) => canLink(d, id, slot, n));
+  return `<div class="linking-box"><p>${esc(t().pickTarget(slot === "next" ? "" : "AB"[slot]))}</p>
+      ${can.length ? `<div class="targets">${can.map((n) => `<button type="button" class="target" data-d="link-to" data-to="${esc(n)}"><code>${esc(n)}</code> ${esc(excerpt(d.nodes[n].text || "", 44) || t().empty)}</button>`).join("")}</div>`
+        : `<p class="muted small">${t().noTargets}</p>`}
+      <p><button type="button" class="link small" data-d="link-cancel" data-at="${esc(id)}">${t().cancel}</button></p></div>`;
+}
+
+function mountDraft(r) {
+  const d = state.draft;
+  if (!currentDraft || !d?.nodes) return;
+  const root = main();
+  position(root);
+  const saved = state.draftSel[d.id];
+  selectDraft(saved && d.nodes[saved] ? saved : d.start, { scroll: false });
+  if (state.focusTitle) {
+    state.focusTitle = false;
+    const title = $(".title-input", root);
+    title?.focus();
+    title?.select();
+  }
+}
+
+// Marks what a draft's tree shows beyond a story's: the pages no path reaches, and while picking where a page leads,
+// the pages it can lead to.
+function markTree(root) {
+  const d = state.draft;
+  const tree = root.querySelector(".tree");
+  if (!tree || !d?.nodes) return;
+  const reached = reachable(d);
+  const L = state.linking;
+  tree.classList.toggle("linking", Boolean(L));
+  for (const el of tree.querySelectorAll(".tn[data-node]")) {
+    const id = el.dataset.node;
+    el.classList.toggle("lost", !reached.has(id));
+    el.classList.toggle("can", Boolean(L) && canLink(d, L.id, L.slot, id));
+    el.classList.toggle("source", Boolean(L) && L.id === id);
+  }
+}
+
+function selectDraft(id, { scroll = true } = {}) {
+  const d = state.draft;
+  if (!currentDraft || !d?.nodes?.[id]) return;
+  if (state.linking && state.linking.id !== id) state.linking = null;
+  state.draftSel[d.id] = id;
+  const root = main();
+  highlight(root, currentDraft.doc, currentDraft.lay, id);
+  markTree(root);
+  $("#panel", root).innerHTML = panelHtml(id);
+  history.replaceState(null, "", `#/draft/${encodeURIComponent(d.id)}/${encodeURIComponent(id)}`);
+  if (scroll) scrollTreeTo(root, id);
+}
+
+// The tree and the measures drawn again (after a save), leaving the panel and what's being typed in it alone.
+function refreshDrawing() {
+  const root = main();
+  const box = $(".tree-scroll", root);
+  const d = state.draft;
+  if (!box || !d?.nodes || route().view !== "draft") return;
+  const keep = [box.scrollLeft, box.scrollTop];
+  const doc = drawn(d);
+  const lay = layout(doc);
+  currentDraft = { doc, lay };
+  box.innerHTML = treeHtml(doc, lay, t());
+  position(box);
+  [box.scrollLeft, box.scrollTop] = keep;
+  highlight(root, doc, lay, state.draftSel[d.id]);
+  markTree(root);
+  const m = $("#measures", root);
+  if (m) m.innerHTML = measuresHtml(d);
+}
+
+function slotOf(value) {
+  return value === "next" ? "next" : Number(value);
+}
+
+function draftAction(el) {
+  const d = state.draft;
+  if (!d?.nodes) return;
+  const at = el.dataset.at || state.draftSel[d.id];
+  const slot = slotOf(el.dataset.slot);
+  switch (el.dataset.d) {
+    case "add":
+      reshape((x) => addPage(x, at, slot), (fresh) => fresh, { focus: true });
+      break;
+    case "link":
+      state.linking = { id: at, slot };
+      selectDraft(at, { scroll: false });
+      break;
+    case "link-to":
+      linkTo(el.dataset.to);
+      break;
+    case "link-cancel":
+      state.linking = null;
+      selectDraft(at, { scroll: false });
+      break;
+    case "unlink":
+      reshape((x) => unlink(x, at, slot), at);
+      break;
+    case "kind":
+      if (nodeKind(d.nodes[at]) !== el.dataset.kind) reshape((x) => setKind(x, at, el.dataset.kind), at);
+      break;
+    case "endkind":
+      reshape((x) => setField(x, at, "endingKind", el.dataset.kind), at, { ask: false });
+      break;
+    case "delete":
+    case "delete-all": {
+      const all = el.dataset.d === "delete-all";
+      const trial = content(d);
+      remove(trial, at, all);
+      const still = reachable(trial);
+      const lost = [...reachable(d)].filter((n) => n in trial.nodes && !still.has(n));
+      if (!window.confirm(t().deleteConfirm(at, lost))) return;
+      reshape((x) => remove(x, at, all), parents(d, at)[0] || d.start, { ask: false });
+      break;
+    }
+    default:
+  }
+}
+
+function linkTo(to) {
+  const L = state.linking;
+  if (!L || !canLink(state.draft, L.id, L.slot, to)) return;
+  reshape((x) => link(x, L.id, L.slot, to), L.id);
+}
+
+document.addEventListener("input", (ev) => {
+  const el = ev.target.closest?.("[data-f]");
+  if (!el || el.tagName === "SELECT" || route().view !== "draft") return;
+  type(el.dataset.n || "", el.dataset.f, el.value);
+});
+
+document.addEventListener("change", (ev) => {
+  const el = ev.target.closest?.("select[data-f]");
+  if (!el || route().view !== "draft") return;
+  type(el.dataset.n || "", el.dataset.f, el.value);
+  save().then((done) => { if (done.ok) render(); });
+});
+
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && state.linking && state.draft?.nodes) {
+    const id = state.linking.id;
+    state.linking = null;
+    selectDraft(id, { scroll: false });
+  }
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    if (typed.size) save();
+  } else if (route().view === "draft") {
+    refetchDraft();
+  }
+});
+
+window.addEventListener("beforeunload", (ev) => {
+  if (typed.size || state.saveState === "saving") {
+    save();
+    ev.preventDefault();
+  }
+});
 
 // Characters -------------------------------------------------------------------------------------------------------------
 
@@ -858,13 +1526,17 @@ function characterView(r) {
 // Events -----------------------------------------------------------------------------------------------------------------
 
 document.addEventListener("click", (ev) => {
-  const el = ev.target.closest("[data-action],[data-select],[data-node],[data-goto],[data-textlang],[data-jump],[data-edit],[data-cancel-edit],[data-withdraw],[data-clip]");
+  const el = ev.target.closest("[data-action],[data-select],[data-node],[data-ghost],[data-d],[data-goto],[data-textlang],[data-jump],[data-edit],[data-cancel-edit],[data-withdraw],[data-clip]");
   if (!el) return;
   if (el.dataset.clip) {
     toggleClip(el.dataset.clip);
     return;
   }
-  if (el.dataset.action === "signin") signIn();
+  if (el.dataset.action === "new-draft") newDraft(el);
+  else if (el.dataset.action === "delete-draft") deleteDraft(el.dataset.id);
+  else if (el.dataset.ghost) reshape((x) => addPage(x, el.dataset.ghost, slotOf(el.dataset.slot)), (fresh) => fresh, { focus: true });
+  else if (el.dataset.d) draftAction(el);
+  else if (el.dataset.action === "signin") signIn();
   else if (el.dataset.action === "signout") signOut(auth);
   else if (el.dataset.action === "retry") { state.error = null; render(); loadData(); }
   else if (el.dataset.action === "lang") {
@@ -890,8 +1562,14 @@ document.addEventListener("click", (ev) => {
   } else if (el.dataset.withdraw) {
     withdrawCorrection(el.dataset.withdraw);
   } else if (el.dataset.node) {
+    if (state.linking && currentDraft) {
+      if (el.classList.contains("can")) linkTo(el.dataset.node);
+      return;
+    }
     select(el.dataset.node, { scroll: false });
+    if (currentDraft && window.matchMedia("(max-width: 960px)").matches) $("#panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
   } else if (el.dataset.select) {
+    state.linking = null;
     select(el.dataset.select);
     if (el.dataset.scroll === "tree") $("#tree")?.scrollIntoView({ behavior: "smooth", block: "start" });
   } else if (el.dataset.goto) {

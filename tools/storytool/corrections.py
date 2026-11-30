@@ -20,24 +20,16 @@ key in the repo.
 """
 import difflib
 import json
-import os
-import shutil
-import ssl
-import subprocess
-import urllib.error
-import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
-import certifi
-
-from . import recorded
+from . import firestore, recorded
 from .check import ERROR, WARNING, check_folder
 from .repo import STORIES, first_language, load_json, load_story, story_file
 
-PROJECT = "tale-time-b537d"
 COLLECTION = "corrections"
+
 # Where each kind of change lives in a node.
 FIELDS = {
     "text": ("text",),
@@ -174,67 +166,18 @@ def describe(c: Correction) -> list[str]:
 
 # Firestore -----------------------------------------------------------------------------------------------------------
 
-def _decode(value: dict):
-    if "mapValue" in value:
-        return {k: _decode(v) for k, v in value["mapValue"].get("fields", {}).items()}
-    if "arrayValue" in value:
-        return [_decode(v) for v in value["arrayValue"].get("values", [])]
-    if "integerValue" in value:
-        return int(value["integerValue"])
-    for kind in ("stringValue", "timestampValue", "booleanValue", "doubleValue"):
-        if kind in value:
-            return value[kind]
-    return None
-
-
 def from_document(doc: dict) -> Correction:
-    data = {k: _decode(v) for k, v in doc.get("fields", {}).items()}
-    return Correction(id=doc["name"].rsplit("/", 1)[-1], story=data.get("story", ""), lang=data.get("lang", ""),
+    data = firestore.fields(doc)
+    return Correction(id=data["id"], story=data.get("story", ""), lang=data.get("lang", ""),
                       node=data.get("node", ""), changes=data.get("changes") or {}, note=data.get("note") or "",
                       author=data.get("author") or "", created=data.get("created") or "")
 
 
-class Firestore:
-    """The `corrections` collection over Firestore's REST API, with the owner's gcloud login (rules don't apply), or the
-    emulator's when FIRESTORE_EMULATOR_HOST is set."""
-
-    def __init__(self, project: str = PROJECT):
-        emulator = os.environ.get("FIRESTORE_EMULATOR_HOST")
-        root = f"http://{emulator}" if emulator else "https://firestore.googleapis.com"
-        self.base = f"{root}/v1/projects/{project}/databases/(default)/documents"
-        self.project = project
-        self.emulator = bool(emulator)
-        self._token = None
-
-    def _headers(self) -> dict:
-        if self.emulator:
-            return {"Authorization": "Bearer owner", "Content-Type": "application/json"}
-        if self._token is None:
-            if not shutil.which("gcloud"):
-                raise SystemExit("`gcloud` isn't installed or isn't on the PATH (and needs `gcloud auth login`).")
-            self._token = subprocess.run(["gcloud", "auth", "print-access-token"], capture_output=True, text=True,
-                                         check=True).stdout.strip()
-        return {"Authorization": f"Bearer {self._token}", "x-goog-user-project": self.project,
-                "Content-Type": "application/json"}
-
-    def _call(self, method: str, url: str, body: dict | None = None):
-        request = urllib.request.Request(url, method=method, headers=self._headers(),
-                                         data=json.dumps(body).encode() if body is not None else None)
-        # certifi's roots: a python.org Python on macOS has none of its own.
-        context = None if self.emulator else ssl.create_default_context(cafile=certifi.where())
-        try:
-            with urllib.request.urlopen(request, timeout=30, context=context) as response:
-                return json.loads(response.read() or b"null")
-        except urllib.error.HTTPError as e:
-            raise SystemExit(f"Firestore said {e.code}: {e.read().decode(errors='replace')[:300]}") from None
-        except urllib.error.URLError as e:
-            raise SystemExit(f"Couldn't reach Firestore: {e.reason}") from None
+class Firestore(firestore.Firestore):
+    """The `corrections` collection."""
 
     def pending(self) -> list[Correction]:
-        query = {"structuredQuery": {"from": [{"collectionId": COLLECTION}], "where": {"fieldFilter": {
-            "field": {"fieldPath": "status"}, "op": "EQUAL", "value": {"stringValue": "pending"}}}}}
-        rows = self._call("POST", f"{self.base}:runQuery", query) or []
-        found = [from_document(row["document"]) for row in rows if "document" in row]
+        found = [from_document(doc) for doc in self.query(COLLECTION, equals=("status", "pending"))]
         return sorted(found, key=lambda c: c.created)
 
     def mark(self, correction_id: str, status: str) -> None:

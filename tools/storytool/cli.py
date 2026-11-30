@@ -6,7 +6,7 @@ in Claude Code by the /new-story skill, following tools/prompts/. This CLI does 
 import argparse
 import sys
 
-from . import assets, audio, corrections, graph, icons, originals, package, publish, recorded, studio
+from . import assets, audio, corrections, drafts, graph, icons, originals, package, publish, recorded, studio
 from .check import (ERROR, REQUEST, STAGES, WARNING, Issue, check_app_assets, check_app_narration, check_catalog,
                     check_folder, check_style, check_voice)
 from .repo import (APP, APP_ASSETS, APP_NARRATION, APP_STYLE, CATALOG, ROOT, STORIES, VOICE, characters_dir, find_image,
@@ -274,6 +274,10 @@ def cmd_corrections(args) -> int:
     return corrections.run(args.action, args.ids, dry_run=args.dry_run)
 
 
+def cmd_drafts(args) -> int:
+    return drafts.run(args.action, " ".join(args.draft))
+
+
 def cmd_originals(args) -> int:
     if args.action == "push":
         done = originals.push(dry_run=args.dry_run, forget=args.forget)
@@ -347,6 +351,13 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("ids", nargs="*", help="approve or reject only these (default for approve: every pending one)")
     p.add_argument("--dry-run", action="store_true", help="show what would change, change nothing")
     p.set_defaults(func=cmd_corrections)
+
+    p = sub.add_parser("drafts", help="the stories drafted on the studio website (+ Nueva historia): list them, or "
+                       "show one as Markdown to start it in the pipeline")
+    p.add_argument("action", nargs="?", choices=("list", "show"), default="list",
+                   help="list (the default) or show (one draft: the idea and every page in reading order)")
+    p.add_argument("draft", nargs="*", help="show: the draft's code (or its first characters) or its title")
+    p.set_defaults(func=cmd_drafts)
 
     p = sub.add_parser("originals", help="the delivered pictures and narration, which aren't in git: kept in Firebase "
                        "Storage (originals/, private) and listed in content/originals.json")
