@@ -16,7 +16,7 @@
       "required": ["id", "access"],
       "properties": {
         "id": { "$ref": "#/$defs/slug", "description": "A story folder in content/stories/." },
-        "access": { "enum": ["free", "subscription"], "description": "Free stories are open to everyone. A subscription story opens while the store account has an active subscription (one subscription opens them all; it's bought behind the parental gate, docs/purchases.md)." },
+        "access": { "enum": ["free", "subscription"], "description": "Free stories are open to everyone. A subscription story opens while the store account has the monthly subscription or lifetime (either opens them all; it's bought behind the parental gate, docs/purchases.md)." },
         "approved": {
           "type": "array",
           "items": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },

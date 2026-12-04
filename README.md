@@ -1,6 +1,6 @@
 # Tale Time
 
-A picture-book choose-your-own-adventure app for kids. Each page shows a picture and a short paragraph read aloud, and at each fork the child picks one of two illustrated choices. Every story has several endings to find. Some stories are free; the others open with one subscription, monthly or yearly.
+A picture-book choose-your-own-adventure app for kids. Each page shows a picture and a short paragraph read aloud, and at each fork the child picks one of two illustrated choices. Every story has several endings to find. Some stories are free; the others open with a monthly subscription or a lifetime purchase.
 
 - **Plan:** [plan.md](plan.md)
 - **Story and catalog format:** [docs/story-format.md](docs/story-format.md)

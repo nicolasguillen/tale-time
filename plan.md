@@ -8,7 +8,7 @@
 
 - **Recurring characters.** Two are planned to start, more later. We don't know them yet: designing the first one is the first piece of content work (§3).
 - **Three categories**, named for now **Principiante**, **Avanzado** and **Muy avanzado**, for ages about 2–3, 4–5 and 6–8 (§4). Each story is written for one category.
-- **The launch is the first character only**: its **intro story** (very short, one choice, **free**, **shipped inside the app**, introducing the character and teaching how the app works, §5) and its **first story in each category**, opened by **one subscription**, monthly or yearly, that opens every story but the free intros (decided 2026-12-04, instead of a one-time purchase per story: [docs/purchases.md](docs/purchases.md)). Four books.
+- **The launch is the first character only**: its **intro story** (very short, one choice, **free**, **shipped inside the app**, introducing the character and teaching how the app works, §5) and its **first story in each category**, opened by a **monthly subscription** (4.99) or **lifetime** (29.99, paid once), either of which opens every story but the free intros (decided 2026-12-04, instead of a one-time purchase per story: [docs/purchases.md](docs/purchases.md)). Four books.
 - **Three languages.** **Spanish** (Latin American) is the core: every story is written in it first, and the launch needs it. **English** (American) and **German** (Swiss spelling, with *ss*) are translated from it, planned for every story from the start, and each ships as soon as it's approved and narrated. The launch doesn't wait for them (§8).
 - **The Store gets a new look**, organized by character and category (§6).
 - **Narration** is made with the ElevenLabs connector ([docs/audio.md](docs/audio.md)). **Pictures**, now called **assets**, are made in ChatGPT ([docs/assets.md](docs/assets.md)). Both are made outside the repo, and only when you ask. Nothing in the repo generates either.
@@ -29,7 +29,7 @@ The launch shelf, 4 books:
 | Age bands | 3–5, 4–7, 7–10 (4–7 by default) | **Principiante (2–3), Avanzado (4–5), Muy avanzado (6–8)** |
 | Languages | Written in English, translated to Spanish | **Written in Spanish**, translated into **English and German** |
 | The launch shelf | *The Fox and the Lantern* free, *Noelia* paid, nothing inside the app | **The first character: 1 free intro story inside the app, 3 subscription stories** to download |
-| Selling | Each paid story bought once, on its own | **One subscription** (monthly or yearly) opens every story but the free intros (2026-12-04) |
+| Selling | Each paid story bought once, on its own | **A monthly subscription or lifetime** opens every story but the free intros (2026-12-04) |
 | Narration | English with Gemini, Spanish with ElevenLabs | **ElevenLabs for every language**, through the connector |
 | Pictures | ChatGPT or the GPT Image API | **ChatGPT**, and they're called **assets** |
 | The Store | Two tabs of wooden shelves, books in catalog order | **By character and category** |
@@ -168,7 +168,7 @@ Each story goes through the same steps as today, through the `/new-story` skill:
 
 **Narrators:** one per language, for every story of every character, at each category's pace: Lily in Spanish (the voice already used), and a native voice to pick for English and for German ([docs/audio.md](docs/audio.md)). A voice per character is a later option.
 
-**The subscription:** two plans, monthly and yearly: a subscription group with two auto-renewable subscriptions on the App Store, one subscription with two base plans on Google Play, all on RevenueCat's one entitlement ([docs/purchases.md](docs/purchases.md), "The plans on the stores"). Their names and descriptions in Spanish, English and German. Set up once, approved with the first release; a new story then needs no product, only `"access": "subscription"` in `content/catalog.json`.
+**The plans:** a monthly subscription (an auto-renewable subscription on the App Store, a subscription with a monthly base plan on Google Play) and lifetime (a non-consumable on the App Store, a one-time product on Google Play: neither store has a lifetime subscription), both on RevenueCat's one entitlement ([docs/purchases.md](docs/purchases.md), "The plans on the stores"). Their names and descriptions in Spanish, English and German. Set up once, approved with the first release; a new story then needs no product, only `"access": "subscription"` in `content/catalog.json`.
 
 ## 8. Languages
 
@@ -253,7 +253,7 @@ Everything built in the app carries over: the reader, narration, the page turn, 
 ### Phase E: The three subscription stories
 - [ ] Avanzado, Principiante, Muy avanzado: written in Spanish, read through, pictures, Spanish narration
 - [ ] Each in English and German: translated, a native read-through, narrated (as each is ready; the launch doesn't wait)
-- [ ] The subscription's prices and free trial decided (§12.5); its two plans on both stores and in RevenueCat, sandbox-tested ([docs/purchases.md](docs/purchases.md))
+- [ ] The free trial decided (§12.5); the monthly plan and lifetime on both stores and in RevenueCat, sandbox-tested ([docs/purchases.md](docs/purchases.md))
 - [ ] Every story through the gate: `story check --strict`, every path read, every picture seen, every clip heard
 
 ### Phase F: Release
@@ -288,7 +288,7 @@ Already changed (2026-11-29): narration is made with ElevenLabs in every languag
 2. **The first character:** who is it? Phase B proposes seeds. (Each character gets its own art style, proposed.)
 3. **The categories:** ~~names~~ *decided for now (2026-11-29): Principiante, Avanzado, Muy avanzado*. Still open: show the ages next to the names, as a guide for grown-ups (proposed), and the English and German names (proposed in §4).
 4. **Narrator:** one narrator per language for everything (proposed), or a voice per character, at least for their refrain?
-5. **The subscription's prices:** how much a month and a year, and a free trial or not (how long)? *One subscription instead of a price per story: decided 2026-12-04.* Apple wants a subscription to keep bringing something new (guideline 3.1.2): how often do new stories come after launch? A story can go from subscription to free, never from free to subscription after launch, so decide each story's access before launch.
+5. **Prices:** *decided 2026-12-04: a monthly subscription at 4.99 and lifetime at 29.99, instead of a price per story (no yearly plan).* Still open: a free trial for the monthly plan, or not (how long)? Apple wants a subscription to keep bringing something new (guideline 3.1.2): how often do new stories come after launch? A story can go from subscription to free, never from free to subscription after launch, so decide each story's access before launch.
 6. **The end of an intro story:** a button to the character's books in the Store, or nothing beyond the shared closing line (proposed, safest with both stores' kids policies)?
 7. **Silly endings in Principiante:** none, only cozy and happy (proposed)?
 8. **Where to sell at launch:** every storefront, or only where a language with stories is spoken (Latin America, Spain and the US for Spanish; more as English and German arrive)?
