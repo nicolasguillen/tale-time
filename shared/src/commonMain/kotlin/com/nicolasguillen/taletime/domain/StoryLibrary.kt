@@ -80,7 +80,17 @@ data class Library(
     val installed: Map<String, Installed> = emptyMap(),
     val downloads: Map<String, Download> = emptyMap(),
     val narration: Map<String, Map<String, String>> = emptyMap(),
-)
+) {
+    /**
+     * The downloaded stories the parents area may delete: the subscription's. A free story (every character's intro
+     * story, inside the app) is never deleted; one that left the shelf isn't free any more.
+     */
+    val deletable: Set<String>
+        get() {
+            val free = stories.filter { it.access == Access.FREE }.map { it.id }.toSet()
+            return installed.keys - free
+        }
+}
 
 /**
  * Where the stories come from: the content host. The shelf lists every story; a story is downloaded whole, in every
@@ -111,6 +121,6 @@ interface StoryLibrary {
     /** The space the downloaded stories take, in bytes. */
     suspend fun bytesOnDevice(): Long
 
-    /** Deletes every downloaded story (the parents area). The shelf and the covers stay. */
-    suspend fun deleteAll()
+    /** Deletes the downloaded subscription stories ([Library.deletable]; the parents area). The free ones, the shelf and the covers stay. */
+    suspend fun deleteSubscriptionStories()
 }

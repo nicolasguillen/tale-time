@@ -91,8 +91,10 @@ class HostedStoryLibraryTest {
      * Publishes the tiny story like `story package` does, and returns its manifest's name.
      *
      * @param timings language → its timings file, for the languages with narrated pages.
+     * @param access "free", or "subscription".
      */
     private fun publish(
+        access: String = "free",
         pictures: Map<String, String> = mapOf("cover" to "a cover", "p1" to "page one"),
         clips: Map<String, Map<String, String>> = mapOf("es" to mapOf("title" to "título", "p1" to "página uno")),
         timings: Map<String, String> = emptyMap(),
@@ -138,7 +140,7 @@ class HostedStoryLibraryTest {
         val manifestName = put("manifest", "json", manifest)
         host["stories/catalog.json"] =
             """{ "format": 1, "stories": [ {
-                "id": "tiny", "access": "free", "ageBand": "3-5",
+                "id": "tiny", "access": "$access", "ageBand": "3-5",
                 "title": { "en": "Tiny", "es": "Chiquito" },
                 "languages": { "en": { "bytes": 100, "narration": false }, "es": { "bytes": 200, "narration": true } },
                 "cover": { "file": "${images.getValue("cover")}", ${info(images.getValue("cover")).removeSurrounding("{", "}")} },
@@ -414,15 +416,16 @@ class HostedStoryLibraryTest {
         }
 
     @Test
-    fun deletingTheDownloadsKeepsTheShelfAndItsCovers() =
+    fun deletingTheSubscriptionStoriesKeepsTheShelfAndItsCovers() =
         runTest {
-            publish()
+            publish(access = "subscription")
             val library = library()
             library.refresh()
             library.download("tiny", "es")
             library.downloaded("tiny")
             assertTrue(library.bytesOnDevice() > 0)
-            library.deleteAll()
+            assertEquals(setOf("tiny"), library.state.value.deletable)
+            library.deleteSubscriptionStories()
             assertEquals(emptyMap(), library.state.value.installed)
             assertEquals(0L, library.bytesOnDevice())
             assertEquals(
@@ -570,23 +573,27 @@ class HostedStoryLibraryTest {
         }
 
     @Test
-    fun anIntroStoryComesBackAtTheNextLaunchAfterEveryStoryIsDeleted() =
+    fun aFreeStoryIsNeverDeleted() =
         runTest {
             val manifest = publish()
             putInsideTheApp()
             val library = library()
             library.refresh()
-            library.deleteAll()
-            assertEquals(emptyMap(), library.state.value.installed)
-
-            requests.clear()
-            val next = library()
-            next.refresh()
+            val bytes = library.bytesOnDevice()
+            assertEquals(emptySet(), library.state.value.deletable)
+            library.deleteSubscriptionStories()
             assertEquals(
                 manifest,
-                next.state.value.installed["tiny"]
+                library.state.value.installed["tiny"]
                     ?.manifest,
             )
-            assertTrue(requests.none { it.startsWith("stories/tiny/") }, "from inside the app, not the host")
+            assertEquals(bytes, library.bytesOnDevice())
+            assertTrue(
+                library
+                    .load("tiny")
+                    .story.nodes
+                    .isNotEmpty(),
+                "still reads, offline too",
+            )
         }
 }

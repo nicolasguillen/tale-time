@@ -315,9 +315,9 @@ class HostedStoryLibrary(
                 .sumOf { fileSystem.metadataOrNull(it)?.takeIf { m -> m.isRegularFile }?.size ?: 0L }
         }
 
-    override suspend fun deleteAll() {
+    override suspend fun deleteSubscriptionStories() {
         jobs.withLock {
-            for (id in state.value.installed.keys) forget(id)
+            for (id in state.value.deletable) forget(id)
         }
     }
 

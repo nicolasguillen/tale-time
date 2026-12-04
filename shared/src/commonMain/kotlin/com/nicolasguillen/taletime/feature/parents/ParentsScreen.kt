@@ -133,7 +133,7 @@ fun ParentsScreen(
                             onClick = { onEvent(ParentsEvent.AskDelete) },
                             icon = TaleIcons.Erase,
                             primary = false,
-                            enabled = state.downloadedBytes > 0,
+                            enabled = state.canDelete,
                         )
                         if (state.deleteDone) Text(strings.downloadsDeleted, style = Tale.type.small)
                     }

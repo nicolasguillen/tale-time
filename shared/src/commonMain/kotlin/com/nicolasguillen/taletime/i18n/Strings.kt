@@ -254,9 +254,10 @@ val EnglishStrings =
                 "a story download by themselves."
         },
         deleteDownloadsAsk =
-            "Delete every downloaded story? Progress and endings found stay, and a story downloads again when it's opened.",
+            "Delete the subscription stories on this device? The free stories stay, and so do progress and endings " +
+                "found. A story downloads again when it's opened.",
         yesDelete = "Yes, delete",
-        deleteDownloads = "Delete downloaded stories",
+        deleteDownloads = "Delete downloaded subscription stories",
         downloadsDeleted = "Done: each story downloads again when it's opened.",
         subscription = "Subscription",
         subscribed = "Subscribed: every story opens, on every device signed in to this store account.",
@@ -389,10 +390,10 @@ val SpanishStrings =
                 "cambios de un cuento se descargan solos."
         },
         deleteDownloadsAsk =
-            "¿Borrar todos los cuentos descargados? El progreso y los finales encontrados se conservan, y cada cuento " +
-                "se vuelve a descargar al abrirlo.",
+            "¿Borrar los cuentos de la suscripción de este dispositivo? Los cuentos gratis se quedan, y también el " +
+                "progreso y los finales encontrados. Cada cuento se vuelve a descargar al abrirlo.",
         yesDelete = "Sí, borrar",
-        deleteDownloads = "Borrar los cuentos descargados",
+        deleteDownloads = "Borrar los cuentos de la suscripción",
         downloadsDeleted = "Listo: cada cuento se vuelve a descargar al abrirlo.",
         subscription = "Suscripción",
         subscribed = "Con suscripción: todos los cuentos se abren, en todos los dispositivos con esta misma cuenta de la tienda.",

@@ -22,6 +22,8 @@ data class ParentsUiState(
     val resetDone: Boolean = false,
     /** The space the downloaded stories take. */
     val downloadedBytes: Long = 0,
+    /** A subscription story is downloaded: the free ones are never deleted ([com.nicolasguillen.taletime.domain.Library.deletable]). */
+    val canDelete: Boolean = false,
     val confirmingDelete: Boolean = false,
     val deleteDone: Boolean = false,
     /** This store account's subscription, as RevenueCat last said. */
@@ -67,7 +69,7 @@ sealed interface ParentsEvent {
 }
 
 /**
- * The parents area (behind the gate): language, reading settings, forgetting progress, deleting the downloaded stories,
+ * The parents area (behind the gate): language, reading settings, forgetting progress, deleting the downloaded subscription stories,
  * the subscription (managing it in the store, restoring it), and what Tale Time is made of.
  */
 class ParentsViewModel(
@@ -85,9 +87,9 @@ class ParentsViewModel(
             purchases.subscription.collect { setState { copy(subscription = it) } }
         }
         viewModelScope.launch {
-            library.state.map { it.installed }.distinctUntilChanged().collect {
+            library.state.map { it.installed to it.deletable.isNotEmpty() }.distinctUntilChanged().collect { (_, canDelete) ->
                 val bytes = library.bytesOnDevice()
-                setState { copy(downloadedBytes = bytes) }
+                setState { copy(downloadedBytes = bytes, canDelete = canDelete) }
             }
         }
     }
@@ -120,7 +122,7 @@ class ParentsViewModel(
 
             ParentsEvent.ConfirmDelete -> {
                 viewModelScope.launch {
-                    library.deleteAll()
+                    library.deleteSubscriptionStories()
                     val bytes = library.bytesOnDevice()
                     setState { copy(confirmingDelete = false, deleteDone = true, downloadedBytes = bytes) }
                 }

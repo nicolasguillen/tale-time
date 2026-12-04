@@ -117,6 +117,54 @@ final class WalkthroughTests: XCTestCase {
         add(screenshot)
     }
 
+    /// Deleting the downloaded stories, in the parents area, deletes only the subscription's (`Library.deletable`):
+    /// *Noelia and Coco*, free and inside the app, stays on My Books. On a simulator with every story open, it downloads
+    /// *Noelia and the Baby Squirrel* first, so there's something to delete.
+    func testDeletingTheDownloadsKeepsTheFreeStory() {
+        openNoelia()
+        if element("Descargar").waitForExistence(timeout: 10) {
+            tap("Descargar")
+            XCTAssertTrue(element("Leer").waitForExistence(timeout: 120), "The download didn't finish")
+        }
+        tap("Volver a los cuentos")
+        tap("Para adultos")
+        passTheGate()
+        let delete = element("Borrar los cuentos de la suscripción")
+        for _ in 0..<6 where !(delete.exists && delete.isHittable) { app.swipeUp() }
+        XCTAssertTrue(delete.exists, "No delete button")
+        if delete.isEnabled {
+            let yes = element("Sí, borrar")
+            for _ in 0..<4 where !yes.exists {
+                delete.tap()
+                _ = yes.waitForExistence(timeout: 3)
+            }
+            yes.tap()
+            XCTAssertTrue(element("Listo: cada cuento se vuelve a descargar al abrirlo.").waitForExistence(timeout: 10))
+        }
+        XCTAssertFalse(delete.isEnabled, "Only free stories are left: nothing to delete")
+        let parents = XCTAttachment(screenshot: app.screenshot())
+        parents.name = "Subscription stories deleted"
+        parents.lifetime = .keepAlways
+        add(parents)
+        let back = element("Volver a los cuentos")
+        for _ in 0..<6 where !back.isHittable { app.swipeDown() }
+        // A tap while the page still glides only stops it, so tap again until the shelf is there.
+        let myBooks = element("Mis libros")
+        for _ in 0..<4 where !myBooks.exists {
+            back.tap()
+            _ = myBooks.waitForExistence(timeout: 3)
+        }
+        myBooks.tap()
+        let coco = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Noelia y Coco'")).firstMatch
+        XCTAssertTrue(coco.waitForExistence(timeout: 10) && coco.isHittable, "The free story was deleted")
+        let squirrel = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Noelia y la ardillita'")).firstMatch
+        XCTAssertFalse(squirrel.exists && squirrel.isHittable, "A subscription story is still on My Books")
+        let shelf = XCTAttachment(screenshot: app.screenshot())
+        shelf.name = "My Books after deleting"
+        shelf.lifetime = .keepAlways
+        add(shelf)
+    }
+
     /// Subscribes in RevenueCat's Test Store (a debug build pays nothing) from the cover of *Noelia and the Baby
     /// Squirrel*, a subscription story on the draft channel: Subscribe to read, the gate, the subscription sheet with
     /// the store's plans, then the Test Store's own dialog. The book opens and downloads at once. Once subscribed, this

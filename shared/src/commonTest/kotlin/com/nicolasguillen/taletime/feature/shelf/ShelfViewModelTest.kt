@@ -78,12 +78,12 @@ class ShelfViewModelTest {
     @Test
     fun onceTheLastBookIsDeletedTheShelfGoesBackToTheStore() =
         runTest {
-            val library = tinyLibrary()
+            val library = tinyLibrary(access = "subscription")
             val vm = ShelfViewModel(library, UnavailablePurchases(), FakeProgress())
             assertEquals(ShelfTab.MY_BOOKS, vm.state.value.tab)
             vm.onEvent(ShelfEvent.Pick(ShelfTab.MY_BOOKS))
 
-            library.deleteAll()
+            library.deleteSubscriptionStories()
             assertEquals(ShelfTab.STORE, vm.state.value.tab)
 
             // A reader can still look at the empty My Books.

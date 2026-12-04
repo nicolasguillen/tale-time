@@ -109,7 +109,7 @@ class FakeStoryLibrary(
 
     override suspend fun bytesOnDevice(): Long = state.value.installed.size * 1_000_000L
 
-    override suspend fun deleteAll() = state.update { it.copy(installed = emptyMap()) }
+    override suspend fun deleteSubscriptionStories() = state.update { it.copy(installed = it.installed - it.deletable) }
 }
 
 /**

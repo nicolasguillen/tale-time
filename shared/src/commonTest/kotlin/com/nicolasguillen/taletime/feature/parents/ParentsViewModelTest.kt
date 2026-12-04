@@ -4,6 +4,7 @@ import com.nicolasguillen.taletime.domain.Subscription
 import com.nicolasguillen.taletime.fakes.FakeProgress
 import com.nicolasguillen.taletime.fakes.FakePurchases
 import com.nicolasguillen.taletime.fakes.FakeSettings
+import com.nicolasguillen.taletime.fakes.FakeStoryLibrary
 import com.nicolasguillen.taletime.fakes.tinyLibrary
 import com.nicolasguillen.taletime.platform.BuildInfo
 import kotlinx.coroutines.Dispatchers
@@ -27,8 +28,35 @@ class ParentsViewModelTest {
     @AfterTest
     fun tearDown() = Dispatchers.resetMain()
 
-    private fun parents(purchases: FakePurchases) =
-        ParentsViewModel(FakeSettings(), FakeProgress(), tinyLibrary(), purchases, BuildInfo(debug = true, version = "1.0 (1)"))
+    private fun parents(
+        purchases: FakePurchases,
+        library: FakeStoryLibrary = tinyLibrary(),
+    ) = ParentsViewModel(FakeSettings(), FakeProgress(), library, purchases, BuildInfo(debug = true, version = "1.0 (1)"))
+
+    @Test
+    fun aFreeStoryIsNeverDeleted() {
+        val library = tinyLibrary(access = "free")
+        val vm = parents(FakePurchases(), library)
+        assertFalse(vm.state.value.canDelete, "nothing to delete: the button is off")
+        vm.onEvent(ParentsEvent.AskDelete)
+        vm.onEvent(ParentsEvent.ConfirmDelete)
+        assertTrue("tiny" in library.state.value.installed)
+    }
+
+    @Test
+    fun deletingRemovesTheSubscriptionStories() {
+        val library = tinyLibrary(access = "subscription")
+        val vm = parents(FakePurchases(), library)
+        assertTrue(vm.state.value.canDelete)
+        vm.onEvent(ParentsEvent.AskDelete)
+        vm.onEvent(ParentsEvent.ConfirmDelete)
+        assertTrue(
+            library.state.value.installed
+                .isEmpty(),
+        )
+        assertFalse(vm.state.value.canDelete)
+        assertTrue(vm.state.value.deleteDone)
+    }
 
     @Test
     fun restoringSaysWhatTheStoreFound() {
