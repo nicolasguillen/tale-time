@@ -229,7 +229,7 @@ Everything built in the app carries over: the reader, narration, the page turn, 
 - [ ] **Pipeline: translations from Spanish.** `translate.md` translates from Spanish into American English and German (Swiss spelling, *du*), each with its own section of rules; `story check` warns about *ß* in German; `audio_text.py` gets German wording; German in `voice.json` and `content/app/narration.json`
 - [ ] **App: German.** `Language.GERMAN`, a complete German `Strings` (Swiss spelling), `CFBundleLocalizations`, the start language from the device (§8); check the reader and covers with long German words
 - [ ] **Catalog:** `character` and `kind` per entry; the characters in the published catalog
-- [ ] Update AGENTS.md, CLAUDE.md, README.md and docs/story-format.md as each piece lands
+- [ ] Update AGENTS.md (and the docs it links to: docs/writing.md, docs/pipeline.md, docs/app.md…), CLAUDE.md, README.md and docs/story-format.md as each piece lands
 
 ### Phase B: The first character
 - [ ] Character seeds: a handful of proposals, each a one-line pitch with its look, want, refrain, world and art style
@@ -271,7 +271,7 @@ Everything built in the app carries over: the reader, narration, the page turn, 
 
 ## 11. Rules that change
 
-Once the pieces above land, these rules in AGENTS.md change with them:
+Once the pieces above land, these rules in AGENTS.md and the docs it links to change with them:
 
 - "Every story has its own art style and its own characters" → every **character** has its own art style and cast; its stories share them. Two characters share nothing unless you ask.
 - "Nothing ships inside the app" → nothing but the intro stories.

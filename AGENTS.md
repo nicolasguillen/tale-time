@@ -1,18 +1,34 @@
 # Tale Time
 
-A picture-book choose-your-own-adventure app for kids (Android + iOS, Kotlin/Compose Multiplatform like Nim), plus the content pipeline that makes its stories. The pipeline is the real product. [plan.md](plan.md) is the living plan (the launch plan since 2026-11-29: recurring characters, three categories (Principiante, Avanzado, Muy avanzado, for ages about 2–3, 4–5 and 6–8), written in Spanish and translated into American English and German with Swiss spelling, a free intro story per character inside the app; the launch is the first character, its intro story and one story per category opened by the subscription; the first plan is archived in `docs/archive/plan-v1.md`); [docs/story-format.md](docs/story-format.md) is the story and catalog format.
+A picture-book choose-your-own-adventure app for kids (Android + iOS, Kotlin/Compose Multiplatform like Nim), plus the content pipeline that makes its stories. The pipeline is the real product. [plan.md](plan.md) is the living plan (the launch plan since 2026-11-29: recurring characters, three categories (Principiante, Avanzado, Muy avanzado, for ages about 2–3, 4–5 and 6–8), written in Spanish and translated into American English and German with Swiss spelling, a free intro story per character inside the app; the launch is the first character, its intro story and one story per category opened by the subscription; the first plan is archived in `docs/archive/plan-v1.md`).
 
-## Making images and narration
+This file holds what every session needs: the rules, the layout and how to check your work. Everything else is in `docs/`. **Before you start, read the doc for your task:**
 
-- **Codex may generate and edit images with its built-in image tool when the user asks for artwork or an image correction.** Use the asset request and its references. Review requests alone authorize inspection. Keep image generation out of the app and the deterministic pipeline. Use the image tool for illustrations, character art, covers and cards. Plain UI chrome can be drawn in code.
+| Working on | Read |
+|---|---|
+| Writing, translating or revising a story (`/new-story`), the studio's drafts and notes | [docs/writing.md](docs/writing.md) |
+| The story, catalog and published formats, budgets, `story check` | [docs/story-format.md](docs/story-format.md) |
+| The content folders, the `story` CLI, image and narration requests, delivering files, originals | [docs/pipeline.md](docs/pipeline.md) |
+| Making, reviewing and delivering pictures | [docs/assets.md](docs/assets.md) |
+| Recording narration (ElevenLabs) | [docs/audio.md](docs/audio.md) |
+| App code: the stack, packages, conventions, building and running on devices | [docs/app.md](docs/app.md) |
+| The reader's page turn and the end of a story | [docs/page-turn.md](docs/page-turn.md) |
+| The subscription, the paywall, RevenueCat, the stores' privacy answers | [docs/purchases.md](docs/purchases.md) |
+| The shelf, what the app downloads, the channels, packaging, publishing | [docs/distribution.md](docs/distribution.md) |
+| Firebase, the website and its privacy policy, deploys, "approve the corrections" | [docs/firebase.md](docs/firebase.md) |
+| Tale Time Studio, the family's private website | [docs/studio.md](docs/studio.md) |
+| Store releases (fastlane) | [docs/releases.md](docs/releases.md) |
+
+A rule every session needs goes here; anything else goes in the doc for its area.
+
+## Images and narration
+
+- **Codex may generate and edit images with its built-in image tool when the user asks for artwork or an image correction.** Use the asset request and its references. Review requests alone authorize inspection. Keep image generation out of the app and the deterministic pipeline. Use the image tool for illustrations, character art, covers and cards. Plain UI chrome can be drawn in code. The user may also make images in ChatGPT from the same requests ([docs/assets.md](docs/assets.md)).
 - **Don't generate any audio either**: no text-to-speech, voice models, voice cloning or synthesized narration, in the repo, the pipeline or the app. **Narration clips are made outside the repo only when the user asks**, with **ElevenLabs through its connector, in every language** (2026-11-29; Spanish: voice Lily, `eleven_v4`, one take per clip; English with Gemini is retired). Confirm each batch and its credits before generating. The recipe, credits and checks are in [docs/audio.md](docs/audio.md).
-- **Use the static placeholders** in `content/placeholders/` (`page.svg`, `card.svg`, `cover.svg`, `sheet.svg`) wherever an image is missing. Don't add new placeholder art. A new kind of image gets one plain placeholder in the same style only if the user agrees. A story without narration simply shows its text.
-- The user may also make images in ChatGPT from the same requests. See [docs/assets.md](docs/assets.md) for delivery and review.
-- **Request every image in a `REQUESTED_ASSETS.md`** and **every narration clip in a `REQUESTED_AUDIO.md`**, with their specs, descriptions and ready-to-paste prompts. **Each story's images are requested in its folder** (`content/stories/<id>/REQUESTED_ASSETS.md`, next to `images/`; the pictures are the same in every language). **Its narration is requested once per language, inside the folder those clips go into** (`content/stories/<id>/audio/<lang>/REQUESTED_AUDIO.md`), written in that language for that language's narrator: `audio/en/` in English, `audio/es/` in Latin American Spanish. **The lines said at the end of every story are requested once per language, not per story**, the same way (`content/app/audio/<lang>/REQUESTED_AUDIO.md`). The files at the root are only indexes: the status of each story (and language) with a link to its files, how to make and deliver, the narrators, and the app icon. All of them are generated by `cd tools && uv run story assets`: change the sources instead (a shot in the story's `shots.json`, a cast member, prop or `pronounce` hint in `bible.json`, the words in `story/<lang>.json`, names, refrains and moods in another language in `translations/<lang>.json`, the story's art style in its `style/style.json`, a recurring character's places in `content/characters/<id>/places.json`, the narrator of each language in `content/style/voice.json`, the app icon in `content/app/assets.json` and `content/app/style.json`, the lines at the end of every story in `content/app/narration.json`).
-- **Every story has its own art style and its own characters.** Its style (`style/style.json`, with its style anchor) and its reference sheets (`characters/`) live in its folder. Two stories share a style or a character **only when the user asks for it**, declared in the bible: `styleFrom: "<story-id>"` reuses that story's style and anchor, and `from: "<story-id>"` on a cast member or prop reuses that story's character, with the same look word for word and its sheet. Never share by default, and never reuse another story's style or cast because it's convenient. **The launch plan changes this for its recurring characters** (plan.md §3): every story of a character shares that character's style, sheets and friends, from a `content/characters/<id>/` folder still to be built. Characters never share a style. **Every story has its own places, though** (2026-12-04): a character's stories are planned in `content/characters/<id>/places.json`, each with places no other story uses; each place is drawn once with nobody in it (a place plate, requested in `content/characters/<id>/REQUESTED_ASSETS.md`), and the story's bible copies its places word for word with `"character": "<id>"`.
-- **What each clip says** is kept in `audio/<lang>/recorded.json` (in git; `story originals push` records each new take). A clip whose words the text has changed since says the old words: `story check` warns, its REQUESTED_AUDIO.md asks for it again (🔁), and `story publish production` waits until it's recorded again (docs/audio.md, "When the words change"). A new take of such a clip replaces its file.
-- Deliver assets into the folders named in their requests. For a requested image correction, stage a new take, inspect it, and deliver it as a replacement. Treat originals as read-only during packaging. Packaging may resize and convert images to WebP, and convert audio to AAC and even out its loudness, nothing else.
-- **Delivered files aren't in git** (see "Git"). After every delivery run `cd tools && uv run story originals push`: until then the file exists only on this computer. It's a private backup, not publishing, so it needs no extra ask.
+- **Every image and clip is requested in a generated file**: images in a `REQUESTED_ASSETS.md`, narration in a `REQUESTED_AUDIO.md`, all written by `cd tools && uv run story assets`. Never edit them: change their sources ([docs/pipeline.md](docs/pipeline.md), "Requests").
+- **Use the static placeholders** in `content/placeholders/` wherever an image is missing. Don't add new placeholder art. A story without narration simply shows its text.
+- **No text inside images.** The app draws all titles and labels.
+- **Delivered files aren't in git.** After every delivery run `cd tools && uv run story originals push`: until then the file exists only on this computer. It's a private backup, not publishing, so it needs no extra ask ([docs/pipeline.md](docs/pipeline.md), "Originals").
 
 ## No API keys
 
@@ -23,182 +39,37 @@ A picture-book choose-your-own-adventure app for kids (Android + iOS, Kotlin/Com
 
 - **No runtime AI in the app.** Every story is made ahead of time and reviewed by a person.
 - **Collect nothing about the child.** No accounts, ads, analytics or crash SDKs, no Firebase SDK. Permissions: INTERNET (the catalog and the stories), plus BILLING and ACCESS_NETWORK_STATE from RevenueCat; `AD_ID` is removed in the manifest. **The one exception is RevenueCat, for the subscription** ([docs/purchases.md](docs/purchases.md)): an anonymous ID and the subscription's records, plus, from its paywall (opened from a locked book, behind the gate), how a grown-up uses its pages (RevenueCatUI's paywall events). Device identifier collection stays off (`MANUAL_ONLY`, `.manualOnly`), and never `logIn`, attributes, integrations or `collectDeviceIdentifiers`. Anything that changes what RevenueCat or anyone else receives changes `web/privacy.html` and the stores' privacy answers first.
-- **Free stories and the subscription** (2026-12-04, instead of a one-time purchase per story). `content/catalog.json` is the shelf: each story is `free` (open to everyone, like every character's intro story) or `subscription` (open with a monthly subscription or lifetime, paid once, that opens them all; lifetime is a non-consumable, since neither store has a lifetime subscription). No product ids per story: a new subscription story is one line in the catalog. The shelf opens with *Noelia and Coco* (free), then *Noelia and the Baby Squirrel* (subscription); `story check` warns if the shelf doesn't open with a free story. The first free story, *The Fox and the Lantern*, is archived (2026-12-01, `content/archive/`). Only the intro stories ship inside the app (*Noelia and Coco*); every other story is downloaded (below). Anything that buys, restores or leaves the app goes behind the **parental gate**.
-- **No text inside images.** The app draws all titles and labels.
+- **Anything that buys, restores or leaves the app goes behind the parental gate.** `content/catalog.json` is the shelf: each story is `free` or `subscription` ([docs/distribution.md](docs/distribution.md)).
 - **Node ids never change** once a story version is published.
-- Publishing content (`story publish`, draft or production), deploying Firebase changes and store uploads happen only when the user asks.
+- **Ask first.** Publishing content (`story publish`, draft or production), deploying Firebase changes, store uploads (every fastlane lane but `build`) and recording narration happen only when the user asks. The user's physical Android phone may be plugged in: installing the debug build is fine; ask before uninstalling or clearing data on it. Never run the app on an Android emulator, and leave it open on the phone when you're done ([docs/app.md](docs/app.md)).
+- **Git:** commit only when the user asks. **Commit and push to `main` by default:** no feature branch or pull request unless the user asks for one.
 
 ## Layout
 
 ```
-schema/            story.schema.json (the format, shared with the app), catalog, published-catalog and manifest (what the app downloads), app-assets, app-narration, bible/outline/shots/translation/voice schemas, fixtures
+shared/            the one KMP module: every layer of the app and its Compose UI (docs/app.md)
+androidApp/        Android host (MainActivity calls App()). Keep it thin.
+iosApp/            iOS host (SwiftUI, and RevenueCat in Swift). project.yml is the source of truth (XcodeGen).
+content/           the stories and what they need: catalog.json (the shelf), stories/<id>/, characters/<id>/, app/ (icon,
+                   closing lines), style/ (the narrators), placeholders/, archive/, originals.json (docs/pipeline.md)
+schema/            the JSON schemas of the content and of what the app downloads, and test fixtures
 tools/             the `story` CLI (Python, uv): storytool/, tests/, prompts/ (one per writing step, plus craft/ guides)
 .claude/skills/new-story/  the skill that runs the writing steps, with review gates
-content/catalog.json   the shelf: order, free or subscription, which stories ship in the app
-content/style/     voice.json: one narrator per language (written in that language), each proposed until the user approves it
-content/app/       assets.json and style.json: the app icon and Play feature graphic requests and the app's own look;
-                   delivered files go here
-                   (`story icons` puts them into androidApp/src/main/res/mipmap-*/ and iosApp's AppIcon set).
-                   narration.json: the lines said at the end of every story, per language; audio/<lang>/ (their delivered
-                   clips, and REQUESTED_AUDIO.md, generated, written in that language)
-content/placeholders/  static placeholder SVGs (the app shows them too)
-content/characters/<id>/  a recurring character: notes (<id>.md), places.json (the places planned for each of their stories),
-                       places/ (the delivered place plates, `<place id>.png`; kept in the bucket under
-                       originals/characters/<id>/places/, listed by story in the notes; Noelia's 19 are delivered),
-                       provenance.json (who made the plates), REQUESTED_ASSETS.md (generated: the plates still needed)
-content/originals.json  written by `story originals push`: every delivered picture and clip under content/ (not in git) with its
-                       size and SHA-256; the files are in Firebase Storage, originals/ (private)
-content/stories/<id>/  bible.json, style/ (style.json: the story's own art style, proposed until approved; the delivered style anchor),
-                       characters/ (the story's delivered reference sheets), outline.json, story/<lang>.json (the whole story
-                       in one language, one file per language), review.md, shots.json, translations/<lang>.json (one per
-                       language after the first), provenance.json, images/,
-                       REQUESTED_ASSETS.md (generated: this story's images still needed), audio/<lang>/ (delivered clips, and
-                       REQUESTED_AUDIO.md, generated: the clips still needed in that language, written in it)
-content/archive/<id>/  stories we won't publish any more, laid out the same, with no generated requests (archive/README.md):
-                       off the shelf, and only `story originals` reads them (their originals stay listed and kept), not the
-                       other `story` commands, the studio or the app's build. *The Fox and the Lantern* (2026-12-01) is
-                       still the prompts' worked example and a test fixture
-shared/            the one KMP module: every layer of the app and its Compose UI (see "App" below)
-androidApp/        Android host (MainActivity calls App()). Keep it thin.
-iosApp/            iOS host (SwiftUI wraps MainViewController(store:); RevenueCatStore.swift, the one piece of app logic in
-                   Swift: purchases-ios is a Swift package). project.yml is the source of truth (XcodeGen).
-backend/           storage.rules (Firebase Storage, project tale-time-b537d), firestore.rules (the studio's corrections, notes and drafts),
-                   cors.json (the bucket's CORS: the studio reads from it in the browser)
-studio/            Tale Time Studio, the family's private website (docs/studio.md): plain HTML/CSS/JS, Google sign-in;
-                   draft.js (a drafted story's tree), tree.js (the tree of choices, for stories and drafts)
-content/.build/    (ignored) what `story package` builds: stories/draft/ and stories/production/, laid out like the bucket, and cache/;
-                   studio/, what `story studio` builds for the family's website
-docs/              story-format.md, studio.md (the family's private website, its corrections, notes and drafts), audio.md (how the narration is made: ElevenLabs, every language), assets.md (how the
-                   pictures are made: ChatGPT), archive/ (the first plan, deprecated), releases.md (store releases with fastlane), purchases.md (the subscription with RevenueCat: plan, setup,
-                   the plans on the stores, the paywall, privacy)
-fastlane/          Appfile, Fastfile: the App Store and Google Play release lanes (docs/releases.md)
-web/               the website on Firebase Hosting (see "Firebase"): privacy.html, support.html, 404.html, style.css, the
-                   app's icon and its font (Andika as WOFF2, with its OFL)
-REQUESTED_ASSETS.md    generated: the index of image requests (status, method, app icon), linking each story's own file
-REQUESTED_AUDIO.md     generated: the index of narration requests (status per story and language, the narrators), linking each
-                       story's audio/<lang>/REQUESTED_AUDIO.md and content/app/audio/<lang>/REQUESTED_AUDIO.md
+backend/           Firebase Storage and Firestore rules, the bucket's CORS (docs/firebase.md)
+studio/            Tale Time Studio, the family's private website (docs/studio.md)
+web/               the public website on Firebase Hosting: the privacy policy and the support page (docs/firebase.md)
+fastlane/          the App Store and Google Play release lanes (docs/releases.md)
+docs/              one doc per area (the table above); archive/ holds the first plan
+REQUESTED_ASSETS.md, REQUESTED_AUDIO.md   generated: the indexes of the images and narration still needed
 ```
 
-## Pipeline commands (from `tools/`)
+## Check your work
 
 ```
-uv run story check [<id>…] [--strict] [-v]   validate the catalog, the app images and every stage of the stories (--strict = publishing)
-uv run story status [<id>…]                  which steps are done, what's next, images and narration delivered
-uv run story paths <id> [--all] [--lang es]  print play-throughs as Markdown (from the outline until story/ exists)
-uv run story assets [--check]                regenerate every REQUESTED_ASSETS.md and REQUESTED_AUDIO.md (root, per story, per language)
-uv run story icons [--check]                 put the delivered app icon into both apps (Android launcher layers as WebP per density, iOS AppIcon)
-uv run story package [draft] [production]    build what the app downloads into content/.build/stories/<channel>/ (WebP, AAC, word timings, manifests, catalog)
-uv run story publish <draft|production> [--dry-run]  upload a channel to Firebase Storage (stories/<channel>/), only when the user asks
-uv run story originals [push|pull] [--dry-run]  the delivered pictures and clips (not in git): status, upload new ones to Firebase
-                                             Storage (originals/) after a delivery, download missing ones after a clone
-                                             (package and publish pull what's missing first; publish also pushes)
-uv run story studio [publish] [--dry-run]    build what the family's website shows (content/.build/studio/), or upload it to
-                                             studio/ in the bucket (docs/studio.md)
-uv run story corrections [list|approve|reject] [<id>…]  the text corrections suggested on the website: approve writes them
-                                             into story/<lang>.json (the master text) and lists the narration clips to
-                                             record again with their credits; look at git diff, then studio publish
-uv run story notes [<id>…]                   the notes left on the website's pages (anything to change in a picture, a
-                                             choice or the words), per story and page: Claude acts on them when asked
-uv run story drafts [show <draft>]           the stories drafted on the website (+ Nueva historia): list them, or print
-                                             one as Markdown (by its code or title) to start it with /new-story
-uv run pytest -q                             tests (they also fail if either requests file or the apps' icons are stale, or an original isn't here)
+./gradlew ktlintCheck                      # lint (ktlintFormat fixes most)
+./gradlew :shared:testAndroidHostTest      # the app's shared tests on the JVM (fast)
+cd tools && uv run pytest -q               # the pipeline's tests (they also fail if a requests file or the apps' icons are stale)
+cd tools && uv run story check             # the catalog and every story
 ```
 
-## Writing stories
-
-- **The launch plan** (plan.md, 2026-11-29) moves new stories to recurring characters, the categories Principiante, Avanzado and Muy avanzado (ids `2-3`, `4-5`, `6-8`, plus a short intro story per character), and Spanish as the first language, translated into American English and German (Swiss spelling: ss, never ß). Until the pipeline supports them (plan.md §10, Phase A), the rules below describe what the tools do today.
-- Use `/new-story` and its prompts in `tools/prompts/`. They hold the craft and safety rules; what follows is the short version.
-- The craft guides in `tools/prompts/craft/` hold the storytelling knowledge: **values** (one per story, shown and never told), **structures** (the shape, the hero's arc, and how each shape branches) and **ages** (what each band can follow and feel). Every bible names its value, shape and arc in `craft`. No rhyming books.
-- Follow the bible: the cast's looks, the world rules and the **"never" list**. Invented names get a `pronounce` hint for the narrator.
-- Budgets per age band are in `tools/storytool/budgets.py` and docs/story-format.md.
-- Merge pages must make sense from every path into them, in the text and in the picture. Side characters met on a branch leave before the merge.
-- Choices are about character, not luck. Both options sound fun, and consequences show up within a page or two.
-- **Endings have no name in the app** (2026-11-27): an ending page's last sentence is the story's last line, then the narrator says "The End." (shared by every story). `ending.title` stays in the format, only for screen readers and the read-through, and has no clip. **A fork page is read again after an ending** (a "?" badge goes back to it), so it must stand on its own. Narration per story: title, pages, questions, labels; nothing per ending.
-- Every story gets a `review.md`. The user reads every path before anything is published.
-- **Languages.** Stories are written in **Spanish first** (since 2026-12-01; the two older stories were written in English), then translated (step 6, `tools/prompts/translate.md`). **Spanish (`es`) means Latin American Spanish:** tú, never vos or vosotros, and words that read the same from Mexico to Argentina. A translation is a retelling, inside the same word budgets, with its names, refrains and moods in `translations/<lang>.json`. It stays `"status": "draft"` until a native speaker reads every path (`uv run story paths <id> --lang es`); record its narration only once it's `approved`. **One file per language:** `story/es.json` is the whole story in Spanish, `story/en.json` the whole story in English (with `"translatedFrom": "es"`), with the same nodes, ids, links and images; only the words differ, and `story check` holds every translation to the first language's structure. A change to the first language's text changes every translation of that page too.
-- A new story goes on the shelf by adding it to `content/catalog.json` (free or subscription). It reaches debug builds through `story publish draft` and release builds through `story publish production` (see "Distribution").
-
-## App
-
-Same stack and conventions as Nim: Kotlin 2.4, Compose Multiplatform, AGP 9, Gradle 9 (version catalog in `gradle/libs.versions.toml`), Koin, Navigation Compose with `@Serializable` routes, Room 3 (KSP), DataStore, Coil 3 (with SVG for the placeholders), ktlint. Package root `com.nicolasguillen.taletime`; app id / bundle id `com.nicolasguillen.taletime`; display name **Tale Time**; product name `TaleTime`.
-
-Packages in `shared/src/commonMain/kotlin/com/nicolasguillen/taletime/`:
-
-```
-story/         pure Kotlin (stdlib + serialization): Story model, StoryParser, StoryGraph checks, Reading (start, next, choose, back, resume), Pacing (when each word appears)
-domain/        CatalogEntry (free/subscription), StoryLibrary, ProgressRepository, SettingsRepository (text size, Language), Purchases, Book + shelf()
-data/          HostedStoryLibrary (catalog, downloads per language, updates, on-device files), ContentSource, local/ Room + DataStore
-platform/      platformModule (expect/actual): file locations, BuildInfo, NarrationPlayer (MediaPlayer / AVAudioPlayer), reduceMotion, excludeSystemGestures
-designsystem/  TaleColors, Andika typography, TaleIcons, StoryImage (placeholder fallback), buttons, EndingBadge
-i18n/          Strings: every word the app itself shows, one complete Strings per language; LocalStrings, LocalLanguage
-feature/       shelf/ (every book; a locked one opens the gate, then RevenueCat's paywall), cover/ (Read/Continue, endings, download), reader/ (pages, forks, endings, the page turn), parents/ (gate + parents area), Unlocking (the paywall for a locked book, then its download)
-navigation/    Routes + TaleNavHost        di/  Koin modules
-```
-
-- **Stories are downloaded, except the intro stories** (see "Distribution" below). The `bundleContent` Gradle task (`shared/build.gradle.kts`) writes `files/shelf.json` (the shelf's titles, shown until the first launch online), copies `content/placeholders/*.svg` and puts the intro stories in `files/intro/` (from `fetchIntroStories`), all into the app's resources, next to the fonts in `shared/src/commonMain/appResources/`. Don't put resources in a `composeResources` folder: that custom directory replaces it.
-- **Tests read the pipeline's own files.** The `generateFixtures` task turns `schema/fixtures/<name>/story/<lang>.json`, every `content/stories/*/story/<lang>.json` and the catalog into `fixtures/Fixtures.kt` for `commonTest`, so the app checks every real story (parses, graph rules, every path ends). The archived stories (`content/archive/*/story/<lang>.json`) are there too, as `ARCHIVED_STORIES`, only for the tests that name them.
-- **Languages:** the app speaks English and Latin American Spanish (`domain/Language`). A grown-up picks one in the parents area; until then it's Spanish (`Language.DEFAULT`, for now, whatever the device speaks, since the stories are published in Spanish first). **No user-facing text in a screen:** every word the app shows or reads to a screen reader goes in `i18n/Strings.kt`, in every language. `StoryParser` reads the language files on the device into one `Story` (a translation can be there without the language it came from). A story is downloaded in every language it's published in and read in the app's language first (`Installed.reading`); the cog on its cover switches to another of its languages, offline. Switching keeps the reader's place, because progress is kept by node id. The cover shows each language's flag (`Language.flag`). A new language needs a `Language` entry, a `Strings`, `CFBundleLocalizations` in `iosApp/project.yml`, a narrator in `voice.json`, its closing lines in `content/app/narration.json` (recorded once, into `content/app/audio/<lang>/`) and its wording in `tools/storytool/audio_text.py`.
-- **Narration:** every text with a delivered clip is read aloud (`feature/reader/ReaderViewModel`, the cover's title in `CoverViewModel`): a page's words appear as the narrator says them (the reading clock follows the player's position, through the timings `story package` measures), a fork reads its question then each label. A text without its clip reads at the narrator's pace (`story/Pacing`). Each screen that reads aloud gets its own `NarrationPlayer` and releases it; narration pauses while the app is in the background. Nothing is synthesized: no clip, no voice.
-- **The end of a story** (`Closing` in `feature/reader/ReaderViewModel`, docs/page-turn.md §5): after a longer pause, "The End" rises (the narrator says it), then every ending's badge (a new one turns from "?" into its picture), then the closing line (endings left to find: tap a question mark, and more stories to discover; or every one found, and the narrator hopes they loved them), then the buttons. The ending's name is never shown or said (it's only its badge's label for a screen reader). "The End" and the closing lines are the same for every story: recorded once per language (`content/app/narration.json`), published with the catalog (`narration`, `stories/<channel>/app/`) and kept in `filesDir/library/app/` (`Library.narration`). A part without its clip waits a moment instead. **A "?" badge** flips the book back (blank leaves, never a page not read) to the latest fork read on the way whose other card can lead to that ending (`Reading.toward`), reads that page again, and a gold arrow points at the card that leads there at every fork on the way (`StoryGraph.wayTo`). "Try another path" flips back to the last fork the same way, with no mark.
-- **Page turn** ([docs/page-turn.md](docs/page-turn.md)): once a plain page is read, its corner folds up over the next page (`ReaderUiState.upcoming`, laid out beneath it without its picture, which fades in once the page is in front); a tap or a drag turns it, and the screen sends `Next` once the turn is over. A card picked makes the book flip by itself (`landing` until `Landed`). The fold's geometry is pure and tested (`feature/reader/PageFold.kt`); the stack, the touch and the drawing are in `PageTurn.kt`, the sparkles in `Sparkles.kt`. No going back a page. With reduced motion (`platform/reduceMotion()`) pages cross-fade. Draw it with fills, rectangles and images, never stroked or text-outline paths: older iPads render those on the CPU every frame (docs/page-turn.md, "Drawing it cheaply"). Measure performance on physical devices only, with the agent switches below rather than a UI test (its accessibility queries cost the app frames), and judge smoothness on a Release build: a debug build's unoptimized Kotlin drops frames a Release build doesn't (numbers and how in docs/page-turn.md, "Drawing it cheaply").
-- **The subscription** ([docs/purchases.md](docs/purchases.md): the setup, the plans on the stores, privacy): `domain/Purchases` is `data/RevenueCatPurchases`, on a small `StoreClient` per platform: `data/PlayStoreClient` (purchases-android, androidMain) and `iosApp/iosApp/RevenueCatStore.swift` (purchases-ios through SPM, handed over by `MainViewController(store:paywall:)`). It follows what the account has and restores; it never buys. Never add RevenueCat's KMP SDK as well. Debug builds subscribe in RevenueCat's Test Store (nothing is paid), release builds in the real store (`RevenueCatKeys`). The app sells one thing: the entitlement `subscription`, with the plans of RevenueCat's current offering (`$rc_monthly`, 4.99 a month, and `$rc_lifetime`, 29.99 once). `Purchases.subscription` is active while the entitlement is (`lifetime` when it never expires), and `CatalogEntry.isOpen(subscribed)` opens every `subscription` story then; when a subscription ends, they lock again, downloaded or not. **The shelf** shows every book in the catalog, downloaded or not (no My Books and Store tabs, since 2026-12-04), with a lock on the subscription ones while there's none. **A tap on a locked book** opens the parental gate, then **RevenueCat's paywall** (docs/purchases.md, "The paywall": a multi-page paywall built in RevenueCat's dashboard on the `default` offering, pages about Tale Time, then the plans with their prices, renewal, Terms of Use, Privacy Policy and Restore purchases), drawn by RevenueCatUI (`domain/Paywall`: `data/PlayPaywall` with purchases-ui, `iosApp/iosApp/RevenueCatPaywall.swift` with RevenueCatUI) in the app's language, inside a sheet of the app's own that slides up at once with a spinner while RevenueCat builds it. It buys by itself; once the book opens, it downloads at once (`feature/Unlocking`). It's the only purchase screen in the app (a locked book's cover, rare, opens it the same way), and nothing opens it without a tap: no paywall at launch. Its pages and words change in the dashboard, and only a published paywall reaches the app. The parents area says subscribed, lifetime or neither, with Manage subscription (the store's page) and Restore purchases. On Play, the lifetime product must be marked non-consumable in RevenueCat. A pending purchase (Ask to Buy) opens the books by itself once approved. `UnavailablePurchases` is for tests.
-- **New screen:** `feature/<name>/` with `<Name>Screen.kt` (stateless `<Name>Screen(state, onEvent, …)` plus a `<Name>Route` that gets the ViewModel with `koinViewModel()`) and `<Name>ViewModel.kt` extending `feature/StateViewModel`. Register it in `di/AppModule.kt` and `navigation/`.
-- **Database change:** edit `data/local/TaleTimeDatabase.kt` and bump `version`. Room exports the schema to `shared/schemas/` (commit it) and needs a migration for existing installs.
-- Visual tokens live only in `designsystem`. Keep the native hosts thin.
-
-### Build, run, verify (from the repo root)
-
-```
-./gradlew ktlintCheck                                  # lint (ktlintFormat fixes most)
-./gradlew :shared:testAndroidHostTest                  # shared tests on the JVM (fast)
-./gradlew :shared:allTests                             # JVM + iOS simulator
-./gradlew :androidApp:assembleDebug                    # Android APK
-./gradlew :androidApp:installDebug && adb shell am start -n com.nicolasguillen.taletime/.MainActivity
-./gradlew :shared:linkDebugFrameworkIosSimulatorArm64  # iOS side compiles
-cd iosApp && xcodegen generate                         # after editing project.yml; never hand-edit project.pbxproj
-xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -configuration Debug \
-  -destination 'generic/platform=iOS Simulator' -derivedDataPath iosApp/build/DerivedData build -quiet
-# → iosApp/build/DerivedData/Build/Products/Debug-iphonesimulator/TaleTime.app
-```
-
-- Prerequisites: JDK 21, the Android SDK in `local.properties` (`sdk.dir=…`, gitignored), Xcode with a simulator runtime, `brew install xcodegen`.
-- **Agent switches** (debug builds only, `platform/AgentFlags`): `-skipReading` (every page's words at once, nothing read aloud, so the corner folds up right away), `-openStory <id>` (straight to that story's reader), `-openEnding <node id>` (with `-openStory`: the reader opens on that ending, or any page, along the first path there, to try the end of a story without reading it all) and `-autoTurn` (pages turn by themselves, an ending taps its first "?", and the app prints the frames it drew and missed every 10 s). iOS: launch arguments (`xcrun simctl launch booted com.nicolasguillen.taletime -skipReading -openStory noelia-and-the-baby-squirrel`, or `xcrun devicectl device process launch --device <id> --terminate-existing com.nicolasguillen.taletime -- …` on a device); Android: `adb shell am start -S -n com.nicolasguillen.taletime/.MainActivity --ez skipReading true --es openStory noelia-and-the-baby-squirrel --ez autoTurn true`. Add `--es openEnding e1-up-up-up` (Android) or `-openEnding e1-up-up-up` (iOS) to start on an ending. The story must be downloaded on that device (*Noelia and the Baby Squirrel* needs the subscription: subscribe in the Test Store first, which costs nothing in a debug build). Use them to try the page turn and the end of a story again and again.
-- For visual changes, run the app on a phone **and** a tablet (both orientations on the tablet) and look at screenshots. Emulators: `emulator -list-avds` (e.g. `Pixel_9_API_36_A16`, `Tablet_10_inch`). Save screenshots in a scratch folder, never in the repo.
-- The user's physical Android phone may be plugged in. Installing the debug build is fine; ask before uninstalling or clearing data on it.
-
-## Distribution
-
-- **Only the intro stories ship inside the app** (plan.md §5, built 2026-12-04): the free stories of the intro band (`2-5`), today *Noelia and Coco*. At build time, `fetchIntroStories` (`shared/build.gradle.kts`) fetches each one's published files (manifest, pictures, every language's text, narration and timings) and the clips every story shares from one channel: **production** for a release build (Xcode's Release configuration, or a Gradle task named `…Release…`, like fastlane's), **draft** for any other (`-PcontentChannel=…` picks one). It needs no `story package`: it takes exactly what `story publish` put online, so a change shows up in the next build only after the next publish. Offline, the copy fetched before stays; with none, nothing is bundled and the build goes on. Every launch, `HostedStoryLibrary` puts on the device the intro stories it doesn't have that are on the shelf (`files/intro/`, read in the app's language if it has it), so they're on the shelf, ready to read, from the first launch, offline. **A free story is never deleted:** the parents area's delete removes only the subscription stories (`Library.deletable`). From then on the catalog updates them like any other. A release build never installs one from the draft channel. The shelf lists every story in the catalog, downloaded or not; a subscription story shows a lock while there's no subscription (downloaded ones too, if it ended), and a tap on it asks for a grown-up, then RevenueCat's paywall. An open story's cover shows its ages, its number of endings (`endings` in the catalog), its languages' flags and whether it's free or comes with the subscription, and one button until it's downloaded: Download. A story opened by subscribing starts downloading at once. One download brings the whole story: its pictures, and every language's text and narration. It stays on the device to read offline (`filesDir/library` on Android, `Application Support/library` on iOS, both left out of backups). Every time the app opens online, it fetches the catalog, and a downloaded story whose manifest changed (or that's published in a language the device doesn't have) downloads only the files it doesn't have, then switches to the new version; the old files go at the next launch.
-- **The published format** (docs/story-format.md, "Published stories"; `schema/published-catalog.schema.json`, `schema/manifest.schema.json`): per channel, `stories/<channel>/catalog.json` and, per story, a manifest and files named after their contents (`<name>-<sha256 prefix>.<ext>`), so a changed file gets a new name and nothing on the host is ever overwritten.
-- **Two channels, both on Firebase Storage.** `draft` (`stories/draft/`) is content/ as it is (draft translations, whatever is delivered); debug builds download it (`ContentSource.Draft`). `production` (`stories/production/`) is what release builds download (`ContentSource.Production`): only stories with every picture delivered, in the languages `content/catalog.json` approves for production (`approved`; a translation there must also be approved by a native speaker), each language narrated only once all its clips are there. `story publish draft` also deletes the draft files no story uses any more; `story publish production` never deletes anything. There is no local server: the draft folder's paths are guessable and readable by anyone, which the user accepted for drafts.
-- **Packaging only converts:** pictures to WebP (cover 900×1200, pages 1600×1200, cards 768×768 at most), clips to mono AAC 64 kbps at −16 LUFS. The same source always gives the same file (the AAC is rewrapped without afconvert's timestamp), so an unchanged file never downloads twice. Bump `Encoder.version` in `tools/storytool/package.py` when the conversion changes.
-- **Word timings** are measured at packaging from each page's delivered clip (`tools/storytool/timings.py`: pauses in the clip matched to the text's sentence and clause breaks, words spread by syllables; ffmpeg only, no model) and shipped as `timings-<lang>.json`. Bump `VERSION` there when the measuring changes.
-- **To try a story on a device:** `cd tools && uv run story publish draft` (with the user's OK), then run a debug build, on any device, anywhere. A change to the content shows up in the app only after the next `story publish draft`. The iOS UI walkthrough needs the draft channel published.
-
-## Store releases
-
-[docs/releases.md](docs/releases.md) has the setup and the details. From the repo root:
-
-```
-fastlane ios build | beta | distribute groups:Friends | submit_review [build:N] [auto_release:true]
-fastlane android build [version_code:N] | beta [status:draft] | promote [from:internal] [to:production] [rollout:0.2]
-```
-
-- Version name: `MARKETING_VERSION` in `iosApp/project.yml`, for both stores. Build numbers are picked by fastlane (latest on the store + 1); never edit `CURRENT_PROJECT_VERSION` or hardcode a versionCode.
-- iOS signs in with the personal App Store Connect key; Android signs with the upload key `~/.googleplay/taletime-upload.properties` and talks to Play as `~/.googleplay/taletime-play-publisher.json`. Never commit or print either.
-- Release builds read the production channel, so `build` stops if its catalog isn't online.
-- Every lane but `build` changes what a store holds: run them only when the user asks for a release.
-
-## Firebase
-
-- Project **`tale-time-b537d`** (`.firebaserc`), Storage bucket `tale-time-b537d.firebasestorage.app` (us-east1). The app uses no Firebase SDK: downloads are plain HTTPS. The only registered app is the web app **Tale Time Studio**.
-- **Tale Time Studio** ([docs/studio.md](docs/studio.md)), https://tale-time-studio.web.app: the family's private website (Hosting site `tale-time-studio`, target `studio`), with Google sign-in (Authentication), its data in Storage under `studio/`, and text corrections, notes and story drafts in Firestore (`corrections`, `notes`, `drafts`, us-east1). Only two Google accounts can read either: the rules compare the SHA-256 of the signed-in email (the repo is public, so the emails aren't written in it), and `backend/storage.rules` and `backend/firestore.rules` must list the same hashes. It's not part of the app and changes nothing the app does. A correction reaches the master text only through `story corrections approve`. A note (**＋ Nota** on a page: anything to change in its picture, choice or words) changes nothing by itself: `story notes` lists them for Claude to act on when the user asks, and they're deleted on the website. A draft (**＋ Nueva historia**: a title, category, character, idea and a tree of pages built by hand) is never published; it becomes a story only when the user asks Claude to write it, through `/new-story` ("From a studio draft"), starting from `story drafts show <draft>`. Never copy an email from Firestore into the repo: the drafts and notes commands print names only. **"Approve the corrections"** means: run it, then show the user the batch of clips it lists (they say the old words) and its credits, and once they say yes record that batch with ElevenLabs (docs/audio.md), deliver it, run `story originals push`, `story assets` and `story studio publish`, and show the `git diff`. Deploy the site with `firebase deploy --only hosting:studio`, only when the user asks.
-- `backend/storage.rules`: anyone can read single files under `stories/` (both channels: the catalogs, the manifests and the story files), nobody can list or write. `story publish` uploads with `gcloud` (the owner's login), files first and the catalog last. `originals/` (the delivered files, `story originals`) is private: nobody can read it through the API, only the owner's gcloud login. `studio/` is readable only by the studio's two accounts. Deploy with `firebase deploy --only storage --project tale-time-b537d` (and `firestore:rules` for the corrections), only when the user asks. Check the project first: the CLI's default has pointed at other projects.
-- **Hosting** (`web/`, `firebase.json`): the privacy policy (https://tale-time-b537d.web.app/privacy, also `/` redirects there) and the support page (`/support`), English only, contact `tale-time-admin@proton.me`. Both store listings link to them. No cookies, no analytics, nothing loaded from other sites (a Content-Security-Policy keeps it that way), so the policy's "This website" section stays true. **The policy must match the app**: anything that changes what the app stores, sends or asks for (a new SDK, a permission, a network call, how the subscription works) updates `web/privacy.html` and its date before that version ships. Preview with `firebase serve --only hosting --port 5055 --project tale-time-b537d` (port 5000 is macOS's AirPlay receiver); deploy with `firebase deploy --only hosting:public --project tale-time-b537d`, only when the user asks (`hosting` alone deploys the studio too).
-
-## Git
-
-- **Delivered pictures and narration aren't in git.** `.gitignore` leaves out every image and audio file under `content/` (one line per extension in `IMAGE_EXTENSIONS` and `AUDIO_EXTENSIONS`; a test keeps them in step). They're kept in the bucket under `originals/`, private, named after their contents (`<path under content/>` with `-<hash>` before the extension), so a redelivered file never replaces the old original. `content/originals.json` is committed: it lists each original with its hash, so every commit says which originals it used. `story originals push` uploads (never overwrites or deletes in the bucket) and rewrites the list; `story originals pull` downloads what's missing, after a clone or a checkout, and never overwrites a file that's different here. `story package` and `story publish` pull what's missing before they build (and stop if they can't, so a story never ships without its pictures), and `story publish` pushes what isn't kept yet. `story check` warns when an original isn't pushed or isn't here.
-- The app's own icon files that `story icons` writes (`androidApp/…/mipmap-*/`, iosApp's AppIcon set) stay in git: the apps build from them.
-- Commit only when the user asks.
-- **Commit and push to `main` by default:** no feature branch or pull request unless the user asks for one.
+Building, running on devices and the iOS side are in [docs/app.md](docs/app.md); every `story` command is in [docs/pipeline.md](docs/pipeline.md).

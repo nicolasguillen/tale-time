@@ -1,0 +1,36 @@
+# Writing stories
+
+The writing steps (seeds, bible, outline, text, editor pass, shots, translation) are done **by Claude in Claude Code**, through the `/new-story` skill (`.claude/skills/new-story/`), following `tools/prompts/<step>.md`. No step calls a model API or needs a key (AGENTS.md, "No API keys"). The prompts hold the craft and safety rules; what follows is the short version. The format of every file a story is made of is in [story-format.md](story-format.md); its folders, commands and requests are in [pipeline.md](pipeline.md).
+
+## The rules
+
+- **The launch plan** ([plan.md](../plan.md), 2026-11-29) moves new stories to recurring characters, the categories Principiante, Avanzado and Muy avanzado (ids `2-3`, `4-5`, `6-8`, plus a short intro story per character), and Spanish as the first language, translated into American English and German (Swiss spelling: ss, never ß). Until the pipeline supports them (plan.md §10, Phase A), the rules below describe what the tools do today.
+- Use `/new-story` and its prompts in `tools/prompts/`. They hold the craft and safety rules.
+- The craft guides in `tools/prompts/craft/` hold the storytelling knowledge: **values** (one per story, shown and never told), **structures** (the shape, the hero's arc, and how each shape branches) and **ages** (what each band can follow and feel). Every bible names its value, shape and arc in `craft`. No rhyming books.
+- Follow the bible: the cast's looks, the world rules and the **"never" list**. Invented names get a `pronounce` hint for the narrator.
+- Budgets per age band are in `tools/storytool/budgets.py` and [story-format.md](story-format.md).
+- Merge pages must make sense from every path into them, in the text and in the picture. Side characters met on a branch leave before the merge.
+- Choices are about character, not luck. Both options sound fun, and consequences show up within a page or two.
+- **Endings have no name in the app** (2026-11-27): an ending page's last sentence is the story's last line, then the narrator says "The End." (shared by every story). `ending.title` stays in the format, only for screen readers and the read-through, and has no clip. **A fork page is read again after an ending** (a "?" badge goes back to it), so it must stand on its own. Narration per story: title, pages, questions, labels; nothing per ending.
+- Every story gets a `review.md`. The user reads every path before anything is published.
+- A new story goes on the shelf by adding it to `content/catalog.json` (free or subscription). It reaches debug builds through `story publish draft` and release builds through `story publish production` ([distribution.md](distribution.md)).
+
+## Languages
+
+Stories are written in **Spanish first** (since 2026-12-01; the two older stories were written in English), then translated (step 6, `tools/prompts/translate.md`). **Spanish (`es`) means Latin American Spanish:** tú, never vos or vosotros, and words that read the same from Mexico to Argentina. A translation is a retelling, inside the same word budgets, with its names, refrains and moods in `translations/<lang>.json`. It stays `"status": "draft"` until a native speaker reads every path (`uv run story paths <id> --lang es`); record its narration only once it's `approved`. **One file per language:** `story/es.json` is the whole story in Spanish, `story/en.json` the whole story in English (with `"translatedFrom": "es"`), with the same nodes, ids, links and images; only the words differ, and `story check` holds every translation to the first language's structure. A change to the first language's text changes every translation of that page too.
+
+## Styles, characters and places
+
+**Every story has its own art style and its own characters.** Its style (`style/style.json`, with its style anchor) and its reference sheets (`characters/`) live in its folder. Two stories share a style or a character **only when the user asks for it**, declared in the bible: `styleFrom: "<story-id>"` reuses that story's style and anchor, and `from: "<story-id>"` on a cast member or prop reuses that story's character, with the same look word for word and its sheet. Never share by default, and never reuse another story's style or cast because it's convenient.
+
+**The launch plan changes this for its recurring characters** (plan.md §3): every story of a character shares that character's style, sheets and friends, from a `content/characters/<id>/` folder still to be built. Characters never share a style.
+
+**Every story has its own places, though** (2026-12-04): a character's stories are planned in `content/characters/<id>/places.json`, each with places no other story uses; each place is drawn once with nobody in it (a place plate, requested in `content/characters/<id>/REQUESTED_ASSETS.md`), and the story's bible copies its places word for word with `"character": "<id>"`. More in [assets.md](assets.md), "A character's places, one set per story".
+
+## From the studio
+
+The family's website ([studio.md](studio.md)) feeds the writing in three ways, none of which changes a story by itself:
+
+- A **draft** (**＋ Nueva historia**) becomes a story only when the user asks Claude to write it, through `/new-story` ("From a studio draft"), starting from `uv run story drafts show <draft>`.
+- A **note** (**＋ Nota** on a page) is listed by `uv run story notes` for Claude to act on when the user asks.
+- A **correction** reaches the master text only through `uv run story corrections approve` ([firebase.md](firebase.md), "Approve the corrections").

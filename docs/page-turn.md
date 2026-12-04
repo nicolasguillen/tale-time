@@ -276,15 +276,15 @@ back. Never commit that.
   intent extras (`adb shell am start -S -n com.nicolasguillen.taletime/.MainActivity --ez skipReading true --ez autoTurn
   true --es openStory noelia-and-the-baby-squirrel`), for a story downloaded on that device. With `-autoTurn` the app prints its frame counts every 10 s ("TaleTime
   frames: …"), on iOS to the console of `devicectl … launch --console`, on Android to logcat.
-- On a phone and a tablet emulator, both orientations on the tablet: the corner, a tap turn, a drag dropped back, a
-  flick, a choice, reduced motion on, TalkBack/VoiceOver on. Look at the screenshots. Steady 60 fps through a turn
-  and the riffle on the phone emulator (and the physical phone if it's plugged in).
+- On a phone and a tablet (iPhone and iPad simulators, and the physical Pixel; never an Android emulator), both
+  orientations on the tablet: the corner, a tap turn, a drag dropped back, a flick, a choice, reduced motion on,
+  TalkBack/VoiceOver on. Look at the screenshots. Steady 60 fps through a turn and the riffle on the physical phone.
 
 ## 12. Docs to update with the change
 
 - `docs/archive/plan-v1.md` §3.2: items 3 and 5 and the "Back and next arrows" paragraph (the folded corner, no back arrow, the quiet
   home button, the choice's magic); Phase 5: tick the page-turn animation, keep the sounds open.
-- `AGENTS.md`, "App": `reader/ (pages, forks, endings, back)` loses "back"; a line on the page turn pointing here.
+- `docs/app.md`: `reader/ (pages, forks, endings, back)` loses "back"; a line on the page turn pointing here.
 
 ## 13. Open questions
 
