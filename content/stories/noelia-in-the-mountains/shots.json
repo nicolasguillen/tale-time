@@ -1,0 +1,721 @@
+{
+  "story": "noelia-in-the-mountains",
+  "lightArc": "One sunny summer day up the mountain: fresh, clear morning light in the flower meadow (cover, p01), bright morning sun there (p02–p03b), warm early-afternoon sun on the zigzag above the little lake (p04), then late afternoon on the top, warm and golden, with the sea of clouds far below (p05–p07, e1–e3), never a sunset and never dark: the sky stays blue, whatever the summit's place plate shows. The warm accents are Noelia's raspberry hoodie, Papá's orange backpack and Lucía's sand-colored shirt, and at the very end the red of the watermelon.",
+  "firstBatch": [
+    "papa",
+    "lucia",
+    "cover",
+    "p01-castle",
+    "p02-sounds",
+    "p02-sounds-a",
+    "p02-sounds-b"
+  ],
+  "images": [
+    {
+      "id": "cover",
+      "place": "alpine-meadow",
+      "framing": "medium, portrait",
+      "light": "fresh, clear morning sun, soft shadows",
+      "mood": "excited, curious, setting off",
+      "scene": "Noelia stands on the trail in the flower meadow, pointing up at the faraway mountaintop with shining eyes, holding Coco's leash. Coco stands beside her on his leash, looking up where she points, tail high. The trail zigzags gently up the meadow behind them toward the peaks.",
+      "setting": "the trail in the flower meadow, the peaks far behind",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "standing on the trail, one arm pointing up at the faraway top, big curious smile, the leash in her other hand"
+        },
+        {
+          "id": "coco",
+          "state": "standing beside her on his leash, looking up where she points, tail high, snow-white"
+        },
+        {
+          "id": "leash",
+          "state": "in Noelia's hand, clipped to Coco"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "Noelia and Coco large and clear in the upper two thirds",
+        "the faraway mountaintop she points at",
+        "calm meadow grass in the bottom quarter for the title"
+      ],
+      "avoid": [
+        "any title or lettering",
+        "a castle or any building on the top",
+        "other walkers",
+        "the watermelon"
+      ]
+    },
+    {
+      "id": "p01-castle",
+      "place": "alpine-meadow",
+      "framing": "wide",
+      "light": "fresh, clear early morning, long soft shadows",
+      "mood": "excited, funny, setting off",
+      "scene": "At the start of the trail in the flower meadow, Noelia looks up at the faraway mountaintop with shining eyes. Beside her, Papá, under his enormous backpack, points proudly up the trail as if they were nearly there, and Lucía laughs with one hand on her hat. Coco wags on his leash.",
+      "setting": "the start of the trail at the bottom of the meadow, the fence and the old hay barn to one side, the peaks far behind",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "standing at the start of the trail, looking up at the faraway top with shining eyes, holding Coco's leash"
+        },
+        {
+          "id": "coco",
+          "state": "on his leash at her side, tail wagging, snow-white"
+        },
+        {
+          "id": "papa",
+          "state": "wearing the enormous backpack, pointing proudly up the trail, grinning"
+        },
+        {
+          "id": "lucia",
+          "state": "laughing, one hand on her hat, standing on the trail beside them"
+        },
+        {
+          "id": "leash",
+          "state": "in Noelia's hand, clipped to Coco"
+        },
+        {
+          "id": "backpack",
+          "state": "on Papá's back, closed, bulging"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "all four together at the start of the trail",
+        "Papá's enormous backpack",
+        "the faraway mountaintop"
+      ],
+      "avoid": [
+        "a castle or any building on the top",
+        "other walkers",
+        "the watermelon"
+      ]
+    },
+    {
+      "id": "p02-sounds",
+      "place": "alpine-meadow",
+      "framing": "medium-wide",
+      "light": "bright morning sun, crisp small shadows",
+      "mood": "hushed, curious, listening",
+      "scene": "In the middle of the flower meadow, everyone stops on the trail to listen. Lucía holds a finger to her lips, Noelia cups a hand behind her ear, Coco sits with his ears up and his head tilted, and Papá listens with his eyebrows raised. Far off on one side, cows graze behind the low fence; on the other, one small marmot sits up on a rock among the flowers.",
+      "setting": "halfway up the meadow, looking back down the slope past them: the old hay barn small and far below at the bottom, where they started, with the dark pines around it; on one side the low fence with cows far off, on the other gray rocks among the flowers",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "standing on the trail, one hand cupped behind her ear, listening, eyes wide"
+        },
+        {
+          "id": "coco",
+          "state": "sitting on the trail on his leash, ears up, head tilted, snow-white"
+        },
+        {
+          "id": "lucia",
+          "state": "a finger to her lips, smiling"
+        },
+        {
+          "id": "papa",
+          "state": "listening with the enormous backpack on, eyebrows raised"
+        },
+        {
+          "id": "cows",
+          "state": "small and far off across the meadow, grazing behind the low fence"
+        },
+        {
+          "id": "marmots",
+          "state": "just one, small and far away, sitting up on a rock among the flowers"
+        },
+        {
+          "id": "leash",
+          "state": "in Noelia's hand, clipped to Coco"
+        },
+        {
+          "id": "backpack",
+          "state": "on Papá's back, closed, bulging"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "everyone listening on the trail",
+        "the cows far off on one side",
+        "one tiny marmot on a rock on the other side"
+      ],
+      "avoid": [
+        "the watermelon",
+        "other walkers",
+        "anyone off the trail",
+        "the barn or the fence close by, as at the start of the trail"
+      ]
+    },
+    {
+      "id": "p02-sounds-a",
+      "subject": "A big golden brass cowbell on a wide black leather collar, swinging under the chin of a chestnut cow.",
+      "background": "soft green meadow grass with a few wildflowers, out of focus, bright morning light",
+      "cast": [
+        {
+          "id": "cows",
+          "state": "only the neck and chest of one cow, the bell swinging"
+        }
+      ],
+      "mustShow": [
+        "the golden bell as the one clear shape"
+      ]
+    },
+    {
+      "id": "p02-sounds-b",
+      "subject": "A small golden-brown marmot sitting up on its hind legs on a gray rock, little paws on its chest, mouth open in a whistle.",
+      "background": "gray rocks and a small patch of purple flowers under a pale blue sky",
+      "cast": [
+        {
+          "id": "marmots",
+          "state": "one, sitting up tall on the rock, whistling"
+        }
+      ],
+      "mustShow": [
+        "the marmot sitting up as the one clear shape"
+      ]
+    },
+    {
+      "id": "p03a-bells",
+      "place": "alpine-meadow",
+      "framing": "medium",
+      "light": "bright morning sun, crisp small shadows",
+      "mood": "curious, aha",
+      "scene": "On the trail at the low wooden fence, Noelia peers at a big chestnut cow through her magnifying glass while the cow munches grass, her big bell swinging. Lucía points across the meadow at cows dotted far up the slope. Papá listens, and Coco sits very still at Noelia's feet.",
+      "setting": "at the cows' pasture, higher up the meadow, looking sideways across the slope: a long low fence of crossed rails along the trail, the steep green pasture rising behind it to a grassy ridge with cows dotted all over it, a wooden water trough by the fence; no barn",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "on the trail at the fence, holding her magnifying glass up to one eye toward the nearest cow, curious"
+        },
+        {
+          "id": "coco",
+          "state": "sitting very still at Noelia's feet on his leash, snow-white"
+        },
+        {
+          "id": "lucia",
+          "state": "pointing across the meadow at the cows dotted far up the slope"
+        },
+        {
+          "id": "papa",
+          "state": "listening, one hand on his chin, the enormous backpack on"
+        },
+        {
+          "id": "cows",
+          "state": "one close behind the fence, munching, her big bell swinging; others dotted all over the meadow far up the mountain"
+        },
+        {
+          "id": "leash",
+          "state": "in Noelia's other hand, clipped to Coco"
+        },
+        {
+          "id": "backpack",
+          "state": "on Papá's back, closed, bulging"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "in Noelia's hand, held up to her eye"
+        }
+      ],
+      "mustShow": [
+        "the close cow's big bell",
+        "cows dotted far up the slope",
+        "everyone on the trail, outside the fence"
+      ],
+      "avoid": [
+        "anyone inside the fence or touching a cow",
+        "marmots",
+        "the watermelon",
+        "the hay barn",
+        "the same background as the marmots' page"
+      ]
+    },
+    {
+      "id": "p03b-whistle",
+      "place": "alpine-meadow",
+      "framing": "medium",
+      "light": "bright morning sun, crisp small shadows",
+      "mood": "giggly, oops, hushed",
+      "scene": "Beside the trail, among rocks and flowers, little marmot heads peek out of round burrows under the rocks again. Papá has one hand over his mouth, laughing at himself, and Noelia crouches very still on the trail, giggling behind her hand. Coco sits perfectly still, and Lucía laughs warmly.",
+      "setting": "higher up, where the meadow turns rocky: big gray boulders and loose stones among the last flowers beside the trail, round burrows under the rocks; the snowy peaks big and close above, only a few small pines left; no fence and no barn",
+      "cast": [
+        {
+          "id": "marmots",
+          "state": "three or four little heads peeking out of round burrows under the rocks, one sitting up on a rock"
+        },
+        {
+          "id": "papa",
+          "state": "one hand over his mouth, laughing at himself, the enormous backpack on"
+        },
+        {
+          "id": "noelia",
+          "state": "crouching very still on the trail, giggling behind her hand"
+        },
+        {
+          "id": "coco",
+          "state": "sitting perfectly still at Noelia's feet on his leash, ears up, snow-white"
+        },
+        {
+          "id": "lucia",
+          "state": "laughing warmly, standing on the trail"
+        },
+        {
+          "id": "leash",
+          "state": "in Noelia's hand, clipped to Coco"
+        },
+        {
+          "id": "backpack",
+          "state": "on Papá's back, closed, bulging"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "marmot heads peeking out of burrows under the rocks",
+        "Papá's hand over his mouth",
+        "everyone still on the trail"
+      ],
+      "avoid": [
+        "anyone off the trail or near a burrow",
+        "cows close up",
+        "the watermelon",
+        "the hay barn or the fence",
+        "the same background as the cows' page"
+      ]
+    },
+    {
+      "id": "p04-zigzag",
+      "place": "mountain-lake",
+      "framing": "wide",
+      "light": "warm early-afternoon sun, small shadows",
+      "mood": "tired but determined, funny",
+      "scene": "High above the little turquoise lake, the trail zigzags up the steep grassy slope. On the zigzag, pink-cheeked Noelia sips from a small sky-blue water bottle while Lucía crouches to her height, encouraging her. Coco sits panting happily on his leash, and one turn below them on the zigzag, Papá puffs under his enormous backpack, red-cheeked, hands on his knees.",
+      "setting": "high on the steep grassy slope above the lake, seen from above: the trail zigzags up toward us in tight turns; far below, the small round turquoise lake with its pale pebble beach, and further down the green meadow, tiny; no trees this high, only grass, rocks and a few old snow patches",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "standing on the zigzag trail, tired but determined, cheeks pink, sipping from a small sky-blue water bottle"
+        },
+        {
+          "id": "lucia",
+          "state": "crouching to Noelia's height on the trail, encouraging her with a warm smile"
+        },
+        {
+          "id": "coco",
+          "state": "sitting on the trail on his leash, panting happily, snow-white"
+        },
+        {
+          "id": "papa",
+          "state": "a little way below on the zigzag, puffing, red-cheeked, hands on his knees, the enormous backpack on"
+        },
+        {
+          "id": "leash",
+          "state": "in Noelia's other hand, clipped to Coco"
+        },
+        {
+          "id": "backpack",
+          "state": "on Papá's back, closed, bulging"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "the trail zigzagging up the steep slope",
+        "Papá puffing one turn below",
+        "the little turquoise lake far below them"
+      ],
+      "avoid": [
+        "cows",
+        "marmots",
+        "a picnic or food",
+        "edges or drops beside the trail",
+        "anyone touching snow",
+        "the stone tower",
+        "the watermelon",
+        "the lake in the foreground or anyone near the water",
+        "a big tree",
+        "a mirror reflection in the lake that leaves out what stands at its edge"
+      ]
+    },
+    {
+      "id": "p05-top",
+      "place": "summit",
+      "framing": "wide",
+      "light": "late afternoon, warm and golden, the sun still well up in a clear blue sky, long soft shadows (long before sunset)",
+      "mood": "proud, amazed",
+      "scene": "On the wide grassy top, with the sea of clouds far below, Noelia gently sets a flat gray stone on top of the knee-high stone tower, beaming. Lucía crouches beside the tower, smiling; Papá stands beaming under his enormous backpack; Coco wags beside Noelia.",
+      "setting": "the very top, seen from just below it on the trail as they arrive: the little stone tower on the highest point against a huge open blue sky, the sea of clouds spreading below on both sides with other snowy tops poking through",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "standing on the grass, gently setting a flat gray stone on top of the knee-high stone tower, beaming"
+        },
+        {
+          "id": "lucia",
+          "state": "crouching beside the stone tower, smiling"
+        },
+        {
+          "id": "papa",
+          "state": "standing a step behind, beaming, the enormous backpack on"
+        },
+        {
+          "id": "coco",
+          "state": "beside Noelia on his leash, tail wagging, snow-white"
+        },
+        {
+          "id": "leash",
+          "state": "looped over Noelia's wrist, clipped to Coco"
+        },
+        {
+          "id": "backpack",
+          "state": "on Papá's back, closed, bulging"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "Noelia setting her stone on the little tower from the ground",
+        "the sea of clouds far below",
+        "all four together on the top"
+      ],
+      "avoid": [
+        "a real castle",
+        "anyone climbing the stone tower",
+        "edges or drops",
+        "the watermelon",
+        "a pink or orange sky or a low sun"
+      ]
+    },
+    {
+      "id": "p05-top-a",
+      "subject": "A round sunflower-yellow magnifying glass, held by a small hand in a raspberry-pink sleeve, over a low cushion of tiny pink flowers between flat gray stones.",
+      "background": "flat gray stones and short grass, soft golden light",
+      "cast": [
+        {
+          "id": "magnifying-glass",
+          "state": "held low over the tiny flowers, magnifying them"
+        },
+        {
+          "id": "noelia",
+          "state": "only her small hand and raspberry sleeve, holding the magnifying glass"
+        }
+      ],
+      "mustShow": [
+        "the yellow magnifying glass over the pink flowers as the one clear subject"
+      ]
+    },
+    {
+      "id": "p05-top-b",
+      "subject": "Papá's enormous, bulging orange backpack standing closed on the grass beside a blue-and-white checked blanket spread out for a snack.",
+      "background": "short green grass, soft golden light, a little white cloud sea far behind",
+      "cast": [
+        {
+          "id": "backpack",
+          "state": "standing on the grass, closed and bulging, the blanket unrolled from its top and spread out beside it"
+        }
+      ],
+      "mustShow": [
+        "the orange backpack and the checked blanket as the one clear subject"
+      ],
+      "avoid": [
+        "the watermelon or any food showing"
+      ]
+    },
+    {
+      "id": "p06-flowers",
+      "place": "summit",
+      "framing": "medium-close, low, near the ground",
+      "light": "late afternoon, warm and golden, the sun still well up, a fresh breeze",
+      "mood": "curious, wonder, aha",
+      "scene": "Noelia kneels on the short grass among flat gray stones, looking through her magnifying glass at a low cushion of tiny pink flowers pressed close to the ground, her curls blowing in the breeze. Lucía crouches beside her, holding her hat on in the wind; Coco sits beside Noelia with his ears blowing; Papá stands a little behind, smiling.",
+      "setting": "close to the ground at the edge of the top, among flat gray stones: only short grass, stones, a few low cushions of tiny pink flowers and a strip of blue sky, the clouds far below; the stone tower out of the picture",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "kneeling on the short grass, looking through her magnifying glass at the tiny pink flowers, curls blowing in the breeze"
+        },
+        {
+          "id": "lucia",
+          "state": "crouching beside her, one hand holding her hat in the breeze, smiling"
+        },
+        {
+          "id": "coco",
+          "state": "sitting beside Noelia on his leash, ears blowing in the breeze, snow-white"
+        },
+        {
+          "id": "papa",
+          "state": "standing a little behind, smiling, the enormous backpack on"
+        },
+        {
+          "id": "leash",
+          "state": "looped over Noelia's wrist, clipped to Coco"
+        },
+        {
+          "id": "backpack",
+          "state": "on Papá's back, closed, bulging"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "in Noelia's hand, held over the flowers"
+        }
+      ],
+      "mustShow": [
+        "the tiny pink flowers growing low between the stones, magnified in the glass",
+        "the breeze in Noelia's curls and Coco's ears"
+      ],
+      "avoid": [
+        "anyone picking or touching a flower",
+        "the watermelon",
+        "edges or drops",
+        "the stone tower",
+        "a pink or orange sky"
+      ]
+    },
+    {
+      "id": "p07-little-while",
+      "place": "summit",
+      "framing": "medium-wide",
+      "light": "late afternoon, the sun lower and golden, long soft shadows (long before sunset)",
+      "mood": "happy, one more minute",
+      "scene": "On the far side of the top, beside the little stone tower, Noelia asks for a little longer with her hands pressed together and a big smile. Lucía laughs, holding up her black binoculars by the strap. Papá stands with his hands on his hips, gazing out at the sea of clouds, and Coco sits very still at his feet, looking at the clouds too.",
+      "setting": "on the far side of the top, looking out the other way from where they arrived: ahead the open sky, the sun lower to one side but still well above the clouds, the sea of clouds below with two snowy tops poking through; the little stone tower at the edge of the picture, beside them",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "standing by the stone tower, hands pressed together, asking for a little longer with a big smile"
+        },
+        {
+          "id": "lucia",
+          "state": "laughing, holding up her black binoculars by the strap"
+        },
+        {
+          "id": "papa",
+          "state": "standing beside the stone tower, hands on his hips, gazing at the sea of clouds, the enormous backpack on"
+        },
+        {
+          "id": "coco",
+          "state": "sitting very still at Papá's feet on his leash, looking at the clouds, snow-white"
+        },
+        {
+          "id": "leash",
+          "state": "looped over Noelia's wrist, clipped to Coco"
+        },
+        {
+          "id": "backpack",
+          "state": "on Papá's back, closed, bulging"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "Noelia asking for one more minute",
+        "Lucía's binoculars held up",
+        "the sea of clouds below"
+      ],
+      "avoid": [
+        "a sunset, a pink sky or a dark sky",
+        "the watermelon",
+        "edges or drops"
+      ]
+    },
+    {
+      "id": "p07-little-while-a",
+      "subject": "A pair of black binoculars on a black strap, held up by a hand in a sand-colored short sleeve.",
+      "background": "plain short green grass, softly out of focus, warm golden light",
+      "cast": [
+        {
+          "id": "lucia",
+          "state": "only her hand and sand-colored sleeve, holding up the binoculars"
+        }
+      ],
+      "mustShow": [
+        "the black binoculars as the one clear shape"
+      ]
+    },
+    {
+      "id": "p07-little-while-b",
+      "subject": "A sea of fluffy white clouds glowing soft gold, stretching to the horizon, with two snowy mountaintops poking up through it like islands.",
+      "background": "a pale golden sky",
+      "mustShow": [
+        "the white sea of clouds as the one clear subject"
+      ],
+      "avoid": [
+        "a sunset or a pink sky"
+      ]
+    },
+    {
+      "id": "e1-watermelon",
+      "place": "summit",
+      "framing": "medium",
+      "light": "late afternoon, warm and golden, the sun still well up in a clear blue sky, long soft shadows (long before sunset)",
+      "mood": "silly, surprised, celebrating",
+      "scene": "In the center, Papá laughs as he lifts a whole striped watermelon out of his open backpack. Noelia laughs with a red wedge in her hands, Lucía holds a wedge too, and Coco sits proudly with his dog biscuit, one black watermelon seed stuck to his ear. A few wedges lie on the checked blanket, and the top of the little stone tower peeks over the rise behind them.",
+      "setting": "a sheltered grassy hollow just below the tower, ringed by big flat stones, the checked blanket spread on the grass; only the top of the stone tower peeks over the rise behind them, and a strip of the sea of clouds shows to one side",
+      "cast": [
+        {
+          "id": "papa",
+          "state": "sitting on the blanket, laughing, holding the whole watermelon up out of the open backpack"
+        },
+        {
+          "id": "noelia",
+          "state": "sitting on the blanket, laughing, holding a red wedge of watermelon"
+        },
+        {
+          "id": "lucia",
+          "state": "sitting on the blanket, holding a wedge, laughing"
+        },
+        {
+          "id": "coco",
+          "state": "sitting proudly with a bone-shaped dog biscuit, one black watermelon seed stuck to his ear, snow-white"
+        },
+        {
+          "id": "watermelon",
+          "state": "whole in Papá's hands, a few wedges already cut on the blanket"
+        },
+        {
+          "id": "backpack",
+          "state": "open on the grass beside Papá, the blanket unrolled from it"
+        },
+        {
+          "id": "leash",
+          "state": "lying loose on the blanket, still clipped to Coco"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "the whole watermelon in Papá's hands in the center",
+        "the seed on Coco's ear",
+        "everyone laughing together"
+      ],
+      "avoid": [
+        "rinds or wrappers on the ground",
+        "Coco eating watermelon",
+        "edges or drops",
+        "a pink or orange sky or a low sun"
+      ]
+    },
+    {
+      "id": "e2-clouds",
+      "place": "summit",
+      "framing": "medium",
+      "light": "late afternoon, warm and golden, the sun still above the clouds in a pale blue sky, the sea of clouds below glowing gold (long before sunset)",
+      "mood": "cozy, peaceful, proud",
+      "scene": "In the center, Noelia sits on the grass beside the little stone tower, hugging her knees and smiling at the sea of golden clouds below, with Coco curled against her and a white dandelion fluff on his head. Papá sits down beside them, proud and laughing, one finger raised as if he was right all along. Lucía stands a little behind, smiling at the view.",
+      "setting": "on the gentle grassy slope of the top, seen from beside them at their height: the sea of clouds fills the lower half of the view, glowing gold, stretching to a far horizon under a pale blue sky; the little stone tower just behind them",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "sitting on the grass, hugging her knees, smiling at the clouds"
+        },
+        {
+          "id": "coco",
+          "state": "curled up against Noelia on his leash, a white dandelion fluff on his head, snow-white"
+        },
+        {
+          "id": "papa",
+          "state": "sitting down beside them, proud and laughing, one finger raised, the backpack beside him on the grass"
+        },
+        {
+          "id": "lucia",
+          "state": "standing a little behind, smiling at the view"
+        },
+        {
+          "id": "backpack",
+          "state": "on the grass beside Papá, closed"
+        },
+        {
+          "id": "leash",
+          "state": "looped over Noelia's wrist, clipped to Coco"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "Noelia and Coco in the center, the fluff on Coco's head",
+        "the golden sea of clouds",
+        "Papá's proud grin"
+      ],
+      "avoid": [
+        "a sunset, a pink sky or a dark sky",
+        "the watermelon",
+        "edges or drops"
+      ]
+    },
+    {
+      "id": "e3-binoculars",
+      "place": "summit",
+      "framing": "medium-wide",
+      "light": "late afternoon, golden, the sun still well up in a clear blue sky; the sea of clouds lies far below in the valleys, and the slope down to the lake and the meadow is clear",
+      "mood": "wonder, full circle, looking ahead",
+      "scene": "In the center, Noelia looks through Lucía's black binoculars down the long grassy mountainside, while Lucía crouches beside her, pointing down. Far below, the little turquoise lake shines like a drop, and further down lies the green meadow with tiny cows; far away, another snowy mountaintop rises over the clouds. Papá shades his eyes beside them, and Coco sits by Noelia with a few grass seeds stuck in his tail.",
+      "setting": "at the side of the top where they came up, seen from the side and a little behind them: the long green mountainside falls gently away below, with the zigzag trail, the little turquoise lake like a drop and, further down, the green meadow with tiny cows and the tiny barn; the clouds lie far below in the valleys on either side; far away, another snowy top",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "standing on the grass, looking through Lucía's black binoculars down the mountainside"
+        },
+        {
+          "id": "lucia",
+          "state": "crouching beside Noelia, holding the binoculars' strap, pointing down toward the faraway lake and meadow"
+        },
+        {
+          "id": "papa",
+          "state": "shading his eyes with one hand, looking where Lucía points, the enormous backpack on"
+        },
+        {
+          "id": "coco",
+          "state": "sitting beside Noelia on his leash, a few grass seeds stuck in his tail, snow-white"
+        },
+        {
+          "id": "cows",
+          "state": "tiny specks in the green meadow far below"
+        },
+        {
+          "id": "leash",
+          "state": "looped over Noelia's wrist, clipped to Coco"
+        },
+        {
+          "id": "backpack",
+          "state": "on Papá's back, closed, bulging"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "Noelia looking through the binoculars, in the center",
+        "the zigzag trail, the tiny turquoise lake and the green meadow far below",
+        "another mountaintop far away"
+      ],
+      "avoid": [
+        "edges or drops",
+        "anyone leaning out over a slope",
+        "a gap in the clouds",
+        "the watermelon"
+      ]
+    }
+  ]
+}

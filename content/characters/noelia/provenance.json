@@ -1,0 +1,31 @@
+{
+  "steps": [
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "date": "2026-12-04",
+      "ids": [
+        "dune-boardwalk",
+        "waters-edge",
+        "beach-huts",
+        "car-back-seat",
+        "busy-street",
+        "fountain-roundabout",
+        "car-wash",
+        "alpine-meadow",
+        "mountain-lake",
+        "summit",
+        "rocket-cabin",
+        "moon",
+        "planets",
+        "harbor",
+        "open-sea",
+        "glass-floor",
+        "sunflower-field",
+        "pond",
+        "windy-hill"
+      ],
+      "notes": "Every place plate of places.json, made by a Codex agent with its built-in image tool from the prompts in REQUESTED_ASSETS.md and delivered into places/ at 1600×1200. Kept in Firebase Storage under originals/characters/noelia/places/ (content/originals.json)."
+    }
+  ]
+}

@@ -232,12 +232,12 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, big brown eyes and thick, wavy dark-brown hair to her shoulders, held back by a bright turquoise headband. A raspberry-pink hoodie with the hood down, navy leggings with small white dots, and white sneakers with a yellow lightning bolt on each side.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: The way into Pinecone Wood from the bottom of Abuelo's garden: a low green wooden gate in a hedge, a wooden bench beside it, and a sandy path going in under the trees. Abuelo's small yellow house with a red-tiled roof sits just behind, up the garden.
-Where exactly: the open gate, the bench, and the sandy path going in under the trees.
+Where exactly, and the view: the open gate, the bench, and the sandy path going in under the trees.
 Scene: Noelia zooms through the open green gate onto the sandy path into Pinecone Wood, mid-run, arms out, one foot off the ground. Just inside the gate, Abuelo bends down slowly to look at a shiny green beetle on the path, smiling. Abuelo's yellow house sits up the garden behind them.
 - Noelia: mid-run through the open gate, arms out, one foot off the ground, hair flying, big excited grin
 - Abuelo: just inside the gate, bending down slowly with his hands on his knees, peering at a beetle on the path, smiling
@@ -272,12 +272,12 @@ Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, bi
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A huge fallen tree lying beside the sandy loop path, soft with green moss, with a round hollow at one end. Ferns and small white flowers around it, sunlight falling through the leaves in patches.
-Where exactly: the sandy path beside the big mossy log.
+Where exactly, and the view: the sandy path beside the big mossy log.
 Scene: Noelia has skidded to a stop by the mossy log and crouches with her hands tucked behind her back, a little sheepish. On top of the log, Pipa sits up with her tail fluffed up big, ears pricked, looking back at her with big eyes. Down the path behind them, Abuelo is coming along, waving.
 - Noelia: crouching by the log, hands tucked behind her back, a sheepish oops smile
 - Pipa: sitting up on top of the log, tail fluffed up big, a little worried, looking at Noelia
@@ -307,7 +307,7 @@ Image 1 is the art style reference: match its medium, brush texture, paper grain
 Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Pipa: keep their face, proportions, colors, clothes and markings exactly.
 Image 4 is the character reference for Abuelo: keep their face, proportions, colors, clothes and markings exactly.
-Image 5 is the location reference for the big log: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 5 is the location reference for the big log: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: squirrel orange-red #C65A2E, hoodie raspberry #D64571, headband turquoise #2EB2A5, cap sunflower yellow #F4C542, pine needle green #2F5D46, birch white #EFEBE2, afternoon gold #F7D88A, moss green #8AA84B.
@@ -317,12 +317,12 @@ Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft
 Tock: A great spotted woodpecker about the size of Noelia's two hands together: black-and-white back and wings with white shoulder patches, a white face with black stripes, a cream chest, a bright red cap on the back of his head, a red patch under his tail, and a short gray beak.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A huge fallen tree lying beside the sandy loop path, soft with green moss, with a round hollow at one end. Ferns and small white flowers around it, sunlight falling through the leaves in patches.
-Where exactly: the path beside the mossy log, the old oak up the hill ahead.
+Where exactly, and the view: the path beside the mossy log, the old oak up the hill ahead.
 Scene: Noelia stands on the path by the mossy log, head tipped back, looking up at all the trees: tall ones, thin ones, old ones, young ones. Pipa sits by her sneakers, looking up too. Up the hill along the path, a woodpecker clings to the trunk of a big old oak. At Noelia's feet, a trail of little nutshells leads off along the path. Abuelo comes slowly along the path behind them.
 - Noelia: standing on the path, head tipped back, looking up at the trees, wondering
 - Pipa: sitting up by Noelia's sneakers, looking up too
@@ -339,7 +339,7 @@ Avoid here: Noelia touching Pipa.
 
 ```text
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
-Image 2 is the location reference for the big log: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 2 is the location reference for the big log: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: squirrel orange-red #C65A2E, hoodie raspberry #D64571, headband turquoise #2EB2A5, cap sunflower yellow #F4C542, pine needle green #2F5D46, birch white #EFEBE2, afternoon gold #F7D88A, moss green #8AA84B.
@@ -349,7 +349,7 @@ Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures,
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A huge fallen tree lying beside the sandy loop path, soft with green moss, with a round hollow at one end. Ferns and small white flowers around it, sunlight falling through the leaves in patches.
-Where exactly: the path beside the mossy log, the old oak up the hill ahead.
+Where exactly, and the view: the path beside the mossy log, the old oak up the hill ahead.
 Paint only the place and its light for now, with no characters: they are added one at a time next. Leave room for them as this scene will need: Noelia stands on the path by the mossy log, head tipped back, looking up at all the trees: tall ones, thin ones, old ones, young ones. Pipa sits by her sneakers, looking up too. Up the hill along the path, a woodpecker clings to the trunk of a big old oak. At Noelia's feet, a trail of little nutshells leads off along the path. Abuelo comes slowly along the path behind them.
 Framing: wide. Light: early afternoon, sun high, dappled light. Mood: curious, lots to choose from.
 ```
@@ -415,7 +415,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Tock: A great spotted woodpecker about the size of Noelia's two hands together: black-and-white back and wings with white shoulder patches, a white face with black stripes, a cream chest, a bright red cap on the back of his head, a red patch under his tail, and a short gray beak.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
@@ -474,12 +474,12 @@ Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, bi
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 Tock: A great spotted woodpecker about the size of Noelia's two hands together: black-and-white back and wings with white shoulder patches, a white face with black stripes, a cream chest, a bright red cap on the back of his head, a red patch under his tail, and a short gray beak.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A wide, gnarled old oak on a little slope above the path, its bark deeply grooved, with three small round holes one above the other up its trunk. Acorns and brown oak leaves in the grass at its roots.
-Where exactly: the path's edge at the foot of the old oak.
+Where exactly, and the view: the path's edge at the foot of the old oak.
 Scene: At the foot of the old oak, Noelia points up excitedly at the lowest round hole in the trunk. Pipa scampers up the bark toward it. Tock clings to the trunk beside the hole, beak open mid-sentence, a bit startled.
 - Noelia: at the foot of the oak, pointing up, mouth wide open in an excited shout
 - Pipa: scampering up the trunk toward the round hole
@@ -515,12 +515,12 @@ Tock: A great spotted woodpecker about the size of Noelia's two hands together: 
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, big brown eyes and thick, wavy dark-brown hair to her shoulders, held back by a bright turquoise headband. A raspberry-pink hoodie with the hood down, navy leggings with small white dots, and white sneakers with a yellow lightning bolt on each side.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A wide, gnarled old oak on a little slope above the path, its bark deeply grooved, with three small round holes one above the other up its trunk. Acorns and brown oak leaves in the grass at its roots.
-Where exactly: the path's edge at the foot of the old oak.
+Where exactly, and the view: the path's edge at the foot of the old oak.
 Scene: Same oak. Tock laughs on the trunk beside his round hole, one wing pointing at it: it's his house, with pale wood chips spilling at its edge. Pipa scampers back down the trunk, tail drooping a little. Noelia is already turning away down the path, one foot lifted to zoom off.
 - Tock: on the trunk beside his round hole, laughing, one wing pointing at the hole
 - Pipa: scampering back down the trunk, tail drooping a little
@@ -553,12 +553,12 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, big brown eyes and thick, wavy dark-brown hair to her shoulders, held back by a bright turquoise headband. A raspberry-pink hoodie with the hood down, navy leggings with small white dots, and white sneakers with a yellow lightning bolt on each side.
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A low, ferny dip just below the path, where an old beech tree's big twisty roots grip a mossy bank. Between two roots, at ground level, a small round hole. Smooth gray bark, beechnut husks and green-gold leaves on the ground.
-Where exactly: the edge of the path, at the big twisty roots of the old beech.
+Where exactly, and the view: the edge of the path, at the big twisty roots of the old beech.
 Scene: Bent over, nose almost to the ground, Noelia follows the trail of little nutshells along the edge of the path to a big twisty beech root. Under the root is a small round hole. Pipa, beside her, shakes her head and points a paw up at the treetops.
 - Noelia: bent over at the path's edge, nose near the ground, pointing at the round hole, excited
 - Pipa: sitting up beside her, shaking her head, one paw pointing up
@@ -592,12 +592,12 @@ Nibs: A small wood mouse, smaller than Pipa: warm sandy-brown fur, a white tummy
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, big brown eyes and thick, wavy dark-brown hair to her shoulders, held back by a bright turquoise headband. A raspberry-pink hoodie with the hood down, navy leggings with small white dots, and white sneakers with a yellow lightning bolt on each side.
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A low, ferny dip just below the path, where an old beech tree's big twisty roots grip a mossy bank. Between two roots, at ground level, a small round hole. Smooth gray bark, beechnut husks and green-gold leaves on the ground.
-Where exactly: the edge of the path, at the big twisty roots of the old beech.
+Where exactly, and the view: the edge of the path, at the big twisty roots of the old beech.
 Scene: Same root. Nibs pops half out of the round hole with very full cheeks, sweeping the nutshells into a tidy pile with his tail. Noelia giggles, crouching with her hands on her knees. Pipa sits beside her.
 - Nibs: half out of the round hole, cheeks puffed full, sweeping nutshells into a pile with his tail, fussy
 - Noelia: crouching, hands on her knees, giggling
@@ -633,12 +633,12 @@ Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, bi
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A light, airy grove of slim white birch trees with black markings beside the path, their small leaves turning yellow, sunlight dappling the grass between them.
-Where exactly: the sandy path at the edge of the birch grove.
+Where exactly, and the view: the sandy path at the edge of the birch grove.
 Scene: On the sandy path at the edge of the birch grove, Noelia bounces on her toes, impatient. Pipa sits on the path, tail drooping. Abuelo has caught up and bends down slowly to look at a tiny ladybug on a leaf, smiling. The slim white birches rise just ahead.
 - Noelia: bouncing on her toes, impatient, waving Abuelo on
 - Pipa: sitting on the path, tail drooping
@@ -696,7 +696,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, big brown eyes and thick, wavy dark-brown hair to her shoulders, held back by a bright turquoise headband. A raspberry-pink hoodie with the hood down, navy leggings with small white dots, and white sneakers with a yellow lightning bolt on each side.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
@@ -723,7 +723,7 @@ Must show: the cupped hands as the one clear shape.
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Pipa: keep their face, proportions, colors, clothes and markings exactly.
-Image 4 is the location reference for the birch grove: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 4 is the location reference for the birch grove: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: squirrel orange-red #C65A2E, hoodie raspberry #D64571, headband turquoise #2EB2A5, cap sunflower yellow #F4C542, pine needle green #2F5D46, birch white #EFEBE2, afternoon gold #F7D88A, moss green #8AA84B.
@@ -731,12 +731,12 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, big brown eyes and thick, wavy dark-brown hair to her shoulders, held back by a bright turquoise headband. A raspberry-pink hoodie with the hood down, navy leggings with small white dots, and white sneakers with a yellow lightning bolt on each side.
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A light, airy grove of slim white birch trees with black markings beside the path, their small leaves turning yellow, sunlight dappling the grass between them.
-Where exactly: among the birches, right beside the path.
+Where exactly, and the view: among the birches, right beside the path.
 Scene: Among the white birches beside the path, Noelia hops up and down, head back, pointing and shouting at a small round ball of a nest high in one birch. Pipa squints up beside her. The nest wobbles.
 - Noelia: hopping, head back, pointing up, shouting
 - Pipa: sitting up, squinting up at the nest
@@ -773,12 +773,12 @@ Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, bi
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A light, airy grove of slim white birch trees with black markings beside the path, their small leaves turning yellow, sunlight dappling the grass between them.
-Where exactly: among the birches, right beside the path.
+Where exactly, and the view: among the birches, right beside the path.
 Scene: Five tiny fluffball birds burst out of the round nest's little door and whir away to another tree, long tails streaming. Noelia stands still, her mouth a big round O. Pipa looks small and a little sad. Abuelo has just come along the path into view, at the grove's edge, and waves.
 - The fluffball birds: five of them, whirring out of the round nest and away, long tails streaming
 - Noelia: standing still, mouth a big round O
@@ -816,12 +816,12 @@ Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, bi
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A light, airy grove of slim white birch trees with black markings beside the path, their small leaves turning yellow, sunlight dappling the grass between them.
-Where exactly: the sandy path at the edge of the birch grove.
+Where exactly, and the view: the sandy path at the edge of the birch grove.
 Scene: Same spot on the path. Noelia leans forward with her hands cupped around her mouth, calling as loud as she can. Pipa covers her ears with her paws, tail fluffed. Abuelo, a few steps back, holds his cap on with one hand, eyebrows up, smiling.
 - Noelia: hands cupped around her mouth, leaning forward, calling at the top of her voice
 - Pipa: both paws over her ears, tail fluffed up
@@ -860,12 +860,12 @@ Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, bi
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A light, airy grove of slim white birch trees with black markings beside the path, their small leaves turning yellow, sunlight dappling the grass between them.
-Where exactly: the sandy path at the edge of the birch grove.
+Where exactly, and the view: the sandy path at the edge of the birch grove.
 Scene: From every bush and branch around the path, the little wood birds flutter up and away in a flurry. Noelia turns, looking around, puzzled. Pipa's ears are flat. Abuelo stands quietly back on the path.
 - The wood birds: a flurry of them fluttering up out of the bushes and away
 - Noelia: turning, looking around, puzzled
@@ -902,12 +902,12 @@ Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, bi
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A round, sunny clearing in the middle of the wood, where the loop path meets itself: soft green grass, buttercups, and a wide, flat old tree stump like a little table. The tall pine stands at its edge.
-Where exactly: the middle of the sunny clearing, the tall pine at its edge.
+Where exactly, and the view: the middle of the sunny clearing, the tall pine at its edge.
 Scene: In the sunny clearing, Noelia lies flopped on her back in the grass, arms out, out of ideas. Pipa is curled up beside her, tired. Abuelo sits on the big flat stump, holding out an orange slice to Noelia and looking up at the leaves. At the clearing's edge stands the tall pine.
 - Noelia: flopped on her back in the grass, arms out, still, a droopy sigh
 - Pipa: curled up in the grass beside her, tired, tail drooping
@@ -945,12 +945,12 @@ Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, bi
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A round, sunny clearing in the middle of the wood, where the loop path meets itself: soft green grass, buttercups, and a wide, flat old tree stump like a little table. The tall pine stands at its edge.
-Where exactly: the middle of the sunny clearing, the tall pine at its edge.
+Where exactly, and the view: the middle of the sunny clearing, the tall pine at its edge.
 Scene: Same clearing. Noelia sits up in the grass, wide-eyed, a finger on her lips. Pipa sits up with her ears pointing straight up, listening. Abuelo, on the stump, listens too, one hand cupped behind his ear.
 - Noelia: sitting up in the grass, finger to her lips, wide-eyed, whispering shh
 - Pipa: sitting up, ears straight up, listening hard
@@ -983,7 +983,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, big brown eyes and thick, wavy dark-brown hair to her shoulders, held back by a bright turquoise headband. A raspberry-pink hoodie with the hood down, navy leggings with small white dots, and white sneakers with a yellow lightning bolt on each side.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
@@ -1047,12 +1047,12 @@ Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft
 Mama Squirrel: A grown red squirrel, about three times Pipa's size. Orange-red fur, a cream-white tummy and chest, tall pointed ear tufts that both stand straight up, bright dark eyes, and a big plume of a tail with a darker red-brown tip.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: The tallest tree in Pinecone Wood, at the edge of the sunny clearing: a pine with a straight orange-brown trunk, branches only near the top, and dark green needles. High up against the trunk, a round ball of twigs and leaves: a squirrel's nest, called a drey. Around its roots, a scattering of nibbled pinecone cores and pinecone scales.
-Where exactly: the foot of the tallest pine, at the edge of the clearing.
+Where exactly, and the view: the foot of the tallest pine, at the edge of the clearing.
 Scene: At the foot of the tallest pine, Noelia stands on tiptoe among nibbled pinecone bits, looking slowly up the straight trunk. Pipa sits up beside her, looking up too. High above, Mama Squirrel peeks over the edge of the round drey. Behind them in the clearing, Abuelo watches from the stump.
 - Noelia: on tiptoe at the foot of the pine, looking up slowly, hushed
 - Pipa: sitting up beside her, looking up, tail starting to curl
@@ -1077,7 +1077,7 @@ Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures,
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: The tallest tree in Pinecone Wood, at the edge of the sunny clearing: a pine with a straight orange-brown trunk, branches only near the top, and dark green needles. High up against the trunk, a round ball of twigs and leaves: a squirrel's nest, called a drey. Around its roots, a scattering of nibbled pinecone cores and pinecone scales.
-Where exactly: the foot of the tallest pine, at the edge of the clearing.
+Where exactly, and the view: the foot of the tallest pine, at the edge of the clearing.
 Paint only the place and its light for now, with no characters: they are added one at a time next. Leave room for them as this scene will need: At the foot of the tallest pine, Noelia stands on tiptoe among nibbled pinecone bits, looking slowly up the straight trunk. Pipa sits up beside her, looking up too. High above, Mama Squirrel peeks over the edge of the round drey. Behind them in the clearing, Abuelo watches from the stump.
 Framing: medium-wide, low angle looking up. Light: late afternoon, warm golden light on the orange-brown trunk. Mood: hushed wonder.
 ```
@@ -1145,7 +1145,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, big brown eyes and thick, wavy dark-brown hair to her shoulders, held back by a bright turquoise headband. A raspberry-pink hoodie with the hood down, navy leggings with small white dots, and white sneakers with a yellow lightning bolt on each side.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
@@ -1175,7 +1175,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Mama Squirrel: A grown red squirrel, about three times Pipa's size. Orange-red fur, a cream-white tummy and chest, tall pointed ear tufts that both stand straight up, bright dark eyes, and a big plume of a tail with a darker red-brown tip.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
@@ -1206,7 +1206,7 @@ Image 2 is the character reference for Noelia: keep their face, proportions, col
 Image 3 is the character reference for Pipa: keep their face, proportions, colors, clothes and markings exactly.
 Image 4 is the character reference for Mama Squirrel: keep their face, proportions, colors, clothes and markings exactly.
 Image 5 is the character reference for Abuelo: keep their face, proportions, colors, clothes and markings exactly.
-Image 6 is the location reference for the clearing: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 6 is the location reference for the clearing: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: squirrel orange-red #C65A2E, hoodie raspberry #D64571, headband turquoise #2EB2A5, cap sunflower yellow #F4C542, pine needle green #2F5D46, birch white #EFEBE2, afternoon gold #F7D88A, moss green #8AA84B.
@@ -1216,12 +1216,12 @@ Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft
 Mama Squirrel: A grown red squirrel, about three times Pipa's size. Orange-red fur, a cream-white tummy and chest, tall pointed ear tufts that both stand straight up, bright dark eyes, and a big plume of a tail with a darker red-brown tip.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A round, sunny clearing in the middle of the wood, where the loop path meets itself: soft green grass, buttercups, and a wide, flat old tree stump like a little table. The tall pine stands at its edge.
-Where exactly: the grass of the clearing, the tall pine behind.
+Where exactly, and the view: the grass of the clearing, the tall pine behind.
 Scene: Noelia sits cross-legged in the clearing's grass, still as a stone, smiling. A few steps in front of her, Pipa and Mama Squirrel meet nose to nose, their tails wrapped together. Abuelo sits perfectly still on the stump. The tallest pine rises behind them.
 - Noelia: sitting cross-legged in the grass, still as a stone, smiling, hands in her lap
 - Pipa: nose to nose with Mama, tail curled high and wrapped with hers
@@ -1237,7 +1237,7 @@ Must show: Pipa and Mama nose to nose, tails wrapped; a clear space between the 
 
 ```text
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
-Image 2 is the location reference for the clearing: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 2 is the location reference for the clearing: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: squirrel orange-red #C65A2E, hoodie raspberry #D64571, headband turquoise #2EB2A5, cap sunflower yellow #F4C542, pine needle green #2F5D46, birch white #EFEBE2, afternoon gold #F7D88A, moss green #8AA84B.
@@ -1247,7 +1247,7 @@ Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures,
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A round, sunny clearing in the middle of the wood, where the loop path meets itself: soft green grass, buttercups, and a wide, flat old tree stump like a little table. The tall pine stands at its edge.
-Where exactly: the grass of the clearing, the tall pine behind.
+Where exactly, and the view: the grass of the clearing, the tall pine behind.
 Paint only the place and its light for now, with no characters: they are added one at a time next. Leave room for them as this scene will need: Noelia sits cross-legged in the clearing's grass, still as a stone, smiling. A few steps in front of her, Pipa and Mama Squirrel meet nose to nose, their tails wrapped together. Abuelo sits perfectly still on the stump. The tallest pine rises behind them.
 Framing: medium. Light: late afternoon, warm golden light, long soft shadows. Mood: hushed, joyful.
 ```
@@ -1316,7 +1316,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, big brown eyes and thick, wavy dark-brown hair to her shoulders, held back by a bright turquoise headband. A raspberry-pink hoodie with the hood down, navy leggings with small white dots, and white sneakers with a yellow lightning bolt on each side.
 The wood birds: Small round songbirds in soft browns, robin red and blue-gray, simple and cute, mostly seen fluttering up together in a little flock.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
@@ -1347,7 +1347,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
@@ -1378,7 +1378,7 @@ Image 2 is the character reference for Pipa: keep their face, proportions, color
 Image 3 is the character reference for Mama Squirrel: keep their face, proportions, colors, clothes and markings exactly.
 Image 4 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 5 is the character reference for Abuelo: keep their face, proportions, colors, clothes and markings exactly.
-Image 6 is the location reference for the tall pine: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 6 is the location reference for the tall pine: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: squirrel orange-red #C65A2E, hoodie raspberry #D64571, headband turquoise #2EB2A5, cap sunflower yellow #F4C542, pine needle green #2F5D46, birch white #EFEBE2, afternoon gold #F7D88A, moss green #8AA84B.
@@ -1388,12 +1388,12 @@ Mama Squirrel: A grown red squirrel, about three times Pipa's size. Orange-red f
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, big brown eyes and thick, wavy dark-brown hair to her shoulders, held back by a bright turquoise headband. A raspberry-pink hoodie with the hood down, navy leggings with small white dots, and white sneakers with a yellow lightning bolt on each side.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
 Place: The tallest tree in Pinecone Wood, at the edge of the sunny clearing: a pine with a straight orange-brown trunk, branches only near the top, and dark green needles. High up against the trunk, a round ball of twigs and leaves: a squirrel's nest, called a drey. Around its roots, a scattering of nibbled pinecone cores and pinecone scales.
-Where exactly: the tallest pine at the edge of the clearing.
+Where exactly, and the view: the tallest pine at the edge of the clearing.
 Scene: High on the tallest pine, Pipa sits at the edge of the drey, wrapped in Mama Squirrel's big tail, waving her little tail down. At the foot of the pine, Noelia and Abuelo stand hand in hand, seen from behind, waving up at her.
 - Pipa: at the edge of the drey, waving her tail, overjoyed
 - Mama Squirrel: at the drey, her big tail wrapped around Pipa
@@ -1409,7 +1409,7 @@ Must show: Pipa home in the drey, wrapped in Mama's tail, in the center; Noelia 
 
 ```text
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
-Image 2 is the location reference for the tall pine: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 2 is the location reference for the tall pine: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: squirrel orange-red #C65A2E, hoodie raspberry #D64571, headband turquoise #2EB2A5, cap sunflower yellow #F4C542, pine needle green #2F5D46, birch white #EFEBE2, afternoon gold #F7D88A, moss green #8AA84B.
@@ -1419,7 +1419,7 @@ Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures,
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
 Place: The tallest tree in Pinecone Wood, at the edge of the sunny clearing: a pine with a straight orange-brown trunk, branches only near the top, and dark green needles. High up against the trunk, a round ball of twigs and leaves: a squirrel's nest, called a drey. Around its roots, a scattering of nibbled pinecone cores and pinecone scales.
-Where exactly: the tallest pine at the edge of the clearing.
+Where exactly, and the view: the tallest pine at the edge of the clearing.
 Paint only the place and its light for now, with no characters: they are added one at a time next. Leave room for them as this scene will need: High on the tallest pine, Pipa sits at the edge of the drey, wrapped in Mama Squirrel's big tail, waving her little tail down. At the foot of the pine, Noelia and Abuelo stand hand in hand, seen from behind, waving up at her.
 Framing: medium-wide, looking up the trunk. Light: late afternoon, warm golden light. Mood: happy, tender, goodbye.
 ```
@@ -1487,7 +1487,7 @@ Image 2 is the character reference for Noelia: keep their face, proportions, col
 Image 3 is the character reference for Abuelo: keep their face, proportions, colors, clothes and markings exactly.
 Image 4 is the character reference for Mama Squirrel: keep their face, proportions, colors, clothes and markings exactly.
 Image 5 is the character reference for Pipa: keep their face, proportions, colors, clothes and markings exactly.
-Image 6 is the location reference for the tall pine: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 6 is the location reference for the tall pine: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: squirrel orange-red #C65A2E, hoodie raspberry #D64571, headband turquoise #2EB2A5, cap sunflower yellow #F4C542, pine needle green #2F5D46, birch white #EFEBE2, afternoon gold #F7D88A, moss green #8AA84B.
@@ -1498,12 +1498,12 @@ Mama Squirrel: A grown red squirrel, about three times Pipa's size. Orange-red f
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 Pipa's brother and sister: Two baby red squirrels just like Pipa, the same size and colors, but with both ear tufts standing straight up.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
 Place: The tallest tree in Pinecone Wood, at the edge of the sunny clearing: a pine with a straight orange-brown trunk, branches only near the top, and dark green needles. High up against the trunk, a round ball of twigs and leaves: a squirrel's nest, called a drey. Around its roots, a scattering of nibbled pinecone cores and pinecone scales.
-Where exactly: the foot of the tallest pine.
+Where exactly, and the view: the foot of the tallest pine.
 Scene: At the foot of the tallest pine, Noelia and Abuelo chitter up at the squirrels, giggling, Abuelo's mustache wiggling. On the trunk just above them, Mama Squirrel chitters back, head tilted. Pipa scampers up toward the drey, where her brother and sister peek out, chittering too.
 - Noelia: looking up, hands by her mouth, chittering and giggling
 - Abuelo: beside her, chittering, mustache wiggling, eyes crinkled with laughter
@@ -1521,19 +1521,19 @@ Avoid here: sound lines or symbols.
 
 ```text
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
-Image 2 is the location reference for the tall pine: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 2 is the location reference for the tall pine: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: squirrel orange-red #C65A2E, hoodie raspberry #D64571, headband turquoise #2EB2A5, cap sunflower yellow #F4C542, pine needle green #2F5D46, birch white #EFEBE2, afternoon gold #F7D88A, moss green #8AA84B.
 
 Pipa's brother and sister: Two baby red squirrels just like Pipa, the same size and colors, but with both ear tufts standing straight up.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
 Place: The tallest tree in Pinecone Wood, at the edge of the sunny clearing: a pine with a straight orange-brown trunk, branches only near the top, and dark green needles. High up against the trunk, a round ball of twigs and leaves: a squirrel's nest, called a drey. Around its roots, a scattering of nibbled pinecone cores and pinecone scales.
-Where exactly: the foot of the tallest pine.
+Where exactly, and the view: the foot of the tallest pine.
 Paint only the place, its light and Pipa's brother and sister for now, with no other characters: they are added one at a time next. Leave room for them as this scene will need: At the foot of the tallest pine, Noelia and Abuelo chitter up at the squirrels, giggling, Abuelo's mustache wiggling. On the trunk just above them, Mama Squirrel chitters back, head tilted. Pipa scampers up toward the drey, where her brother and sister peek out, chittering too.
 Framing: medium. Light: late afternoon, warm golden light. Mood: silly, joyful.
 ```
@@ -1601,7 +1601,7 @@ Image 2 is the character reference for Noelia: keep their face, proportions, col
 Image 3 is the character reference for Abuelo: keep their face, proportions, colors, clothes and markings exactly.
 Image 4 is the character reference for Pipa: keep their face, proportions, colors, clothes and markings exactly.
 Image 5 is the character reference for Mama Squirrel: keep their face, proportions, colors, clothes and markings exactly.
-Image 6 is the location reference for the clearing: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 6 is the location reference for the clearing: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: squirrel orange-red #C65A2E, hoodie raspberry #D64571, headband turquoise #2EB2A5, cap sunflower yellow #F4C542, pine needle green #2F5D46, birch white #EFEBE2, afternoon gold #F7D88A, moss green #8AA84B.
@@ -1613,12 +1613,12 @@ Mama Squirrel: A grown red squirrel, about three times Pipa's size. Orange-red f
 Pipa's brother and sister: Two baby red squirrels just like Pipa, the same size and colors, but with both ear tufts standing straight up.
 The wood birds: Small round songbirds in soft browns, robin red and blue-gray, simple and cute, mostly seen fluttering up together in a little flock.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
 Place: A round, sunny clearing in the middle of the wood, where the loop path meets itself: soft green grass, buttercups, and a wide, flat old tree stump like a little table. The tall pine stands at its edge.
-Where exactly: the grass of the clearing, the tall pine behind.
+Where exactly, and the view: the grass of the clearing, the tall pine behind.
 Scene: Noelia sits very still in the golden grass of the clearing beside Abuelo, whispering to him, wide-eyed and happy. All around them the wood has come close: little wood birds hop in the grass nearby, and on a low branch of the tallest pine Pipa and Mama Squirrel sit together, while Pipa's brother and sister peek out of the drey above.
 - Noelia: sitting still in the grass, whispering to Abuelo, wide-eyed and happy
 - Abuelo: sitting in the grass beside her, leaning in to listen, smiling
@@ -1636,7 +1636,7 @@ Must show: Noelia and Abuelo together in the center; the squirrel family in the 
 
 ```text
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
-Image 2 is the location reference for the clearing: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 2 is the location reference for the clearing: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: squirrel orange-red #C65A2E, hoodie raspberry #D64571, headband turquoise #2EB2A5, cap sunflower yellow #F4C542, pine needle green #2F5D46, birch white #EFEBE2, afternoon gold #F7D88A, moss green #8AA84B.
@@ -1644,12 +1644,12 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 Pipa's brother and sister: Two baby red squirrels just like Pipa, the same size and colors, but with both ear tufts standing straight up.
 The wood birds: Small round songbirds in soft browns, robin red and blue-gray, simple and cute, mostly seen fluttering up together in a little flock.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
 Place: A round, sunny clearing in the middle of the wood, where the loop path meets itself: soft green grass, buttercups, and a wide, flat old tree stump like a little table. The tall pine stands at its edge.
-Where exactly: the grass of the clearing, the tall pine behind.
+Where exactly, and the view: the grass of the clearing, the tall pine behind.
 Paint only the place, its light and Pipa's brother and sister and the wood birds for now, with no other characters: they are added one at a time next. Leave room for them as this scene will need: Noelia sits very still in the golden grass of the clearing beside Abuelo, whispering to him, wide-eyed and happy. All around them the wood has come close: little wood birds hop in the grass nearby, and on a low branch of the tallest pine Pipa and Mama Squirrel sit together, while Pipa's brother and sister peek out of the drey above.
 Framing: wide. Light: late afternoon, warm golden light, long soft shadows. Mood: wonder, peace, the best day.
 ```
@@ -1719,7 +1719,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, big brown eyes and thick, wavy dark-brown hair to her shoulders, held back by a bright turquoise headband. A raspberry-pink hoodie with the hood down, navy leggings with small white dots, and white sneakers with a yellow lightning bolt on each side.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
@@ -1753,7 +1753,7 @@ Image 1 is the art style reference: match its medium, brush texture, paper grain
 Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Pipa: keep their face, proportions, colors, clothes and markings exactly.
 Image 4 is the character reference for Abuelo: keep their face, proportions, colors, clothes and markings exactly.
-Image 5 is the location reference for the big log: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 5 is the location reference for the big log: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: squirrel orange-red #C65A2E, hoodie raspberry #D64571, headband turquoise #2EB2A5, cap sunflower yellow #F4C542, pine needle green #2F5D46, birch white #EFEBE2, afternoon gold #F7D88A, moss green #8AA84B.
@@ -1762,12 +1762,12 @@ Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, bi
 Pipa: A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 3:4 portrait. No title and no text of any kind: the app draws the title over the bottom quarter, so keep that area calm (grass, water, sky). Main characters in the upper two thirds.
 
 Place: A huge fallen tree lying beside the sandy loop path, soft with green moss, with a round hollow at one end. Ferns and small white flowers around it, sunlight falling through the leaves in patches.
-Where exactly: the sandy loop path beside the big mossy log, tall trees rising all around.
+Where exactly, and the view: the sandy loop path beside the big mossy log, tall trees rising all around.
 Scene: Noelia crouches on the sandy path beside the mossy log, hands tucked behind her back, smiling at Pipa, who sits up on top of the log. Both look up together at the tall trees of Pinecone Wood rising above them. Far back along the path, Abuelo waves.
 - Noelia: crouching on the path, hands tucked behind her back, smiling, looking up
 - Pipa: sitting up on top of the log, tail curled high, looking up, curious

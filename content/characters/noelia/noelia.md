@@ -147,6 +147,22 @@ The one who needed help in the first story, and a possible second friend.
 
 **The places of her next stories** (proposed 2026-12-04) are planned in [places.json](places.json): six stories (the sea, the city by car, the mountains, space, the sea animals and the flying animals), each with three or four places of its own that no other story uses. Each place is drawn once with nobody in it, as a place plate, requested in [REQUESTED_ASSETS.md](REQUESTED_ASSETS.md). What follows is the world of her first two stories; its places are taken.
 
+**Where the place plates are.** All 19 were delivered on 2026-12-04, made by Codex with its built-in image tool ([provenance.json](provenance.json)), at 1600×1200. Each is named after its place's id in places.json:
+
+- **On this computer:** `content/characters/noelia/places/<place id>.png`. Like every delivered picture they aren't in git, so after a clone run `cd tools && uv run story originals pull` to download them.
+- **In Firebase Storage** (private: only the owner's gcloud login can read it): `gs://tale-time-b537d.firebasestorage.app/originals/characters/noelia/places/<place id>-<hash>.png`, where `<hash>` is the first 10 characters of the file's SHA-256 in [content/originals.json](../../originals.json). A redelivered plate gets a new name there, and the old one stays. Browse them in the [Cloud console](https://console.cloud.google.com/storage/browser/tale-time-b537d.firebasestorage.app/originals/characters/noelia/places?project=tale-time-b537d), or list them with `gcloud storage ls gs://tale-time-b537d.firebasestorage.app/originals/characters/noelia/places/`.
+
+| Story | Place plates (`places/<id>.png`) |
+|---|---|
+| `noelia-meets-the-sea` | `dune-boardwalk`, `waters-edge`, `beach-huts` |
+| `noelia-drives-through-the-city` | `car-back-seat`, `busy-street`, `fountain-roundabout`, `car-wash` |
+| `noelia-in-the-mountains` | `alpine-meadow`, `mountain-lake`, `summit` |
+| `noelia-goes-to-space` | `rocket-cabin`, `moon`, `planets` |
+| `noelia-and-the-sea-animals` | `harbor`, `open-sea`, `glass-floor` |
+| `noelia-and-the-flying-animals` | `sunflower-field`, `pond`, `windy-hill` |
+
+When one of these stories is written, every page set in a place attaches its plate as the location reference (the story's REQUESTED_ASSETS.md lists it).
+
 **Abuelo's house:** a small yellow house with a red-tiled roof, up the garden. At the bottom of the garden, a low green wooden gate in a hedge, with a wooden bench beside it, opens onto a sandy path into the wood.
 
 **Pinecone Wood** (el Bosque de los Pinos): a small, sunny wood with one loop path.

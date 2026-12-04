@@ -1,6 +1,6 @@
 # Step 2: Outline
 
-version: 4
+version: 6
 
 Write `content/stories/<id>/outline.json`: the whole graph, with a one-line beat per page, every fork's question and options, every ending, and the visual state of every page. The structure of the story's text (`story/<lang>.json`, in every language) will have to match it exactly.
 
@@ -20,6 +20,7 @@ Write `content/stories/<id>/outline.json`: the whole graph, with a one-line beat
 ## Shape: branch and bottleneck
 - **Never a pure binary tree.** Split, then **merge back** at a key moment, split again, and only split for good at the last one or two forks.
 - The first fork comes by page 3 or 4.
+- **Never two forks in a row.** On every path, at least one plain page comes between two forks, so the child sees what one choice did before making the next. With exactly three endings this usually means the first ending fork comes right after the low point, and the other option leads to a page and then the last fork. (The user, 2026-12-04, on *En la montaña con Noelia*.)
 - Keep each play-through inside the budget (pages and forks, counting the ending as a page). Endings: one `best`, the others `happy`, `cozy` or `silly`.
 - **Stories are stateless.** A merge page can't know which way the child came. So the choices that lead to the best ending **must come after the last merge**, or they do nothing. The best ending takes two "right" choices (kind, brave, curious), for example asking for help and then leading.
 - **Follow the bible's shape** (`craft.structure`). Its branching notes in `craft/structures.md` say what goes on the trunk, what goes on the branches, and where they merge.
@@ -33,11 +34,12 @@ Write `content/stories/<id>/outline.json`: the whole graph, with a one-line beat
 - The consequence shows up **on the next page or the one after**.
 - **Every consequence happens where it could.** Things move the way a child knows they move: a ball thrown in the garden stays in the garden. (In *Noelia y Coco*, a ball rolling from the garden into the house and under the sofa read as odd to the user; it now rolls under Coco's doghouse.)
 - `question`: one sentence, read aloud, ending in two options joined by "or" ("Should Mia hop across the stepping stones, or walk to the little bridge?").
+- **The question never promises both options.** No "first", "then" or "later": when one option leads to an ending, the other never happens on that path. ("¿Qué hace Noelia primero: poner su piedra, o merendar con Papá?" read wrong to the user, because the snack ended the story and the stone never came.) Anything every ending needs goes on a page before the fork.
 - `label`: 2–4 words, the two starting differently, each understandable without the question ("Hop the stones" / "Walk to the bridge").
 - `why`: the trait the option stands for, so the editor pass can check the choice means something.
 
 ## Merges and visual state
-- `visual.time`: time of day and light. Plan a **light arc** across the story (sunset → twilight → night), so the pictures progress.
+- `visual.time`: time of day and light. Plan a **light arc** across the story (sunset → twilight → night, or morning → noon → golden afternoon), so the pictures progress. **The light at an ending must let everyone get home safely:** a sunset on a mountaintop, or anywhere far from home, means walking back in the dark, so end those stories in the afternoon. (*En la montaña con Noelia*, 2026-12-04: a pink sunset at the top was moved to golden afternoon.)
 - `visual.present`: every character, extra and prop in the picture, by bible id, with their state in brackets: `"mia (dry boots)"`.
 - **Branch characters leave before the merge.** A character met on one branch exits on that branch's last page, in its beat ("flutters off to bed").
 - **On every merge page**, write `visual.mustNot`: what can't be shown because some path doesn't have it (a side character, wet clothes, a prop picked up on one branch, the moon before it rises).

@@ -1,0 +1,247 @@
+{
+  "steps": [
+    {
+      "step": "bible",
+      "prompt": "bible@6",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "A subscription story for Avanzado (ages 4–5), written in band 3-5 until the pipeline has the categories (the user's pick), Spanish first. One of Noelia's planned stories (places.json): its three places copied word for word, its style shared from noelia-and-the-baby-squirrel. Noelia, Coco and the magnifying glass shared from noelia-and-coco; at the user's request no Abuelo or other shared friends, only the characters a mountain would have (a cow, a goat kid, a marmot). The mystery is an echo; Mamá and Papá are in reach, off the pictures."
+    },
+    {
+      "step": "bible",
+      "prompt": "bible@6",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "The user didn't like the echo story (asking the animals \"was it you?\") and asked for a smarter, more educational one. Rewritten as a quest: snow in summer? Noelia gathers true clues on the way up (the cows that come up only in summer or the marmot that sleeps all winter, the tiny flowers and the icy stream at the lake) and works out at the top that the higher you go, the colder it gets. The goat is gone, the cows are extras; no made-up facts and no tasting the snow added to the never list."
+    },
+    {
+      "step": "bible",
+      "prompt": "bible@6",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "The user found snow in summer odd for a summer hike, and pointed to a children's TV episode about a climbing centre for the approach (a guide who knows the place, children asking questions, safety rules as part of the fun, a funny grown-up), not its plot or characters. Rewritten as Noelia's first real mountain walk with Papá (the funny one, \"¡Ya casi llegamos!\") and Lucía, the park ranger: true facts on the way up (cow bells or marmot whistles, the zigzag trail, nothing left on the mountain), a castle guessed at the top that turns out to be the walkers' stone tower. Snow is only scenery; Coco on a leash."
+    },
+    {
+      "step": "bible",
+      "prompt": "bible@6",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "Approved by the user once Papá's and Lucía's sheets were delivered. Lucía's look and the backpack aligned with the delivered sheets (hair to her shoulders, medium-brown skin, a brown belt; a blue-and-white checked blanket); Papá's look had already been aligned (clean-shaven, glasses). Added for the outline: Papá's watermelon (the silly ending) and the steeper zigzag stretch above the lake."
+    },
+    {
+      "step": "outline",
+      "prompt": "outline@4",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "A short quest in 11 pages: the meadow fork (the cows' bells or the marmots' whistle, with Papá's whistle), the picnic at the lake (no trash cans: todo lo que sube, baja), the steep zigzag as the low point, the stone tower at the top (the castle Noelia guessed), then two forks to three endings: Papá's watermelon (silly), the pink clouds (cozy), the whole way seen from above through Lucía's binoculars (best)."
+    },
+    {
+      "step": "text",
+      "prompt": "text@7",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "The whole story in Latin American Spanish (story/es.json), following the outline: 11 pages, 35–41 words each, the refrains of Noelia, Papá and Lucía, dialogue in straight quotes."
+    },
+    {
+      "step": "edit",
+      "prompt": "edit@3",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "Editor pass and review.md: Noelia works out each fact herself by name (p03a, p03b); the low point turns (p05, she laughs and goes on); p06 and p07 stand on their own after an ending; e2's sunset moved to golden afternoon so they're home before dark (now 'Un mar de nubes'); e3 sees the lake and the meadow, then another mountain; every page within 35–40 words. Outline beats updated, structure unchanged. The ending-light rule added to outline.md (version 5). Put on the shelf as a subscription story, not approved for production."
+    },
+    {
+      "step": "outline",
+      "prompt": "outline@6",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "The user didn't want two choices in a row, and found \"¿Qué hace Noelia primero…?\" wrong when one option ended the story. Restructured the top: the stone goes on the tower on p05-top on every path, then explore with the magnifying glass (p06-flowers, then p07-little-while, the last fork) or snack with Papá (the watermelon ending). The lake picnic page folded into the zigzag merge to stay within 8 pages; its trash lesson moved to the watermelon ending. Bible: two facts added (flowers up high grow low, out of the wind; Lucía starts down in time to be home in daylight). Labels made to start differently."
+    },
+    {
+      "step": "text",
+      "prompt": "text@7",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "The new and changed pages in Spanish: p04-zigzag (the merge), p05-top (the stone before the choice), p06-flowers, p07-little-while, e1 (the rinds go back in the backpack); new labels."
+    },
+    {
+      "step": "edit",
+      "prompt": "edit@4",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "Editor pass on the new shape: no forks in a row, no question promising both options, p05 and p07 stand on their own after an ending, Papá standing on p07 so he can sit down in e2. review.md rewritten. Rules added to outline.md (version 6) and edit.md (version 4)."
+    },
+    {
+      "step": "edit",
+      "prompt": "edit@5",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "The user found that the zigzag page mentioned a picnic no page showed (the only eating is the watermelon after \"Merendar con Papá\"), and asked for a check that the text makes sense. Read every path in order: p04 no longer mentions a picnic; p03b's whistles now work the same way twice (the marmot warns, Papá's hello sends the last one under); p03a's farmer hears the bells; e2's Papá line no longer contradicts \"pronto bajamos\"; e3 no longer looks through a gap in the clouds (they lie far below, the walk was sunny). Bible: the picnic left the day's rules. Outline beats updated, structure unchanged. The sense check added to edit.md (version 5)."
+    },
+    {
+      "step": "shots",
+      "prompt": "shots@2",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "The user approved the Spanish text and asked for the artwork to be made with Codex. 18 images (cover, 11 pages, 6 cards), set in the three place plates (meadow, lake, summit); first batch: cover, p01, p02 and its cards. Catalog: approved in es."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "date": "2026-12-04",
+      "ids": [
+        "cover",
+        "p01-castle",
+        "p02-sounds",
+        "p02-sounds-a",
+        "p02-sounds-b"
+      ],
+      "notes": "First batch. Full scenes in one pass, with the two adult sheets paired in request order for the five-attachment limit. One retry on p02-sounds to put Papá on the trail. No layered edits or crops. Cover and pages scaled proportionally with sips. Cards kept at generated size."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "date": "2026-12-04",
+      "ids": [
+        "p02-sounds-a",
+        "p03a-bells",
+        "p03b-whistle",
+        "p04-zigzag"
+      ],
+      "notes": "Second batch, cut short by the ChatGPT usage limit. p02-sounds-a made again with the black collar the bible asks for. p03a, p03b and p04 were generated before the limit but not copied (a failed copy step): taken from Codex's output, reviewed against their shots and the sheets, and scaled proportionally to 1600×1200 with sips. No edits or crops."
+    },
+    {
+      "step": "shots",
+      "prompt": "shots@3",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-04",
+      "notes": "The user's notes on the first pictures: every page copied its place plate, so p01 and p02, and p03a and p03b, had the same background; the zigzag's lake mirrored the peaks but not the tree or people in front of it; Papá was too small next to Lucía and Noelia on p03a. Each page now names its own spot and view (setting), showing the climb: p02 looks back down at the barn, p03a across the cows' pasture, p03b in the rocks higher up, p04 from above with the lake far below, and every summit page from its own side. Bible: Papá a head taller than Lucía, Noelia's head just above his belt. Prompts: the place reference no longer gives its view, and heights are kept (assets.py); the rules added to shots.md (version 3) and docs/assets.md. p02, p03a, p03b and p04 to be made again."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "date": "2026-12-04",
+      "ids": [],
+      "notes": "Requested climb backgrounds, relative heights, lake and summit. No delivery. The p02-sounds full scene gave Papá an extra arm and placed both sound sources on one side. Both layered retries added people and a dog to the background before their layers. No crops."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "date": "2026-12-04",
+      "ids": [
+        "p02-sounds",
+        "p03a-bells",
+        "p03b-whistle",
+        "p04-zigzag",
+        "p05-top",
+        "p05-top-a",
+        "p05-top-b",
+        "p06-flowers",
+        "p07-little-while-a",
+        "p07-little-while-b",
+        "e1-watermelon",
+        "e2-clouds",
+        "e3-binoculars"
+      ],
+      "notes": "New backgrounds show the climb from the distant barn to the rocky marmot trail and the zigzag above the lake, then the blue-sky summit. Targeted edits corrected the listening pose, animal placement, heights, reflections, cairn, sky, and ending compositions. Full scenes and targeted edits, no layers or crops. Pages scaled proportionally to 1600×1200. Cards kept at generated size. Tries in ID order: 2, 3, 1, 2, 2, 1, 2, 2, 1, 2, 3, 2, 3."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "date": "2026-12-04",
+      "ids": [
+        "p07-little-while"
+      ],
+      "notes": "Codex's third take of p07 (it left it undelivered because the magnifying glass had gone from Noelia's pocket); Claude reviewed it against the shot (Papá standing, the knee-high tower beside them, the sun well up, the binoculars held up), took it and scaled it proportionally to 1600×1200 with sips. The magnifying glass goes back in the corrections."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "date": "2026-12-04",
+      "ids": [
+        "p04-zigzag",
+        "e3-binoculars",
+        "p05-top",
+        "p07-little-while"
+      ],
+      "notes": "corrections after Claude's review: enlarged Papá on the zigzag trail, gave the clouds warm white daylight and the trees summer greens, enlarged the summit cairn to six flat stones, and restored Noelia's yellow magnifying glass in her pocket."
+    }
+  ]
+}

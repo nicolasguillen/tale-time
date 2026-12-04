@@ -1,6 +1,7 @@
 {
   "stories": [
     { "id": "noelia-and-coco", "access": "free", "approved": ["es"] },
-    { "id": "noelia-and-the-baby-squirrel", "access": "subscription", "approved": ["es"] }
+    { "id": "noelia-and-the-baby-squirrel", "access": "subscription", "approved": ["es"] },
+    { "id": "noelia-in-the-mountains", "access": "subscription", "approved": ["es"] }
   ]
 }

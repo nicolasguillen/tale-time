@@ -125,12 +125,12 @@ Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tal
 Coco's dog biscuits: Small bone-shaped dog biscuits, golden brown, in a round glass jar with a red lid.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco.
-Where exactly: the lawn, with the doghouse, the house and the flowerbeds behind.
+Where exactly, and the view: the lawn, with the doghouse, the house and the flowerbeds behind.
 Scene: Noelia runs across the lawn toward us, holding up Coco's jar of dog biscuits, her long hair flying out behind her. Coco bounces at her heels, ears flapping, tail curled high. The house and Coco's doghouse are behind them.
 - Noelia: mid-run toward the viewer, one arm holding the biscuit jar up, hair flying out behind her, big open smile
 - Coco: bouncing at her heels, all four paws off the grass, ears flapping, tail curled high, snow-white
@@ -159,7 +159,7 @@ Avoid here: mud on Coco; the ball; any grown-up.
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
-Image 4 is the location reference for the garden: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 4 is the location reference for the garden: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, ball orange #F08A2E, mud brown #7A5236, bubble blue #CFE8F5, doghouse roof red #C8402F.
@@ -169,12 +169,12 @@ Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tal
 Coco's dog biscuits: Small bone-shaped dog biscuits, golden brown, in a round glass jar with a red lid.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco.
-Where exactly: the lawn, close to the ground, flowerbeds softly behind.
+Where exactly, and the view: the lawn, close to the ground, flowerbeds softly behind.
 Scene: Noelia kneels on the lawn, one finger raised, holding out a dog biscuit. In front of her Coco sits up straight and proud, his tail sweeping a little fan in the grass behind him.
 - Noelia: kneeling on the lawn, one finger raised, holding out a biscuit in the other hand, smiling
 - Coco: sitting up straight and proud, chin up, tail sweeping the grass, snow-white
@@ -212,12 +212,12 @@ Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, ex
 Coco's dog biscuits: Small bone-shaped dog biscuits, golden brown, in a round glass jar with a red lid.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco.
-Where exactly: the same spot on the lawn.
+Where exactly, and the view: the same spot on the lawn.
 Scene: Coco lies belly-down on the lawn, both front paws stretched forward, chin lifted and a blade of grass on his nose. Noelia kneels beside him, laughing with her hands on her cheeks.
 - Coco: snow-white, chest and belly resting on the grass, both forepaws extended forward
 - Noelia: kneeling, laughing, hands on her cheeks
@@ -246,7 +246,7 @@ Avoid here: mud on Coco; the ball; any grown-up.
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
-Image 4 is the location reference for the garden: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 4 is the location reference for the garden: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, ball orange #F08A2E, mud brown #7A5236, bubble blue #CFE8F5, doghouse roof red #C8402F.
@@ -256,12 +256,12 @@ Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tal
 Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco.
-Where exactly: the lawn, the doghouse on one side, the garden tap and its mud patch on the other.
+Where exactly, and the view: the lawn, the doghouse on one side, the garden tap and its mud patch on the other.
 Scene: Noelia stands on the lawn holding the orange ball up, ready to throw. Coco crouches in a play bow in front of her, front legs down, tail up and wiggling, eyes fixed on the ball. Behind them, small but clear: the yellow doghouse on one side and the patch of mud by the dripping garden tap on the other.
 - Noelia: standing, arm back with the ball held up, ready to throw, hair lifting, bright eager smile
 - Coco: crouched in a play bow, front legs down, tail up and wiggling, eyes fixed on the ball, snow-white
@@ -293,7 +293,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
@@ -322,7 +322,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
@@ -350,7 +350,7 @@ Avoid here: Noelia; Coco; grass; arrows or motion lines.
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
-Image 4 is the location reference for the garden: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 4 is the location reference for the garden: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, ball orange #F08A2E, mud brown #7A5236, bubble blue #CFE8F5, doghouse roof red #C8402F.
@@ -360,12 +360,12 @@ Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tal
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco.
-Where exactly: right in front of Coco's doghouse, at grass level.
+Where exactly, and the view: right in front of Coco's doghouse, at grass level.
 Scene: Noelia lies on her tummy on the grass in front of Coco's doghouse, peering into the low gap underneath it through her magnifying glass, one eye huge behind the lens. Beside her, Coco has pushed his nose into the gap, tail up in the air. Deep in the shadow under the doghouse, a little glint of orange.
 - Noelia: lying on her tummy on the grass, peering under the doghouse through her magnifying glass, one eye huge behind the lens
 - Coco: nose pushed into the gap under his doghouse, back end and tail up in the air, snow-white
@@ -394,7 +394,7 @@ Avoid here: Noelia under the doghouse; mud on Coco; the washtub; any grown-up; a
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
-Image 4 is the location reference for the garden: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 4 is the location reference for the garden: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, ball orange #F08A2E, mud brown #7A5236, bubble blue #CFE8F5, doghouse roof red #C8402F.
@@ -406,12 +406,12 @@ The broom: A broom with a wooden handle about as long as Noelia is tall, and sof
 The lost slipper: A big, soft slipper in brown-and-red tartan, with a cream fleece lining.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
 Place: The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco.
-Where exactly: the grass in front of Coco's doghouse.
+Where exactly, and the view: the grass in front of Coco's doghouse.
 Scene: In the center, Noelia kneels on the grass and hugs Coco, who proudly holds the orange ball in his mouth, a bit of dust on his nose. The broom lies on the grass beside them, next to the slipper she swept out from under the doghouse.
 - Noelia: kneeling, hugging Coco, eyes closed, smiling
 - Coco: in Noelia's arms, proudly holding the ball in his mouth, tail wagging, a little dust on his nose, otherwise snow-white
@@ -443,7 +443,7 @@ Avoid here: mud on Coco; the washtub; any grown-up.
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
-Image 4 is the location reference for the garden: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 4 is the location reference for the garden: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, ball orange #F08A2E, mud brown #7A5236, bubble blue #CFE8F5, doghouse roof red #C8402F.
@@ -453,12 +453,12 @@ Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tal
 Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco.
-Where exactly: the patch of mud by the dripping garden tap.
+Where exactly, and the view: the patch of mud by the dripping garden tap.
 Scene: The orange ball has landed in the shallow mud beneath the tap. Coco leaps toward it from the lawn, his clean white paws still in the air. Noelia watches with her hands on her cheeks.
 - Noelia: standing on clean grass with her hands on her cheeks
 - Coco: clean and airborne, front paws reaching for the ball
@@ -496,12 +496,12 @@ Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an ora
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco.
-Where exactly: the patch of mud by the dripping garden tap, on the house wall.
+Where exactly, and the view: the patch of mud by the dripping garden tap, on the house wall.
 Scene: Coco stands in the mud patch by the garden tap, covered in brown mud from his ears to his tail, only his eyes, his nose and a corner of his turquoise bandana showing, the ball in his mouth, very pleased with himself. A few mud splashes fly around him. Noelia stands on the clean grass nearby, amazed, hands on her cheeks.
 - Coco: standing in the mud, covered in brown mud from ears to tail, only his eyes, nose and a corner of his bandana showing, very pleased with himself
 - Coco's ball: in Coco's mouth, muddy
@@ -530,7 +530,7 @@ Avoid here: Noelia in the mud; deep mud; the washtub; the broom; any grown-up.
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 Image 2 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
-Image 4 is the location reference for the garden: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 4 is the location reference for the garden: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, ball orange #F08A2E, mud brown #7A5236, bubble blue #CFE8F5, doghouse roof red #C8402F.
@@ -540,12 +540,12 @@ Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, ex
 The washtub: A small, round metal washtub, low and wide, filled only a hand deep with water and heaped with white soap bubbles, with a fluffy turquoise towel hanging over its rim.
 Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
 Place: The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco.
-Where exactly: the lawn, the washtub on the grass.
+Where exactly, and the view: the lawn, the washtub on the grass.
 Scene: Coco, snow-white again, shakes himself dry beside the washtub. Laughing, Noelia lifts both forearms between her face and the spray. The ball floats among the bubbles.
 - Coco: shaking himself dry, fur fluffed out, water drops flying all around, snow-white again
 - Noelia: laughing and shielding herself with both arms raised, sleeves pushed up, each open palm showing four fingers and one thumb
@@ -575,7 +575,7 @@ Avoid here: mud on Coco; deep water; the broom; any grown-up.
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
-Image 4 is the location reference for the garden: use it only for the place itself (layout, landmarks, plants and colors), not for its characters, poses, light or framing.
+Image 4 is the location reference for the garden: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, ball orange #F08A2E, mud brown #7A5236, bubble blue #CFE8F5, doghouse roof red #C8402F.
@@ -584,12 +584,12 @@ Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, ex
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
 Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 
-Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
+Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 3:4 portrait. No title and no text of any kind: the app draws the title over the bottom quarter, so keep that area calm (grass, water, sky). Main characters in the upper two thirds.
 
 Place: The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco.
-Where exactly: the middle of the lawn, the doghouse and the flowerbeds behind.
+Where exactly, and the view: the middle of the lawn, the doghouse and the flowerbeds behind.
 Scene: Noelia stands on the lawn holding the orange ball up high in one hand, grinning down at Coco, who sits up on his back legs at her feet, front paws up, eyes on the ball, tail wagging. Coco's yellow doghouse stands small in the background.
 - Noelia: standing, one arm raised high holding the ball, grinning down at Coco, hair lifting in the breeze
 - Coco: sitting up on his back legs at her feet, front paws up, eyes on the ball, tail wagging, snow-white

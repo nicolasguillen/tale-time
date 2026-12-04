@@ -437,6 +437,10 @@
       "bytes": 3142754,
       "sha256": "0aec447b3eb0b7712b2d9a9eba24e7135a6488f902209edb3559dc41e912951d"
     },
+    "characters/noelia/sheets/mama.png": {
+      "bytes": 4366695,
+      "sha256": "6ea77d50a509623e67b89d6a5d56cd3f25fd079c1cc189bb553325fd71a0f7b2"
+    },
     "generated_images/exec-1bd292b4-2d78-4ad9-9143-a0fba0d90824.png": {
       "bytes": 3007301,
       "sha256": "7f821115caedd76eb40f96914928f09afc33fb16dfbbc41237cf70cab7a9b3d0"
@@ -992,6 +996,86 @@
     "stories/noelia-and-the-baby-squirrel/style/style-anchor.png": {
       "bytes": 3033799,
       "sha256": "4e210235de7c571629d7cd3b1da665784e2a1bc5bd8cb5707250fa80df08785d"
+    },
+    "stories/noelia-in-the-mountains/characters/lucia.png": {
+      "bytes": 4941705,
+      "sha256": "9d0d2051902b1326420486109be499c737e347e2116048f3b45b755d9e56765c"
+    },
+    "stories/noelia-in-the-mountains/characters/papa.png": {
+      "bytes": 4270265,
+      "sha256": "93f52e6b8e6a81fd7bd06964a7fa04452189253ee2b6fe3e791488fd8e9b9ad2"
+    },
+    "stories/noelia-in-the-mountains/images/cover.png": {
+      "bytes": 3338544,
+      "sha256": "0b9d1fe4032e6e8db333035434cb3b788702b4e1831c4aeac5f7d5795c747289"
+    },
+    "stories/noelia-in-the-mountains/images/e1-watermelon.png": {
+      "bytes": 3705330,
+      "sha256": "34f5bf529f42f9d9f7dffd99fcfd84553f1647d740283a25e0021cf0088569b4"
+    },
+    "stories/noelia-in-the-mountains/images/e2-clouds.png": {
+      "bytes": 3179786,
+      "sha256": "70162e74df19660e29b939b1578a860361dd7fb70db41e37d16a2b6783cea921"
+    },
+    "stories/noelia-in-the-mountains/images/e3-binoculars.png": {
+      "bytes": 3075288,
+      "sha256": "74df4da5d0609e0345aa44415c676dd3c83404bb4899ed5b93d8342e58b40769"
+    },
+    "stories/noelia-in-the-mountains/images/p01-castle.png": {
+      "bytes": 3522979,
+      "sha256": "44d37e98ba7c3b696ed7da4f5ca17ce8d9f294c30c2bd1b4388e99005fb377a7"
+    },
+    "stories/noelia-in-the-mountains/images/p02-sounds-a.png": {
+      "bytes": 2787535,
+      "sha256": "d7b8333d5428d75bb044127bda28d43fae60f34cf5fe43b7db6ff9a58c41b3a7"
+    },
+    "stories/noelia-in-the-mountains/images/p02-sounds-b.png": {
+      "bytes": 2946706,
+      "sha256": "1c2f03c0b1be89c082756f136adaa457084c306b5125de14870415e097250180"
+    },
+    "stories/noelia-in-the-mountains/images/p02-sounds.png": {
+      "bytes": 3359158,
+      "sha256": "19fc956d5ef1529ed440f7da654a581218d47fb10644f8faf0e36b45c5b630e8"
+    },
+    "stories/noelia-in-the-mountains/images/p03a-bells.png": {
+      "bytes": 3354282,
+      "sha256": "e427f79b5091bb04b10f6d29dce64008ef1e59a6f4c2674872d1b38f36d83c43"
+    },
+    "stories/noelia-in-the-mountains/images/p03b-whistle.png": {
+      "bytes": 3568658,
+      "sha256": "10245f890e5bbe884f61d443f16f62ea03af3a5c2db8434160b637aa45642ce3"
+    },
+    "stories/noelia-in-the-mountains/images/p04-zigzag.png": {
+      "bytes": 3296743,
+      "sha256": "95e05c35a5c6e3b8ab751e0ad55c8f6497c96323a515b2859e0e87138f2aae66"
+    },
+    "stories/noelia-in-the-mountains/images/p05-top-a.png": {
+      "bytes": 3160717,
+      "sha256": "98ce04f67901f84e2ad9948686767afbccc318bf7bc6bbfe745b4f2f49df5077"
+    },
+    "stories/noelia-in-the-mountains/images/p05-top-b.png": {
+      "bytes": 2545729,
+      "sha256": "9add33c088026284974abb2107252f74f6937631594945736acefce4f4a63477"
+    },
+    "stories/noelia-in-the-mountains/images/p05-top.png": {
+      "bytes": 2884071,
+      "sha256": "94cf716af7bd0c3bf73232f4470f7318e167b1fe22b417c7167144b6b738331e"
+    },
+    "stories/noelia-in-the-mountains/images/p06-flowers.png": {
+      "bytes": 3330637,
+      "sha256": "7bcec5e4e018a31d128cb47a491c577134df95cd181e85bcd051d409bdb8a9cc"
+    },
+    "stories/noelia-in-the-mountains/images/p07-little-while-a.png": {
+      "bytes": 2317255,
+      "sha256": "f843b853ba916c2f89a16cffe5e394b283a12c3cbf23c98b2a57b5eb06d05ac0"
+    },
+    "stories/noelia-in-the-mountains/images/p07-little-while-b.png": {
+      "bytes": 2368115,
+      "sha256": "e8c2f6433b14eb5238b622f43e0a33086f41ed3a175c5f97356f0f67c1f79d61"
+    },
+    "stories/noelia-in-the-mountains/images/p07-little-while.png": {
+      "bytes": 2720418,
+      "sha256": "4a7cb806b6c417e14f4c091eb01796b1eb4b5903305cc800ba52b432462703ce"
     }
   }
 }

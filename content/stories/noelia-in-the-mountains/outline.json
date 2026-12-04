@@ -1,0 +1,292 @@
+{
+  "story": "noelia-in-the-mountains",
+  "start": "p01-castle",
+  "note": "Una búsqueda corta: subir la primera montaña de verdad y ver qué hay en la cima (Noelia se pregunta si hay un castillo). Cada parada enseña algo verdadero de la montaña. La primera elección, en el prado, decide qué sonido sigue Noelia: las campanas de las vacas o el silbido de las marmotas (con el silbido de Papá). Los caminos se juntan más arriba, junto a un lago, donde el sendero sube en zigzag: el momento difícil de todos los caminos. En la cima, el castillo resulta ser la torrecita de piedras que construye cada persona que llega, y Noelia pone la suya en todos los caminos. Ahí elige: merendar con Papá (la sandía, el final tonto) o explorar con su lupa (las flores chiquititas que se esconden del viento). Después de explorar, una página más (el sol baja: pronto hay que bajar) y la última elección: los binoculares de Lucía (el mejor final) o el mar de nubes con Coco (acogedor). Nunca dos elecciones seguidas. La luz va de la mañana fresca a la tarde dorada, y bajan con luz.",
+  "nodes": {
+    "p01-castle": {
+      "beat": "¡Hoy Noelia sube su primera montaña de verdad! Con Papá, con Coco y con Lucía, la guardaparques, que conoce la montaña de memoria. Noelia mira la cima, allá arriba: ¿habrá un castillo? “¿Qué será? ¡Vamos a ver!”. Papá se pone su mochila enorme: “¡Ya casi llegamos!”. Lucía se ríe: ¡si todavía no empezaron!",
+      "next": "p02-sounds",
+      "visual": {
+        "time": "fresh, clear early morning",
+        "present": [
+          "noelia (at the foot of the zigzag trail, looking up at the faraway top with shining eyes, holding Coco's leash)",
+          "coco (snow-white, on his leash, tail wagging)",
+          "papa (wearing the enormous backpack, pointing proudly up the trail)",
+          "lucia (laughing, one hand on her hat)",
+          "leash (in Noelia's hand)",
+          "backpack (on Papá's back)",
+          "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
+        ],
+        "mustNot": [
+          "a castle or any building at the top",
+          "the watermelon",
+          "other walkers"
+        ]
+      }
+    },
+    "p02-sounds": {
+      "beat": "En el prado, Lucía se detiene: “¡Ojos abiertos, oídos atentos!”. Todos escuchan. De un lado del prado: tolón, tolón… Y del otro, entre las piedras: ¡fiiiu! ¿Qué será?",
+      "question": "¿Qué sonido sigue Noelia: el tolón de las campanas, o el silbido entre las piedras?",
+      "options": [
+        {
+          "label": "Seguir el tolón",
+          "target": "p03a-bells",
+          "why": "Curious about something big she can almost see: look closer at what she hears."
+        },
+        {
+          "label": "Buscar el silbido",
+          "target": "p03b-whistle",
+          "why": "Curious about something hidden: follow a mystery sound to its maker."
+        }
+      ],
+      "visual": {
+        "time": "bright morning sun",
+        "present": [
+          "noelia (standing on the trail, one hand cupped behind her ear, listening)",
+          "coco (ears up, head tilted, sitting on the trail)",
+          "lucia (a finger to her lips, smiling)",
+          "papa (listening with the enormous backpack on, eyebrows raised)",
+          "cows (far off across the meadow, behind the low fence)",
+          "marmots (one, small and far away, sitting up on a rock among the flowers)",
+          "leash (in Noelia's hand)",
+          "backpack (on Papá's back)",
+          "magnifying-glass (in Noelia's hoodie pocket)"
+        ],
+        "mustNot": [
+          "the watermelon",
+          "other walkers"
+        ]
+      }
+    },
+    "p03a-bells": {
+      "beat": "Siguen el tolón hasta la cerca: unas vacas grandes comen pasto, y cada una lleva una campana en el cuello. “¿Son para bailar?”, pregunta Noelia. Lucía no se lo dice: señala las vacas aquí, allá y lejísimos, por toda la montaña. Y Noelia lo descubre sola: con la campana, el granjero oye dónde está cada vaca, aunque no la vea. Coco se sienta, quietito.",
+      "next": "p04-zigzag",
+      "visual": {
+        "time": "bright morning sun",
+        "present": [
+          "noelia (on the trail at the low wooden fence, looking at the nearest cow through her magnifying glass)",
+          "coco (sitting very still at Noelia's feet, on his leash)",
+          "lucia (pointing across the meadow at the cows dotted far up the slope)",
+          "papa (listening, the enormous backpack on)",
+          "cows (one close, behind the fence, munching, her big bell swinging; others dotted all over the meadow far up the mountain)",
+          "leash (in Noelia's hand)",
+          "backpack (on Papá's back)",
+          "magnifying-glass (in Noelia's hand)"
+        ],
+        "mustNot": [
+          "anyone inside the fence or touching a cow",
+          "marmots",
+          "the watermelon"
+        ]
+      }
+    },
+    "p03b-whistle": {
+      "beat": "Siguen el silbido. Una marmota los ve y silba: ¡fiiiu! ¡Pop, pop, pop! Las demás se meten en sus agujeros. Papá quiere saludar y silba también: ¡FIIIU! ¡Pop!, se esconde la última. “¡Uy! Perdón”, susurra Papá. Noelia lo descubre sola: el silbido quiere decir “¡cuidado!”. Esperan muy quietos… y las marmotas vuelven a asomarse.",
+      "next": "p04-zigzag",
+      "visual": {
+        "time": "bright morning sun",
+        "present": [
+          "marmots (several heads peeking out of round burrows under rocks in the flowers, one sitting up on a rock)",
+          "papa (one hand over his mouth, laughing at himself, the enormous backpack on)",
+          "noelia (crouching very still on the trail, giggling behind her hand)",
+          "coco (sitting very still at Noelia's feet, on his leash, ears up)",
+          "lucia (laughing warmly)",
+          "leash (in Noelia's hand)",
+          "backpack (on Papá's back)",
+          "magnifying-glass (in Noelia's hoodie pocket)"
+        ],
+        "mustNot": [
+          "anyone off the trail or near a burrow",
+          "cows close up",
+          "the watermelon"
+        ]
+      }
+    },
+    "p04-zigzag": {
+      "beat": "Más arriba, junto a un lago, el sendero sube en zigzag, para acá y para allá, porque la cuesta es empinada. Pero a Noelia le pesan las piernas: “Ya no puedo…”. Lucía: “Pasitos cortos y un sorbito de agua”. Detrás, Papá resopla: “¡Ya… casi… llegamos!”. Noelia se ríe, y sigue.",
+      "next": "p05-top",
+      "visual": {
+        "time": "early afternoon, warm sun, the little lake below the trail",
+        "present": [
+          "noelia (tired but determined, cheeks pink, sipping from a small sky-blue water bottle on the zigzag trail)",
+          "lucia (crouching to Noelia's height, encouraging her)",
+          "papa (a little way below on the trail, puffing, red-cheeked, hands on his knees, the enormous backpack on)",
+          "coco (sitting on the trail, panting happily, on his leash)",
+          "leash (in Noelia's other hand)",
+          "backpack (on Papá's back)",
+          "magnifying-glass (in Noelia's hoodie pocket)"
+        ],
+        "mustNot": [
+          "marmots",
+          "cows",
+          "edges or drops beside the trail",
+          "anyone touching snow",
+          "the stone tower",
+          "the watermelon"
+        ]
+      }
+    },
+    "p05-top": {
+      "beat": "Noelia, Papá, Coco y Lucía llegan a la cima: abajo, por todos lados, un mar de nubes blancas: ¡están sobre las nubes! Y ahí, una torrecita de piedras. “¿Ese es el castillo?”. Lucía le cuenta: cada persona que llega a la cima pone una piedra. Noelia pone la suya, desde el suelo: “¡Un castillo de todos!”.",
+      "question": "¿Qué hace Noelia ahora: explorar la cima con su lupa, o merendar con Papá?",
+      "options": [
+        {
+          "label": "Explorar con la lupa",
+          "target": "p06-flowers",
+          "why": "Curious: look closer at the top, the way Noelia likes best."
+        },
+        {
+          "label": "Merendar con Papá",
+          "target": "e1-watermelon",
+          "why": "Together and playful: celebrate the top with Papá, who carried something big all day."
+        }
+      ],
+      "visual": {
+        "time": "late afternoon, warm and golden, the clouds below tinged peach",
+        "present": [
+          "noelia (standing on the grass, gently setting a flat gray stone on top of the knee-high stone tower, beaming)",
+          "coco (snow-white, tail wagging, on his leash)",
+          "lucia (crouching beside the stone tower, smiling)",
+          "papa (arriving last, beaming, the enormous backpack on)",
+          "leash (in Noelia's hand)",
+          "backpack (on Papá's back)",
+          "magnifying-glass (in Noelia's hoodie pocket)"
+        ],
+        "mustNot": [
+          "a real castle",
+          "edges or drops",
+          "the watermelon",
+          "anyone climbing the stone tower"
+        ]
+      }
+    },
+    "p06-flowers": {
+      "beat": "Noelia saca su lupa. Entre las piedras de la cima hay flores rosadas chiquititas, pegaditas al suelo. Sopla un viento fresco… Y Noelia lo descubre sola: “¡Crecen bajitas para esconderse del viento!”. Lucía asiente y agrega: “Y así no pasan frío”. Nadie las arranca: se miran y se dejan donde crecen.",
+      "visual": {
+        "time": "late afternoon, warm and golden, a fresh breeze",
+        "present": [
+          "noelia (kneeling on the short grass among flat gray stones, looking through her magnifying glass at tiny pink flowers growing in a low cushion, her curls blowing in the breeze)",
+          "lucia (crouching beside her, one hand holding her hat in the breeze, smiling)",
+          "coco (sitting beside Noelia, ears blowing in the breeze, on his leash)",
+          "papa (standing a little behind, the enormous backpack on, smiling)",
+          "leash (looped over Noelia's wrist)",
+          "backpack (on Papá's back)",
+          "magnifying-glass (in Noelia's hand)"
+        ],
+        "mustNot": [
+          "anyone picking or touching a flower",
+          "the watermelon",
+          "edges or drops"
+        ]
+      },
+      "next": "p07-little-while"
+    },
+    "p07-little-while": {
+      "beat": "En la cima, el sol ya está más bajito. Lucía avisa: pronto hay que bajar, para llegar a casa con luz. “¡Un ratito más!”, pide Noelia. Lucía se ríe y le muestra sus binoculares; Papá y Coco miran las nubes, muy quietos. Un último ratito arriba, antes de bajar.",
+      "visual": {
+        "time": "late afternoon, the sun lower and golden, long soft shadows (long before sunset)",
+        "present": [
+          "noelia (standing by the stone tower, hands pressed together, asking for a little longer with a big smile)",
+          "lucia (laughing, holding up her black binoculars by the strap)",
+          "papa (standing beside the stone tower, hands on his hips, gazing at the sea of clouds, the backpack on)",
+          "coco (sitting very still at Papá's feet, looking at the clouds, on his leash)",
+          "leash (looped over Noelia's wrist)",
+          "backpack (on Papá's back)",
+          "magnifying-glass (in Noelia's hoodie pocket)"
+        ],
+        "mustNot": [
+          "the watermelon",
+          "a sunset or a dark sky",
+          "edges or drops"
+        ]
+      },
+      "question": "¿Qué hace Noelia en su ratito: mirar por los binoculares de Lucía, o mirar las nubes con Coco?",
+      "options": [
+        {
+          "label": "Usar los binoculares",
+          "target": "e3-binoculars",
+          "why": "Curious: look farther, the ranger's way."
+        },
+        {
+          "label": "Mirar las nubes",
+          "target": "e2-clouds",
+          "why": "Quiet wonder: rest after the climb and watch the sky."
+        }
+      ]
+    },
+    "e1-watermelon": {
+      "beat": "Papá abre su mochila enorme y saca… ¡una sandía entera! “¡Por eso resoplabas!”, se ríe Noelia. Sandía para todos sobre las nubes, una galleta para Coco. ¿Y las cáscaras? En la montaña no hay basureros: ¡a la mochila! Coco vuelve a casa con una semilla negra pegada en la oreja. Celebración.",
+      "ending": {
+        "kind": "silly",
+        "title": "La sandía de la cima"
+      },
+      "visual": {
+        "time": "late afternoon, golden, the clouds below tinged peach",
+        "present": [
+          "papa (laughing, holding up a whole striped watermelon out of the open backpack)",
+          "noelia (laughing, holding a red wedge of watermelon)",
+          "lucia (holding a wedge, laughing)",
+          "coco (sitting proudly with a dog biscuit, one black watermelon seed stuck to his ear)",
+          "watermelon (whole in Papá's hands, a few wedges cut on the blanket)",
+          "backpack (open on the grass)",
+          "leash (lying loose on the grass, still clipped to Coco)",
+          "magnifying-glass (in Noelia's hoodie pocket)"
+        ],
+        "mustNot": [
+          "rinds left on the ground",
+          "Coco eating watermelon",
+          "edges or drops"
+        ]
+      }
+    },
+    "e2-clouds": {
+      "beat": "Noelia y Coco se sientan junto a la torrecita. Abajo, las nubes son un mar de algodón dorado. Una pelusita de diente de león se queda en la cabeza de Coco. Papá se sienta, muy orgulloso, y remata su chiste de todo el día: “¿Ves? ¡Te dije que ya casi llegábamos!”. Resolución tranquila; bajan por el zigzag con mucha luz todavía.",
+      "ending": {
+        "kind": "cozy",
+        "title": "Un mar de nubes"
+      },
+      "visual": {
+        "time": "late afternoon, warm and golden, the sea of clouds below glowing gold (long before sunset)",
+        "present": [
+          "noelia (sitting on the grass beside the stone tower, hugging her knees, smiling at the clouds)",
+          "coco (curled up against Noelia, a white dandelion fluff on his head)",
+          "papa (sitting down beside them, proud and laughing, one finger raised as if he was right all along, the backpack on the grass)",
+          "lucia (standing a little behind, smiling at the view)",
+          "backpack (on the grass beside Papá)",
+          "leash (looped over Noelia's wrist)",
+          "magnifying-glass (in Noelia's hoodie pocket)"
+        ],
+        "mustNot": [
+          "the watermelon",
+          "dark sky or night",
+          "edges or drops",
+          "a sunset or a pink sky"
+        ]
+      }
+    },
+    "e3-binoculars": {
+      "beat": "“¡Ojos abiertos!”: Lucía le presta sus binoculares. Allá abajo, por la ladera, Noelia ve el lago y el prado, ¡y hasta las vacas, chiquititas! “¡Ahí empezamos!”. Esta mañana miraba la cima desde abajo; ahora mira el principio desde arriba. A lo lejos, otra montaña: “¿Qué será? ¡Vamos a ver… otro día!”. Círculo completo y esperanza hacia adelante.",
+      "ending": {
+        "kind": "best",
+        "title": "Desde arriba"
+      },
+      "visual": {
+        "time": "late afternoon, golden; the sea of clouds lies far below, around the foot of the mountain, and the slopes down to the lake and the meadow are clear",
+        "present": [
+          "noelia (looking through Lucía's black binoculars, standing on the grass by the stone tower)",
+          "lucia (crouching beside Noelia, pointing down the mountainside toward the faraway lake and meadow)",
+          "papa (shading his eyes with one hand, looking where Lucía points, the backpack on)",
+          "coco (sitting beside Noelia, a few grass seeds stuck in his tail)",
+          "leash (looped over Noelia's wrist)",
+          "backpack (on Papá's back)",
+          "magnifying-glass (in Noelia's hoodie pocket)"
+        ],
+        "mustNot": [
+          "the watermelon",
+          "edges or drops",
+          "anyone leaning out over a slope"
+        ]
+      }
+    }
+  }
+}

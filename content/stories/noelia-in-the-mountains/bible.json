@@ -1,0 +1,175 @@
+{
+  "id": "noelia-in-the-mountains",
+  "title": {
+    "es": "En la montaña con Noelia"
+  },
+  "pitch": "Noelia climbs her first real mountain, with Papá, Coco on his leash, and Lucía, the park ranger who leads the walk and whose rule is \"¡Ojos abiertos, oídos atentos!\". Noelia is sure there's a castle at the top, and all the way up she guesses big while the mountain shows her what's true: why the cows wear bells, or why the marmots whistle (and what happens when Papá whistles back), why the trail zigzags, and why everything they carry up goes back down. Papá says \"¡Ya casi llegamos!\" all day long and puffs the most on the steep bits; at the top, above the clouds, the castle turns out to be a little tower of stones that every walker who reaches the top builds a little higher, and Noelia adds her own.",
+  "ageBand": "3-5",
+  "theme": "With your eyes open and your ears listening, a mountain tells you its secrets all the way up, and the real ones are better than anything you guessed.",
+  "craft": {
+    "value": "curiosity",
+    "alsoValues": [
+      "caring-for-nature"
+    ],
+    "structure": "quest",
+    "arc": "realization",
+    "payoff": "Proud and full of new things: Noelia climbed her first mountain on her own two feet, found out why things are the way they are up there, and left her own stone on the top."
+  },
+  "tone": [
+    "playful",
+    "curious"
+  ],
+  "styleFrom": "noelia-and-the-baby-squirrel",
+  "cast": [
+    {
+      "id": "noelia",
+      "from": "noelia-and-coco",
+      "name": "Noelia",
+      "role": "hero",
+      "age": "6",
+      "personality": "Imaginative, cheerful and curious about everything, most of all animals. She asks \"¿Por qué?\" about everything she sees, and she looks closely, with her eyes and her magnifying glass. Her fun flaw: her imagination runs ahead of her, so she's sure of a big answer before she's looked properly (a castle at the top! bells so the cows can dance!), and the real answer always turns out smaller and more wonderful. On this walk she holds Coco's leash, proudly.",
+      "refrain": "¿Qué será? ¡Vamos a ver!",
+      "look": "A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.",
+      "sheet": true,
+      "expressions": [
+        "peering through her magnifying glass, one eye huge behind the lens",
+        "wondering, one finger on her chin",
+        "amazed, hands on her cheeks and a small \"o\" mouth",
+        "tired but determined, cheeks pink, taking a small step"
+      ]
+    },
+    {
+      "id": "coco",
+      "from": "noelia-and-coco",
+      "name": "Coco",
+      "role": "friend: Noelia's dog",
+      "personality": "Noelia's little white dog, a boy, at her heels on his leash: Noelia looks, Coco sniffs. He doesn't talk: he says everything with a \"¡Guau!\", a \"snif, snif\", his ears and his tail (head tilted with one ear up when he's puzzled). He starts the day snow white and ends it with something in his fur. He never chases, barks at or bothers another animal: when one is near, he sits still at Noelia's feet.",
+      "refrain": "¡Guau!",
+      "look": "Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.",
+      "sheet": true,
+      "expressions": [
+        "sniffing, nose to the ground and tail up",
+        "puzzled, head tilted with one ear lifted",
+        "sitting very still and good, eyes on something far away"
+      ]
+    },
+    {
+      "id": "papa",
+      "name": "Papá",
+      "role": "Noelia's father: the funny grown-up on the walk",
+      "personality": "Big, cheerful and full of energy, and sure he knows all about mountains. He carries an enormous backpack \"for everything\" and says \"¡Ya casi llegamos!\" all day long, even before they've started (the running joke), and he's the one who puffs the most on the steep bits. His mistakes are funny, never dangerous, and he's the first to laugh at them. Never cross, never worried.",
+      "refrain": "¡Ya casi llegamos!",
+      "look": "Noelia's father: a tall, broad man in his thirties, the tallest of everyone: a head taller than Lucía, with long legs, and Noelia's head reaches just above his belt. He has fair skin with a warm peach tone, rosy cheeks, short wavy chestnut-brown hair, a clean-shaven face, dark brown rectangular reading glasses and a big smile. A red-and-navy checked flannel shirt with the sleeves rolled up, olive-green hiking trousers and sturdy brown hiking boots.",
+      "sheet": true,
+      "expressions": [
+        "pointing proudly up the trail",
+        "puffing, red-cheeked, hands on his knees",
+        "laughing at himself"
+      ]
+    },
+    {
+      "id": "lucia",
+      "name": "Lucía",
+      "role": "the park ranger who leads the walk and knows the mountain",
+      "personality": "Calm, warm and sure-footed. She has walked this mountain every summer for years and knows every animal, flower and stone on it. She never just tells the answer: she points, asks Noelia what she sees, lets her work it out, then adds the true fact in one short sentence. She explains the rules of the mountain by why they matter, never by scolding. Her refrain: \"¡Ojos abiertos, oídos atentos!\".",
+      "refrain": "¡Ojos abiertos, oídos atentos!",
+      "look": "A friendly park ranger in her thirties, slim and of medium height, a head shorter than Papá, with warm medium-brown skin, thick, curly black hair to her shoulders, warm brown eyes and a wide smile. A sand-colored short-sleeved ranger shirt with two buttoned chest pockets and a plain round forest-green patch on one sleeve, a brown belt, forest-green hiking trousers with side pockets, sturdy brown boots, a wide-brimmed sand-colored hat with a green band, and black binoculars on a strap around her neck.",
+      "sheet": true,
+      "expressions": [
+        "pointing at something far away, smiling",
+        "crouching to Noelia's height, listening",
+        "laughing warmly"
+      ]
+    }
+  ],
+  "extras": [
+    {
+      "id": "cows",
+      "name": "The cows",
+      "look": "Big, gentle alpine cows, warm chestnut-brown all over, with cream-white muzzles, soft dark eyes, short curved cream horns and tufted tails. Each wears a large round brass bell on a wide black leather collar under her chin."
+    },
+    {
+      "id": "marmots",
+      "name": "The marmots",
+      "look": "Plump alpine marmots, each about as big as Coco, with thick, grizzled golden-brown fur, darker brown heads and backs, pale cream muzzles and chests, small round ears, short legs with dark-brown paws and short, bushy dark-brown tails. Their burrows are round holes under rocks in the grass."
+    }
+  ],
+  "props": [
+    {
+      "id": "magnifying-glass",
+      "from": "noelia-and-coco",
+      "name": "Noelia's magnifying glass",
+      "look": "A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand."
+    },
+    {
+      "id": "leash",
+      "name": "Coco's leash",
+      "look": "A thin turquoise leash with a looped handle, clipped to a slim collar hidden under Coco's turquoise bandana."
+    },
+    {
+      "id": "backpack",
+      "name": "Papá's backpack",
+      "look": "An enormous, bulging orange hiking backpack with gray straps and buckles and a gray side pocket, almost as tall as Noelia, with a rolled-up blue-and-white checked blanket strapped on top."
+    },
+    {
+      "id": "watermelon",
+      "name": "Papá's watermelon",
+      "look": "A big, round watermelon with dark-green and light-green stripes; cut, its wedges are bright red inside with a few black seeds and a pale-green rind."
+    }
+  ],
+  "places": [
+    {
+      "id": "alpine-meadow",
+      "character": "noelia",
+      "look": "A wide, sloping mountain meadow of bright green grass full of wildflowers in purple, yellow, white and blue, with a narrow dirt trail zigzagging gently up through it. Beside the trail, a low wooden fence of crossed rails and a small old hay barn of sun-darkened wood, its shingle roof held down by round gray stones. Dark-green pine trees stand at the edge of the meadow, and behind it huge mountains of gray rock with snowy white tops rise into a deep, clear blue sky."
+    },
+    {
+      "id": "mountain-lake",
+      "character": "noelia",
+      "look": "A small, round mountain lake, calm and clear, bright turquoise in the middle and pale green at the edges, with the snowy peaks reflected upside down in it. Its shore is a wide, flat beach of smooth, pale-gray pebbles with big, rounded boulders just right for sitting on, small cushions of pink alpine flowers between the stones, and a little stream trickling down into the lake over flat rocks. A few patches of old white snow lie on the slope above."
+    },
+    {
+      "id": "summit",
+      "character": "noelia",
+      "look": "The wide, rounded top of a mountain, all short grass, flat gray stones and a few patches of old snow, sloping gently away on every side, with a small tower of flat stones piled up by walkers at the very highest point. All around and below lies a sea of soft white clouds, with other snowy mountaintops poking up through it like islands, under a huge open sky."
+    }
+  ],
+  "worldRules": [
+    "The everyday world, on one sunny summer day in the high mountains. Nothing is magical, and every fact the story tells is true.",
+    "Noelia, Papá and Coco walk the mountain trail with Lucía, the park ranger who leads small walks there every summer day. They meet her at the start of the trail, with Papá: she's the mountain's ranger, never a stranger Noelia goes off with. Lucía leads, Noelia and Coco walk in the middle, and Papá is always right beside or behind them.",
+    "The day climbs with the trail: the flower meadow with the old hay barn in the morning, the little lake in the afternoon, where the trail starts to zigzag, and the wide, round top above the clouds in the late afternoon. They walk back down the same trail with Lucía and are home well before dark. Lucía starts them down in good time, to be home in daylight.",
+    "The rules of the mountain, which Lucía explains by why they matter and the story shows by what they do: stay on the trail; look at the flowers and leave them where they grow; watch the animals from the trail, quietly, and never feed them; dogs walk on a leash so the cows and the marmots aren't scared; there are no trash cans on the mountain, so everything they carry up goes back down in the backpack.",
+    "The facts the story shows: the cows wear bells so the farmer can hear where they are on the big mountain, and they come up only in summer, to eat the fresh grass; a marmot whistles \"¡Fiiiu!\" to warn her family, and they all dive into their burrows (so a whistle from Papá sends them all underground); marmots sleep all winter in their burrows; the trail zigzags because straight up would be too steep, and each zig is a gentle slope; on a steep bit, small steps, a sip of water and a short rest get you up; the higher you climb, the fresher the air; from a high mountaintop you can be above the clouds; the little tower of stones at the top is built by walkers, each one adding a stone, and it shows where the top is; up high, the little flowers grow tiny and pressed close to the ground, out of the wind and the cold.",
+    "Papá's running joke is \"¡Ya casi llegamos!\": he says it all day, long before they're nearly there. His enormous backpack holds their water and snacks, and something else he doesn't tell anyone about: a whole watermelon, to celebrate at the top. That's why he puffs the most.",
+    "Coco doesn't talk: \"¡Guau!\", \"snif, snif\", his ears and his tail. Noelia holds his leash. He starts the day snow white and ends it with something in his fur.",
+    "The trail is wide all the way, with no edges or drops. Through the meadow it's gentle; the last stretch, up the grassy slope above the little lake, is steeper uphill, so it zigzags. The top is round and grassy, and the clouds stay far below it. It's sunny and calm all day, and Noelia keeps her hoodie on in the fresh air.",
+    "The old snow far up on the peaks is only scenery: the story never mentions it, and nobody goes near it."
+  ],
+  "never": [
+    "No cliffs, edges or steep drops anywhere, and nobody goes near the edge of a slope: the trail is gentle, and the top is round and grassy. Nobody climbs rocks, boulders, the fence, the hay barn or the little stone tower; Noelia sets her stone on the tower gently, from the ground.",
+    "Nobody goes into the lake or the stream: no swimming, wading or paddling, not even Coco.",
+    "Nobody touches, pets, feeds or follows the cows or the marmots, and nobody goes into the cows' field: they watch from the trail. Coco stays on his leash and never chases, barks at or bothers an animal.",
+    "Noelia never leaves the trail, never runs ahead of Lucía and is never out of Papá's reach. Coco never runs off or gets lost.",
+    "Nobody picks the flowers or takes anything home. The only stone Noelia picks up stays at the top, on the tower.",
+    "Nobody leaves anything on the mountain: every wrapper and crumb goes back into the backpack.",
+    "Nobody eats or drinks anything found on the mountain: their food comes from home. Coco gets only his own dog biscuits and his own water, never people food.",
+    "Nobody gets hurt, lost, frightened, sunburned or too cold. Tired legs are a happy puff and a rest, nothing more. No storm, no fog around them and no dark.",
+    "Papá's mistakes are funny, never dangerous, and nobody laughs at him unkindly: he laughs first. The worst of them is a friendly whistle that sends the marmots into their burrows for a moment.",
+    "Nobody laughs at Noelia's guesses. Lucía never just tells her the answer or the lesson: she lets Noelia look and work it out, then adds the fact.",
+    "No talking animals: the cows and the marmots only moo, ring their bells and whistle.",
+    "No snow in the story: it's never mentioned or touched.",
+    "No other walkers in the text or the pictures.",
+    "No sales pitch: the story never mentions other books in the app or tells the child how to use it.",
+    "No text, letters, numbers, signs, badges with writing, crosses, flags or poles anywhere in the pictures."
+  ],
+  "palette": {
+    "hoodie raspberry": "#D64571",
+    "headband turquoise": "#2EB2A5",
+    "magnifying glass sunflower": "#F4C542",
+    "coco's shading blue-gray": "#DCE4EA",
+    "backpack orange": "#E8792E",
+    "ranger sand": "#D9C49A",
+    "lake turquoise": "#3FC1C0",
+    "gentian blue": "#3F5FBF"
+  }
+}

@@ -37,6 +37,8 @@ Every asset: sRGB, opaque (the Android icon foreground is the one transparent pi
 
 Every story of a recurring character has **its own places**, never another story's (not even in another light). They're planned before the stories are written, in `content/characters/<id>/places.json`: each story's setting, its palette accents and its places, each with a look written once. Each place is drawn once with nobody in it, as a **place plate**, in the character's style. When the story is written, its bible copies the places word for word with `"character": "<id>"` (`story check` holds it to that, and refuses a place planned for another story), and every page set there attaches the plate as its location reference. The places already used by written stories are listed in `taken`.
 
+**Where the plates are:** `content/characters/<id>/places/<place id>.png` on this computer, and, like every original, privately in Firebase Storage under `gs://tale-time-b537d.firebasestorage.app/originals/characters/<id>/places/`, named `<place id>-<hash>.png` (`story originals pull` downloads the missing ones). The character's notes (`content/characters/<id>/<id>.md`, "Her world") list them by story.
+
 ## A character's look, in every story
 
 - **Each character has one art style**, written once in their `style/style.json` and pasted word for word into every prompt as the style block, with their style anchor attached as the style reference.
@@ -77,6 +79,9 @@ Every story of a recurring character has **its own places**, never another story
 ## Checks before delivery
 
 - The character matches their sheet: colors, proportions, the signature item.
+- Everyone's height next to the others is what the bible says, the same in every picture.
+- The background is the shot's own spot and view ("Where exactly, and the view"), not a copy of the place plate or of the page before. On a journey, it shows how far they've come.
+- Water reflects what stands over it (trees, people), or nothing.
 - The right characters are there, nothing extra, nobody missing; no extra or missing fingers, limbs, ears or tails.
 - No text anywhere, not even a squiggle that looks like writing.
 - The main action is inside the middle 80%; a cover's bottom quarter is calm; an ending's key moment is in the center.

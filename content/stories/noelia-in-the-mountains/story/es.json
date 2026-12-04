@@ -1,0 +1,111 @@
+{
+  "id": "noelia-in-the-mountains",
+  "version": 1,
+  "ageBand": "3-5",
+  "language": "es",
+  "title": "En la montaña con Noelia",
+  "cover": "cover",
+  "start": "p01-castle",
+  "nodes": {
+    "p01-castle": {
+      "text": "¡Hoy Noelia sube su primera montaña, con Papá, Coco y Lucía, la guardaparques! Mira la cima: \"¿Habrá un castillo? ¿Qué será? ¡Vamos a ver!\" Papá se pone su mochila enorme: \"¡Ya casi llegamos!\" Lucía se ríe: \"¡Si todavía no empezamos!\"",
+      "image": "p01-castle",
+      "next": "p02-sounds"
+    },
+    "p02-sounds": {
+      "text": "En el prado de flores, Lucía se detiene. \"¡Ojos abiertos, oídos atentos!\" Noelia, Papá y Coco escuchan. De un lado: tolón, tolón… Del otro, entre las piedras: ¡fiiiu! \"¿Qué será?\", dice Noelia. \"¡Vamos a ver!\"",
+      "image": "p02-sounds",
+      "question": "¿Qué sonido sigue Noelia: el tolón de las campanas, o el silbido entre las piedras?",
+      "options": [
+        {
+          "label": "Seguir el tolón",
+          "image": "p02-sounds-a",
+          "target": "p03a-bells"
+        },
+        {
+          "label": "Buscar el silbido",
+          "image": "p02-sounds-b",
+          "target": "p03b-whistle"
+        }
+      ]
+    },
+    "p03a-bells": {
+      "text": "Siguen el tolón hasta una cerca. ¡Vacas! Cada una lleva una campana. \"¿Son para bailar?\", pregunta Noelia. Lucía señala: vacas aquí, vacas allá, vacas lejísimos. Y Noelia entiende: \"¡Con la campana, el granjero oye dónde está cada vaca!\"",
+      "image": "p03a-bells",
+      "next": "p04-zigzag"
+    },
+    "p03b-whistle": {
+      "text": "Siguen el silbido. Una marmota los ve: ¡fiiiu! ¡Pop, pop, pop! Las demás se esconden. Papá saluda: ¡FIIIU! ¡Pop!, se esconde la última. \"¡Uy! Perdón\", susurra Papá. Noelia entiende: \"¡El silbido quiere decir cuidado!\" Esperan quietitos… y las marmotas vuelven.",
+      "image": "p03b-whistle",
+      "next": "p04-zigzag"
+    },
+    "p04-zigzag": {
+      "text": "Más arriba, junto a un lago, el sendero sube en zigzag, porque la cuesta es empinada. \"Ya no puedo…\", suspira Noelia. \"Pasitos cortos y un sorbito de agua\", dice Lucía. Papá resopla: \"¡Ya… casi… llegamos!\" Noelia se ríe y sigue.",
+      "image": "p04-zigzag",
+      "next": "p05-top"
+    },
+    "p05-top": {
+      "text": "Noelia, Papá, Coco y Lucía llegan a la cima, ¡sobre las nubes! Ahí hay una torrecita de piedras. \"¿Ese es el castillo?\" Lucía sonríe: cada persona que sube pone una piedra. Noelia pone la suya: ¡un castillo de todos!",
+      "image": "p05-top",
+      "question": "¿Qué hace Noelia ahora: explorar la cima con su lupa, o merendar con Papá?",
+      "options": [
+        {
+          "label": "Explorar con la lupa",
+          "image": "p05-top-a",
+          "target": "p06-flowers"
+        },
+        {
+          "label": "Merendar con Papá",
+          "image": "p05-top-b",
+          "target": "e1-watermelon"
+        }
+      ]
+    },
+    "p06-flowers": {
+      "text": "Noelia saca su lupa. Entre las piedras hay flores rosadas chiquititas, pegaditas al suelo. Sopla un viento fresco… Y Noelia entiende: \"¡Crecen bajitas para esconderse del viento!\" Lucía asiente: \"Y así no pasan frío.\"",
+      "image": "p06-flowers",
+      "next": "p07-little-while"
+    },
+    "p07-little-while": {
+      "text": "En la cima, el sol ya está más bajito. \"Pronto bajamos, para llegar a casa con luz\", dice Lucía. \"¡Un ratito más!\", pide Noelia. Lucía se ríe y le muestra sus binoculares. Papá y Coco miran las nubes, muy quietos.",
+      "image": "p07-little-while",
+      "question": "¿Qué hace Noelia en su ratito: mirar por los binoculares de Lucía, o mirar las nubes con Coco?",
+      "options": [
+        {
+          "label": "Usar los binoculares",
+          "image": "p07-little-while-a",
+          "target": "e3-binoculars"
+        },
+        {
+          "label": "Mirar las nubes",
+          "image": "p07-little-while-b",
+          "target": "e2-clouds"
+        }
+      ]
+    },
+    "e1-watermelon": {
+      "text": "Papá abre su mochila enorme y saca… ¡una sandía entera! \"¡Por eso resoplabas!\", se ríe Noelia. Sandía para todos y una galleta para Coco. ¿Y las cáscaras? \"¡A la mochila!\" Coco vuelve a casa con una semilla en la oreja.",
+      "image": "e1-watermelon",
+      "ending": {
+        "kind": "silly",
+        "title": "La sandía de la cima"
+      }
+    },
+    "e2-clouds": {
+      "text": "Noelia y Coco se sientan junto a la torrecita. Abajo, las nubes son un mar de algodón dorado. Una pelusita blanca se posa en la cabeza de Coco. Papá se sienta, muy orgulloso: \"¿Ves? ¡Te dije que ya casi llegábamos!\"",
+      "image": "e2-clouds",
+      "ending": {
+        "kind": "cozy",
+        "title": "Un mar de nubes"
+      }
+    },
+    "e3-binoculars": {
+      "text": "\"¡Ojos abiertos!\", dice Lucía, y le presta sus binoculares. Allá abajo, Noelia ve el lago y el prado, ¡y hasta las vacas! \"¡Ahí empezamos!\" A lo lejos hay otra montaña… \"¿Qué será? ¡Vamos a ver… otro día!\"",
+      "image": "e3-binoculars",
+      "ending": {
+        "kind": "best",
+        "title": "Desde arriba"
+      }
+    }
+  }
+}

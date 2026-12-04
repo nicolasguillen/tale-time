@@ -1,6 +1,6 @@
 # Step 4: Editor pass
 
-version: 3
+version: 5
 
 Read the story as a picture-book editor, fix what needs fixing in the story's text (`story/<lang>.json` in its first language), and write `content/stories/<id>/review.md` for the user. Then hand over to the user's read-through, **the one gate that can never be skipped**.
 
@@ -18,7 +18,7 @@ Take a fresh look: read the text from the file, path by path, and don't rely on 
 
 **2. Reading aloud and age fit.** Words within the band. Sentence length, vocabulary, feelings and dialogue for the band (`craft/ages.md`). No sentence a parent would stumble over. Rhythm. No word repeated too close together (except on purpose). Refrain and running joke present. Sound words.
 
-**3. Choices.** Both options at each fork sound tempting. Neither is obviously wrong, and neither is punished. The consequence shows within a page or two. The best ending's choices come after the last merge.
+**3. Choices.** Both options at each fork sound tempting. Neither is obviously wrong, and neither is punished. The consequence shows within a page or two. The best ending's choices come after the last merge. No path has two forks in a row, and no question promises both options ("first…") when one of them ends the story.
 
 **4. Heart** (`craft/values.md`). The bible's value is shown, never stated, and no ending's last line is a moral. At the forks that carry the value, both options are good forms of it, never its opposite. Consequences come naturally (a feeling, a friend, pride), not as prizes. Nobody is a villain or is punished. The stakes are real and small.
 
@@ -33,6 +33,8 @@ Take a fresh look: read the text from the file, path by path, and don't rely on 
 - **No unsafe behavior a child might copy**: going off with strangers, wandering off alone, deep water, fire, climbing high, touching wild animals, eating unknown things, hiding from adults.
 - Nothing you'd be embarrassed to hear a parent read aloud.
 - The bible's "never" list holds.
+
+**8. Sense, in order.** Read every path from its first page as the child hears it, and again after any change to the structure. Each line follows from what the pages before it showed on that path: nothing refers to an event no page showed ("después del pícnic" when no page had the picnic), nothing a character says contradicts the page before ("¡llegamos!" right after "pronto bajamos"), and causes work the way they do in the world (a warning whistle sends the marmots under the first time; from above the clouds you can't look through them at the meadow you walked up in sunshine). (*En la montaña con Noelia*, 2026-12-04: the user found the picnic that never happened.)
 
 When a point is a judgment call (a defused risk the user might still not want), **don't decide it silently**. List it in `review.md` with how it's handled, for the user to decide.
 
