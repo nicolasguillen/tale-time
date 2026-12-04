@@ -18,7 +18,7 @@ choices. It's never part of what the app downloads, and it changes nothing the a
   - its **pictures** (Ilustraciones), to review them together: the cover, then every page, ending and choice card in
     reading order, each with its words and what its request asked for (the shot's scene, what it must show and what to
     avoid, in English), "Pendiente" while it isn't delivered; then the **references** every prompt attaches, the style
-    anchor and the reference sheets. Tapping a picture opens it full size, at the size the app shows it. Pictures are
+    anchor and the reference sheets. Tapping a picture opens it full screen over the page (a tap or Escape closes it), at the size the app shows it. Pictures are
     downloaded as they come near the screen;
   - its **details**: shelf (free or subscription), languages and approvals, structure, paths, words, pictures and narration delivered,
     craft, art style and palette, the bible's places, rules and "never" list, and how each step was made.

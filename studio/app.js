@@ -86,7 +86,7 @@ const STRINGS = {
       look: "Aspecto", lookHint: "tal como lo leen los prompts de las imágenes", expressions: "Expresiones", views: "Vistas",
       appearsIn: "Aparece en", notes: "Notas del personaje", years: (a) => `${a} años`,
     },
-    openFull: "Abrir en tamaño completo",
+    openFull: "Abrir en tamaño completo", close: "Cerrar",
     fix: "Corregir", save: "Guardar corrección", cancel: "Cancelar", saving: "Guardando…", withdraw: "Retirar",
     fixIn: (language) => `Corrigiendo el texto en ${language}`,
     fixHint: "Queda como corrección pendiente hasta que se pase al texto original de la historia; entonces aparece aquí.",
@@ -191,7 +191,7 @@ const STRINGS = {
       look: "Look", lookHint: "as the picture prompts say it", expressions: "Expressions", views: "Views",
       appearsIn: "Appears in", notes: "Character notes", years: (a) => `${a} years old`,
     },
-    openFull: "Open full size",
+    openFull: "Open full size", close: "Close",
     fix: "Correct", save: "Save correction", cancel: "Cancel", saving: "Saving…", withdraw: "Withdraw",
     fixIn: (language) => `Correcting the text in ${language}`,
     fixHint: "It waits as a pending correction until it's put into the story's master text; then it shows here.",
@@ -325,8 +325,7 @@ function forgetMedia() {
 
 function load(el) {
   mediaUrl(el.dataset.media).then((url) => {
-    if (el.tagName === "A") el.href = url;
-    else el.src = url;
+    el.src = url;
     el.classList.add("ready");
   }).catch(() => el.classList.add("failed"));
 }
@@ -342,7 +341,7 @@ const nearby = "IntersectionObserver" in window ? new IntersectionObserver((entr
 
 function hydrate(root) {
   for (const el of root.querySelectorAll("[data-media]")) {
-    if (nearby && (el.tagName === "IMG" || el.tagName === "A")) nearby.observe(el);
+    if (nearby && el.tagName === "IMG") nearby.observe(el);
     else load(el);
   }
 }
@@ -385,6 +384,35 @@ async function toggleClip(path) {
 
 for (const event of ["play", "pause", "ended"]) player.addEventListener(event, markPlaying);
 
+// One full-screen viewer for every picture: a tap anywhere or Escape closes it, and so does leaving the page.
+const viewer = document.getElementById("viewer");
+const viewed = viewer.querySelector("img");
+let viewing = null; // the picture's path
+
+async function openViewer(path, alt) {
+  viewing = path;
+  viewed.removeAttribute("src");
+  viewed.classList.remove("ready");
+  viewed.alt = alt;
+  viewer.querySelector(".viewer-close").setAttribute("aria-label", t().close);
+  viewer.showModal();
+  try {
+    const url = await mediaUrl(path);
+    if (viewer.open && viewing === path) {
+      viewed.src = url;
+      viewed.classList.add("ready");
+    }
+  } catch {
+    if (viewing === path) viewer.close();
+  }
+}
+
+viewer.addEventListener("click", () => viewer.close());
+viewer.addEventListener("close", () => {
+  viewing = null;
+  viewed.removeAttribute("src");
+});
+
 // Signing in and loading -----------------------------------------------------------------------------------------------
 
 onAuthStateChanged(auth, (user) => {
@@ -392,6 +420,7 @@ onAuthStateChanged(auth, (user) => {
   state.ready = true;
   state.user = user;
   if (changed) {
+    if (viewer.open) viewer.close();
     player.pause();
     playing = null;
     forgetMedia();
@@ -560,6 +589,7 @@ function route() {
 }
 
 window.addEventListener("hashchange", () => {
+  if (viewer.open) viewer.close();
   if (typed.size) save(); // what was typed in a draft, before leaving it
   render();
 });
@@ -704,9 +734,9 @@ function img(path, placeholder, alt = "", cls = "") {
   return src ? `<img data-media="${esc(src)}" alt="${esc(alt)}" class="${cls}${path ? "" : " placeholder"}">` : "";
 }
 
-// A delivered picture opens full size in a new tab when tapped; one to come is its placeholder.
+// A delivered picture opens full screen, over the page, when tapped; one to come is its placeholder.
 function zoomable(path, placeholder, alt = "") {
-  return path ? `<a data-media="${esc(path)}" target="_blank" rel="noopener" title="${esc(t().openFull)}">${img(path, placeholder, alt)}</a>`
+  return path ? `<button type="button" class="zoom" data-zoom="${esc(path)}" title="${esc(t().openFull)}">${img(path, placeholder, alt)}</button>`
     : img(null, placeholder, alt);
 }
 
@@ -1717,7 +1747,7 @@ function characterView(r) {
     const s = state.data.stories.find((x) => x.id === sid);
     return `<a href="#/story/${encodeURIComponent(sid)}">${esc(s ? storyTitle(s) : sid)}</a>`;
   }).join(", ");
-  const sheet = c.sheet ? `<figure class="sheet-big"><a data-media="${esc(c.sheet)}" target="_blank" rel="noopener" title="${t().openFull}">${img(c.sheet, "sheet", charName(c))}</a></figure>`
+  const sheet = c.sheet ? `<figure class="sheet-big">${zoomable(c.sheet, "sheet", charName(c))}</figure>`
     : c.sheetWanted ? `<figure class="sheet-big">${img(null, "sheet")}<figcaption>${t().sheetPending}</figcaption></figure>` : "";
   const list = (items) => items?.length ? `<ul class="inline">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
   const notes = (c.notes || []).map((n) => `<article class="card notes"><h2>${t().c.notes} <small><code>${esc(n.file)}</code></small></h2>${markdown(n.markdown)}</article>`).join("");
@@ -1748,8 +1778,12 @@ function characterView(r) {
 // Events -----------------------------------------------------------------------------------------------------------------
 
 document.addEventListener("click", (ev) => {
-  const el = ev.target.closest("[data-action],[data-select],[data-node],[data-ghost],[data-d],[data-goto],[data-textlang],[data-jump],[data-edit],[data-cancel-edit],[data-withdraw],[data-add-note],[data-cancel-note],[data-delete-note],[data-clip]");
+  const el = ev.target.closest("[data-action],[data-select],[data-node],[data-ghost],[data-d],[data-goto],[data-textlang],[data-jump],[data-edit],[data-cancel-edit],[data-withdraw],[data-add-note],[data-cancel-note],[data-delete-note],[data-clip],[data-zoom]");
   if (!el) return;
+  if (el.dataset.zoom) {
+    openViewer(el.dataset.zoom, el.querySelector("img")?.alt || "");
+    return;
+  }
   if (el.dataset.clip) {
     toggleClip(el.dataset.clip);
     return;
