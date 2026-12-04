@@ -1,18 +1,18 @@
 # Step 6: Translation
 
-version: 2
+version: 3
 
 Translate a story the user has approved into one more language: the whole story into its own file, `content/stories/<id>/story/<lang>.json`, the bible's title, and the story's **translation sheet**, `content/stories/<id>/translations/<lang>.json`. The sheet keeps the translation consistent and gives that language's narrator what the bible and `shots.json` give the first one. Then hand over to a native speaker's read-through, the gate for this step.
 
 A translation is a retelling for children who will hear it read aloud, not a word-for-word copy. Keep the story, the beats, the fun and the heart. Change the words.
 
 ## Input
-- The story in its first language (the `story/<lang>.json` without `translatedFrom`, `story/en.json` so far), approved at step 4. Translate from it, never from another translation.
+- The story in its first language (the `story/<lang>.json` without `translatedFrom`, `story/es.json` for every story since 2026-12-01; `story/en.json` for the two older ones), approved at step 4. Translate from it, never from another translation.
 - `bible.json`: the cast, the value, the refrains, the "never" list. `shots.json`: what each picture shows, and each page's `mood`.
 - `review.md`: the judgment calls the user already made.
 - `craft/ages.md` (words, sentences, feelings for the band) and `craft/values.md` (show, don't preach).
 - The target language and its variety. **Spanish (`es`) means Latin American Spanish**, below.
-- Example: `content/stories/fox-and-the-lantern/` (`story/es.json` and `translations/es.json`).
+- Example: `content/archive/fox-and-the-lantern/` (`story/es.json` and `translations/es.json`).
 
 ## Output
 1. **`story/<lang>.json`:** a copy of the first language's file with `"language": "<lang>"`, `"translatedFrom"` set to the first language, and every text in the language: the title, every page, every question, both labels of every fork, every ending title. Everything else stays exactly as in the first language: the same id, version, age band, cover and start, the same nodes in the same order, the same ids, links, images and ending kinds (`story check` fails otherwise). Don't touch the first language's file.
@@ -31,7 +31,7 @@ Then run `uv run story check <id>` and fix every error (the budgets hold in ever
 ## Rules
 1. **Read aloud first.** Rhythm, short sentences, words a child of the band knows. If a line is awkward to say, rewrite it.
 2. **The same story on every page.** Same beats, same information, same page turns (a page that ends on "And inside was..." still does). Add nothing the picture would contradict, and drop nothing a later page or the picture depends on. **The pictures are shared by every language:** never change what a page shows.
-3. **The budgets hold in every language.** Words per page stay inside the band. Spanish and French run longer than English: tighten the wording, never cut a beat. Aim for the middle of the range.
+3. **The budgets hold in every language.** Words per page stay inside the band. German runs longer than Spanish, and Spanish longer than English: tighten the wording, never cut a beat. Aim for the middle of the range.
 4. **Names.** Keep a name a child of the language can read and say as written (Mia, Noelia, Pipa). Adapt a name that is a word in the first language or carries a joke, to a short name in the same spirit (Glim, from *glimmer*, becomes *Chispita*; Bramble the hedgehog becomes *Zarza*; Gertie becomes *Gertrudis*). A role takes the language's own word (Grandma is *la abuela*). The same name on every page. **List every adapted name in `review.md`** for the user.
 5. **Refrains, running jokes and sound words are re-created, not translated.** A refrain must work aloud in the language, and it's the same, word for word, every time it comes back, twists included. Sound words use the language's own (tap-tap is *toc-toc* in Spanish). A song keeps its tune-like shape; a loose rhyme or assonance is fine in a refrain, but the story itself never rhymes.
 6. **Forks.** The question keeps the "this or that?" shape, the two labels stay short (two to four words) and equally tempting, and neither sounds like the right answer.

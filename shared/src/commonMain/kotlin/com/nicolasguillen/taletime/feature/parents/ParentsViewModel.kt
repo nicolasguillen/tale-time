@@ -6,6 +6,7 @@ import com.nicolasguillen.taletime.domain.ProgressRepository
 import com.nicolasguillen.taletime.domain.Purchases
 import com.nicolasguillen.taletime.domain.SettingsRepository
 import com.nicolasguillen.taletime.domain.StoryLibrary
+import com.nicolasguillen.taletime.domain.Subscription
 import com.nicolasguillen.taletime.domain.TextSize
 import com.nicolasguillen.taletime.feature.StateViewModel
 import com.nicolasguillen.taletime.platform.BuildInfo
@@ -23,14 +24,16 @@ data class ParentsUiState(
     val downloadedBytes: Long = 0,
     val confirmingDelete: Boolean = false,
     val deleteDone: Boolean = false,
+    /** This store account's subscription, as RevenueCat last said. */
+    val subscription: Subscription = Subscription(),
     val restoring: Boolean = false,
     /** How the last restore went, or null before one. */
     val restored: Restored? = null,
 )
 
 enum class Restored {
-    /** The store account owns at least one story, now unlocked here. */
-    SOME,
+    /** The store account has an active subscription: every story is open here now. */
+    SUBSCRIBED,
     NOTHING,
 
     /** The store couldn't answer. */
@@ -59,13 +62,13 @@ sealed interface ParentsEvent {
 
     data object CancelDelete : ParentsEvent
 
-    /** Asks the store what this account bought: a new device, a reinstall. */
+    /** Asks the store whether this account has a subscription: a new device, a reinstall. */
     data object RestorePurchases : ParentsEvent
 }
 
 /**
  * The parents area (behind the gate): language, reading settings, forgetting progress, deleting the downloaded stories,
- * restoring purchases, and what Tale Time is made of.
+ * the subscription (managing it in the store, restoring it), and what Tale Time is made of.
  */
 class ParentsViewModel(
     private val settings: SettingsRepository,
@@ -77,6 +80,9 @@ class ParentsViewModel(
     init {
         viewModelScope.launch {
             settings.settings.collect { s -> setState { copy(language = s.language, textSize = s.textSize) } }
+        }
+        viewModelScope.launch {
+            purchases.subscription.collect { setState { copy(subscription = it) } }
         }
         viewModelScope.launch {
             library.state.map { it.installed }.distinctUntilChanged().collect {
@@ -125,9 +131,10 @@ class ParentsViewModel(
                 setState { copy(restoring = true, restored = null) }
                 viewModelScope.launch {
                     val restored =
-                        when (val owned = purchases.restore()) {
+                        when (purchases.restore()) {
                             null -> Restored.UNAVAILABLE
-                            else -> if (owned.isEmpty()) Restored.NOTHING else Restored.SOME
+                            false -> Restored.NOTHING
+                            true -> Restored.SUBSCRIBED
                         }
                     setState { copy(restoring = false, restored = restored) }
                 }

@@ -1,7 +1,12 @@
 package com.nicolasguillen.taletime.domain
 
-import kotlinx.serialization.SerialName
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.Json
 
 /**
@@ -31,8 +36,6 @@ data class LanguageOffer(
  * One book on the shelf, from the published catalog (`stories/<channel>/catalog.json`, schema/published-catalog.schema.json),
  * in shelf order.
  *
- * @property product the store's one-time purchase that unlocks a [Access.PAID] story, the same id on the App Store
- *   and Google Play. Null for free stories.
  * @property endings how many endings the story has, or 0 when the catalog doesn't say (an older one).
  * @property title the title in every language the story is published in, its first language first.
  * @property languages the languages it's published in, its first language first: a download brings them all. Empty in
@@ -45,7 +48,6 @@ data class LanguageOffer(
 data class CatalogEntry(
     val id: String,
     val access: Access,
-    val product: String? = null,
     val ageBand: String = "",
     val endings: Int = 0,
     val title: Map<String, String> = emptyMap(),
@@ -66,13 +68,26 @@ data class CatalogEntry(
     val downloadable: Boolean get() = manifest != null && languages.isNotEmpty()
 }
 
-@Serializable
-enum class Access {
-    @SerialName("free")
-    FREE,
+/** Who can open a story: everyone, or a store account with an active subscription (docs/purchases.md). */
+@Serializable(with = AccessSerializer::class)
+enum class Access(
+    val code: String,
+) {
+    FREE("free"),
+    SUBSCRIPTION("subscription"),
+}
 
-    @SerialName("paid")
-    PAID,
+/** Anything but "free" needs the subscription: an older app keeps a book of a newer kind locked, and reads the rest. */
+internal object AccessSerializer : KSerializer<Access> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("Access", PrimitiveKind.STRING)
+
+    override fun deserialize(decoder: Decoder): Access =
+        if (decoder.decodeString() == Access.FREE.code) Access.FREE else Access.SUBSCRIPTION
+
+    override fun serialize(
+        encoder: Encoder,
+        value: Access,
+    ) = encoder.encodeString(value.code)
 }
 
 /**
@@ -105,15 +120,9 @@ object CatalogParser {
     /** Unknown fields are skipped, so an older app can read a newer catalog. */
     fun parse(text: String): List<CatalogEntry> = parseCatalog(text).stories
 
-    /** The whole catalog: the shelf (without a paid story that has no product) and the shared clips. */
-    fun parseCatalog(text: String): Catalog =
-        json.decodeFromString<Catalog>(text).let { catalog ->
-            catalog.copy(stories = catalog.stories.filter { it.access == Access.FREE || it.product != null })
-        }
+    /** The whole catalog: the shelf and the shared clips. */
+    fun parseCatalog(text: String): Catalog = json.decodeFromString<Catalog>(text)
 }
 
-/**
- * Whether a child can open this book now: free, or bought on this store account ([owned] holds the stories owned, by
- * id: each paid story's entitlement in RevenueCat is named after it).
- */
-fun CatalogEntry.isOpen(owned: Set<String>): Boolean = access == Access.FREE || id in owned
+/** Whether a child can open this book now: it's free, or this store account has an active subscription. */
+fun CatalogEntry.isOpen(subscribed: Boolean): Boolean = access == Access.FREE || subscribed

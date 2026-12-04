@@ -8,14 +8,14 @@
 
 - **Recurring characters.** Two are planned to start, more later. We don't know them yet: designing the first one is the first piece of content work (§3).
 - **Three categories**, named for now **Principiante**, **Avanzado** and **Muy avanzado**, for ages about 2–3, 4–5 and 6–8 (§4). Each story is written for one category.
-- **The launch is the first character only**: its **intro story** (very short, one choice, **free**, **shipped inside the app**, introducing the character and teaching how the app works, §5) and its **first paid story in each category**, each a one-time purchase. Four books.
+- **The launch is the first character only**: its **intro story** (very short, one choice, **free**, **shipped inside the app**, introducing the character and teaching how the app works, §5) and its **first story in each category**, opened by **one subscription**, monthly or yearly, that opens every story but the free intros (decided 2026-12-04, instead of a one-time purchase per story: [docs/purchases.md](docs/purchases.md)). Four books.
 - **Three languages.** **Spanish** (Latin American) is the core: every story is written in it first, and the launch needs it. **English** (American) and **German** (Swiss spelling, with *ss*) are translated from it, planned for every story from the start, and each ships as soon as it's approved and narrated. The launch doesn't wait for them (§8).
 - **The Store gets a new look**, organized by character and category (§6).
 - **Narration** is made with the ElevenLabs connector ([docs/audio.md](docs/audio.md)). **Pictures**, now called **assets**, are made in ChatGPT ([docs/assets.md](docs/assets.md)). Both are made outside the repo, and only when you ask. Nothing in the repo generates either.
 
 The launch shelf, 4 books:
 
-| | Intro (free, in the app) | Principiante (paid) | Avanzado (paid) | Muy avanzado (paid) |
+| | Intro (free, in the app) | Principiante (subscription) | Avanzado (subscription) | Muy avanzado (subscription) |
 |---|---|---|---|---|
 | **First character** | 1 | 1 | 1 | 1 |
 
@@ -28,13 +28,14 @@ The launch shelf, 4 books:
 | Who's in a story | Each story has its own cast and its own art style | **Recurring characters.** Every story of a character shares its look, art style, reference sheets, friends and world. Side characters can still be one story's own |
 | Age bands | 3–5, 4–7, 7–10 (4–7 by default) | **Principiante (2–3), Avanzado (4–5), Muy avanzado (6–8)** |
 | Languages | Written in English, translated to Spanish | **Written in Spanish**, translated into **English and German** |
-| The launch shelf | *The Fox and the Lantern* free, *Noelia* paid, nothing inside the app | **The first character: 1 free intro story inside the app, 3 paid stories** to download |
+| The launch shelf | *The Fox and the Lantern* free, *Noelia* paid, nothing inside the app | **The first character: 1 free intro story inside the app, 3 subscription stories** to download |
+| Selling | Each paid story bought once, on its own | **One subscription** (monthly or yearly) opens every story but the free intros (2026-12-04) |
 | Narration | English with Gemini, Spanish with ElevenLabs | **ElevenLabs for every language**, through the connector |
 | Pictures | ChatGPT or the GPT Image API | **ChatGPT**, and they're called **assets** |
 | The Store | Two tabs of wooden shelves, books in catalog order | **By character and category** |
 | The website | English | **Spanish, English and German** |
 
-**What stays:** no runtime AI in the app; collect nothing about the child; one-time purchases through RevenueCat behind the parental gate; the reader, the page turn and the end of a story; the story format, with node ids that never change; the draft and production channels; delivered originals kept in Firebase, not in git; no text in pictures; and you read every path, look at every picture and hear every clip before a story is published.
+**What stays:** no runtime AI in the app; collect nothing about the child; RevenueCat for what's sold (now the subscription), behind the parental gate; the reader, the page turn and the end of a story; the story format, with node ids that never change; the draft and production channels; delivered originals kept in Firebase, not in git; no text in pictures; and you read every path, look at every picture and hear every clip before a story is published.
 
 ## 3. The characters
 
@@ -118,23 +119,23 @@ One per character, free, inside the app from the first launch. The launch has th
 
 **Inside the app:** the intro stories are the one exception to "nothing ships inside the app". At build time, the app takes each intro story's production package (WebP pictures, and every approved language's text, AAC narration and word timings: the same files the host serves) and installs it into the library at the first launch. So the intro story is on **My Books** from the first launch, offline, in every language it has, with nothing to download. About 3–4 MB each (10 or so pictures, and 11 or so clips per language). If an intro story changes later, or gains a language, the catalog brings the new version like any other story's: only the changed files are downloaded.
 
-**A pilot for each character.** Each intro story is written, illustrated and narrated first. It tests the character's look, art style and the narrators' voices before the paid stories depend on them.
+**A pilot for each character.** Each intro story is written, illustrated and narrated first. It tests the character's look, art style and the narrators' voices before the subscription stories depend on them.
 
-**No sales pitch in the story.** The intro's last page doesn't advertise the paid books. The closing line every story already shares says there are more stories to discover, and the Store shows the character's other books (§6). Whether the end screen of an intro story should link to the character's books is an open question (§12): both stores are strict about nudging children to buy.
+**No sales pitch in the story.** The intro's last page doesn't advertise the subscription. The closing line every story already shares says there are more stories to discover, and the Store shows the character's other books (§6). Whether the end screen of an intro story should link to the character's books is an open question (§12): both stores are strict about nudging children to buy.
 
 ## 6. The Store: look and feel
 
-Today the home screen has two tabs: **My Books** and **Store**, each a wooden bookshelf with the books standing on it, a price tag under each book in the Store, and a cover screen with the ages, the number of endings, the language flags and one button (Download, or Buy forever behind the parental gate). That works for a few books. With characters and categories, a family has to find **their child's category** and **their child's favorite character** at a glance, and a child who can't read has to recognize books by their pictures.
+Today the home screen has two tabs: **My Books** and **Store**, each a wooden bookshelf with the books standing on it, a "Free" tag under each free book in the Store, and a cover screen with the ages, the number of endings, the language flags and one button (Download, or Subscribe to read behind the parental gate). That works for a few books. With characters and categories, a family has to find **their child's category** and **their child's favorite character** at a glance, and a child who can't read has to recognize books by their pictures.
 
 **The proposal** (to mock up and pick before building), designed for many characters and books:
 
-- **My Books** opens with the intro book already there, so the app never opens empty and the first thing a child sees is the character. Bought books join it, on one shelf per character.
+- **My Books** opens with the intro book already there, so the app never opens empty and the first thing a child sees is the character. Downloaded books join it, on one shelf per character.
 - **The Store** has **one shelf per character**: a banner with the character's portrait (its name drawn by the app, never inside the picture), then that character's books, from Principiante to Muy avanzado.
 - **Every cover carries its category**: the icon and the name, and a ribbon in its character's color, so a character's books read as a set.
-- **The cover screen** adds the character (a small portrait) and the category, big, with the ages as a guide. Price and Buy forever stay behind the parental gate, as today.
+- **The cover screen** adds the character (a small portrait) and the category, big, with the ages as a guide. Subscribe to read stays behind the parental gate, as today.
 - **A category filter** at the top of the Store: Principiante, Avanzado, Muy avanzado (plus "all"), with their icons. The Store remembers the last pick **on the device only**. It's a shelf setting, not data about the child, and it's never sent anywhere.
 - **A character page**: tapping a character's banner opens their page: a big portrait, and their books in a row per category, the intro first.
-- **Bundles, maybe**: "every story of this character" or "every Avanzado story" as extra one-time products. RevenueCat can attach one product to several entitlements, so a bundle unlocks each story's entitlement and the app's `owned` logic doesn't change; only the offer is new. Open question (§12).
+- ~~**Bundles**~~: not needed since 2026-12-04: the subscription opens every story.
 
 **For the launch**, with one character and four books, the Store needs its character shelf and the category on every cover. The category filter and the character page earn their place once the second character arrives (proposed): they can be built then.
 
@@ -167,7 +168,7 @@ Each story goes through the same steps as today, through the `/new-story` skill:
 
 **Narrators:** one per language, for every story of every character, at each category's pace: Lily in Spanish (the voice already used), and a native voice to pick for English and for German ([docs/audio.md](docs/audio.md)). A voice per character is a later option.
 
-**Products:** 3 non-consumable products at launch, one per paid story, each on both stores and in RevenueCat ([docs/purchases.md](docs/purchases.md), "Adding a paid story"). Each product's name and description in Spanish, English and German. Product ids can never change or be reused, so pick them once, e.g. `story.<character>.<name>`. A story goes `paid` on the production channel only once its products are approved on both stores.
+**The subscription:** two plans, monthly and yearly: a subscription group with two auto-renewable subscriptions on the App Store, one subscription with two base plans on Google Play, all on RevenueCat's one entitlement ([docs/purchases.md](docs/purchases.md), "The plans on the stores"). Their names and descriptions in Spanish, English and German. Set up once, approved with the first release; a new story then needs no product, only `"access": "subscription"` in `content/catalog.json`.
 
 ## 8. Languages
 
@@ -203,7 +204,7 @@ Three languages, planned for every story from the start. Spanish is the core; En
 
 **At launch**, Spanish is required. English and German ship story by story, as each translation is approved and narrated: at launch if they're ready, after it if not. **The launch doesn't wait for them** (decided 2026-11-29).
 
-**The stores:** store listings, product names and screenshots in each language with stories (App Store: Spanish (Mexico), English (U.S.), German; Google Play: es-419, en-US, de-DE), German written with *ss*.
+**The stores:** store listings, subscription names and screenshots in each language with stories (App Store: Spanish (Mexico), English (U.S.), German; Google Play: es-419, en-US, de-DE), German written with *ss*.
 
 **The website** (decided 2026-11-29): the privacy policy and the support page in **Spanish, English and German**, each page in each language, linked from the store listing in that language, with the same content and the same date. A change to the policy changes all three before that version ships. Today they're English only (`web/`).
 
@@ -211,9 +212,11 @@ Three languages, planned for every story from the start. Spanish is the core; En
 
 *The Fox and the Lantern* and *Noelia and the Baby Squirrel* were made under the first plan: their own casts and art styles, band 4–7, English first, then Spanish. They don't fit the new shelf.
 
-**Proposal:** take them **off the launch shelf** (out of `content/catalog.json` before the first production release), and keep them in the repo as the pipeline's worked examples and as test fixtures for the app (`generateFixtures` reads every story). Their delivered pictures and clips stay in Firebase (`originals/`). Noelia's product exists only in RevenueCat's Test Store, not on the App Store or Google Play, so nothing is lost there. Open question (§12).
+**Proposal:** take them **off the launch shelf** (out of `content/catalog.json` before the first production release), and keep them in the repo as the pipeline's worked examples and as test fixtures for the app (`generateFixtures` reads every story). Their delivered pictures and clips stay in Firebase (`originals/`). Noelia's old one-time product existed only in RevenueCat's Test Store, never on the App Store or Google Play, so nothing is lost there (since 2026-12-04 it's a subscription story). Open question (§12).
 
-Everything built in the app carries over: the reader, narration, the page turn, the end of a story, downloads, purchases, the parental gate, the parents area.
+**The fox, decided 2026-12-01: archived.** We won't use *The Fox and the Lantern*. It's off the shelf and in `content/archive/fox-and-the-lantern/` ([content/archive/README.md](content/archive/README.md)), where no tool, the studio or the app's build sees it. It's still the prompts' worked example and a test fixture (`ARCHIVED_STORIES` for the app), and its originals are kept. The published channels still list it until the next `story publish` of each (`draft` then also deletes its files; `production` never deletes). *Noelia* is still open.
+
+Everything built in the app carries over: the reader, narration, the page turn, the end of a story, downloads, the subscription, the parental gate, the parents area.
 
 ## 10. Work to do
 
@@ -247,16 +250,16 @@ Everything built in the app carries over: the reader, narration, the page turn, 
 - [ ] Build for the launch: the character shelf, the category on covers (icon, name, ribbon), the cover screen's character and category, `Strings` in every language
 - [ ] The character's store portrait and banner delivered
 
-### Phase E: The three paid stories
+### Phase E: The three subscription stories
 - [ ] Avanzado, Principiante, Muy avanzado: written in Spanish, read through, pictures, Spanish narration
 - [ ] Each in English and German: translated, a native read-through, narrated (as each is ready; the launch doesn't wait)
-- [ ] Prices decided; 3 products on both stores and in RevenueCat, sandbox-tested
+- [ ] The subscription's prices and free trial decided (§12.5); its two plans on both stores and in RevenueCat, sandbox-tested ([docs/purchases.md](docs/purchases.md))
 - [ ] Every story through the gate: `story check --strict`, every path read, every picture seen, every clip heard
 
 ### Phase F: Release
 - [ ] The old stories off the shelf (if §12.1 says so); `story publish production`
 - [ ] The website in Spanish, English and German: privacy policy and support page (`web/`), deployed with your OK
-- [ ] Store listings, product names and screenshots in Spanish, English and German (§8), the AI disclosure
+- [ ] Store listings, subscription names and screenshots in Spanish, English and German (§8), the AI disclosure
 - [ ] Privacy answers, Data safety, Kids category or not (§12.9)
 - [ ] TestFlight and Play internal testing, playtests with kids of each category's age, launch
 
@@ -281,11 +284,11 @@ Already changed (2026-11-29): narration is made with ElevenLabs in every languag
 
 ## 12. Open questions
 
-1. **The two existing stories:** off the launch shelf and kept as examples (proposed), or kept on the shelf as extras outside the characters?
+1. **The two existing stories:** off the launch shelf and kept as examples (proposed), or kept on the shelf as extras outside the characters? *The fox: decided 2026-12-01, archived (§9). Still open for Noelia.*
 2. **The first character:** who is it? Phase B proposes seeds. (Each character gets its own art style, proposed.)
 3. **The categories:** ~~names~~ *decided for now (2026-11-29): Principiante, Avanzado, Muy avanzado*. Still open: show the ages next to the names, as a guide for grown-ups (proposed), and the English and German names (proposed in §4).
 4. **Narrator:** one narrator per language for everything (proposed), or a voice per character, at least for their refrain?
-5. **Prices:** one price for every story, or a price per category (Principiante cheaper)? Bundles later? A story can go from paid to free, never from free to paid after launch, so decide before launch.
+5. **The subscription's prices:** how much a month and a year, and a free trial or not (how long)? *One subscription instead of a price per story: decided 2026-12-04.* Apple wants a subscription to keep bringing something new (guideline 3.1.2): how often do new stories come after launch? A story can go from subscription to free, never from free to subscription after launch, so decide each story's access before launch.
 6. **The end of an intro story:** a button to the character's books in the Store, or nothing beyond the shared closing line (proposed, safest with both stores' kids policies)?
 7. **Silly endings in Principiante:** none, only cozy and happy (proposed)?
 8. **Where to sell at launch:** every storefront, or only where a language with stories is spoken (Latin America, Spain and the US for Spanish; more as English and German arrive)?

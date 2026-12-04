@@ -42,14 +42,19 @@ const STRINGS = {
     popupBlocked: "El navegador bloqueó la ventana para entrar. Permite las ventanas emergentes de este sitio y vuelve a intentarlo.",
     signInFailed: "No se pudo entrar.",
     summary: (s, c, date) => `${s} historias · ${c} ${c === 1 ? "personaje" : "personajes"} · datos del ${date}`,
-    free: "Gratis", paid: "De pago", offShelf: "Fuera del estante",
+    free: "Gratis", subscription: "Suscripción", offShelf: "Fuera del estante",
     ages: (band) => `${band} años`,
     endingsN: (n) => `${n} ${n === 1 ? "final" : "finales"}`,
     pathsN: (n) => `${n} ${n === 1 ? "camino" : "caminos"}`,
     readIn: "Leer en",
     status: { original: "original", draft: "borrador", approved: "aprobada" },
-    firstPage: "La primera página", tree: "Árbol de decisiones", fullText: "Texto completo", metadata: "Ficha",
-    noNarration: "Todavía no hay narración de esta página en este idioma.",
+    tree: "Árbol de decisiones", fullText: "Texto completo", metadata: "Ficha",
+    pictures: "Ilustraciones",
+    picturesHint: (a, n) => `${a} de ${n} entregadas, en el orden de lectura. Toca una para verla en tamaño completo.`,
+    pictureKinds: { cover: "Portada", page: "Página", fork: "Decisión", ending: "Final", card: "Tarjeta", anchor: "Ancla de estilo", sheet: "Hoja de referencia" },
+    toCome: "Pendiente", asked: "Lo que se pidió (en inglés)", mustShow: "Tiene que mostrar", avoid: "Evitar",
+    references: "Referencias", referencesHint: "Lo que se adjunta a cada prompt: el ancla de estilo y las hojas de referencia.",
+    fromStory: (title) => `de «${title}»`,
     noText: "Esta historia todavía no tiene texto.",
     treeHint: "Toca una página para leerla: se marcan todos los caminos que pasan por ella.",
     start: "inicio", fork: "decisión",
@@ -60,7 +65,7 @@ const STRINGS = {
     facts: "Datos", craft: "Oficio", art: "Estilo de arte", bible: "Biblia de la historia", made: "Cómo se hizo",
     inOriginal: "en el idioma original de la historia",
     f: {
-      id: "Id", version: "Versión", ages: "Edades", shelf: "Estante", product: "Producto", languages: "Idiomas",
+      id: "Id", version: "Versión", ages: "Edades", shelf: "Estante", languages: "Idiomas",
       production: "Aprobados para producción", structure: "Estructura", paths: "Caminos", words: "Palabras",
       images: "Imágenes entregadas", narration: "Narración entregada", theme: "Tema", value: "Valor", alsoValues: "También",
       shape: "Forma", arc: "Arco", payoff: "Al final", tone: "Tono", name: "Nombre", styleStatus: "Estado", summary: "Resumen",
@@ -89,6 +94,11 @@ const STRINGS = {
     fields: { text: "Texto", question: "Pregunta", optionA: "Opción A", optionB: "Opción B", endingTitle: "Título del final" },
     nothingChanged: "Todavía no cambiaste nada.", saveFailed: "No se pudo guardar la corrección.",
     pending: "Corrección pendiente", pendingN: (n) => `${n} ${n === 1 ? "corrección pendiente" : "correcciones pendientes"}`,
+    addNote: "Nota", notes: "Notas", notesN: (n) => `${n} ${n === 1 ? "nota" : "notas"}`,
+    notePlaceholderFree: "Lo que haya que cambiar en la imagen, la decisión o el texto…", saveNote: "Guardar nota",
+    noteEmpty: "Escribe algo primero.", noteFailed: "No se pudo guardar la nota.",
+    deleteNote: "Borrar la nota", deleteNoteConfirm: "¿Borrar esta nota? No se puede deshacer.",
+    deleteNoteFailed: "No se pudo borrar la nota.",
     drafts: "Borradores", books: "Libros", newStory: "Nueva historia", creating: "Creando…", untitled: "Historia sin título",
     draft: "Borrador",
     editedBy: (who, when) => `Editado${who ? ` por ${who}` : ""}${when ? ` el ${when}` : ""}`,
@@ -137,14 +147,19 @@ const STRINGS = {
     popupBlocked: "The browser blocked the sign-in window. Allow pop-ups for this site and try again.",
     signInFailed: "Couldn't sign in.",
     summary: (s, c, date) => `${s} stories · ${c} ${c === 1 ? "character" : "characters"} · data from ${date}`,
-    free: "Free", paid: "Paid", offShelf: "Not on the shelf",
+    free: "Free", subscription: "Subscription", offShelf: "Not on the shelf",
     ages: (band) => `ages ${band}`,
     endingsN: (n) => `${n} ${n === 1 ? "ending" : "endings"}`,
     pathsN: (n) => `${n} ${n === 1 ? "path" : "paths"}`,
     readIn: "Read in",
     status: { original: "original", draft: "draft", approved: "approved" },
-    firstPage: "The first page", tree: "Tree of choices", fullText: "Full text", metadata: "Details",
-    noNarration: "This page isn't narrated in this language yet.",
+    tree: "Tree of choices", fullText: "Full text", metadata: "Details",
+    pictures: "Pictures",
+    picturesHint: (a, n) => `${a} of ${n} delivered, in reading order. Tap one to see it full size.`,
+    pictureKinds: { cover: "Cover", page: "Page", fork: "Choice", ending: "Ending", card: "Card", anchor: "Style anchor", sheet: "Reference sheet" },
+    toCome: "To come", asked: "What was asked for", mustShow: "Must show", avoid: "Avoid",
+    references: "References", referencesHint: "What every prompt attaches: the style anchor and the reference sheets.",
+    fromStory: (title) => `from “${title}”`,
     noText: "This story has no text yet.",
     treeHint: "Tap a page to read it: every path through it lights up.",
     start: "start", fork: "choice",
@@ -155,7 +170,7 @@ const STRINGS = {
     facts: "Facts", craft: "Craft", art: "Art style", bible: "Story bible", made: "How it was made",
     inOriginal: "in the story's first language",
     f: {
-      id: "Id", version: "Version", ages: "Ages", shelf: "Shelf", product: "Product", languages: "Languages",
+      id: "Id", version: "Version", ages: "Ages", shelf: "Shelf", languages: "Languages",
       production: "Approved for production", structure: "Structure", paths: "Paths", words: "Words",
       images: "Pictures delivered", narration: "Narration delivered", theme: "Theme", value: "Value", alsoValues: "Also",
       shape: "Shape", arc: "Arc", payoff: "Payoff", tone: "Tone", name: "Name", styleStatus: "Status", summary: "Summary",
@@ -184,6 +199,11 @@ const STRINGS = {
     fields: { text: "Text", question: "Question", optionA: "Choice A", optionB: "Choice B", endingTitle: "Ending title" },
     nothingChanged: "Nothing has changed yet.", saveFailed: "The correction couldn't be saved.",
     pending: "Pending correction", pendingN: (n) => `${n} pending ${n === 1 ? "correction" : "corrections"}`,
+    addNote: "Note", notes: "Notes", notesN: (n) => `${n} ${n === 1 ? "note" : "notes"}`,
+    notePlaceholderFree: "Anything to change in the picture, the choice or the words…", saveNote: "Save note",
+    noteEmpty: "Write something first.", noteFailed: "The note couldn't be saved.",
+    deleteNote: "Delete the note", deleteNoteConfirm: "Delete this note? It can't be undone.",
+    deleteNoteFailed: "The note couldn't be deleted.",
     drafts: "Drafts", books: "Books", newStory: "New story", creating: "Creating…", untitled: "Untitled story",
     draft: "Draft",
     editedBy: (who, when) => `Edited${who ? ` by ${who}` : ""}${when ? ` on ${when}` : ""}`,
@@ -249,6 +269,8 @@ const state = {
   lang: storedLang(), textLang: {}, selected: {}, shownRoute: null,
   corrections: {}, // story id -> its pending corrections
   editing: null, // { story, node, lang } while a page is being corrected
+  notes: {}, // story id -> the notes on its pages
+  noting: null, // { story, node } while a note is being written
   drafts: null, // the drafts (Firestore `drafts`), newest first, once loaded
   draft: null, // the draft on screen: { id, ...its document }, or { id, missing } / { id, failed }
   draftLoading: null, draftSel: {}, // draft id -> the page selected
@@ -301,13 +323,27 @@ function forgetMedia() {
   media.clear();
 }
 
+function load(el) {
+  mediaUrl(el.dataset.media).then((url) => {
+    if (el.tagName === "A") el.href = url;
+    else el.src = url;
+    el.classList.add("ready");
+  }).catch(() => el.classList.add("failed"));
+}
+
+// A story has dozens of pictures: each is read when it comes near the screen. Everything else is read at once.
+const nearby = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    nearby.unobserve(entry.target);
+    load(entry.target);
+  }
+}, { rootMargin: "800px 400px" }) : null;
+
 function hydrate(root) {
   for (const el of root.querySelectorAll("[data-media]")) {
-    mediaUrl(el.dataset.media).then((url) => {
-      if (el.tagName === "A") el.href = url;
-      else el.src = url;
-      el.classList.add("ready");
-    }).catch(() => el.classList.add("failed"));
+    if (nearby && (el.tagName === "IMG" || el.tagName === "A")) nearby.observe(el);
+    else load(el);
   }
 }
 
@@ -329,7 +365,6 @@ async function toggleClip(path) {
     if (player.paused) player.play(); else player.pause();
     return;
   }
-  for (const audio of document.querySelectorAll("audio")) audio.pause();
   player.pause();
   player.removeAttribute("src");
   playing = path;
@@ -349,8 +384,6 @@ async function toggleClip(path) {
 }
 
 for (const event of ["play", "pause", "ended"]) player.addEventListener(event, markPlaying);
-// The first page's own player stops the ▶ one, and the other way round.
-document.addEventListener("play", (ev) => { if (ev.target.tagName === "AUDIO") player.pause(); }, true);
 
 // Signing in and loading -----------------------------------------------------------------------------------------------
 
@@ -442,6 +475,67 @@ async function withdrawCorrection(correctionId) {
   await loadCorrections(current.story.id);
 }
 
+// Notes (Firestore `notes`): anything to change in a page's picture, its choice or its words, written whenever, kept
+// until someone deletes it. `uv run story notes` lists them.
+async function loadNotes(storyId) {
+  state.notes[storyId] ||= [];
+  try {
+    const found = await getDocs(query(collection(db, "notes"), where("story", "==", storyId)));
+    state.notes[storyId] = found.docs.map((d) => ({ id: d.id, ...d.data() }))
+      .sort((a, b) => (a.created?.seconds ?? 0) - (b.created?.seconds ?? 0));
+  } catch (e) {
+    console.warn("Couldn't load the notes:", e?.code || e);
+    return;
+  }
+  if (current?.story.id === storyId) render();
+}
+
+function notesFor(story, id) {
+  return (state.notes[story.id] || []).filter((n) => n.node === id);
+}
+
+async function saveNote(form) {
+  if (!current || !state.noting) return;
+  const { story } = current;
+  const id = state.noting.node;
+  const text = form.elements.text.value.trim();
+  const error = form.querySelector("[data-note-error]");
+  const button = form.querySelector("button[type=submit]");
+  if (!text) {
+    error.textContent = t().noteEmpty;
+    error.hidden = false;
+    return;
+  }
+  button.disabled = true;
+  button.textContent = t().saving;
+  try {
+    await addDoc(collection(db, "notes"), {
+      story: story.id, node: id, lang: textLang(story), text,
+      author: state.user.email, ...(state.user.displayName ? { authorName: state.user.displayName } : {}),
+      created: serverTimestamp(),
+    });
+  } catch (e) {
+    error.textContent = `${t().noteFailed} (${e?.code || e})`;
+    error.hidden = false;
+    button.disabled = false;
+    button.textContent = t().saveNote;
+    return;
+  }
+  state.noting = null;
+  await loadNotes(story.id);
+}
+
+async function deleteNote(noteId) {
+  if (!current || !confirm(t().deleteNoteConfirm)) return;
+  try {
+    await deleteDoc(docRef(db, "notes", noteId));
+  } catch (e) {
+    alert(`${t().deleteNoteFailed} (${e?.code || e})`);
+    return;
+  }
+  await loadNotes(current.story.id);
+}
+
 async function signIn() {
   state.signInError = null;
   const provider = new GoogleAuthProvider();
@@ -494,8 +588,11 @@ function render() {
   const box = el.querySelector(".tree-scroll");
   const scrolled = !arriving && box ? [box.scrollLeft, box.scrollTop] : null;
   const views = { stories: storiesView, story: storyView, draft: draftView, characters: charactersView, character: characterView };
+  nearby?.disconnect(); // the pictures being waited for are about to go
+  const forms = keepForms(el);
   el.innerHTML = views[r.view](r);
   hydrate(el);
+  restoreForms(el, forms);
   if (r.view === "story") mountStory(r);
   if (r.view === "draft") mountDraft(r);
   const newBox = scrolled && el.querySelector(".tree-scroll");
@@ -507,6 +604,32 @@ function render() {
   markPlaying();
   const title = r.view === "draft" ? state.draft?.title : el.querySelector("h1")?.textContent;
   document.title = title && r.view !== "stories" ? `${title} · Tale Time Studio` : "Tale Time Studio";
+}
+
+// What's typed in an open correction or note (a form[data-keep]), and the cursor in it, survive the page being drawn
+// again: a note saved or deleted next to a correction being written, the notes arriving, another language picked.
+function keepForms(root) {
+  const kept = new Map();
+  for (const form of root.querySelectorAll("form[data-keep]")) {
+    for (const el of form.elements) if (el.name) kept.set(`${form.dataset.keep}|${el.name}`, el.value);
+  }
+  const a = document.activeElement;
+  const focus = a?.form?.dataset.keep && a.name && root.contains(a)
+    ? { key: `${a.form.dataset.keep}|${a.name}`, start: a.selectionStart, end: a.selectionEnd } : null;
+  return { kept, focus };
+}
+
+function restoreForms(root, { kept, focus }) {
+  for (const form of root.querySelectorAll("form[data-keep]")) {
+    for (const el of form.elements) {
+      const key = `${form.dataset.keep}|${el.name}`;
+      if (el.name && kept.has(key)) el.value = kept.get(key);
+      if (focus?.key === key) {
+        el.focus({ preventScroll: true });
+        try { el.setSelectionRange(focus.start, focus.end); } catch { /* not a text field */ }
+      }
+    }
+  }
 }
 
 function renderTop() {
@@ -554,7 +677,7 @@ function chip(text, cls = "") {
 
 function shelfChip(story) {
   if (!story.shelf) return chip(t().offShelf, "muted");
-  return story.shelf.access === "paid" ? chip(t().paid, "paid") : chip(t().free, "free");
+  return story.shelf.access === "subscription" ? chip(t().subscription, "subscription") : chip(t().free, "free");
 }
 
 function langStatus(story, lang) {
@@ -580,6 +703,19 @@ function img(path, placeholder, alt = "", cls = "") {
   const src = path || state.data.placeholders?.[placeholder];
   return src ? `<img data-media="${esc(src)}" alt="${esc(alt)}" class="${cls}${path ? "" : " placeholder"}">` : "";
 }
+
+// A delivered picture opens full size in a new tab when tapped; one to come is its placeholder.
+function zoomable(path, placeholder, alt = "") {
+  return path ? `<a data-media="${esc(path)}" target="_blank" rel="noopener" title="${esc(t().openFull)}">${img(path, placeholder, alt)}</a>`
+    : img(null, placeholder, alt);
+}
+
+// A story's picture (story.pictures: the cover, then every page and its cards), by its image id.
+function pictureOf(story, id) {
+  return story.pictures?.find((p) => p.id === id);
+}
+
+const placeholderFor = (kind) => ({ cover: "cover", card: "card", sheet: "sheet" })[kind] || "page";
 
 // Stories ----------------------------------------------------------------------------------------------------------------
 
@@ -624,22 +760,12 @@ function storyView(r) {
         <h1>${esc(storyTitle(story))}${doc ? playButton(story, lang, "title", t().listenTitle) : ""}</h1>
         ${otherTitles ? `<p class="alt-titles">${otherTitles}</p>` : ""}
         <p class="pitch">${esc(pick(story.pitch, state.lang, first))}</p>
-        <div class="chips">${story.ageBand ? chip(t().ages(story.ageBand)) : ""}${shelfChip(story)}${s ? chip(t().endingsN(s.endings)) + (s.paths ? chip(t().pathsN(s.paths)) : "") : ""}${(state.corrections[story.id] || []).length ? chip(`✎ ${t().pendingN(state.corrections[story.id].length)}`, "fixes") : ""}</div>
+        <div class="chips">${story.ageBand ? chip(t().ages(story.ageBand)) : ""}${shelfChip(story)}${s ? chip(t().endingsN(s.endings)) + (s.paths ? chip(t().pathsN(s.paths)) : "") : ""}${(state.corrections[story.id] || []).length ? chip(`✎ ${t().pendingN(state.corrections[story.id].length)}`, "fixes") : ""}${(state.notes[story.id] || []).length ? chip(`📝 ${t().notesN(state.notes[story.id].length)}`, "noted") : ""}</div>
         ${story.languages.length ? `<div class="langpick"><span>${t().readIn}</span>${langPick}</div>` : ""}
-        <nav class="jump">${doc ? `<button type="button" data-jump="first">${t().firstPage}</button><button type="button" data-jump="tree">${t().tree}</button><button type="button" data-jump="text">${t().fullText}</button>` : ""}<button type="button" data-jump="meta">${t().metadata}</button></nav>
+        <nav class="jump">${doc ? `<button type="button" data-jump="tree">${t().tree}</button><button type="button" data-jump="text">${t().fullText}</button>` : ""}${story.pictures?.length ? `<button type="button" data-jump="pictures">${t().pictures}</button>` : ""}<button type="button" data-jump="meta">${t().metadata}</button></nav>
       </div>
     </section>`;
   if (!doc) return hero + `<p class="notice">${t().noText}</p>` + metaSection(story);
-  const start = doc.nodes[doc.start];
-  const clip = story.firstPage?.audio?.[lang];
-  const firstPage = `<section class="block" id="first"><h2>${t().firstPage}</h2>
-      <div class="first">
-        <figure class="page-img">${img(story.firstPage?.image, "page")}</figure>
-        <div class="first-text">
-          ${clip ? `<audio controls preload="none" data-media="${esc(clip)}"></audio>` : `<p class="muted small">${t().noNarration}</p>`}
-          <p class="story-text">${esc(start.text)}</p>
-        </div>
-      </div></section>`;
   const lay = layout(doc);
   const legend = ["page", "fork", "ending"].map((k) => `<span class="lg k-${k}"><i></i>${t().kinds[k]}</span>`).join("") +
     Object.entries(t().endingKinds).map(([k, name]) => `<span class="lg e-${k}"><i></i>${esc(name)}</span>`).join("");
@@ -654,7 +780,55 @@ function storyView(r) {
   const fullText = `<section class="block" id="text"><h2>${t().fullText}</h2>
       <div class="fulltext">${reading.map((id) => nodeArticle(story, lang, doc, id)).join("")}</div></section>`;
   current = { story, doc, lay };
-  return hero + firstPage + tree + fullText + metaSection(story);
+  return hero + tree + fullText + picturesSection(story, doc) + metaSection(story);
+}
+
+// Every picture of the story, to review them together: each with its words in the language being read and what its
+// request asked for, then what every request attaches (the style anchor and the reference sheets).
+function picturesSection(story, doc) {
+  const pictures = story.pictures || [];
+  if (!pictures.length) return "";
+  const words = (p) => {
+    if (p.kind === "cover") return storyTitle(story);
+    const node = doc.nodes[p.node];
+    if (p.kind !== "card") return node?.text || "";
+    const i = node?.options?.findIndex((o) => o.image === p.id) ?? -1;
+    return i < 0 ? "" : `${"AB"[i]} · ${node.options[i].label}`;
+  };
+  const tag = (p) => {
+    const ending = p.kind === "ending" && doc.nodes[p.node]?.ending;
+    return `<span class="tag k-${esc(p.kind)}${ending ? ` e-${esc(ending.kind)}` : ""}">${esc(t().pictureKinds[p.kind] || p.kind)}</span>`;
+  };
+  const asked = (a) => a ? `<details class="asked"><summary>${t().asked}</summary>
+      ${a.scene ? `<p>${esc(a.scene)}</p>` : ""}
+      ${a.mustShow?.length ? `<p><b>${t().mustShow}:</b> ${esc(a.mustShow.join("; "))}</p>` : ""}
+      ${a.avoid?.length ? `<p><b>${t().avoid}:</b> ${esc(a.avoid.join("; "))}</p>` : ""}</details>` : "";
+  const card = (p, head, text, label) => `<figure class="pic">
+      <div class="pic-img r-${esc(placeholderFor(p.kind))}">${zoomable(p.file, placeholderFor(p.kind), label)}</div>
+      <figcaption>
+        <p class="pic-head">${head}${p.file ? "" : `<span class="tag todo">${t().toCome}</span>`}</p>
+        ${text ? `<p class="pic-words">${esc(text)}</p>` : ""}${asked(p.asked)}
+      </figcaption></figure>`;
+  const noted = (p) => {
+    const n = p.node && p.kind !== "card" ? notesFor(story, p.node).length : 0;
+    return n ? `<span class="chip noted small" title="${esc(t().notesN(n))}">📝 ${n}</span>` : "";
+  };
+  const pics = pictures.map((p) => card(p, `<code>${esc(p.id)}</code>${tag(p)}${noted(p)}${p.node
+    ? `<button type="button" class="link small" data-goto="${esc(p.node)}">${t().seeInText}</button>` : ""}`, words(p), p.id)).join("");
+  const refs = (story.references || []).map((r) => {
+    const member = r.kind === "sheet" && state.data.characters.find((c) => c.key === r.key);
+    const lender = r.story !== story.id && state.data.stories.find((s) => s.id === r.story);
+    const name = r.kind === "anchor" ? story.style?.name || r.id : member ? charName(member) : r.id;
+    const head = (member ? `<a href="#/character/${r.key.split("/").map(encodeURIComponent).join("/")}">${esc(name)}</a>` : `<b>${esc(name)}</b>`) +
+      `<span class="tag k-${esc(r.kind)}">${esc(t().pictureKinds[r.kind])}</span>`;
+    return card(r, head, lender ? t().fromStory(storyTitle(lender)) : "", name);
+  }).join("");
+  const delivered = pictures.filter((p) => p.file).length;
+  return `<section class="block" id="pictures"><h2>${t().pictures}</h2>
+      <p class="hint">${esc(t().picturesHint(delivered, pictures.length))}</p>
+      <div class="pics">${pics}</div>
+      ${refs ? `<h3 class="pics-group">${t().references}</h3><p class="hint">${t().referencesHint}</p><div class="pics">${refs}</div>` : ""}
+    </section>`;
 }
 
 function kindTag(doc, id) {
@@ -731,7 +905,7 @@ function editorHtml(lang, node, id) {
   const box = (f) => f === "text" || f === "question"
     ? `<textarea name="${f}" rows="${rows(fields[f], f === "text" ? 62 : 70)}">${esc(fields[f])}</textarea>`
     : `<input name="${f}" value="${esc(fields[f])}">`;
-  return `<form class="editor" data-editor="${esc(id)}">
+  return `<form class="editor" data-editor="${esc(id)}" data-keep="fix:${esc(current?.story.id || "")}:${esc(id)}:${esc(lang)}">
       <p class="edit-lang">${LANGS[lang]?.flag || ""} ${esc(t().fixIn(LANGS[lang]?.name || lang))}</p>
       ${Object.keys(fields).map((f) => `<label><span>${t().fields[f]}</span>${box(f)}</label>`).join("")}
       <label><span>${t().noteLabel}</span><input name="note" placeholder="${esc(t().notePlaceholder)}"></label>
@@ -749,18 +923,51 @@ function nodeArticle(story, lang, doc, id) {
   if (node.options) {
     after = said(playButton(story, lang, `${id}-q`), `<p class="question">${esc(node.question)}</p>`) +
       `<ul class="options">${node.options.map((o, i) =>
-        `<li>${playButton(story, lang, `${id}-${"ab"[i]}`)}<b>${"AB"[i]}</b> ${esc(o.label)} <button type="button" class="link" data-goto="${esc(o.target)}">→ ${esc(o.target)}</button></li>`).join("")}</ul>`;
+        `<li>${playButton(story, lang, `${id}-${"ab"[i]}`)}${cardThumb(story, o)}<b>${"AB"[i]}</b> ${esc(o.label)} <button type="button" class="link" data-goto="${esc(o.target)}">→ ${esc(o.target)}</button></li>`).join("")}</ul>`;
   } else if (node.ending) {
     after = `<p class="ending-title">★ ${esc(node.ending.title)}</p>`;
   } else {
     after = `<p class="then"><button type="button" class="link" data-goto="${esc(node.next)}">→ ${esc(node.next)}</button></p>`;
   }
-  const tools = editing ? "" : `<button type="button" class="link small" data-edit="${esc(id)}">✎ ${t().fix}</button>`;
+  const noting = state.noting?.story === story.id && state.noting.node === id;
+  const tools = (editing ? "" : `<button type="button" class="link small" data-edit="${esc(id)}">✎ ${t().fix}</button>`) +
+    (noting ? "" : `<button type="button" class="link small" data-add-note="${esc(id)}">＋ ${t().addNote}</button>`);
+  const picture = pictureOf(story, node.image)?.file;
   return `<article class="node${editing ? " editing" : ""}" id="n-${esc(id)}">
       <header><code>${esc(id)}</code>${kindTag(doc, id)}${id === doc.start ? `<span class="tag start">${t().start}</span>` : ""}
         <span class="tools">${tools}<button type="button" class="link small" data-select="${esc(id)}" data-scroll="tree">${t().seeInTree}</button></span></header>
-      ${editing ? said(playButton(story, lang, id), editorHtml(lang, node, id))
-        : said(playButton(story, lang, id), `<p class="story-text">${esc(node.text)}</p>`) + after}${fixesHtml(story, id)}</article>`;
+      <div class="node-body">
+        <div class="node-main">${editing ? said(playButton(story, lang, id), editorHtml(lang, node, id))
+          : said(playButton(story, lang, id), `<p class="story-text">${esc(node.text)}</p>`) + after}${fixesHtml(story, id)}</div>
+        ${picture ? `<figure class="node-pic">${zoomable(picture, "page", node.image)}</figure>` : ""}
+        ${notesHtml(story, id, noting)}
+      </div></article>`;
+}
+
+// A page's notes, to the right of its picture, and the form for a new one while it's being written.
+function notesHtml(story, id, noting) {
+  const notes = notesFor(story, id);
+  if (!notes.length && !noting) return "";
+  const list = notes.map((n) => {
+    const when = n.created?.toDate ? fmtDate(n.created.toDate().toISOString()) : "";
+    return `<li class="note"><p class="note-text">${esc(n.text)}</p>
+        <p class="note-by">${n.lang ? `<span class="flag" title="${esc(LANGS[n.lang]?.name || n.lang)}">${LANGS[n.lang]?.flag || esc(n.lang)}</span>` : ""}
+          <span>${esc(n.authorName || n.author || "")}${when ? ` · ${esc(when)}` : ""}</span>
+          <button type="button" class="link small" data-delete-note="${esc(n.id)}" title="${esc(t().deleteNote)}" aria-label="${esc(t().deleteNote)}">🗑</button></p></li>`;
+  }).join("");
+  const form = noting ? `<form class="note-form" data-note-form="${esc(id)}" data-keep="note:${esc(story.id)}:${esc(id)}">
+      <textarea name="text" rows="3" maxlength="5000" placeholder="${esc(t().notePlaceholderFree)}" aria-label="${esc(t().addNote)}"></textarea>
+      <p class="error small" data-note-error hidden></p>
+      <div class="edit-actions"><button type="submit" class="btn small">${t().saveNote}</button>
+        <button type="button" class="link" data-cancel-note="1">${t().cancel}</button></div>
+    </form>` : "";
+  return `<aside class="node-notes" aria-label="${esc(t().notes)}"><h4>📝 ${t().notes}</h4>${list ? `<ul>${list}</ul>` : ""}${form}</aside>`;
+}
+
+// A choice card's picture, small, once it's delivered.
+function cardThumb(story, option) {
+  const file = pictureOf(story, option.image)?.file;
+  return file ? `<span class="card-thumb">${img(file, "card", option.image)}</span>` : "";
 }
 
 function readerHtml(doc, lay, id) {
@@ -769,10 +976,11 @@ function readerHtml(doc, lay, id) {
   const story = current?.story;
   const lang = story ? textLang(story) : null;
   const play = (clip) => (story ? playButton(story, lang, clip) : "");
+  const picture = story && pictureOf(story, node.image)?.file;
   let after;
   if (node.options) {
     after = said(play(`${id}-q`), `<p class="question">${esc(node.question)}</p>`) + `<div class="choices">${node.options.map((o, i) =>
-      `<button type="button" class="choice" data-select="${esc(o.target)}"><b>${"AB"[i]}</b><span>${esc(o.label)}</span><small>${t().goesTo} ${esc(o.target)}</small></button>`).join("")}</div>`;
+      `<button type="button" class="choice" data-select="${esc(o.target)}"><b>${"AB"[i]}</b><span>${esc(o.label)}</span><small>${t().goesTo} ${esc(o.target)}</small>${story ? cardThumb(story, o) : ""}</button>`).join("")}</div>`;
   } else if (node.ending) {
     after = `<p class="ending-title">★ ${esc(node.ending.title)}</p><button type="button" class="btn small" data-select="${esc(doc.start)}">↺ ${t().backToStart}</button>`;
   } else {
@@ -780,11 +988,14 @@ function readerHtml(doc, lay, id) {
   }
   const from = lay.parents.get(id) || [];
   return `<div class="rhead"><code>${esc(id)}</code>${kindTag(doc, id)}</div>
+    ${picture ? `<figure class="reader-pic">${zoomable(picture, "page", node.image)}</figure>` : ""}
     ${said(play(id), `<p class="story-text">${esc(node.text)}</p>`)}${after}
     ${from.length ? `<p class="from">${t().comesFrom}: ${from.map((p) => `<button type="button" class="link" data-select="${esc(p)}">${esc(p)}</button>`).join(" · ")}</p>` : ""}
     <p class="from"><button type="button" class="link" data-goto="${esc(id)}">${t().seeInText} ↓</button> ·
-      <button type="button" class="link" data-edit="${esc(id)}">✎ ${t().fix}</button></p>
-    ${current && pendingFor(current.story, id).length ? `<p class="from">✎ ${t().pendingN(pendingFor(current.story, id).length)}</p>` : ""}`;
+      <button type="button" class="link" data-edit="${esc(id)}">✎ ${t().fix}</button> ·
+      <button type="button" class="link" data-add-note="${esc(id)}">＋ ${t().addNote}</button></p>
+    ${current && pendingFor(current.story, id).length ? `<p class="from">✎ ${t().pendingN(pendingFor(current.story, id).length)}</p>` : ""}
+    ${current && notesFor(current.story, id).length ? `<p class="from"><button type="button" class="link" data-goto="${esc(id)}">📝 ${t().notesN(notesFor(current.story, id).length)}</button></p>` : ""}`;
 }
 
 function mountStory(r) {
@@ -793,7 +1004,9 @@ function mountStory(r) {
   position(root);
   const { story, doc } = current;
   if (!(story.id in state.corrections)) loadCorrections(story.id);
+  if (!(story.id in state.notes)) loadNotes(story.id);
   for (const c of state.corrections[story.id] || []) root.querySelector(`.tn[data-node="${CSS.escape(c.node)}"]`)?.classList.add("has-fix");
+  for (const n of state.notes[story.id] || []) root.querySelector(`.tn[data-node="${CSS.escape(n.node)}"]`)?.classList.add("has-note");
   const id = (r.node && doc.nodes[r.node]) ? r.node : (state.selected[story.id] && doc.nodes[state.selected[story.id]] ? state.selected[story.id] : doc.start);
   select(id, { scroll: false });
 }
@@ -808,10 +1021,20 @@ function select(id, { scroll = true } = {}) {
   state.selected[story.id] = id;
   const root = main();
   highlight(root, doc, lay, id);
-  $("#reader", root).innerHTML = readerHtml(doc, lay, id);
+  const reader = $("#reader", root);
+  reader.innerHTML = readerHtml(doc, lay, id);
+  hydrate(reader);
   markPlaying();
   history.replaceState(null, "", `#/story/${encodeURIComponent(story.id)}/${encodeURIComponent(id)}`);
   if (scroll) scrollTreeTo(root, id);
+}
+
+// Plays a CSS animation that comes with a class again, even if the class is still on from the last time.
+function replay(el, cls) {
+  if (!el) return;
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
 }
 
 function scrollTreeTo(root, id) {
@@ -838,8 +1061,7 @@ function metaSection(story) {
       ${row(f.id, `<code>${esc(story.id)}</code>`)}
       ${row(f.version, story.version != null ? esc(story.version) : "")}
       ${row(f.ages, story.ageBand ? esc(story.ageBand) : "")}
-      ${row(f.shelf, story.shelf ? (story.shelf.access === "paid" ? t().paid : t().free) : t().offShelf)}
-      ${row(f.product, story.shelf?.product ? `<code>${esc(story.shelf.product)}</code>` : "")}
+      ${row(f.shelf, story.shelf ? (story.shelf.access === "subscription" ? t().subscription : t().free) : t().offShelf)}
       ${row(f.languages, langs)}
       ${row(f.production, story.shelf ? approved : "")}
       ${row(f.structure, s ? esc(t().structureText(s)) : "")}
@@ -1526,7 +1748,7 @@ function characterView(r) {
 // Events -----------------------------------------------------------------------------------------------------------------
 
 document.addEventListener("click", (ev) => {
-  const el = ev.target.closest("[data-action],[data-select],[data-node],[data-ghost],[data-d],[data-goto],[data-textlang],[data-jump],[data-edit],[data-cancel-edit],[data-withdraw],[data-clip]");
+  const el = ev.target.closest("[data-action],[data-select],[data-node],[data-ghost],[data-d],[data-goto],[data-textlang],[data-jump],[data-edit],[data-cancel-edit],[data-withdraw],[data-add-note],[data-cancel-note],[data-delete-note],[data-clip]");
   if (!el) return;
   if (el.dataset.clip) {
     toggleClip(el.dataset.clip);
@@ -1561,6 +1783,19 @@ document.addEventListener("click", (ev) => {
     if (id) document.getElementById(`n-${id}`)?.scrollIntoView({ block: "center" });
   } else if (el.dataset.withdraw) {
     withdrawCorrection(el.dataset.withdraw);
+  } else if (el.dataset.addNote) {
+    if (!current) return;
+    const id = el.dataset.addNote;
+    state.noting = { story: current.story.id, node: id };
+    render();
+    const article = document.getElementById(`n-${id}`);
+    article?.scrollIntoView({ behavior: "smooth", block: "center" });
+    article?.querySelector(".note-form textarea")?.focus({ preventScroll: true });
+  } else if (el.dataset.cancelNote) {
+    state.noting = null;
+    render();
+  } else if (el.dataset.deleteNote) {
+    deleteNote(el.dataset.deleteNote);
   } else if (el.dataset.node) {
     if (state.linking && currentDraft) {
       if (el.classList.contains("can")) linkTo(el.dataset.node);
@@ -1571,14 +1806,15 @@ document.addEventListener("click", (ev) => {
   } else if (el.dataset.select) {
     state.linking = null;
     select(el.dataset.select);
-    if (el.dataset.scroll === "tree") $("#tree")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (el.dataset.scroll === "tree") {
+      $("#tree")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      replay(main().querySelector(`.tn[data-node="${CSS.escape(el.dataset.select)}"]`), "arrive");
+    }
   } else if (el.dataset.goto) {
     const target = document.getElementById(`n-${el.dataset.goto}`);
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "center" });
-      target.classList.remove("flash");
-      void target.offsetWidth;
-      target.classList.add("flash");
+      replay(target, "flash");
     }
   } else if (el.dataset.jump) {
     document.getElementById(el.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1586,10 +1822,11 @@ document.addEventListener("click", (ev) => {
 });
 
 document.addEventListener("submit", (ev) => {
-  const form = ev.target.closest("form[data-editor]");
+  const form = ev.target.closest("form[data-editor], form[data-note-form]");
   if (!form) return;
   ev.preventDefault();
-  saveCorrection(form);
+  if (form.dataset.noteForm) saveNote(form);
+  else saveCorrection(form);
 });
 
 // Swatches get their colour from data (no inline styles, for the Content-Security-Policy).

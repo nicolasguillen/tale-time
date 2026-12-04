@@ -58,6 +58,7 @@ import com.nicolasguillen.taletime.designsystem.Tale
 import com.nicolasguillen.taletime.designsystem.TaleColors
 import com.nicolasguillen.taletime.designsystem.TaleIcons
 import com.nicolasguillen.taletime.designsystem.squish
+import com.nicolasguillen.taletime.domain.Access
 import com.nicolasguillen.taletime.domain.Book
 import com.nicolasguillen.taletime.domain.Download
 import com.nicolasguillen.taletime.feature.parents.ParentalGate
@@ -114,10 +115,10 @@ fun ShelfScreen(
                 Bookshelf(
                     books = state.shown,
                     onOpenBook = onOpenBook,
-                    // In the Store, what each book costs, on a tag under it.
+                    // In the Store, a tag under each free book. A book that needs the subscription has a lock instead.
                     tag =
                         if (state.tab == ShelfTab.STORE) {
-                            { book -> state.price(book)?.let { PriceTag(it) } }
+                            { book -> if (book.entry.access == Access.FREE) FreeTag() }
                         } else {
                             null
                         },
@@ -273,14 +274,11 @@ private fun Shelf(
     }
 }
 
-/** A price label on the shelf's front edge, square like the ones in a shop. "FREE" in capitals; a price as the store writes it. */
+/** A price label on the shelf's front edge, square like the ones in a shop: "FREE" in capitals. */
 @Composable
-private fun PriceTag(price: Price) {
+private fun FreeTag() {
     Text(
-        when (price) {
-            Price.Free -> LocalStrings.current.free.uppercase()
-            is Price.Paid -> price.price
-        },
+        LocalStrings.current.free.uppercase(),
         style = Tale.type.label.copy(fontSize = 14.sp, lineHeight = 16.sp, letterSpacing = 1.sp),
         textAlign = TextAlign.Center,
         maxLines = 1,
@@ -336,7 +334,7 @@ val BOOK_ASPECT = ImageKind.COVER.aspect * (1 + SPINE)
 /**
  * A book: a hardcover with its spine on the left, beside the cover so the cover's picture stays whole, and its title
  * drawn over the calm bottom quarter of the cover (covers have no text in them). A badge in its corner shows a lock
- * while the book is paid and not bought, and a ring that fills while it downloads. The title grows with the cover, so it
+ * while the book needs a subscription the family doesn't have, and a ring that fills while it downloads. The title grows with the cover, so it
  * reads as the book's title on the big cover too.
  */
 @Composable

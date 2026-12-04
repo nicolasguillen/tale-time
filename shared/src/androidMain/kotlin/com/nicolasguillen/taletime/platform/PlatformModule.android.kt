@@ -44,7 +44,7 @@ actual val platformModule =
         }
         // A new one for each screen that reads aloud: it releases its own.
         factory<NarrationPlayer> { AndroidNarrationPlayer(androidContext()) }
-        // RevenueCat, for paid stories (docs/purchases.md).
+        // RevenueCat, for the subscription (docs/purchases.md).
         single<StoreClient> { PlayStoreClient(androidContext()) }
         single {
             val context = androidContext()
@@ -63,8 +63,8 @@ private var launchedWith = AgentFlags()
 /**
  * Takes an agent's switches ([AgentFlags]) from the intent that launched the app, before anything reads them. Launch
  * with `-S`, so the app starts afresh with them: `adb shell am start -S -n com.nicolasguillen.taletime/.MainActivity
- * --ez skipReading true --ez autoTurn true --es openStory fox-and-the-lantern`, or `--es openStory fox-and-the-lantern
- * --es openEnding e2-sky-parade` to try an ending.
+ * --ez skipReading true --ez autoTurn true --es openStory noelia-and-the-baby-squirrel`, or `--es openStory
+ * noelia-and-the-baby-squirrel --es openEnding e1-up-up-up` to try an ending.
  */
 fun takeAgentFlags(intent: Intent) {
     launchedWith =

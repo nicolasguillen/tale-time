@@ -1,6 +1,7 @@
 package com.nicolasguillen.taletime.story
 
 import com.nicolasguillen.taletime.fakes.TINY
+import com.nicolasguillen.taletime.fixtures.ARCHIVED_STORIES
 import com.nicolasguillen.taletime.fixtures.CONTENT_STORIES
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -86,7 +87,8 @@ class ReadingTest {
 
     @Test
     fun towardAnotherEndingRewindsToTheLatestForkThatCanLeadThere() {
-        val fox = StoryParser.parse(CONTENT_STORIES.getValue("fox-and-the-lantern"))
+        // The archived fox story: three forks deep, with an ending only one of them leads to.
+        val fox = StoryParser.parse(ARCHIVED_STORIES.getValue("fox-and-the-lantern"))
         // Hedge, bridge, ask for help, lead the parade: the Sky Parade.
         val parade =
             Reading

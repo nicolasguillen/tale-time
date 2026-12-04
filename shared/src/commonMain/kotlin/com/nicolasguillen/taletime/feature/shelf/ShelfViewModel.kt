@@ -1,7 +1,6 @@
 package com.nicolasguillen.taletime.feature.shelf
 
 import androidx.lifecycle.viewModelScope
-import com.nicolasguillen.taletime.domain.Access
 import com.nicolasguillen.taletime.domain.Book
 import com.nicolasguillen.taletime.domain.ProgressRepository
 import com.nicolasguillen.taletime.domain.Purchases
@@ -19,22 +18,18 @@ import kotlinx.coroutines.launch
 /** The shelf's two tabs: the books on this device, and the rest of the catalog. */
 enum class ShelfTab { MY_BOOKS, STORE }
 
-/**
- * @property picked the tab a reader tapped, or null until they tap one.
- * @property prices product id → the price the store shows, for the paid books it knows.
- */
+/** @property picked the tab a reader tapped, or null until they tap one. */
 data class ShelfUiState(
     val loading: Boolean = true,
     val books: List<Book> = emptyList(),
     val picked: ShelfTab? = null,
-    val prices: Map<String, String> = emptyMap(),
 ) {
-    /** The downloaded books, ready to read offline, and the bought ones (downloading, or to download again). */
+    /** The downloaded books, ready to read offline (locked again if they need the subscription and it ended). */
     val myBooks: List<Book> get() = books.filter { it.mine }
 
     /**
-     * Every other book in the catalog: free ones to download, paid ones to unlock. A free book's download stays here
-     * until it's done.
+     * Every other book in the catalog: free ones to download, and the subscription's, to download or to unlock. A
+     * book's download stays here until it's done.
      */
     val store: List<Book> get() = books.filterNot { it.mine }
 
@@ -59,38 +54,6 @@ data class ShelfUiState(
                 ShelfTab.STORE -> store
                 null -> emptyList()
             }
-
-    /** What [book] costs (see [Book.price]). */
-    fun price(book: Book): Price? = book.price(prices)
-}
-
-/**
- * What this book costs: [Price.Free], its price from the store ([prices], product id → price), or null for a book
- * that's bought or not priced yet.
- */
-fun Book.price(prices: Map<String, String>): Price? =
-    when {
-        entry.access == Access.FREE -> {
-            Price.Free
-        }
-
-        open -> {
-            null
-        }
-
-        else -> {
-            entry.product
-                ?.let { prices[it] }
-                ?.let { Price.Paid(it) }
-        }
-    }
-
-sealed interface Price {
-    data object Free : Price
-
-    data class Paid(
-        val price: String,
-    ) : Price
 }
 
 sealed interface ShelfEvent {
@@ -99,7 +62,7 @@ sealed interface ShelfEvent {
     ) : ShelfEvent
 }
 
-/** The bookshelf: every story in the catalog, in My Books once downloaded or bought, and in the Store until then. */
+/** The bookshelf: every story in the catalog, in My Books once downloaded, and in the Store until then. */
 class ShelfViewModel(
     library: StoryLibrary,
     purchases: Purchases,
@@ -108,34 +71,16 @@ class ShelfViewModel(
     init {
         viewModelScope.launch {
             val ready = library.state.filter { it.ready }
-            combine(ready, library.downloadedBundles(), purchases.owned, progress.all()) { lib, bundles, owned, saved ->
-                shelf(lib, bundles, owned, saved)
+            val subscribed = purchases.subscription.map { it.active }.distinctUntilChanged()
+            combine(ready, library.downloadedBundles(), subscribed, progress.all()) { lib, bundles, active, saved ->
+                shelf(lib, bundles, active, saved)
             }.collect { books ->
                 setState {
-                    // A book just bought (on its cover, or restored in the parents area) went to My Books: the shelf
-                    // shows it there.
-                    val bought = books.any { book -> book.open && this.books.any { it.id == book.id && !it.open } }
                     // Once the last book is deleted, the shelf goes back to opening on the Store.
                     val emptied = myBooks.isNotEmpty() && books.none { it.mine }
-                    val tab =
-                        when {
-                            bought -> ShelfTab.MY_BOOKS
-                            emptied -> null
-                            else -> picked
-                        }
-                    copy(loading = false, books = books, picked = tab)
+                    copy(loading = false, books = books, picked = if (emptied) null else picked)
                 }
             }
-        }
-        viewModelScope.launch {
-            library.state
-                .filter { it.ready }
-                .map { lib -> lib.stories.mapNotNull { it.product } }
-                .distinctUntilChanged()
-                .collect { ids ->
-                    val prices = if (ids.isEmpty()) emptyMap() else purchases.products(ids).associate { it.id to it.price }
-                    setState { copy(prices = prices) }
-                }
         }
     }
 

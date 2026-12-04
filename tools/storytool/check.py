@@ -16,7 +16,7 @@ from . import graph
 from .budgets import BANDS, Budget
 from .recorded import out_of_date, unrecorded
 from .repo import (APP_CLIPS, ROOT, VOICE, audio_dir, find_audio, find_image, first_language, load_json, load_story,
-                   style_dir, style_home, translation_file)
+                   places_file, style_dir, style_home, translation_file)
 
 # The published app narration's folder on the content host (stories/<channel>/app/): no story can be called that.
 RESERVED_IDS = ("app",)
@@ -163,6 +163,60 @@ def check_style_and_sharing(folder: Path, bible: dict, shots: bool) -> list[Issu
             issues.append(Issue(ERROR, "shared-look", f"'{entry['id']}' is shared from '{source}', so its look must be "
                                                       "word for word the same as there (or drop `from` to make it this "
                                                       "story's own character)"))
+    issues += _check_character_places(folder, bible)
+    return issues
+
+
+def _check_character_places(folder: Path, bible: dict) -> list[Issue]:
+    """A place a recurring character planned (`character` in the bible) is planned for this story, in the character's
+    places.json, and its look is word for word the same: every story has its own places, never another one's."""
+    issues: list[Issue] = []
+    for place in bible.get("places", []):
+        owner = place.get("character")
+        if not owner:
+            continue
+        planned = places_file(folder.parent.parent / "characters" / owner)
+        if not planned.is_file():
+            issues.append(Issue(ERROR, "place-character", f"place '{place['id']}' is one of {owner}'s, but "
+                                                          f"content/characters/{owner}/places.json doesn't exist"))
+            continue
+        found = [(story["id"], p) for story in load_json(planned).get("stories", []) for p in story.get("places", [])
+                 if p["id"] == place["id"]]
+        if not found:
+            issues.append(Issue(ERROR, "place-character", f"place '{place['id']}' isn't one of {owner}'s places "
+                                                          f"(content/characters/{owner}/places.json)"))
+            continue
+        story_id, match = found[0]
+        if story_id != folder.name:
+            issues.append(Issue(ERROR, "place-taken", f"place '{place['id']}' is planned for '{story_id}': every story "
+                                                      f"has its own places, so plan a new one in {owner}'s places.json"))
+        elif match["look"] != place["look"]:
+            issues.append(Issue(ERROR, "place-look", f"place '{place['id']}' is one of {owner}'s, so its look must be "
+                                                     f"word for word the same as in their places.json (change it there, "
+                                                     "then here)"))
+    return issues
+
+
+def check_places(doc: dict, folder: Path) -> list[Issue]:
+    """content/characters/<id>/places.json: the places planned for a recurring character's stories. Each one has a
+    unique id (its plate's file name), each story is planned once, and the style they're drawn in exists."""
+    issues = validate(doc, "places.schema.json", name="places.json")
+    if issues:
+        return issues
+    if doc["character"] != folder.name:
+        issues.append(Issue(ERROR, "places-character", f"places.json is {doc['character']}'s, but it's in "
+                                                       f"content/characters/{folder.name}/"))
+    style = folder.parent.parent / "stories" / doc["styleFrom"] / "style" / "style.json"
+    if not style.is_file():
+        issues.append(Issue(ERROR, "places-style", f"styleFrom is '{doc['styleFrom']}', but "
+                                                   f"content/stories/{doc['styleFrom']}/style/style.json doesn't exist"))
+    stories = [s["id"] for s in doc["stories"]]
+    for sid in sorted({s for s in stories if stories.count(s) > 1}):
+        issues.append(Issue(ERROR, "places-duplicate", f"story '{sid}' is planned {stories.count(sid)} times"))
+    ids = [p["id"] for s in doc["stories"] for p in s["places"]]
+    for pid in sorted({p for p in ids if ids.count(p) > 1}):
+        issues.append(Issue(ERROR, "places-duplicate", f"place '{pid}' is planned {ids.count(pid)} times: a place "
+                                                       "belongs to one story"))
     return issues
 
 
@@ -539,7 +593,6 @@ def check_catalog(catalog: dict, stories: dict[str, dict | None],
     if issues:
         return issues
     seen: set[str] = set()
-    products: dict[str, str] = {}
     for entry in catalog["stories"]:
         sid = entry["id"]
         if sid in seen:
@@ -565,14 +618,9 @@ def check_catalog(catalog: dict, stories: dict[str, dict | None],
                 issues.append(Issue(ERROR, "catalog-approved", f"'{sid}' is approved in '{lang}', but a native "
                                                                f"speaker hasn't approved that translation yet (its "
                                                                f"status in translations/{lang}.json)"))
-        if entry.get("product"):
-            if entry["product"] in products:
-                issues.append(Issue(ERROR, "catalog-product", f"'{sid}' and '{products[entry['product']]}' share the "
-                                                              f"product '{entry['product']}'"))
-            products[entry["product"]] = sid
     if catalog["stories"] and catalog["stories"][0]["access"] != "free":
-        issues.append(Issue(WARNING, "catalog-first-free", "the first story on the shelf is paid: new families "
-                                                           "should be able to read one right away"))
+        issues.append(Issue(WARNING, "catalog-first-free", "the first story on the shelf needs the subscription: "
+                                                           "new families should be able to read one right away"))
     return issues
 
 

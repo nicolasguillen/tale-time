@@ -1,0 +1,128 @@
+{
+  "id": "noelia-and-coco",
+  "title": {
+    "es": "Noelia y Coco"
+  },
+  "pitch": "Noelia, a curious girl with bright brown eyes and long hair that's always flying, shows off what her little white dog Coco can do in the garden: he sits, he lies down, and now for his best trick, fetching the ball. But Noelia's throw sends the ball somewhere it shouldn't go: rolling across the grass and under Coco's doghouse, where he can't reach it and Noelia sweeps it out with a broom, or flying high and, splosh, into the mud, where Coco dives in after it and comes out a brown dog, so Noelia gives him a bubble bath. Woops!",
+  "ageBand": "2-5",
+  "theme": "When something goes woops, you help put it right, and that can be the most fun of all.",
+  "craft": {
+    "value": "responsibility",
+    "alsoValues": [
+      "friendship"
+    ],
+    "structure": "rule-of-three",
+    "arc": "impact",
+    "payoff": "Proud and giggly: Coco did all his tricks, and when the ball went where it shouldn't, Noelia helped him put it right."
+  },
+  "tone": [
+    "playful",
+    "cozy"
+  ],
+  "styleFrom": "noelia-and-the-baby-squirrel",
+  "cast": [
+    {
+      "id": "noelia",
+      "name": "Noelia",
+      "role": "hero",
+      "age": "6",
+      "personality": "Imaginative, friendly and curious about everything. She looks closely at whatever is going on around her, most of all animals. She loves climbing (so her long hair is always flying), helping Mamá cook, being beside Papá when he does something special with his tools, walks with her abuelo, and lovely stories, a different one every night. Her fun flaw: her imagination runs ahead of her, so she's sure a mystery is something huge before she's looked properly, and the real answer always turns out smaller and more wonderful. She finds out for herself, with her eyes and her magnifying glass.",
+      "refrain": "¿Qué será? ¡Vamos a ver!",
+      "look": "A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.",
+      "sheet": true,
+      "expressions": [
+        "peering through her magnifying glass, one eye huge behind the lens",
+        "wondering, one finger on her chin",
+        "amazed, hands on her cheeks and a small \"o\" mouth",
+        "laughing"
+      ]
+    },
+    {
+      "id": "coco",
+      "name": "Coco",
+      "role": "friend: Noelia's dog",
+      "personality": "Noelia's little white dog, a boy, always at her heels and always up to some mischief. He doesn't talk: he says everything with a \"¡Guau!\", his ears and his tail. He knows tricks (\"¡Sentado!\", \"¡Acostado!\" and fetching the ball) and does them proudly for a dog biscuit. He also hides whatever he likes in his secret spots: under the living-room sofa, and under his doghouse in the garden. He's never naughty on purpose and never in trouble: his mischief makes everyone laugh.",
+      "refrain": "¡Guau!",
+      "look": "Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.",
+      "sheet": true,
+      "expressions": [
+        "sniffing, nose to the ground and tail up",
+        "puzzled, head tilted with one ear lifted",
+        "happy, a small pink tongue out and tail wagging",
+        "very pleased with himself"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "ball",
+      "name": "Coco's ball",
+      "look": "A small, bouncy orange rubber ball, about the size of an orange."
+    },
+    {
+      "id": "dog-biscuits",
+      "name": "Coco's dog biscuits",
+      "look": "Small bone-shaped dog biscuits, golden brown, in a round glass jar with a red lid."
+    },
+    {
+      "id": "magnifying-glass",
+      "name": "Noelia's magnifying glass",
+      "look": "A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand."
+    },
+    {
+      "id": "broom",
+      "name": "The broom",
+      "look": "A long wooden broom with soft straw-colored bristles tied with a red band."
+    },
+    {
+      "id": "slipper",
+      "name": "The lost slipper",
+      "look": "A big, soft slipper in brown-and-red tartan, with a cream fleece lining."
+    },
+    {
+      "id": "washtub",
+      "name": "The washtub",
+      "look": "A small, round metal washtub, low and wide, filled only a hand deep with water and heaped with white soap bubbles, with a fluffy turquoise towel hanging over its rim."
+    }
+  ],
+  "places": [
+    {
+      "id": "garden",
+      "look": "The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco."
+    }
+  ],
+  "worldRules": [
+    "The everyday world, on one sunny afternoon in early autumn, in the garden of Noelia's house. Nothing is magical.",
+    "This story is only Noelia and Coco. Mamá and Papá are in the house, always in reach, but they're never in the text or the pictures: nothing that happens needs a grown-up.",
+    "Coco doesn't talk. He says everything with a \"¡Guau!\", his ears and his tail: wagging when he's happy, head tilted with one ear up when he's puzzled, paws over his eyes when something goes woops.",
+    "Coco knows three tricks: \"¡Sentado!\" (he sits), \"¡Acostado!\" (he lies down) and fetching the ball. After each one he gets a dog biscuit and a \"¡Muy bien, Coco!\".",
+    "The ball game is on the lawn, in front of Coco's doghouse.",
+    "Coco hides whatever he likes in his secret spots: under the living-room sofa and, in this story, under his doghouse. He never chews or breaks anything, so his treasure is always whole.",
+    "Under the doghouse is low and a bit dusty, never scary. Noelia looks from outside, lying on her tummy on the grass, and reaches in only with the broom.",
+    "The mud by the garden tap is soft and only paw-deep. Coco loves it; mud on a white dog is funny, never a problem.",
+    "Coco's bath is in the garden, in a small washtub filled only a hand deep, with bubbles. Coco loves it, and shakes himself dry afterwards, all over Noelia."
+  ],
+  "never": [
+    "Nobody scolds Noelia or Coco, and nobody is cross. A muddy dog and a ball under the sofa are funny, never trouble.",
+    "No grown-ups in the text or the pictures: only Noelia and Coco. They're never in danger, so nothing needs one.",
+    "Nobody gets hurt, not by the ball, the broom, the mud or the bath.",
+    "Noelia never crawls under the doghouse or gets stuck: she looks in from the grass and reaches in only with the broom.",
+    "No deep water: the washtub holds a hand's depth of water, and the mud is only paw-deep. Nobody goes under water.",
+    "The ball is thrown only outside, in the garden. Nothing is thrown indoors, and nothing breaks.",
+    "Coco never runs off, gets lost, jumps from anything high or is in any danger.",
+    "Coco gets only dog biscuits: nobody feeds him people food.",
+    "Nobody climbs anything high: no trees, fences, furniture or shelves.",
+    "No lesson told, and no sales pitch: the story never mentions other books in the app or tells the child how to use it.",
+    "No text or letters anywhere in the pictures."
+  ],
+  "palette": {
+    "hoodie raspberry": "#D64571",
+    "headband turquoise": "#2EB2A5",
+    "magnifying glass sunflower": "#F4C542",
+    "coco's shading blue-gray": "#DCE4EA",
+    "ball orange": "#F08A2E",
+    "mud brown": "#7A5236",
+    "bubble blue": "#CFE8F5",
+    "doghouse roof red": "#C8402F"
+  }
+}

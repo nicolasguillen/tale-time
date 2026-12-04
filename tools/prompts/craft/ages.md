@@ -1,6 +1,6 @@
 # Age guidelines
 
-version: 1
+version: 3
 
 What children in each age band can follow, feel and enjoy. Used by every writing step. The size budgets themselves (words per page, pages, forks, endings) live in `tools/storytool/budgets.py` and docs/story-format.md, and `story check` enforces them.
 
@@ -23,6 +23,20 @@ Adapted from the kids-book-writer skill ([jamesrochabrun/skills](https://github.
 | Attention span for a sitting | 10–20 minutes | 15–30 minutes | 30–60 minutes |
 
 These numbers fit together. The skill's word counts per book match the budgets per play-through, and the spike (4–7) has 1,218 words, 419 different words and about 9 words per sentence. A play-through should take well under the attention span, so there's time to play again and find another ending.
+
+## 2–5: the intro stories
+
+**What it's for.** One per recurring character, free and inside the app (plan.md §5): meet the character, their friend and their home, and learn the app by doing it: listen while the words appear, turn a page, pick a card, reach an ending, then tap the "?" to find the other one. About two minutes. Budget: 10–30 words per page, 4–6 pages per play-through, **one fork, two endings**.
+
+**Who's listening.** From a two-year-old who barely talks yet to a five-year-old. Write between Principiante (2–3) and Avanzado (4–5): simple enough for the youngest, with a small joke or mystery so an older child isn't bored. Children love being one step ahead of the hero: let the pictures and the text tell them the answer before the hero knows it.
+
+**A tiny cast.** The character and their friend, nobody else, unless the user asks: for Noelia's intro the user wanted "no more than Noelia and Coco" (2026-12-01). Grown-ups stay in reach, off the page, and nothing that happens needs one.
+
+**Words and sentences.** Short sentences (3–8 words), one idea each, in the everyday world (breakfast, school, the garden, bath, bedtime). Sound words and the character's refrain to say along.
+
+**The fork.** Between two concrete things the cards show (the moon book or the dinosaur book), so a child who can't read yet can pick by the picture. Both endings are happy or cozy, and different enough that a child wants to find the other.
+
+**Never.** Any peril, scolding or cross grown-ups, scary guesses, the dark as something scary, complicated feelings, small picture details the story depends on, and any sales pitch for other books. The story's words stay in its world: "pick a card" or "tap the corner" never appear.
 
 ## 3–5
 

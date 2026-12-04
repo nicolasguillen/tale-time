@@ -28,5 +28,5 @@ Reference guides the step prompts point to. They hold the storytelling knowledge
 
 - Each prompt has a `version` line. Bump it when you change what the prompt asks for, and the skill records `<step>@<version>` in the story's `provenance.json`.
 - The craft guides have a `version` line too. Bump it when you change a guide. The skill records the guides it read in the entry's `craft` list (`["values@1", "ages@1"]`).
-- The worked example for every step is `content/stories/fox-and-the-lantern/`. Keep it passing `story check`.
+- The worked example for every step is `content/archive/fox-and-the-lantern/`: archived (off the shelf, 2026-12-01), but still the example. The tests keep it passing `story check`.
 - When a review turns up a problem a rule could have prevented, add the rule to the prompt, with a short reason.

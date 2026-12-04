@@ -11,7 +11,7 @@ Each request is a prompt to paste into an image tool, with the images to attach.
 ## Input
 - `bible.json` (looks of the cast, extras, props and places; the palette), `outline.json` (the visual state of every page), `story/<lang>.json` in the first language (the approved text; the pictures are the same in every language).
 - `style/style.json`: the story's own art style (or the one its bible shares with `styleFrom`). Don't repeat it in every shot: the story's `REQUESTED_ASSETS.md` prints it once, and every prompt pastes its style block.
-- Example: `content/stories/fox-and-the-lantern/shots.json`.
+- Example: `content/archive/fox-and-the-lantern/shots.json`.
 
 ## Output
 `shots.json` matching `schema/shots.schema.json`: **exactly one entry for every image id the story uses**, in reading order. That means the cover, then each node, each fork followed by its two cards. `story check` reports any missing, extra or duplicate entry.

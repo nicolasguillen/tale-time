@@ -30,7 +30,9 @@
       "minLength": 20
     },
     "ageBand": {
+      "description": "2-5 is the intro stories' band: one fork, two endings (plan.md §5).",
       "enum": [
+        "2-5",
         "3-5",
         "4-7",
         "7-10"
@@ -326,6 +328,10 @@
         },
         "look": {
           "type": "string"
+        },
+        "character": {
+          "$ref": "#/$defs/slug",
+          "description": "A recurring character whose places.json (content/characters/<id>/) plans this place for this story: the look is word for word the same as there, and its place plate is attached to every picture set here as the location reference."
         }
       }
     }

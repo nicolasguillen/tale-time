@@ -15,7 +15,9 @@ The prompts follow one method, so the cast and the style stay the same from pict
 - the style, palette, character and place descriptions are pasted word for word from the sources, and only the scene
   at the end changes;
 - the first picture of a place is the location reference for the later ones, and a picture with the same place,
-  light and framing as an earlier one is an edit of it (`editFrom`);
+  light and framing as an earlier one is an edit of it (`editFrom`); a place a recurring character planned for the story
+  (content/characters/<id>/places.json) has its own picture with nobody in it, a place plate, which every picture set
+  there attaches instead;
 - a crowded picture is built in layers: the place first, then one character at a time.
 """
 import os
@@ -25,8 +27,8 @@ from pathlib import Path
 
 from . import graph
 from .check import image_ids
-from .repo import (APP, APP_ASSETS, APP_STYLE, PLACEHOLDERS, REQUESTED_ASSETS, ROOT, STORIES, characters_dir,
-                   find_image, has_story, load_json, load_story, story_ids, style_dir, style_home)
+from .repo import (APP, APP_ASSETS, APP_STYLE, CHARACTERS, PLACEHOLDERS, REQUESTED_ASSETS, ROOT, STORIES, characters_dir,
+                   find_image, has_story, load_json, load_story, places_file, plates_dir, story_ids, style_dir, style_home)
 
 # A picture with this many named characters (the bible's cast, not extras or props) is built in layers.
 CROWDED = 4
@@ -62,6 +64,10 @@ SPECS = {
 ORDER = ["sheet", "cover", "page", "ending", "card"]
 ANCHOR = Spec("Style anchor", "4:3 landscape", (1600, 1200), (2400, 1800), "none",
               "Full bleed, no border or vignette. Only the place and its light: no people, animals or characters.")
+PLATE = Spec("Place plate", "4:3 landscape", (1600, 1200), (2400, 1800), "none (not shown in the app)",
+             "Full bleed, no border or vignette. Only the place and its light: no people, animals or characters. It's "
+             "the location reference for every picture set here: show the whole place clearly, with its landmarks "
+             "inside the middle 80% and open ground in the middle where characters will stand.")
 APP_SPECS = {
     "icon": Spec("App icon", "1:1 square", (1024, 1024), (1024, 1024), "none (the system's default icon)",
                  "PNG, opaque, square corners (the stores round them). The app's own style, simplified: big shapes that "
@@ -250,6 +256,8 @@ class Story:
         self.extras = {c["id"] for c in self.bible.get("extras", [])}
         self.props = {c["id"] for c in self.bible.get("props", [])}
         self.places = {p["id"]: p["look"] for p in self.bible.get("places", [])}
+        # place id -> the recurring character whose places.json plans it, for the places that have a plate
+        self.place_owner = {p["id"]: p["character"] for p in self.bible.get("places", []) if p.get("character")}
         self.shot = {s["id"]: s for s in self.shots["images"]}
         self.images = self.folder / "images"
         # image id -> (node id, option index or None)
@@ -333,18 +341,32 @@ class Story:
                 return other
         return None
 
+    def plates(self, place: str) -> Path | None:
+        """The folder of a place's plate, for a place a recurring character planned (`character` in the bible)."""
+        owner = self.place_owner.get(place)
+        return plates_dir(self.folder.parent.parent / "characters" / owner) if owner else None
+
+    def location_ref(self, image_id: str) -> Ref | None:
+        """The picture that shows the place: its plate, or else the first page set there."""
+        place = self.shot[image_id].get("place")
+        if not place:
+            return None
+        name = place.replace("-", " ")
+        role = (f"the location reference for the {name}: use it only for the place itself (layout, landmarks, plants "
+                "and colors), not for its characters, poses, light or framing")
+        plates = self.plates(place)
+        if plates:
+            return Ref("place", _path(plates, place), f"place plate: {name}", role)
+        other = self.place_ref(image_id)
+        return Ref("place", _path(self.images, other), f"location: {name}", role) if other else None
+
     def refs(self, image_id: str) -> list[Ref]:
         shot = self.shot[image_id]
         source = shot.get("editFrom")
         out = [_edit_ref(self.images, source)] if source else _style_ref(self.style)
         out += [self.sheet_ref(c) for c in self.cast_ids(shot) if self.who[c].get("sheet")]
-        other = None if source or self.kind(image_id) == "card" else self.place_ref(image_id)
-        if other:
-            place = shot["place"].replace("-", " ")
-            out.append(Ref("place", _path(self.images, other), f"location: {place}",
-                           f"the location reference for the {place}: use it only for the place itself (layout, "
-                           "landmarks, plants and colors), not for its characters, poses, light or framing"))
-        return out
+        place = None if source or self.kind(image_id) == "card" else self.location_ref(image_id)
+        return out + ([place] if place else [])
 
     def crowded(self, image_id: str) -> int:
         """How many named characters a picture made in one go would have to keep apart (0 if it's built otherwise)."""
@@ -538,6 +560,14 @@ def render(stories: list[Story] | None = None) -> str:
     if waiting:
         names = ", ".join(f"*{_title(sid)}*" for sid in waiting)
         out += [f"Not requested yet, waiting for a shot list and an art style: {names}.", ""]
+    places = character_places()
+    if places:
+        out += ["**Recurring characters' places:** each place planned for a character's stories is drawn once with "
+                "nobody in it, as a place plate, and requested in the character's own file:", ""]
+        for p in places:
+            out.append(f"- [{p.doc['name']}'s places]({_link(p.folder / FILE, ROOT)}): "
+                       f"**{p.delivered()}/{len(p.all())}** place plates ({p.doc['status']})")
+        out.append("")
     app = load_json(APP_ASSETS) if APP_ASSETS.is_file() else None
     if app:
         done = sum(find_image(APP, i["id"]) is not None for i in app["images"])
@@ -580,7 +610,8 @@ def render(stories: list[Story] | None = None) -> str:
         "- **Name** each file after its asset id, as `.png`, `.webp` or `.jpg`. sRGB, no transparency, no watermark, "
         "no text.",
         "- **Where**: each entry names its folder. A story's style anchor goes in its `style/` folder, its reference "
-        "sheets in its `characters/` folder, everything else in its `images/` folder.",
+        "sheets in its `characters/` folder, everything else in its `images/` folder. A recurring character's place "
+        "plates go in `content/characters/<id>/places/`.",
         "- **Size**: at least the minimum below, ideally the larger size. Packaging crops, resizes and converts to "
         "WebP, and strips metadata.",
         "- **Order**: a story's style anchor, then its reference sheets. Every other picture of a character or prop "
@@ -593,7 +624,7 @@ def render(stories: list[Story] | None = None) -> str:
         "| Kind | Aspect | Minimum | Ideal | Placeholder | Rules |",
         "|---|---|---|---|---|---|",
     ]
-    for spec in [ANCHOR] + [SPECS[k] for k in ORDER]:
+    for spec in [ANCHOR, PLATE] + [SPECS[k] for k in ORDER]:
         out.append(f"| {spec.label} | {spec.aspect} | {spec.minimum[0]}×{spec.minimum[1]} | "
                    f"{spec.ideal[0]}×{spec.ideal[1]} | `{spec.placeholder}` | {spec.rules} |")
     out.append("")
@@ -738,7 +769,10 @@ def _render_story(s: Story) -> list[str]:
         shared = f" Shared from `{entry['from']}`." if entry.get("from") else ""
         out.append(f"- **{entry.get('name', entry['id'])}** (`{entry['id']}`): {entry['look']}{sheet}{shared}")
     for place in bible.get("places", []):
-        out.append(f"- **Place** `{place['id']}`: {place['look']}")
+        plate = (f" Place plate: `{_rel(s.plates(place['id']) / place['id'])}.png`, planned in "
+                 f"`{_rel(places_file(s.folder.parent.parent / 'characters' / place['character']))}`."
+                 if place.get("character") else "")
+        out.append(f"- **Place** `{place['id']}`: {place['look']}{plate}")
     out.append("")
 
     sheets, shared = s.sheets(), s.shared_sheets()
@@ -830,12 +864,120 @@ def _render_image(s: Story, image_id: str) -> list[str]:
     return out
 
 
+# A recurring character's places ---------------------------------------------------------------------------------------
+
+PLACES_HEADER = ("<!-- Generated by `story assets`. Edit the sources (this character's places.json and the art style it "
+                 "names), not this file. -->")
+
+
+class Places:
+    """A recurring character's places (content/characters/<id>/places.json), planned before their stories are written:
+    one place plate each, in the art style of the story it names, requested in the character's own REQUESTED_ASSETS.md
+    and delivered into its places/ folder."""
+
+    def __init__(self, folder: Path):
+        self.folder = folder
+        self.doc = load_json(places_file(folder))
+        home = folder.parent.parent / "stories" / self.doc["styleFrom"]
+        self.style = Style(load_json(style_dir(home) / "style.json"), style_dir(home))
+        self.plates = plates_dir(folder)
+
+    def all(self) -> list[tuple[dict, dict]]:
+        """Every (story, place), in the file's order."""
+        return [(story, place) for story in self.doc["stories"] for place in story["places"]]
+
+    def done(self, place: dict) -> bool:
+        return find_image(self.plates, place["id"]) is not None
+
+    def delivered(self) -> int:
+        return sum(self.done(place) for _, place in self.all())
+
+    def prompt(self, story: dict, place: dict) -> list[str]:
+        how = " ".join(f"{label}: {_sentence(place[key])}" for key, label in (("light", "Light"), ("mood", "Mood")))
+        return _prompt(_ref_lines(_style_ref(self.style)),
+                       _style_lines(self.style.doc, story.get("palette")),
+                       _rules(self.style.doc, characters=False, style_ref=True) + [_format(PLATE)],
+                       [f"Place: {place['look']}", how] + _asks(place))
+
+
+def character_places(root: Path = CHARACTERS) -> list[Places]:
+    """Every recurring character with a places.json whose art style exists (`story check` reports the others)."""
+    if not root.is_dir():
+        return []
+    out = []
+    for folder in sorted(p for p in root.iterdir() if p.is_dir() and places_file(p).is_file()):
+        style = root.parent / "stories" / load_json(places_file(folder))["styleFrom"] / "style" / "style.json"
+        if style.is_file():
+            out.append(Places(folder))
+    return out
+
+
+def render_places(p: Places) -> str:
+    """A recurring character's requests file: a place plate for every place planned for their stories."""
+    doc, name = p.doc, p.doc["name"]
+    anchor = p.style.doc["anchor"]["id"]
+    anchor_done = find_image(p.style.folder, anchor) is not None
+    out: list[str] = [PLACES_HEADER, "", f"# Requested assets: {name}'s places", ""]
+    out += [
+        f"Every place of {name}'s stories, planned before the stories are written, so that each story has its own "
+        f"places and every picture set in one matches it. **Status:** {doc['status']}.",
+        "",
+        "Each place is drawn once with nobody in it, as a **place plate**. When the story is written, its `bible.json` "
+        f"copies the place word for word (with `\"character\": \"{doc['character']}\"`), and every picture set there "
+        "attaches the plate as the location reference and adds the characters. Paste each prompt into ChatGPT with "
+        "the listed image attached, as for any asset ([docs/assets.md](../../../docs/assets.md)). Nothing in this repo "
+        "calls an image model.",
+        "",
+        f"**Before you start:** the style anchor of `{doc['styleFrom']}` "
+        f"({'delivered' if anchor_done else 'not delivered yet: make it first'}), which every prompt below attaches. "
+        f"Then the plates, in any order. Drop each one into `{_rel(p.plates)}/`, named exactly as shown. How to make "
+        f"them and the delivery rules are in the [index of requests]({_link(REQUESTED_ASSETS, p.folder)}).",
+        "",
+        f"This file is generated. To change a place, edit `{_rel(places_file(p.folder))}`, run `cd tools && uv run "
+        "story assets`, and copy the new look into the story's `bible.json` if the story is written. Run it again "
+        "after delivering files, and the ⬜ entries turn ✅. The plates are the same in every language.",
+        "",
+        "| Story | Places | Delivered |",
+        "|---|---|---|",
+    ]
+    for story in doc["stories"]:
+        title = next(iter(story["title"].values()))
+        names = ", ".join(place["name"] for place in story["places"])
+        done = sum(p.done(place) for place in story["places"])
+        out.append(f"| *{title}* (`{story['id']}`) | {names} | {done}/{len(story['places'])} |")
+    out += [f"| **Total** | | **{p.delivered()}/{len(p.all())}** |", ""]
+    if doc.get("rules"):
+        out += ["## Rules", ""] + [f"- {rule}" for rule in doc["rules"]] + [""]
+    if doc.get("taken"):
+        out += ["## Already used", "", "Places in stories already written. No new place repeats them.", ""]
+        out += [f"- `{t['story']}`: {t['places']}" for t in doc["taken"]] + [""]
+
+    refs = _style_ref(p.style)
+    for story in doc["stories"]:
+        title = next(iter(story["title"].values()))
+        out += [f"## {title}", "", f"Story `{story['id']}`. {_sentence(story['setting'])}", ""]
+        if story.get("palette"):
+            out += ["**Palette accents:** " + ", ".join(f"{n} `{h}`" for n, h in story["palette"].items()) + ".", ""]
+        for place in story["places"]:
+            out += [
+                f"### {_mark(p.done(place))} `{place['id']}`: {PLATE.label}, {place['name']}",
+                "",
+                f"- **File:** {_file(p.plates, place['id'])}",
+                f"- **Size:** {_size(PLATE)}",
+            ]
+            out += _attach(refs) + [""]
+            out += _code(p.prompt(story, place))
+    return "\n".join(out).rstrip() + "\n"
+
+
 def outputs() -> dict[Path, str | None]:
     """Every requests file and its text. None means a generated file to remove (a story that lost its shot list)."""
     stories = [Story(sid) for sid in story_ids() if _ready(sid)]
     out: dict[Path, str | None] = {REQUESTED_ASSETS: render(stories)}
     for s in stories:
         out[s.folder / FILE] = render_story(s)
+    for p in character_places():
+        out[p.folder / FILE] = render_places(p)
     for sid in story_ids():
         stale = STORIES / sid / FILE
         if not _ready(sid) and stale.is_file() and stale.read_text(encoding="utf-8").startswith(STORY_HEADER):

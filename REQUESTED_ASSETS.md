@@ -12,8 +12,12 @@ This file is generated. To change a request, edit the story's `bible.json`, `sho
 
 | Story | Art style | Style anchor | Sheets | Cover | Pages | Endings | Cards | Total |
 |---|---|---|---|---|---|---|---|---|
-| [The Fox and the Lantern](content/stories/fox-and-the-lantern/REQUESTED_ASSETS.md) | Gouache picture book (proposed, not yet approved) | 1/1 | 5/5 | 1/1 | 15/15 | 5/5 | 12/12 | **39/39** |
+| [Noelia y Coco](content/stories/noelia-and-coco/REQUESTED_ASSETS.md) | shared from `noelia-and-the-baby-squirrel` | shared | 2/2 | 1/1 | 7/7 | 2/2 | 2/2 | **14/14** |
 | [Noelia and the Baby Squirrel](content/stories/noelia-and-the-baby-squirrel/REQUESTED_ASSETS.md) | Cut-paper collage (proposed, not yet approved) | 1/1 | 4/4 | 1/1 | 16/16 | 4/4 | 10/10 | **36/36** |
+
+**Recurring characters' places:** each place planned for a character's stories is drawn once with nobody in it, as a place plate, and requested in the character's own file:
+
+- [Noelia's places](content/characters/noelia/REQUESTED_ASSETS.md): **19/19** place plates (proposed 2026-12-04, not yet approved)
 
 App images (icon): **4/4**
 
@@ -32,7 +36,7 @@ Image models make every picture from scratch and drift from page to page; there'
 ## How to deliver
 
 - **Name** each file after its asset id, as `.png`, `.webp` or `.jpg`. sRGB, no transparency, no watermark, no text.
-- **Where**: each entry names its folder. A story's style anchor goes in its `style/` folder, its reference sheets in its `characters/` folder, everything else in its `images/` folder.
+- **Where**: each entry names its folder. A story's style anchor goes in its `style/` folder, its reference sheets in its `characters/` folder, everything else in its `images/` folder. A recurring character's place plates go in `content/characters/<id>/places/`.
 - **Size**: at least the minimum below, ideally the larger size. Packaging crops, resizes and converts to WebP, and strips metadata.
 - **Order**: a story's style anchor, then its reference sheets. Every other picture of a character or prop must match its sheet.
 - **Provenance**: note the tool and model that made each image in the story's `provenance.json`, and keep its terms (commercial use in an app) on file. The store listing says the pictures are made with AI.
@@ -41,6 +45,7 @@ Image models make every picture from scratch and drift from page to page; there'
 | Kind | Aspect | Minimum | Ideal | Placeholder | Rules |
 |---|---|---|---|---|---|
 | Style anchor | 4:3 landscape | 1600×1200 | 2400×1800 | `none` | Full bleed, no border or vignette. Only the place and its light: no people, animals or characters. |
+| Place plate | 4:3 landscape | 1600×1200 | 2400×1800 | `none (not shown in the app)` | Full bleed, no border or vignette. Only the place and its light: no people, animals or characters. It's the location reference for every picture set here: show the whole place clearly, with its landmarks inside the middle 80% and open ground in the middle where characters will stand. |
 | Reference sheet | 3:2 landscape | 2400×1600 | 3000×2000 | `sheet.svg` | Plain, light, even paper-colored background with flat, even light: no cast shadows, no scenery, no labels. Every view at the same scale, side by side, none overlapping. |
 | Cover | 3:4 portrait | 1200×1600 | 1500×2000 | `cover.svg` | No title and no text of any kind: the app draws the title over the bottom quarter, so keep that area calm (grass, water, sky). Main characters in the upper two thirds. |
 | Page illustration | 4:3 landscape | 1600×1200 | 2400×1800 | `page.svg` | Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens. |

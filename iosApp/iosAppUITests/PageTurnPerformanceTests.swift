@@ -1,12 +1,14 @@
 import XCTest
 
 /// Drives the reader's page turn on a device, to measure it there (docs/page-turn.md §10–§11): record it with
-/// Instruments ("Animation Hitches" or "Time Profiler") while it runs. Each test opens the fox story, starts it over
+/// Instruments ("Animation Hitches" or "Time Profiler") while it runs. Each test opens Noelia's story, starts it over
 /// and marks "Corner up" in its log once the first page's corner has folded up: the moment to attach Instruments,
 /// which takes a few seconds, so the test waits 5 s before it starts (an older device keeps only about 13 s of an
 /// "Animation Hitches" recording). The app is launched with `-skipReading`
 /// (platform/AgentFlags), so every page shows its words at once and its corner folds up about a second after it lands.
-/// The draft channel must be published (a debug build downloads from it).
+/// The draft channel must be published (a debug build downloads from it), and Noelia, a subscription story, downloaded
+/// on the device first, subscribed in the Test Store (`WalkthroughTests.testSubscribeInTheTestStore`, which pays nothing
+/// in a debug build).
 final class PageTurnPerformanceTests: XCTestCase {
     private let app = XCUIApplication()
 
@@ -24,13 +26,18 @@ final class PageTurnPerformanceTests: XCTestCase {
 
     private var corner: XCUIElement { any(["Next", "Siguiente"]) }
 
-    /// Opens the fox story from its first page and waits for its corner, then for Instruments.
-    private func openTheFoxStory() {
-        let story = any(["The Fox and the Lantern", "El zorro y el farolito"])
+    /// Opens Noelia's story from its first page and waits for its corner, then for Instruments.
+    private func openTheStory() throws {
+        // Its tile's label starts with "Locked" without a subscription.
+        let story = app.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@",
+                                                     "Noelia and the Baby Squirrel", "Noelia y la ardillita")).firstMatch
         // Not downloaded yet: it's in the store.
         if !story.waitForExistence(timeout: 10) { any(["Store", "Tienda"]).tap() }
-        XCTAssertTrue(story.waitForExistence(timeout: 10), "No fox story on the shelf:\n\(app.debugDescription)")
+        XCTAssertTrue(story.waitForExistence(timeout: 10), "No Noelia on the shelf:\n\(app.debugDescription)")
         story.tap()
+        if any(["Subscribe to read", "Suscribirse para leer"]).waitForExistence(timeout: 3) {
+            throw XCTSkip("This device isn't subscribed: run WalkthroughTests.testSubscribeInTheTestStore")
+        }
         let download = any(["Download", "Descargar"])
         let read = any(["Read", "Leer"])
         let startOver = any(["Start over", "Empezar de nuevo"])
@@ -43,8 +50,8 @@ final class PageTurnPerformanceTests: XCTestCase {
     }
 
     /// Lets the corner breathe, drags it a few times letting go before it turns, then turns the page with a tap.
-    func testDragTheFoldedCorner() {
-        openTheFoxStory()
+    func testDragTheFoldedCorner() throws {
+        try openTheStory()
         let frame = corner.frame
         let width = app.windows.firstMatch.frame.width
         let origin = app.coordinate(withNormalizedOffset: .zero)
@@ -65,8 +72,8 @@ final class PageTurnPerformanceTests: XCTestCase {
 
     /// Turns page after page: a tap on the corner, a flick, a slow drag across the page, in turn; at a fork, the first
     /// card (the book flips by itself). It stops at an ending or after 12 page changes.
-    func testTurnPages() {
-        openTheFoxStory()
+    func testTurnPages() throws {
+        try openTheStory()
         let card = app.descendants(matching: .any).matching(identifier: "choice-0").firstMatch
         let theEnd = any(["The End", "Fin"])
         let window = app.windows.firstMatch.frame

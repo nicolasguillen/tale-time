@@ -1,5 +1,6 @@
 import json
 import re
+import shutil
 
 from storytool import studio
 from storytool.repo import ROOT
@@ -44,22 +45,21 @@ def build(content, tmp_path):
     return result, json.loads(result.data.read_text())
 
 
-def test_a_story_comes_with_its_text_cover_first_page_and_details(content, tmp_path):
+def test_a_story_comes_with_its_text_cover_narration_and_details(content, tmp_path):
     stage(content)
     deliver_images(content, ["cover", "p1"])
     deliver_clips(content, "es", ["p1"])
     result, data = build(content, tmp_path)
     (story,) = data["stories"]
-    assert story["shelf"] == {"access": "free", "product": None, "approved": ["en"]}
+    assert story["shelf"] == {"access": "free", "approved": ["en"]}
     assert story["languages"] == ["en", "es"] and story["translations"] == {"es": "draft"}
     assert story["pitch"] == {"en": "Pip picks a door.", "es": "Pip elige una puerta."}
     assert set(story["text"]) == {"en", "es"} and story["text"]["es"]["nodes"]["p1"]["text"] == "Pip se despertó."
-    assert story["firstPage"]["node"] == "p1" and set(story["firstPage"]["audio"]) == {"es"}
     assert set(story["audio"]["es"]) == {"p1"} and story["audio"]["en"] == {}
-    assert story["firstPage"]["audio"]["es"] == story["audio"]["es"]["p1"]
     assert story["stats"]["endings"] == 2 and story["stats"]["paths"] == 2
     assert story["assets"]["audio"]["es"][0] == 1 and story["assets"]["audio"]["en"][0] == 0
-    for path in [story["cover"], story["firstPage"]["image"], story["firstPage"]["audio"]["es"],
+    assert "firstPage" not in story
+    for path in [story["cover"], story["pictures"][1]["file"], story["audio"]["es"]["p1"],
                  *data["placeholders"].values()]:
         assert (result.root / path).is_file()
         assert re.search(r"-[0-9a-f]{10}\.(webp|m4a|svg)$", path)
@@ -69,8 +69,54 @@ def test_a_page_not_delivered_has_no_picture_and_shows_the_placeholder(content, 
     stage(content)
     _, data = build(content, tmp_path)
     (story,) = data["stories"]
-    assert story["cover"] is None and story["firstPage"]["image"] is None and story["firstPage"]["audio"] == {}
+    assert story["cover"] is None and all(p["file"] is None for p in story["pictures"]) and story["audio"]["es"] == {}
     assert set(data["placeholders"]) == {"cover", "page", "card", "sheet"}
+
+
+def test_every_picture_comes_in_reading_order_at_the_apps_sizes_with_what_was_asked(content, tmp_path):
+    stage(content)
+    story = content / "stories" / "tiny"
+    (story / "shots.json").write_text(json.dumps({"images": [
+        {"id": "p1", "scene": "Pip wakes up.", "mustShow": ["Pip yawning"], "avoid": ["the owl"]},
+        {"id": "f1-a", "subject": "A red door.", "mustShow": ["the door"]},
+    ]}))
+    deliver_images(content, ["cover", "p1", "f1-a"])
+    result, data = build(content, tmp_path)
+    (doc,) = data["stories"]
+    pictures = {p["id"]: p for p in doc["pictures"]}
+    assert [p["id"] for p in doc["pictures"]] == ["cover", "p1", "f1", "f1-a", "f1-b", "p2", "e1", "e2"]
+    assert [pictures[i]["kind"] for i in ("cover", "p1", "f1", "f1-a", "e1")] == ["cover", "page", "fork", "card", "ending"]
+    assert "node" not in pictures["cover"] and pictures["f1-a"]["node"] == "f1" and pictures["e1"]["node"] == "e1"
+    assert pictures["p1"]["asked"] == {"scene": "Pip wakes up.", "mustShow": ["Pip yawning"], "avoid": ["the owl"]}
+    assert pictures["f1-a"]["asked"] == {"scene": "A red door.", "mustShow": ["the door"]} and "asked" not in pictures["p2"]
+    # Each delivered at the size the app shows it (the cover, the same file as the story's); the rest to come.
+    assert pictures["cover"]["file"] == doc["cover"]
+    sizes = {i: (result.root / pictures[i]["file"]).read_bytes().split(b" ")[1] for i in ("cover", "p1", "f1-a")}
+    assert sizes == {"cover": b"900x1200", "p1": b"1600x1200", "f1-a": b"768x768"}
+    assert pictures["f1"]["file"] is None and pictures["f1-b"]["file"] is None
+
+
+def test_the_references_are_the_style_anchor_and_the_sheets_another_story_lends_too(content, tmp_path):
+    stage(content)
+    tiny = content / "stories" / "tiny"
+    (tiny / "style").mkdir()
+    (tiny / "style" / "style.json").write_text(json.dumps({"name": "Paper", "anchor": {"id": "style-anchor",
+                                                                                       "subject": "A meadow."}}))
+    (tiny / "style" / "style-anchor.png").write_bytes(b"the anchor")
+    other = content / "stories" / "second"
+    other.mkdir()
+    (other / "bible.json").write_text(json.dumps({"title": {"en": "Second"}, "styleFrom": "tiny", "cast": [
+        {"id": "pip", "from": "tiny", "sheet": True}, {"id": "moth", "name": "Moth", "sheet": True}]}))
+    shutil.copytree(tiny / "story", other / "story")
+    _, data = build(content, tmp_path)
+    tiny_doc, second = data["stories"]
+    assert [(r["kind"], r["id"], r["story"]) for r in second["references"]] == [
+        ("anchor", "style-anchor", "tiny"), ("sheet", "pip", "tiny"), ("sheet", "moth", "second")]
+    anchor, pip, moth = second["references"]
+    assert anchor["asked"] == {"scene": "A meadow."} and anchor["file"] == tiny_doc["references"][0]["file"]
+    assert pip["key"] == "tiny/pip" and pip["file"] == next(c for c in data["characters"] if c["id"] == "pip")["sheet"]
+    assert moth["file"] is None  # wanted, not delivered yet
+    assert [r["id"] for r in tiny_doc["references"]] == ["style-anchor", "pip", "key"]  # the owl has no sheet
 
 
 def test_characters_come_from_the_bible_in_every_language_with_their_sheets_and_notes(content, tmp_path):
@@ -86,6 +132,18 @@ def test_characters_come_from_the_bible_in_every_language_with_their_sheets_and_
     assert by_key["tiny/bees"]["kind"] == "extra"
     assert by_key["characters/zora"]["notes"][0]["file"] == "zora.md"  # notes before any story has her
     assert [c["key"] for c in data["characters"] if c.get("recurring")] == ["tiny/pip", "characters/zora"]
+
+
+def test_a_recurring_character_comes_from_its_intro_story(content, tmp_path):
+    stage(content)
+    intro = content / "stories" / "pip-intro"
+    intro.mkdir()
+    (intro / "bible.json").write_text(json.dumps({"title": {"en": "Meet Pip"}, "ageBand": "2-5",
+                                                  "cast": [{"id": "pip", "name": "Pip", "look": "Pip, redrawn"}]}))
+    _, data = build(content, tmp_path)
+    recurring = [c for c in data["characters"] if c.get("recurring")]
+    assert [c["key"] for c in recurring] == ["pip-intro/pip", "characters/zora"]
+    assert recurring[0]["look"] == "Pip, redrawn" and recurring[0]["notes"][0]["markdown"].startswith("# Pip")
 
 
 def test_a_character_taken_from_another_story_is_listed_once(content, tmp_path):

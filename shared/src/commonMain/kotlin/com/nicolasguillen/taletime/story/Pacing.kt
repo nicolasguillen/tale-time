@@ -52,6 +52,7 @@ object Pacing {
     /** Words per minute: the `pace` content/style/voice.json asks every narrator for, in every language. Keep the two the same. */
     fun wordsPerMinute(ageBand: String): Int =
         when (ageBand) {
+            "2-5" -> 120
             "3-5" -> 115
             "7-10" -> 155
             else -> 140

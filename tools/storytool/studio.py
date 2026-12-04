@@ -2,14 +2,15 @@
 
 Tale Time Studio shows content/ as it is, to two Google accounts only: every character (its bible entry in every
 language, its reference sheet, and the notes in content/characters/<id>/; the ones with that folder are the recurring
-characters, the others are archived), and every story (its whole text in every language, its tree of choices, its cover,
-its first page's picture, every narration clip delivered, and its metadata).
+characters, the others are archived), and every story (its whole text in every language, its tree of choices, every
+picture delivered with what its request asked for, its style anchor and reference sheets, every narration clip
+delivered, and its metadata).
 
 The website's pages are public (they're only code), but what they show isn't. It's all built here, into one folder:
 
     data.json                  every story and character, naming the files below
-    media/<name>-<hash>.<ext>  covers, first pages and reference sheets as WebP, the narration as AAC, and the
-                               placeholders (SVG) for what isn't delivered yet
+    media/<name>-<hash>.<ext>  every picture (covers, pages, cards, style anchors and reference sheets) as WebP at the
+                               app's sizes, the narration as AAC, and the placeholders (SVG) for what isn't delivered yet
 
 `story studio publish` uploads it to studio/ in the content bucket, which only the two accounts in
 backend/storage.rules can read, signed in on the website with Google. It's never part of what the app downloads.
@@ -24,8 +25,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from . import graph
+from .budgets import INTRO_BAND
 from .check import audio_clips, image_ids, word_count
-from .package import BUILD, COVER_BOX, Encoder, HASH_CHARS, PAGE_BOX, _json, _write, cached, sha256
+from .package import BUILD, CARD_BOX, COVER_BOX, Encoder, HASH_CHARS, PAGE_BOX, _json, _write, cached, sha256
 from .publish import BUCKET, _gcloud, _remote
 from .recorded import out_of_date
 from .repo import (CATALOG, CONTENT, ROOT, characters_dir, find_audio, find_image, load_json, load_story,
@@ -107,8 +109,7 @@ class Studio:
         style = _load(style_dir(style_home(folder, bible)) / "style.json") or {}
         doc = {
             "id": sid,
-            "shelf": {"access": entry["access"], "product": entry.get("product"),
-                      "approved": entry.get("approved", [])} if entry else None,
+            "shelf": {"access": entry["access"], "approved": entry.get("approved", [])} if entry else None,
             "title": bible.get("title") or {lang: story[lang]["title"] for lang in langs},
             "languages": langs,
             "translations": {lang: sheet.get("status") for lang, sheet in sheets.items()},
@@ -124,18 +125,15 @@ class Studio:
         if not first:
             return doc
         images = folder / "images"
-        start = first["nodes"][first["start"]]
         wanted, clips = set(image_ids(first)), audio_clips(first)
         # Every clip delivered, per language: clip id (title, <node>, <fork>-q, -a, -b) -> its file.
         doc["audio"] = {lang: {clip: self._audio(f"{sid}-{lang}-{clip}", path) for clip in clips
                                if (path := find_audio(folder / "audio" / lang, clip))} for lang in langs}
         doc["outdated"] = out_of_date(folder)  # per language, the clips that say the old words
         doc["cover"] = self._image(f"{sid}-cover", find_image(images, first["cover"]), COVER_BOX)
-        doc["firstPage"] = {
-            "node": first["start"],
-            "image": self._image(f"{sid}-{start['image']}", find_image(images, start["image"]), PAGE_BOX),
-            "audio": {lang: doc["audio"][lang][first["start"]] for lang in langs if first["start"] in doc["audio"][lang]},
-        }
+        shots = {shot["id"]: shot for shot in (_load(folder / "shots.json") or {}).get("images", [])}
+        doc["pictures"] = self._pictures(sid, first, images, shots)
+        doc["references"] = self._references(folder, bible, style)
         doc["stats"] = _stats(story)
         doc["assets"] = {
             "images": [sum(1 for i in wanted if find_image(images, i)), len(wanted)],
@@ -144,16 +142,55 @@ class Studio:
         }
         return doc
 
+    def _pictures(self, sid: str, first: dict, images: Path, shots: dict[str, dict]) -> list[dict]:
+        """Every picture the story uses, in reading order (the cover, then each page and its choice cards), at the size
+        the app shows it, with what its shot asked for. A picture not delivered yet has no file."""
+        where = {first["cover"]: ("cover", None)}
+        for nid, node in first["nodes"].items():
+            where.setdefault(node["image"], (graph.kind(node), nid))
+            for option in node.get("options", []):
+                where.setdefault(option["image"], ("card", nid))
+        pictures = []
+        for image_id, (kind, node) in where.items():
+            box = COVER_BOX if kind == "cover" else CARD_BOX if kind == "card" else PAGE_BOX
+            stem = f"{sid}-cover" if kind == "cover" else f"{sid}-{image_id}"  # the cover: the same file as doc["cover"]
+            entry = {"id": image_id, "kind": kind, "node": node,
+                     "file": self._image(stem, find_image(images, image_id), box), "asked": _asked(shots.get(image_id))}
+            pictures.append({k: v for k, v in entry.items() if v is not None or k == "file"})
+        return pictures
+
+    def _references(self, folder: Path, bible: dict, style: dict) -> list[dict]:
+        """What every prompt of the story attaches: its art style's anchor (another story's, with `styleFrom`), then
+        the reference sheets of its characters and props (another story's, with `from`)."""
+        refs = []
+        home = style_home(folder, bible)
+        if anchor := style.get("anchor"):
+            refs.append({"id": anchor["id"], "kind": "anchor", "story": home.name,
+                         "file": self._image(f"{home.name}-{anchor['id']}", find_image(style_dir(home), anchor["id"]),
+                                             PAGE_BOX), "asked": _asked(anchor)})
+        for field, _ in MEMBERS:
+            for member in bible.get(field, []):
+                if not member.get("sheet"):
+                    continue
+                owner = folder.parent / member["from"] if member.get("from") else folder
+                refs.append({"id": member["id"], "kind": "sheet", "story": owner.name, "key": f"{owner.name}/{member['id']}",
+                             "file": self._image(f"{owner.name}-{member['id']}-sheet",
+                                                 find_image(characters_dir(owner), member["id"]), SHEET_BOX)})
+        return [{k: v for k, v in ref.items() if v is not None or k == "file"} for ref in refs]
+
     # Characters -------------------------------------------------------------------------------------------------------
 
     def _characters(self, folders: list[Path]) -> list[dict]:
         """Every character, prop and extra in the stories' bibles, in story order. One that a bible takes `from`
         another story is listed once, under the story it comes from, and lists every story it's in."""
         found: dict[str, dict] = {}
+        intros: set[str] = set()
         for folder in folders:
             bible = _load(folder / "bible.json")
             if not bible:
                 continue
+            if bible.get("ageBand") == INTRO_BAND:
+                intros.add(folder.name)
             story = load_story(folder) or {}
             langs = list(story) or list(bible.get("title") or ["en"])[:1]
             sheets = {lang: sheet for lang in langs[1:] if (sheet := _load(translation_file(folder, lang)))}
@@ -168,7 +205,7 @@ class Studio:
         for entry in found.values():  # the story it comes from first
             entry["stories"].sort(key=lambda sid: sid != entry.get("story"))
         characters = list(found.values())
-        self._notes(characters)
+        self._notes(characters, intros)
         return characters
 
     def _member(self, folder: Path, member: dict, kind: str, first: str, sheets: dict[str, dict]) -> dict:
@@ -191,18 +228,21 @@ class Studio:
         }
         return {k: v for k, v in doc.items() if v is not None}
 
-    def _notes(self, characters: list[dict]) -> None:
-        """A folder in content/characters/ makes the character of that id (the first story's) a recurring one
-        (plan.md §3), with its Markdown notes; it makes an entry of its own while no story has that character yet."""
+    def _notes(self, characters: list[dict], intros: set[str]) -> None:
+        """A folder in content/characters/ makes the character of that id a recurring one (plan.md §3), with its
+        Markdown notes: its intro story's (plan.md §5), or else the first story's that has it. It makes an entry of its
+        own while no story has that character yet."""
         root = self.content / "characters"
         for folder in sorted(p for p in root.iterdir() if p.is_dir()) if root.is_dir() else []:
-            owner = next((c for c in characters if c["id"] == folder.name and c.get("kind") == "character"), None)
+            owners = [c for c in characters if c["id"] == folder.name and c.get("kind") == "character"]
+            owner = next((c for c in owners if c.get("story") in intros), owners[0] if owners else None)
             if owner is None:
                 owner = {"key": f"characters/{folder.name}", "id": folder.name, "kind": "character", "stories": [],
                          "name": {"en": folder.name.replace("-", " ").title()}}
                 characters.append(owner)
             owner["recurring"] = True
-            notes = [{"file": md.name, "markdown": md.read_text(encoding="utf-8")} for md in sorted(folder.glob("*.md"))]
+            notes = [{"file": md.name, "markdown": md.read_text(encoding="utf-8")} for md in sorted(folder.glob("*.md"))
+                     if md.name != "REQUESTED_ASSETS.md"]  # generated image requests, not notes
             if notes:
                 owner["notes"] = notes
 
@@ -230,6 +270,16 @@ class Studio:
 
 def _load(path: Path):
     return load_json(path) if path.is_file() else None
+
+
+def _asked(shot: dict | None) -> dict | None:
+    """What a picture's request asked for (shots.json, or the style's anchor; in English): its scene, or a card's
+    subject, what it must show and what to avoid."""
+    if not shot:
+        return None
+    asked = {"scene": shot.get("scene") or shot.get("subject"), "mustShow": shot.get("mustShow"),
+             "avoid": shot.get("avoid")}
+    return {k: v for k, v in asked.items() if v} or None
 
 
 def _in_languages(bible: dict, sheets: dict[str, dict], field: str, first: str | None) -> dict | None:

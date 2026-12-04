@@ -1,0 +1,158 @@
+{
+  "steps": [
+    {
+      "step": "bible",
+      "prompt": "bible@6",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@2"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-01",
+      "notes": "Noelia's intro story (plan.md §5), from the user's description of her in Spanish: introduces Noelia and Coco, third person, one choice, two endings, free and in the app at install. Spanish first, band 2-5 (the intro budget, added to the pipeline), the first story's cut-paper style shared (styleFrom). Noelia's look follows the user's new sketches: long loose hair, bedtime pajamas added."
+    },
+    {
+      "step": "bible",
+      "prompt": "bible@6",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@2"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-01",
+      "notes": "The user delivered Noelia's and Coco's reference sheets (their ChatGPT sketches); Noelia's hair in the look now falls 'past her shoulders', to match her sheet."
+    },
+    {
+      "step": "bible",
+      "prompt": "bible@6",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@2"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-01",
+      "notes": "The user's new plan: a small story of Coco's tricks (sit, lie down, fetch), and one choice: the ball rolls under the sofa (Noelia gets it out with a broom) or breaks a window (woops). School, bedtime, books and dreams dropped; Noelia's pajamas removed; value now responsibility, shape rule-of-three, arc impact; glass and tool safety added to the rules and the never list."
+    },
+    {
+      "step": "bible",
+      "prompt": "bible@6",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@2"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-01",
+      "notes": "The user asked for only Noelia and Coco (Mamá and Papá removed) and for a suggestion instead of the broken window: the high throw now lands in the mud, Coco dives in after it, and Noelia gives him a bubble bath. Honesty dropped from alsoValues; glass and tool rules replaced by mud and bath ones."
+    },
+    {
+      "step": "outline",
+      "prompt": "outline@2",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@2"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-01",
+      "notes": "8 pages, one fork (how Noelia throws the ball), two endings: under the sofa and the broom (happy), the mud and a bubble bath (silly). The bible was approved by the user first."
+    },
+    {
+      "step": "outline",
+      "prompt": "outline@2",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@2"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-01",
+      "notes": "The user asked for the outline in Spanish: the note and every beat rewritten in Spanish; the visual states stay in English for the image prompts."
+    },
+    {
+      "step": "outline",
+      "prompt": "outline@3",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@2"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-01",
+      "notes": "The user's notes: the commands are \"¡Coco, sentado!\" and \"¡Coco, acostado!\", and a ball rolling from the garden into the house under the sofa was odd: it now rolls under Coco's doghouse in the garden (p05a-under-sofa renamed p05a-doghouse; the living room left out of the bible, the doghouse added to the garden)."
+    },
+    {
+      "step": "text",
+      "prompt": "text@6",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@2"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-01",
+      "notes": "The whole story in Spanish (story/es.json), the first language: 8 pages, 207 words. The outline was approved by the user first."
+    },
+    {
+      "step": "edit",
+      "prompt": "edit@3",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-01",
+      "notes": "p01: a 13-word sentence split, the refrain made Noelia's line. review.md written with five judgment calls. outline@4, text@7 and ages@3 got the lessons from the user's notes."
+    },
+    {
+      "step": "edit",
+      "prompt": "edit@3",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-01",
+      "notes": "The user's note on e2-bubble-bath: \"Noelia llena la tina de burbujas\" became \"Noelia prepara un baño de burbujas\" (the outline's beat too)."
+    },
+    {
+      "step": "edit",
+      "prompt": "edit@3",
+      "craft": [
+        "values@1",
+        "structures@1",
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-01",
+      "notes": "The user's notes: no grown-up on the page is fine for this intro; on p05b-mud the \"¡Uy!\" moves to right after Coco jumps into the mud."
+    },
+    {
+      "step": "shots",
+      "prompt": "shots@2",
+      "craft": [
+        "ages@3"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-01",
+      "notes": "The user approved the Spanish text first. 11 images (cover, 8 pages, 2 cards), all in the garden; p03 edited from p02; the fork's picture shows both the doghouse and the mud patch. Noelia's and Coco's sheets already delivered."
+    }
+  ]
+}

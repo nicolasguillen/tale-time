@@ -1,6 +1,6 @@
 {
   "stories": [
-    { "id": "fox-and-the-lantern", "access": "free", "approved": ["es"] },
-    { "id": "noelia-and-the-baby-squirrel", "access": "paid", "product": "story.noelia_and_the_baby_squirrel", "approved": ["es"] }
+    { "id": "noelia-and-coco", "access": "free", "approved": ["es"] },
+    { "id": "noelia-and-the-baby-squirrel", "access": "subscription", "approved": ["es"] }
   ]
 }

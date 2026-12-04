@@ -9,14 +9,21 @@ choices. It's never part of what the app downloads, and it changes nothing the a
 - **Historias / Stories:** **＋ Nueva historia** (a new draft, below), the drafts, then every story that has started
   the pipeline, the shelf's first. Each story has:
   - its cover, its title in every language, and its pitch;
-  - the first page's picture and narration, in the language being read, and a ▶ next to every text that has its clip
-    (the title, each page, each question and each choice), to hear it while reading or correcting;
-  - the **tree of choices**: every page, top to bottom. Tapping one reads it in a panel and marks every path through it;
-  - the **full text**: every page, in every language the story has (a switch on the story);
-  - its **details**: shelf, product, languages and approvals, structure, paths, words, pictures and narration delivered,
+  - a ▶ next to every text that has its clip (the title, each page, each question and each choice), in the language
+    being read, to hear it while reading or correcting;
+  - the **tree of choices**: every page, top to bottom. Tapping one reads it in a panel, with its picture and its
+    choice cards, and marks every path through it;
+  - the **full text**: every page with its picture and its notes, in every language the story has (a switch on the
+    story);
+  - its **pictures** (Ilustraciones), to review them together: the cover, then every page, ending and choice card in
+    reading order, each with its words and what its request asked for (the shot's scene, what it must show and what to
+    avoid, in English), "Pendiente" while it isn't delivered; then the **references** every prompt attaches, the style
+    anchor and the reference sheets. Tapping a picture opens it full size, at the size the app shows it. Pictures are
+    downloaded as they come near the screen;
+  - its **details**: shelf (free or subscription), languages and approvals, structure, paths, words, pictures and narration delivered,
     craft, art style and palette, the bible's places, rules and "never" list, and how each step was made.
 - **Personajes / Characters:** the recurring characters (plan.md §3: those with a folder in `content/characters/`, so
-  far Noelia), with the reference sheet, the names, personality and refrain in every language, the look and
+  far Noelia), as their intro story draws them (or else their first story), with the reference sheet, the names, personality and refrain in every language, the look and
   expressions, and the notes in `content/characters/<id>/*.md`. Every other character, prop and extra in the bibles is
   in a closed **Archivo** below them.
 
@@ -27,9 +34,9 @@ The page opens in Spanish; the button at the top switches to English and remembe
 | Piece | Where |
 |---|---|
 | The pages (plain HTML, CSS and JavaScript modules, no build step; Firebase's SDK from gstatic) | `studio/` |
-| What they show: `data.json` and `media/` (covers, first pages and sheets as WebP, every delivered clip as AAC, the placeholders) | built by `uv run story studio` into `content/.build/studio/`, uploaded by `uv run story studio publish` to `studio/` in the bucket |
+| What they show: `data.json` and `media/` (every delivered picture as WebP at the app's sizes, style anchors and sheets too, every delivered clip as AAC, the placeholders) | built by `uv run story studio` into `content/.build/studio/`, uploaded by `uv run story studio publish` to `studio/` in the bucket |
 | Who can read it | `backend/storage.rules` (`studio/`) |
-| The corrections and the drafts | Firestore, collections `corrections` and `drafts`; `backend/firestore.rules` |
+| The corrections, the notes and the drafts | Firestore, collections `corrections`, `notes` and `drafts`; `backend/firestore.rules` |
 | A draft's tree (pure functions: adding, joining, deleting pages, the measures, the ＋ nodes) | `studio/draft.js`; drawn by `studio/tree.js`, like a story's |
 | The site | Firebase Hosting, site `tale-time-studio` (target `studio` in `.firebaserc`), with its own Content-Security-Policy in `firebase.json` |
 | Sign-in | Firebase Authentication, Google only; the web app "Tale Time Studio" (`studio/config.js`, not secret) |
@@ -68,6 +75,15 @@ so the batch is recorded with ElevenLabs like any narration: confirmed first, on
 Claude to "approve the corrections": it runs `approve`, shows you the batch and its credits, records it once you say
 yes, delivers the clips, runs `story originals push`, `story assets` and `story studio publish`, and shows you
 `git diff` to commit.
+
+## Notes
+
+**＋ Nota**, on any page of a story's **Texto completo** (or in the tree's panel), leaves a note on that page, whenever,
+with or without a correction: anything to change in its picture, its choice or its words. A page's notes show to the
+right of its picture, each with who wrote it, when, and the language being read; the page has a 📝 in the tree, and
+the story a count. Both accounts can delete any note (🗑, once it's confirmed), when it's been dealt with. Notes are
+never applied by themselves: ask Claude to look at them. `uv run story notes [<story id>…]` lists them, story by story
+and page by page, with names only.
 
 ## Drafts
 
@@ -110,6 +126,7 @@ From `tools/`:
 uv run story studio                  build what the website shows (content/.build/studio/)
 uv run story studio publish          build it and upload it (studio/ in the bucket), deleting what it no longer uses
 uv run story corrections …           the corrections (above): list, approve, reject
+uv run story notes [<story id>…]     the notes (above), per story and page
 uv run story drafts                  the drafts, the last changed first
 uv run story drafts show <draft>     one draft as Markdown (its code, the start of it, or its title)
 ```

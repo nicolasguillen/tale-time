@@ -1,0 +1,196 @@
+{
+  "story": "noelia-and-coco",
+  "lightArc": "One sunny afternoon in the garden: bright early-afternoon sun with crisp, small shadows (cover, p01–p03) → afternoon, the light getting warmer (p04, p05a, p05b) → late afternoon, warm and golden, long soft shadows (e1, e2). The warm accents are the orange ball, Noelia's raspberry hoodie and the sunflower-yellow doghouse. As an intro for ages 2–5, every picture keeps one or two big, clear subjects on a calm background, with faces easy to read.",
+  "firstBatch": ["noelia", "coco", "cover", "p01-coco", "p04-fetch", "p04-fetch-a", "p04-fetch-b"],
+  "images": [
+    {
+      "id": "cover",
+      "place": "garden",
+      "framing": "medium, portrait",
+      "light": "bright early-afternoon sun, crisp small shadows",
+      "mood": "playful, warm, a game about to begin",
+      "scene": "Noelia stands on the lawn holding the orange ball up high in one hand, grinning down at Coco, who sits up on his back legs at her feet, front paws up, eyes on the ball, tail wagging. Coco's yellow doghouse stands small in the background.",
+      "setting": "the middle of the lawn, the doghouse and the flowerbeds behind",
+      "cast": [
+        { "id": "noelia", "state": "standing, one arm raised high holding the ball, grinning down at Coco, hair lifting in the breeze" },
+        { "id": "coco", "state": "sitting up on his back legs at her feet, front paws up, eyes on the ball, tail wagging, snow-white" },
+        { "id": "ball", "state": "held up high in Noelia's hand" }
+      ],
+      "mustShow": ["Noelia and Coco large and clear in the upper two thirds", "the orange ball up high", "calm green lawn in the bottom quarter for the title"],
+      "avoid": ["any title or lettering", "mud on Coco", "any grown-up"]
+    },
+    {
+      "id": "p01-coco",
+      "place": "garden",
+      "framing": "medium-wide",
+      "light": "bright early-afternoon sun, crisp small shadows",
+      "mood": "bouncy, happy, hello",
+      "scene": "Noelia runs across the lawn toward us, holding up Coco's jar of dog biscuits, her long hair flying out behind her. Coco bounces at her heels, ears flapping, tail curled high. The house and Coco's doghouse are behind them.",
+      "setting": "the lawn, with the doghouse, the house and the flowerbeds behind",
+      "cast": [
+        { "id": "noelia", "state": "mid-run toward the viewer, one arm holding the biscuit jar up, hair flying out behind her, big open smile" },
+        { "id": "coco", "state": "bouncing at her heels, all four paws off the grass, ears flapping, tail curled high, snow-white" },
+        { "id": "dog-biscuits", "state": "the jar held up in Noelia's hand" },
+        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket, the yellow handle sticking out" }
+      ],
+      "mustShow": ["Noelia's hair flying as she runs", "Coco bouncing beside her", "the yellow doghouse in the garden"],
+      "avoid": ["mud on Coco", "the ball", "any grown-up"]
+    },
+    {
+      "id": "p02-sit",
+      "place": "garden",
+      "framing": "medium",
+      "light": "bright early-afternoon sun, crisp small shadows",
+      "mood": "proud, sweet",
+      "scene": "Noelia kneels on the lawn, one finger raised, holding out a dog biscuit. In front of her Coco sits up straight and proud, his tail sweeping a little fan in the grass behind him.",
+      "setting": "the lawn, close to the ground, flowerbeds softly behind",
+      "cast": [
+        { "id": "noelia", "state": "kneeling on the lawn, one finger raised, holding out a biscuit in the other hand, smiling" },
+        { "id": "coco", "state": "sitting up straight and proud, chin up, tail sweeping the grass, snow-white" },
+        { "id": "dog-biscuits", "state": "one biscuit in Noelia's hand, the jar on the grass beside her" },
+        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket" }
+      ],
+      "mustShow": ["Coco clearly sitting", "the biscuit in Noelia's hand"],
+      "avoid": ["mud on Coco", "the ball", "any grown-up"]
+    },
+    {
+      "id": "p03-lie-down",
+      "place": "garden",
+      "editFrom": "p02-sit",
+      "framing": "medium",
+      "light": "bright early-afternoon sun, crisp small shadows",
+      "mood": "silly, giggly",
+      "scene": "Coco lies belly-down on the lawn, both front paws stretched forward, chin lifted and a blade of grass on his nose. Noelia kneels beside him, laughing with her hands on her cheeks.",
+      "setting": "the same spot on the lawn",
+      "cast": [
+        { "id": "coco", "state": "snow-white, chest and belly resting on the grass, both forepaws extended forward" },
+        { "id": "noelia", "state": "kneeling, laughing, hands on her cheeks" },
+        { "id": "dog-biscuits", "state": "the jar on the grass beside Noelia" },
+        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket" }
+      ],
+      "mustShow": ["Coco belly-down with his forepaws extended", "Noelia laughing"],
+      "avoid": ["mud on Coco", "the ball", "any grown-up"]
+    },
+    {
+      "id": "p04-fetch",
+      "place": "garden",
+      "framing": "medium-wide",
+      "light": "afternoon sun, the light getting warmer",
+      "mood": "excited, ready, what happens next?",
+      "scene": "Noelia stands on the lawn holding the orange ball up, ready to throw. Coco crouches in a play bow in front of her, front legs down, tail up and wiggling, eyes fixed on the ball. Behind them, small but clear: the yellow doghouse on one side and the patch of mud by the dripping garden tap on the other.",
+      "setting": "the lawn, the doghouse on one side, the garden tap and its mud patch on the other",
+      "cast": [
+        { "id": "noelia", "state": "standing, arm back with the ball held up, ready to throw, hair lifting, bright eager smile" },
+        { "id": "coco", "state": "crouched in a play bow, front legs down, tail up and wiggling, eyes fixed on the ball, snow-white" },
+        { "id": "ball", "state": "held up in Noelia's hand" },
+        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket" }
+      ],
+      "mustShow": ["the ball in Noelia's raised hand", "Coco crouched and ready", "both the doghouse and the mud patch visible in the background"],
+      "avoid": ["the ball in the air yet", "mud on Coco", "the broom", "the washtub", "any grown-up"]
+    },
+    {
+      "id": "p04-fetch-a",
+      "subject": "The orange ball rolling low across the green grass, a few blades of grass bent where it has passed.",
+      "background": "soft green lawn filling the card, a few small yellow flowers, calm",
+      "cast": [{ "id": "ball", "state": "rolling across the grass, low to the ground" }],
+      "mustShow": ["the orange ball low on the green grass as the one clear shape"],
+      "avoid": ["Noelia", "Coco", "sky", "arrows or motion lines"]
+    },
+    {
+      "id": "p04-fetch-b",
+      "subject": "The orange ball high up in a bright blue sky, small against a big puffy white cloud.",
+      "background": "bright blue sky and one big white cloud filling the card, no ground",
+      "cast": [{ "id": "ball", "state": "high in the sky" }],
+      "mustShow": ["the orange ball high in the blue sky as the one clear shape"],
+      "avoid": ["Noelia", "Coco", "grass", "arrows or motion lines"]
+    },
+    {
+      "id": "p05a-doghouse",
+      "place": "garden",
+      "framing": "medium-close, low, at grass level",
+      "light": "afternoon sun, the light getting warmer, soft shadow under the doghouse",
+      "mood": "curious, funny",
+      "scene": "Noelia lies on her tummy on the grass in front of Coco's doghouse, peering into the low gap underneath it through her magnifying glass, one eye huge behind the lens. Beside her, Coco has pushed his nose into the gap, tail up in the air. Deep in the shadow under the doghouse, a little glint of orange.",
+      "setting": "right in front of Coco's doghouse, at grass level",
+      "cast": [
+        { "id": "noelia", "state": "lying on her tummy on the grass, peering under the doghouse through her magnifying glass, one eye huge behind the lens" },
+        { "id": "coco", "state": "nose pushed into the gap under his doghouse, back end and tail up in the air, snow-white" },
+        { "id": "magnifying-glass", "state": "in Noelia's hand, held to her eye" },
+        { "id": "ball", "state": "just a glint of orange in the shadow under the doghouse" }
+      ],
+      "mustShow": ["Noelia's eye huge behind the magnifying glass", "Coco's nose in the gap, tail up", "the orange glint under the doghouse"],
+      "avoid": ["Noelia under the doghouse", "mud on Coco", "the washtub", "any grown-up", "anything scary in the shadow"]
+    },
+    {
+      "id": "e1-broom",
+      "place": "garden",
+      "framing": "medium, the hug in the center",
+      "light": "late afternoon, warm golden light, long soft shadows",
+      "mood": "proud, cozy, happy",
+      "scene": "In the center, Noelia kneels on the grass and hugs Coco, who proudly holds the orange ball in his mouth, a bit of dust on his nose. The broom lies on the grass beside them, next to the slipper she swept out from under the doghouse.",
+      "setting": "the grass in front of Coco's doghouse",
+      "cast": [
+        { "id": "noelia", "state": "kneeling, hugging Coco, eyes closed, smiling" },
+        { "id": "coco", "state": "in Noelia's arms, proudly holding the ball in his mouth, tail wagging, a little dust on his nose, otherwise snow-white" },
+        { "id": "ball", "state": "in Coco's mouth" },
+        { "id": "broom", "state": "lying on the grass beside them" },
+        { "id": "slipper", "state": "on the grass beside the broom, a little dusty" },
+        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket" }
+      ],
+      "mustShow": ["the hug, with the ball in Coco's mouth, in the center", "the slipper on the grass"],
+      "avoid": ["mud on Coco", "the washtub", "any grown-up"]
+    },
+    {
+      "id": "p05b-mud",
+      "place": "garden",
+      "framing": "medium",
+      "light": "afternoon sun, the light turning golden",
+      "mood": "playful anticipation",
+      "scene": "The orange ball has landed in the shallow mud beneath the tap. Coco leaps toward it from the lawn, his clean white paws still in the air. Noelia watches with her hands on her cheeks.",
+      "setting": "the patch of mud by the dripping garden tap",
+      "cast": [
+        { "id": "noelia", "state": "standing on clean grass with her hands on her cheeks" },
+        { "id": "coco", "state": "clean and airborne, front paws reaching for the ball" },
+        { "id": "ball", "state": "in the shallow mud" },
+        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket" }
+      ],
+      "mustShow": ["clear air between Coco and the puddle", "the ball already in the mud"],
+      "avoid": ["mud on Coco", "a splash", "deep water"]
+    },
+    {
+      "id": "p06b-muddy",
+      "editFrom": "p05b-mud",
+      "place": "garden",
+      "framing": "medium",
+      "light": "afternoon sun, the light turning golden",
+      "mood": "surprised, funny, woops!",
+      "scene": "Coco stands in the mud patch by the garden tap, covered in brown mud from his ears to his tail, only his eyes, his nose and a corner of his turquoise bandana showing, the ball in his mouth, very pleased with himself. A few mud splashes fly around him. Noelia stands on the clean grass nearby, amazed, hands on her cheeks.",
+      "setting": "the patch of mud by the dripping garden tap, on the house wall",
+      "cast": [
+        { "id": "coco", "state": "standing in the mud, covered in brown mud from ears to tail, only his eyes, nose and a corner of his bandana showing, very pleased with himself" },
+        { "id": "ball", "state": "in Coco's mouth, muddy" },
+        { "id": "noelia", "state": "standing on the clean grass, amazed, hands on her cheeks, a small \"o\" mouth" },
+        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket" }
+      ],
+      "mustShow": ["Coco brown with mud from ears to tail, still recognizable by his shape and bandana", "Noelia amazed"],
+      "avoid": ["Noelia in the mud", "deep mud", "the washtub", "the broom", "any grown-up"]
+    },
+    {
+      "id": "e2-bubble-bath",
+      "place": "garden",
+      "framing": "medium, Coco's shake in the center",
+      "light": "late afternoon, warm golden light, the water drops and bubbles shining",
+      "mood": "silly, giggly, happy",
+      "scene": "Coco, snow-white again, shakes himself dry beside the washtub. Laughing, Noelia lifts both forearms between her face and the spray. The ball floats among the bubbles.",
+      "setting": "the lawn, the washtub on the grass",
+      "cast": [
+        { "id": "coco", "state": "shaking himself dry, fur fluffed out, water drops flying all around, snow-white again" },
+        { "id": "noelia", "state": "laughing and shielding herself with both arms raised, sleeves pushed up" },
+        { "id": "washtub", "state": "on the grass, full of bubbles" },
+        { "id": "ball", "state": "clean, floating among the bubbles" }
+      ],
+      "mustShow": ["Coco's shake and the spray of drops in the center", "Noelia wet and laughing", "the washtub full of bubbles"],
+      "avoid": ["mud on Coco", "deep water", "the broom", "any grown-up"]
+    }
+  ]
+}

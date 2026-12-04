@@ -10,7 +10,7 @@ Take a fresh look: read the text from the file, path by path, and don't rely on 
 - `bible.json`, `outline.json`, `story/<lang>.json` (the first language).
 - `uv run story paths <id>`: the covering paths, which together visit every page and take every choice.
 - The craft guides: `craft/values.md`, `craft/structures.md`, `craft/ages.md`.
-- Example: `content/stories/fox-and-the-lantern/review.md`.
+- Example: `content/archive/fox-and-the-lantern/review.md`.
 
 ## The rubric
 

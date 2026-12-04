@@ -45,8 +45,8 @@ fun App() {
         // Every time the app opens, when it's online: the shelf from the host, and downloaded stories brought up to date.
         val library = koinInject<StoryLibrary>()
         val appScope = koinInject<CoroutineScope>()
-        // RevenueCat starts listening at launch: purchases that went through while the app was closed (Ask to Buy
-        // approved, a payment cleared) arrive now.
+        // RevenueCat starts listening at launch: a subscription that went through while the app was closed (Ask to Buy
+        // approved, a payment cleared), a renewal or a lapse arrives now.
         koinInject<Purchases>()
         LifecycleEventEffect(Lifecycle.Event.ON_START) { appScope.launch { library.refresh() } }
         TaleTheme {

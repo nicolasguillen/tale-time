@@ -8,7 +8,8 @@ Every asset is requested in a generated `REQUESTED_ASSETS.md`, with its file nam
 
 | Requests | File | Written from |
 |---|---|---|
-| A character's anchor, sheets and store art (to build, [plan.md](../plan.md) §3) | `content/characters/<id>/REQUESTED_ASSETS.md` | `character.json`, `style/style.json` |
+| A character's place plates: every place planned for their stories, drawn once with nobody in it | `content/characters/<id>/REQUESTED_ASSETS.md` | `places.json`, and the style it names |
+| A character's anchor, sheets and store art (to build, [plan.md](../plan.md) §3) | the same file | `character.json`, `style/style.json` |
 | A story's cover, pages, endings, cards and its own side characters' sheets | `content/stories/<id>/REQUESTED_ASSETS.md` | `bible.json`, `shots.json` |
 | The app icon, Android icon layers, Play feature graphic | the root [REQUESTED_ASSETS.md](../REQUESTED_ASSETS.md) | `content/app/assets.json`, `content/app/style.json` |
 
@@ -19,6 +20,7 @@ The root file is also the index: the status of everything, with a link to each f
 | Kind | Aspect | Minimum | Ideal | Rules |
 |---|---|---|---|---|
 | Style anchor | 4:3 landscape | 1600×1200 | 2400×1800 | One picture of the character's world and light, with no characters in it. Made first; attached to every prompt of that character as the style reference |
+| Place plate | 4:3 landscape | 1600×1200 | 2400×1800 | One place of one story with nobody in it, in the story's main light, its landmarks in the middle 80%. Made before the story's pictures; attached to every picture set there as the location reference |
 | Reference sheet | 3:2 landscape | 2400×1600 | 3000×2000 | Front, side and back views plus expressions, on a plain, light background with flat, even light, all at the same scale, none overlapping. No labels |
 | Store portrait (new) | 1:1 square | 1024×1024 | 2048×2048 | The character alone, friendly and facing us, on a simple background in their palette. Reads at the size of a thumbnail. Proposed: final once the Store mockup is picked |
 | Store banner (new) | 2:1 landscape | 2400×1200 | 3000×1500 | The character in their world, in the middle third; calm sides, so it crops on narrow phones. Proposed: final once the Store mockup is picked |
@@ -30,6 +32,10 @@ The root file is also the index: the status of everything, with a link to each f
 Every asset: sRGB, opaque (the Android icon foreground is the one transparent picture), no watermark, and **no text of any kind**: no letters, numbers, signs or labels, not even on a book or a shop in the scene. The app draws every title and name.
 
 **One set of pictures for every language.** Because no picture has text, Spanish, English and German share every asset: a new language adds no pictures. Titles are longer in some languages (German most of all), so a cover's calm bottom quarter has to hold a title on two lines.
+
+## A character's places, one set per story
+
+Every story of a recurring character has **its own places**, never another story's (not even in another light). They're planned before the stories are written, in `content/characters/<id>/places.json`: each story's setting, its palette accents and its places, each with a look written once. Each place is drawn once with nobody in it, as a **place plate**, in the character's style. When the story is written, its bible copies the places word for word with `"character": "<id>"` (`story check` holds it to that, and refuses a place planned for another story), and every page set there attaches the plate as its location reference. The places already used by written stories are listed in `taken`.
 
 ## A character's look, in every story
 
@@ -52,7 +58,7 @@ Every asset: sRGB, opaque (the Android icon foreground is the one transparent pi
 
 1. **The character:** the style anchor, then the reference sheets (with the anchor attached), then the store portrait. You approve them before anything else: every later picture depends on them.
 2. **The intro story** (the pilot): its cover and first batch, then the rest.
-3. **Each paid story:** its first batch (the cover, the first page, the first fork's two cards), then the rest, in the order listed.
+3. **Each subscription story:** its first batch (the cover, the first page, the first fork's two cards), then the rest, in the order listed.
 4. **The store banner,** once the Store mockup is picked.
 
 **For each picture:**
@@ -81,7 +87,7 @@ Every asset: sRGB, opaque (the Android icon foreground is the one transparent pi
 ## Delivery
 
 1. **Name** the file after its asset id, as `.png`, `.webp` or `.jpg`.
-2. **Put it** in the folder its entry names: a character's anchor in `content/characters/<id>/style/`, its sheets in `sheets/`, a story's pictures in `content/stories/<id>/images/`, the app's in `content/app/`.
+2. **Put it** in the folder its entry names: a character's anchor in `content/characters/<id>/style/`, its sheets in `sheets/`, its place plates in `places/`, a story's pictures in `content/stories/<id>/images/`, the app's in `content/app/`.
 3. Add an `images` step to the story's (or character's) `provenance.json`: `via` (`chatgpt`), the model as ChatGPT names it, the date, the ids, and notes (edits, retries, layers).
 4. Run `cd tools && uv run story assets` (the ⬜ entries turn ✅).
 5. Run `uv run story originals push`: delivered pictures aren't in git, and until then the file exists only on this computer.

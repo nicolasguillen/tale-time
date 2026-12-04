@@ -226,7 +226,7 @@ def test_shots_name_bible_cast_and_places_and_edit_earlier_images_of_their_kind(
                      ("shot-place", "f1")]
 
 
-FOX = ROOT / "content" / "stories" / "fox-and-the-lantern"
+FOX = ROOT / "content" / "archive" / "fox-and-the-lantern"
 
 
 def test_bible_and_outline_of_the_spike_pass():
@@ -282,10 +282,11 @@ def test_story_must_match_the_outline():
     assert found == {("p08a-across", "outline-mismatch"), ("e5-windowsill", "outline-mismatch")}
 
 
-@pytest.mark.parametrize("story_id", ["fox-and-the-lantern", "noelia-and-the-baby-squirrel"])
-def test_real_story_passes_in_draft_mode(story_id):
+# The archived fox too: it's the prompts' worked example (tools/prompts/README.md).
+@pytest.mark.parametrize("folder", ["archive/fox-and-the-lantern", "stories/noelia-and-the-baby-squirrel"])
+def test_real_story_passes_in_draft_mode(folder):
     from storytool.check import check_folder
-    issues = check_folder(ROOT / "content" / "stories" / story_id)
+    issues = check_folder(ROOT / "content" / folder)
     assert [str(i) for i in issues if i.level != "request"] == []
 
 
@@ -296,7 +297,7 @@ def test_requested_assets_is_up_to_date():
 
 # Languages: translation sheets and narrators ----------------------------------------------------------------------
 
-FOX = ROOT / "content" / "stories" / "fox-and-the-lantern"
+FOX = ROOT / "content" / "archive" / "fox-and-the-lantern"
 
 
 def fox_copy(tmp_path):
@@ -355,7 +356,7 @@ def test_the_narrators_pass_their_schema():
     assert {i.code for i in check_voice(voice)} == {"schema"}
 
 
-# Catalog (the shelf, free and paid) -------------------------------------------------------------------------------
+# Catalog (the shelf: free and subscription stories) ---------------------------------------------------------------
 
 from storytool.check import check_app_assets, check_catalog  # noqa: E402
 
@@ -371,7 +372,10 @@ def test_real_catalog_and_app_images_pass():
     stories = {p.name: load_story(p) for p in folders}
     translations = {p.name: {lang: load_json(p / "translations" / f"{lang}.json")["status"]
                              for lang in list(stories[p.name])[1:]} for p in folders}
-    assert check_catalog(load_json(ROOT / "content" / "catalog.json"), stories, translations) == []
+    issues = check_catalog(load_json(ROOT / "content" / "catalog.json"), stories, translations)
+    # The free first story, the fox, is archived (2026-12-01): until the first character's free intro story is
+    # written, the shelf opens with a subscription one, and says so.
+    assert [i for i in issues if i.code != "catalog-first-free"] == []
     assert check_app_assets(load_json(ROOT / "content" / "app" / "assets.json")) == []
 
 
@@ -383,24 +387,22 @@ def test_app_images_edit_an_earlier_image():
     assert {i.code for i in check_app_assets({"images": [layer, icon]})} == {"app-edit"}
 
 
-def test_a_paid_story_needs_a_product_and_a_free_one_has_none():
+def test_a_story_is_free_or_needs_the_subscription_and_has_no_product_of_its_own():
+    assert catalog_codes({"stories": [{"id": "fox-and-the-lantern", "access": "subscription"}]}) \
+        == {"catalog-first-free"}
     assert catalog_codes({"stories": [{"id": "fox-and-the-lantern", "access": "paid"}]}) == {"schema"}
-    assert catalog_codes({"stories": [{"id": "fox-and-the-lantern", "access": "free", "product": "x.y"}]}) == {"schema"}
-
-
-def test_product_ids_work_on_both_stores():
-    entry = {"id": "fox-and-the-lantern", "access": "paid", "product": "story.fox-and-the-lantern"}
-    assert catalog_codes({"stories": [entry]}) == {"schema"}  # Google Play allows no '-'
+    entry = {"id": "fox-and-the-lantern", "access": "subscription", "product": "story.fox"}
+    assert catalog_codes({"stories": [entry]}) == {"schema"}
 
 
 def test_catalog_entries_must_be_written_unique_stories():
     found = catalog_codes({"stories": [
         {"id": "fox-and-the-lantern", "access": "free"},
-        {"id": "fox-and-the-lantern", "access": "paid", "product": "story.fox"},
-        {"id": "draft", "access": "paid", "product": "story.fox"},
+        {"id": "fox-and-the-lantern", "access": "subscription"},
+        {"id": "draft", "access": "subscription"},
         {"id": "nowhere", "access": "free"},
     ]})
-    assert found == {"catalog-duplicate", "catalog-unwritten", "catalog-product", "catalog-unknown"}
+    assert found == {"catalog-duplicate", "catalog-unwritten", "catalog-unknown"}
 
 
 def test_a_story_is_approved_in_languages_it_is_written_in_and_a_native_speaker_approved():
@@ -418,7 +420,7 @@ def test_a_story_is_approved_in_languages_it_is_written_in_and_a_native_speaker_
 
 def test_the_shelf_should_open_with_a_free_story():
     found = {(i.code, i.level) for i in check_catalog(
-        {"stories": [{"id": "fox-and-the-lantern", "access": "paid", "product": "story.fox"}]}, STORIES_SEEN)}
+        {"stories": [{"id": "fox-and-the-lantern", "access": "subscription"}]}, STORIES_SEEN)}
     assert found == {("catalog-first-free", "warning")}
 
 

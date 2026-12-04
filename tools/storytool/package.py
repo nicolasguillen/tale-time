@@ -305,7 +305,6 @@ class Packager:
         catalog_entry = {
             "id": sid,
             "access": entry["access"],
-            **({"product": entry["product"]} if entry.get("product") else {}),
             "ageBand": first["ageBand"],
             "endings": sum(1 for node in first["nodes"].values() if "ending" in node),
             "title": {lang: story[lang]["title"] for lang in langs},

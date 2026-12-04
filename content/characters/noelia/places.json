@@ -1,0 +1,289 @@
+{
+  "character": "noelia",
+  "name": "Noelia",
+  "status": "proposed 2026-12-04, not yet approved",
+  "styleFrom": "noelia-and-the-baby-squirrel",
+  "rules": [
+    "Every story has its own places. A place is drawn for one story and never reused in another one, not even in another light or season.",
+    "Every place is in Noelia's art style, the cut-paper collage of noelia-and-the-baby-squirrel, with its style anchor attached.",
+    "A place plate shows only the place and its light: no people and no animals. Every picture of the story set there attaches it as the location reference and adds the characters.",
+    "A story's bible copies its places from here word for word, with \"character\": \"noelia\", so `story check` can hold it to them.",
+    "Safe for ages 2 to 8: no cliffs or drops, no deep or dark water to go into, no dark or scary corners, and no text anywhere (no signs, numbers, names on boats or labels on buttons)."
+  ],
+  "taken": [
+    {
+      "story": "noelia-and-coco",
+      "places": "Noelia's back garden: the lawn, Coco's yellow doghouse, the mud patch by the garden tap, the small white house with its red-tiled roof."
+    },
+    {
+      "story": "noelia-and-the-baby-squirrel",
+      "places": "Abuelo's garden, his small yellow house and the green gate in the hedge; Pinecone Wood: the big mossy log, the old oak, the root hollow, the birch grove, the clearing and the tallest pine."
+    }
+  ],
+  "stories": [
+    {
+      "id": "noelia-meets-the-sea",
+      "title": { "es": "Noelia conociendo el mar" },
+      "setting": "Noelia sees the sea for the first time, on one warm, sunny summer day at a wide sandy beach: from the walk over the dunes in the morning, to the waves at midday, to the sunset by the beach huts. A calm sea with small, friendly waves.",
+      "palette": {
+        "sea turquoise": "#3BB7C4",
+        "deep water blue": "#2A7FB0",
+        "foam white": "#F5FBFA",
+        "wet sand": "#C9A66B",
+        "beach-hut coral": "#EF7B67",
+        "sunset peach": "#F6B38A"
+      },
+      "places": [
+        {
+          "id": "dune-boardwalk",
+          "name": "The boardwalk over the dunes",
+          "look": "A narrow boardwalk of weathered, pale-gray wooden planks winding up and over soft, rounded sand dunes, between big tufts of tall, silvery-green beach grass and a few small pink beach flowers. Where the boardwalk reaches the top of the last dune, the land stops and the sea begins: a wide band of bright turquoise water under a huge pale-blue sky with a few round white clouds.",
+          "light": "bright summer morning sun, short soft shadows",
+          "mood": "excited, almost there: the moment just before seeing the sea",
+          "mustShow": ["the boardwalk leading the eye up to the top of the dune", "the band of turquoise sea just showing beyond it"],
+          "avoid": ["signs, flags or posts", "people"]
+        },
+        {
+          "id": "waters-edge",
+          "name": "The water's edge",
+          "look": "A wide, flat beach of golden sand sloping gently down into a calm, bright turquoise sea. Small, low waves roll in one after another and spread out as lacy white foam over shiny, darker wet sand. Pale shells, smooth pebbles and a curl of green seaweed lie scattered on the sand. A long, straight horizon, a big sky with a few round white clouds, and far away on the left a low rocky point with a small red-and-white striped lighthouse.",
+          "light": "bright late-morning sun, little sparkles of light on the water as small pale paper pieces",
+          "mood": "wonder and splashy joy",
+          "mustShow": ["small, gentle waves with white foam", "the band of shiny wet sand where the waves reach", "the little striped lighthouse far away"],
+          "avoid": ["big or crashing waves", "boats, swimmers or people"]
+        },
+        {
+          "id": "beach-huts",
+          "name": "The beach huts",
+          "look": "The top of the beach, where the sand is soft, dry and pale: a row of small wooden beach huts on short stilts, each painted a different bright color (coral, sunflower yellow, sky blue and mint green) with white trim, pointed roofs and closed doors. In front of them, tufts of beach grass and a big round beach umbrella striped coral and white over a spread-out blanket in sky-blue and white checks. Beyond them, the wide sea and the sky.",
+          "light": "sunset: a big, low orange sun over the sea, a golden path of light on the water, a peach-and-pink sky",
+          "mood": "cozy and happy, the end of a lovely day",
+          "mustShow": ["the row of colorful huts", "the striped umbrella over the blanket", "the low sun and its golden path on the water"],
+          "avoid": ["numbers, letters or signs on the huts", "people"]
+        }
+      ]
+    },
+    {
+      "id": "noelia-drives-through-the-city",
+      "title": { "es": "Noelia pasea por la ciudad (en auto)" },
+      "setting": "A drive through a small, friendly city on a bright spring morning, seen from the back seat and from the street: pastel buildings, a traffic light, a roundabout with a fountain, and a car wash full of bubbles. The city is invented, cheerful and clean, with no real landmarks.",
+      "palette": {
+        "building peach": "#F4C3A1",
+        "building mint": "#A8DCC6",
+        "building lilac": "#C9B6E4",
+        "lemon yellow": "#F7E27A",
+        "road gray": "#A3AAB0",
+        "traffic-light red": "#E0483E",
+        "traffic-light green": "#4CB050"
+      },
+      "places": [
+        {
+          "id": "car-back-seat",
+          "name": "Inside the car",
+          "look": "The back seat of the family's small, round car, seen from inside: a soft bench seat of warm mustard-yellow fabric with a child's car seat in sky blue by a big side window, and next to it a small padded travel basket for a little dog, sky blue too. In front, the backs and headrests of the two front seats, and between them a glimpse of a simple, rounded dashboard and the wide windshield. Through the windows, the bright, sunny city outside: pastel buildings and green trees.",
+          "light": "bright morning sun through the windows, soft squares of light on the seats",
+          "mood": "cozy and excited: off on a drive",
+          "mustShow": ["the child's car seat by the big side window", "the little dog basket beside it", "the city showing through the windows"],
+          "avoid": ["numbers, letters, logos or symbols on the dashboard, the steering wheel or the seats", "people in the front seats"]
+        },
+        {
+          "id": "busy-street",
+          "name": "The busy street",
+          "look": "A wide, friendly city street lined with three- and four-story buildings in pastel peach, mint, lemon and lilac, with small balconies full of red geraniums and striped awnings, red and white or green and white, over big, bright shop windows. Leafy trees stand in round planters along the wide sidewalks. A zebra crossing of bold white stripes runs across the gray road, and on the corner a traffic light on a tall pole shows its three round lights: red at the top, yellow in the middle and green at the bottom.",
+          "light": "bright mid-morning sun, crisp tree shadows on the sidewalk",
+          "mood": "busy, bright and cheerful",
+          "mustShow": ["the traffic light with its three round lights", "the zebra crossing", "the pastel buildings with their awnings"],
+          "avoid": ["letters, numbers or pictures on shop windows, awnings or signs", "street signs or posters", "cars, buses or people: they're added in each picture"]
+        },
+        {
+          "id": "fountain-roundabout",
+          "name": "The roundabout with the fountain",
+          "look": "A big roundabout where the city's streets meet: a smooth gray road circling a round, raised island of green grass and beds of red and yellow tulips. In the middle of the island, a big round stone fountain in three tiers splashes water down into a wide, shallow basin. Tall plane trees with patchy cream-and-green bark stand around the roundabout, with the pastel buildings of the city behind them.",
+          "light": "bright midday sun, the water glittering",
+          "mood": "round and round, giddy and fun",
+          "mustShow": ["the road going all the way around the island", "the splashing three-tier fountain in the middle"],
+          "avoid": ["statues", "road signs, arrows or markings with symbols", "cars or people: they're added in each picture"]
+        },
+        {
+          "id": "car-wash",
+          "name": "The car wash",
+          "look": "Inside a drive-through car wash, seen from the way in: a short, bright tunnel with white walls and a curved sky-blue roof, and on either side a huge round brush standing upright, soft and fluffy like a giant pom-pom, one coral pink and one lemon yellow, with a long mint-green brush hanging across the top. White soap foam is heaped on the floor, fans of water spray from small nozzles along the walls, and soap bubbles float everywhere.",
+          "light": "bright, even, cheerful light, the soap bubbles catching it",
+          "mood": "silly, bubbly and giggly",
+          "mustShow": ["the giant fluffy brushes", "the soap foam and the floating bubbles"],
+          "avoid": ["dark or gloomy corners", "machines with sharp parts", "letters, numbers or logos", "cars or people: they're added in each picture"]
+        }
+      ]
+    },
+    {
+      "id": "noelia-in-the-mountains",
+      "title": { "es": "En la montaña con Noelia" },
+      "setting": "A day's walk in the high mountains in summer: a flowery meadow with an old hay barn in the morning, a little turquoise lake at noon, and a wide, rounded mountaintop above the clouds in the late afternoon, with the last patches of snow. A gentle, safe trail all the way: no cliffs and no steep drops.",
+      "palette": {
+        "snow white": "#F7FAFC",
+        "rock gray": "#9B9FA6",
+        "meadow green": "#7DBB4E",
+        "lake turquoise": "#3FC1C0",
+        "pine green": "#2E5E3E",
+        "gentian blue": "#3F5FBF"
+      },
+      "places": [
+        {
+          "id": "alpine-meadow",
+          "name": "The flower meadow",
+          "look": "A wide, sloping mountain meadow of bright green grass full of wildflowers in purple, yellow, white and blue, with a narrow dirt trail zigzagging gently up through it. Beside the trail, a low wooden fence of crossed rails and a small old hay barn of sun-darkened wood, its shingle roof held down by round gray stones. Dark-green pine trees stand at the edge of the meadow, and behind it huge mountains of gray rock with snowy white tops rise into a deep, clear blue sky.",
+          "light": "fresh, clear morning sun, crisp air and bright colors",
+          "mood": "fresh and bright: the start of a big adventure",
+          "mustShow": ["the zigzag trail through the flowers", "the little wooden hay barn", "the snowy peaks behind"],
+          "avoid": ["cliffs or steep drops", "signposts", "animals or people"]
+        },
+        {
+          "id": "mountain-lake",
+          "name": "The little lake",
+          "look": "A small, round mountain lake, calm and clear, bright turquoise in the middle and pale green at the edges, with the snowy peaks reflected upside down in it. Its shore is a wide, flat beach of smooth, pale-gray pebbles with big, rounded boulders just right for sitting on, small cushions of pink alpine flowers between the stones, and a little stream trickling down into the lake over flat rocks. A few patches of old white snow lie on the slope above.",
+          "light": "bright noon sun, the water as still as a mirror",
+          "mood": "calm and sparkly: a picnic place",
+          "mustShow": ["the snowy peaks reflected in the turquoise water", "the flat pebble shore with its boulders", "the little stream"],
+          "avoid": ["boats", "deep, dark water", "animals or people"]
+        },
+        {
+          "id": "summit",
+          "name": "The top of the mountain",
+          "look": "The wide, rounded top of a mountain, all short grass, flat gray stones and a few patches of old snow, sloping gently away on every side, with a small tower of flat stones piled up by walkers at the very highest point. All around and below lies a sea of soft white clouds, with other snowy mountaintops poking up through it like islands, under a huge open sky.",
+          "light": "late afternoon, warm and golden, the clouds below tinged peach and pink",
+          "mood": "on top of the world: proud, calm and amazed",
+          "mustShow": ["the sea of clouds below, with peaks poking through", "the little stone tower on the top", "the gentle, rounded slopes"],
+          "avoid": ["cliffs, edges or steep drops", "crosses, flags or poles", "animals or people"]
+        }
+      ]
+    },
+    {
+      "id": "noelia-goes-to-space",
+      "title": { "es": "Viajando al espacio con Noelia" },
+      "setting": "A trip into space in a small, round rocket: its snug cabin, the Moon with the Earth in its sky, and the planets. Space is a deep, friendly indigo blue, never black, full of tiny stars, and the planets are the real ones, simply drawn, with no faces. Whether the trip is real or a game is for the story's bible to decide.",
+      "palette": {
+        "space indigo": "#2E3170",
+        "stardust violet": "#6A58A8",
+        "moon cream": "#E9E3D2",
+        "crater gray": "#B8B4AA",
+        "star yellow": "#F8DA6A",
+        "earth blue": "#3C8DD0",
+        "planet gold": "#E9B65A"
+      },
+      "places": [
+        {
+          "id": "rocket-cabin",
+          "name": "Inside the rocket",
+          "look": "The snug, round cabin of a small rocket, seen from inside: curved walls of pale cream panels with rows of round rivets, and a big round window in the middle with a thick sunflower-yellow rim, looking out on deep indigo space full of tiny stars. Below the window, a curved control panel with big round buttons and chunky switches in red, yellow, turquoise and green, and two small round screens glowing with simple shapes (a planet, a star). Two padded seats with soft straps face the window: one for a child and a small round one for a little dog.",
+          "light": "warm, soft cabin light, with the cool blue glow of space through the window",
+          "mood": "cozy and exciting: ready for blast-off",
+          "mustShow": ["the big round window with space beyond", "the colorful buttons and switches", "the two seats, one of them small"],
+          "avoid": ["letters, numbers or symbols on the buttons, screens or panels", "dark corners", "animals or people"]
+        },
+        {
+          "id": "moon",
+          "name": "On the Moon",
+          "look": "The surface of the Moon: soft, powdery ground in pale gray and cream, dotted with round craters of every size, each with a raised rim lit on one side, small round rocks and low, gentle hills. Above, a deep indigo-blue sky full of tiny stars, and, big and round low in the sky, the Earth: blue oceans, green and sand-colored lands and swirls of white cloud.",
+          "light": "bright sunlight from one side, soft blue-gray shadows in the craters",
+          "mood": "quiet, magical wonder",
+          "mustShow": ["the Earth big and round in the sky", "the round craters"],
+          "avoid": ["a black sky", "flags or footprints", "creatures, aliens or faces"]
+        },
+        {
+          "id": "planets",
+          "name": "Among the planets",
+          "look": "Open space in deep indigo blue fading to violet, scattered with tiny stars and a soft, glowing band of pale lilac stardust. Big in the foreground, golden Saturn with its wide, flat rings in cream and caramel bands sweeping across the picture; farther off, huge Jupiter, striped in cream, orange and brown with its round red spot, little rusty-red Mars, and small blue Neptune glowing far away.",
+          "light": "bright sunlight from one side, every planet lit on the same side",
+          "mood": "awe: so big, and so many",
+          "mustShow": ["Saturn and its rings big in the foreground", "striped Jupiter with its red spot", "little red Mars"],
+          "avoid": ["faces on the planets", "a black sky", "spaceships or creatures"]
+        }
+      ]
+    },
+    {
+      "id": "noelia-and-the-sea-animals",
+      "title": { "es": "Noelia y los animales del mar" },
+      "setting": "A boat trip from a little fishing harbor on a rocky coast, out to sea to meet the animals that live there: from the deck (dolphins, a whale, seabirds) and through the boat's glass floor (fish, a turtle, an octopus, starfish). A warm, calm, sunny day. Everyone stays on board, behind the railing, in life jackets, and nobody goes in the water. A different coast from Noelia conociendo el mar: rocks and a harbor, not dunes and sand.",
+      "palette": {
+        "deep sea blue": "#1F6FA8",
+        "harbor green-blue": "#3E9A9C",
+        "reef coral": "#F28A7A",
+        "reef lilac": "#B79AD6",
+        "boat cobalt": "#2F5DA8",
+        "harbor ochre": "#D9A441",
+        "rope tan": "#CFAE7B"
+      },
+      "places": [
+        {
+          "id": "harbor",
+          "name": "The little harbor",
+          "look": "A small fishing harbor tucked into a rocky cove: a long wooden pier on thick posts, with coils of rope and round floats in orange and white, along calm green-blue water that reflects everything in wobbly stripes. Small wooden fishing boats in red, blue, yellow and green with white trim are tied along the pier, and at its end waits the trip boat: wide, sturdy and white, with a cobalt-blue stripe along its side, a little cabin with round windows, a railing all around its deck and a striped sunshade on top. Behind, little houses in pale blue, ochre and pink climb the hillside.",
+          "light": "early morning, soft golden sun, long reflections on the water",
+          "mood": "bustling and hopeful: the trip is about to begin",
+          "mustShow": ["the trip boat waiting at the end of the pier", "the colorful fishing boats", "the houses on the hillside"],
+          "avoid": ["names, numbers or letters on the boats", "animals or people"]
+        },
+        {
+          "id": "open-sea",
+          "name": "Out at sea",
+          "look": "The open sea seen from the front deck of the trip boat: the white railing and the warm wooden planks of the deck in the foreground, and beyond them deep blue water with small, gentle, white-tipped waves stretching to a flat horizon. Far off, a low green island with a few trees, and above, a wide, bright sky with a few small white clouds.",
+          "light": "bright late-morning sun, sparkles dancing on the water",
+          "mood": "breezy and full of surprises: what will we see?",
+          "mustShow": ["the boat's railing and deck in front", "the wide open sea to the horizon", "the small island far away"],
+          "avoid": ["big waves, storms or spray", "animals or people: they're added in each picture"]
+        },
+        {
+          "id": "glass-floor",
+          "name": "The window in the floor",
+          "look": "Looking down through the big glass window in the floor of the trip boat's cabin, framed in polished honey-colored wood: below, in clear, sunlit turquoise water, a shallow coral reef. Round, bumpy corals in coral pink, orange and lilac, branching corals like little trees, green sea grass swaying, and patches of pale, rippled sand, with wobbly shafts of sunlight shining down through the water.",
+          "light": "bright sun shining down through the water in wobbly shafts and dappled patches",
+          "mood": "magical and amazed: a whole world under the boat",
+          "mustShow": ["the wooden frame of the glass window around the edges", "the colorful reef below, clear and bright"],
+          "avoid": ["dark or deep water", "fish or any other animals: they're added in each picture", "people"]
+        }
+      ]
+    },
+    {
+      "id": "noelia-and-the-flying-animals",
+      "title": { "es": "Noelia descubre animales que vuelan" },
+      "setting": "A long summer day in open countryside, looking for animals that fly: butterflies and ladybugs in a sunflower field in the morning, dragonflies and ducks at a pond, and birds flying home over a windy hill at sunset. A different countryside from Abuelo's garden and Pinecone Wood: open fields, water and sky.",
+      "palette": {
+        "sunflower gold": "#F5B921",
+        "lavender": "#9C86C9",
+        "cornflower blue": "#5A7FD6",
+        "pond green": "#5E9E6E",
+        "cattail brown": "#9C7A4A",
+        "sunset coral": "#F08A6A"
+      },
+      "places": [
+        {
+          "id": "sunflower-field",
+          "name": "The sunflower field",
+          "look": "A big field of sunflowers taller than a child, with huge golden-yellow flower heads and broad green leaves, and a narrow dirt path running between them. The path is edged with low, round lavender bushes and blue cornflowers, and above the flowers spreads a clear blue sky with a few small, round white clouds.",
+          "light": "warm summer morning sun, the flower heads glowing",
+          "mood": "bright, warm and full of life",
+          "mustShow": ["the sunflowers towering over the path", "the lavender and cornflowers along the path"],
+          "avoid": ["insects, birds or any other animals: they're added in each picture", "people"]
+        },
+        {
+          "id": "pond",
+          "name": "The pond",
+          "look": "A round, calm pond with flat green lily pads and a few pink water lilies, tall green reeds and brown cattails along its edges, and a big weeping willow trailing its long, drooping branches into the water. A little wooden footbridge with railings crosses the narrow end of the pond, and the still water reflects the sky and the willow.",
+          "light": "late-morning sun, bright glints on the water",
+          "mood": "peaceful and shimmering, full of small surprises",
+          "mustShow": ["the lily pads and water lilies", "the reeds and cattails", "the little wooden footbridge with its railings"],
+          "avoid": ["deep, dark water", "animals or people: they're added in each picture"]
+        },
+        {
+          "id": "windy-hill",
+          "name": "The windy hill",
+          "look": "The top of a smooth, round green hill with short grass rippling in the wind, one big old tree with a wide, round crown leaning a little to one side, and a wooden bench beneath it. Below, a patchwork of green and golden fields with hedges and a river winding away into the distance, and above, a huge open sky full of long, streaky clouds.",
+          "light": "sunset, warm and golden, the sky peach and pink, long shadows across the fields",
+          "mood": "wide, breezy and calm: the day's last flight home",
+          "mustShow": ["the big open sky, most of the picture", "the lone tree and its bench on the hilltop", "the patchwork fields below"],
+          "avoid": ["birds or any other animals: they're added in each picture", "people", "kites"]
+        }
+      ]
+    }
+  ]
+}

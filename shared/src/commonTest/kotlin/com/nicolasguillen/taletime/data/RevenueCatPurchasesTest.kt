@@ -1,82 +1,132 @@
 package com.nicolasguillen.taletime.data
 
-import com.nicolasguillen.taletime.domain.Product
+import com.nicolasguillen.taletime.domain.Period
+import com.nicolasguillen.taletime.domain.PeriodUnit
+import com.nicolasguillen.taletime.domain.Plan
 import com.nicolasguillen.taletime.domain.PurchaseResult
+import com.nicolasguillen.taletime.domain.Subscription
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /** RevenueCat's SDK as a [StoreClient] reports it: answers right away, like the SDK's cache. */
 private class FakeStoreClient(
-    var prices: Map<String, String> = emptyMap(),
-    var outcome: StoreOutcome = StoreOutcome.BOUGHT,
-    var onTheAccount: Set<String>? = emptySet(),
+    var plans: List<StorePlan> = emptyList(),
+    var outcome: StoreOutcome = StoreOutcome.SUBSCRIBED,
+    var onTheAccount: StoreCustomer? = NOBODY,
 ) : StoreClient {
     var apiKey: String? = null
-    lateinit var onOwned: (Set<String>) -> Unit
-    private var owned = emptySet<String>()
+    lateinit var onCustomer: (StoreCustomer) -> Unit
+    var subscribedTo: String? = null
 
     override fun start(
         apiKey: String,
-        onOwned: (Set<String>) -> Unit,
+        onCustomer: (StoreCustomer) -> Unit,
     ) {
         this.apiKey = apiKey
-        this.onOwned = onOwned
+        this.onCustomer = onCustomer
     }
 
-    override fun prices(
-        productIds: List<String>,
-        done: (Map<String, String>) -> Unit,
-    ) = done(prices.filterKeys { it in productIds })
+    override fun plans(done: (List<StorePlan>) -> Unit) = done(plans)
 
-    override fun buy(
-        productId: String,
-        done: (StoreOutcome, Set<String>?) -> Unit,
+    override fun subscribe(
+        planId: String,
+        done: (StoreOutcome, StoreCustomer?) -> Unit,
     ) {
-        if (outcome == StoreOutcome.BOUGHT) owned = owned + productId.removePrefix("story.")
-        done(outcome, owned.takeIf { outcome == StoreOutcome.BOUGHT })
+        subscribedTo = planId
+        done(outcome, SUBSCRIBER.takeIf { outcome == StoreOutcome.SUBSCRIBED })
     }
 
-    override fun restore(done: (Set<String>?) -> Unit) = done(onTheAccount)
+    override fun restore(done: (StoreCustomer?) -> Unit) = done(onTheAccount)
 }
+
+private val NOBODY = StoreCustomer(emptySet(), null)
+private const val MANAGE = "https://play.google.com/store/account/subscriptions"
+private val SUBSCRIBER = StoreCustomer(setOf(RevenueCatPurchases.ENTITLEMENT), MANAGE)
 
 class RevenueCatPurchasesTest {
     @Test
-    fun itStartsTheStoreWithTheKeyAndFollowsWhatIsOwned() {
+    fun itStartsTheStoreWithTheKeyAndFollowsTheSubscription() {
         val client = FakeStoreClient()
         val purchases = RevenueCatPurchases(client, RevenueCatKeys.TEST_STORE)
         assertEquals(RevenueCatKeys.TEST_STORE, client.apiKey)
-        assertEquals(emptySet(), purchases.owned.value)
+        assertEquals(Subscription(), purchases.subscription.value)
         // An Ask to Buy approved while the app was closed, delivered at launch.
-        client.onOwned(setOf("noelia-and-the-baby-squirrel"))
-        assertEquals(setOf("noelia-and-the-baby-squirrel"), purchases.owned.value)
+        client.onCustomer(SUBSCRIBER)
+        assertEquals(Subscription(active = true, manageUrl = MANAGE), purchases.subscription.value)
+        // It lapsed, or was refunded.
+        client.onCustomer(NOBODY)
+        assertFalse(purchases.subscription.value.active)
     }
 
     @Test
-    fun debugBuildsBuyFromTheTestStore() {
+    fun onlyTheSubscriptionsEntitlementOpensTheStories() {
+        val client = FakeStoreClient()
+        val purchases = RevenueCatPurchases(client, "key")
+        client.onCustomer(StoreCustomer(setOf("noelia-and-the-baby-squirrel"), null))
+        assertFalse(purchases.subscription.value.active, "an entitlement from the one-time purchases of 2026-11")
+    }
+
+    @Test
+    fun debugBuildsSubscribeInTheTestStore() {
         assertEquals(RevenueCatKeys.TEST_STORE, RevenueCatKeys.forBuild(debug = true))
         assertEquals(platformStoreKey, RevenueCatKeys.forBuild(debug = false))
     }
 
     @Test
-    fun pricesKeepTheOrderAskedAndLeaveOutUnknownProducts() =
+    fun lifetimeOpensTheStoriesForGood() {
+        val client = FakeStoreClient()
+        val purchases = RevenueCatPurchases(client, "key")
+        client.onCustomer(SUBSCRIBER)
+        assertFalse(purchases.subscription.value.lifetime, "a subscription renews, or ends")
+        val entitlement = setOf(RevenueCatPurchases.ENTITLEMENT)
+        client.onCustomer(StoreCustomer(entitlement, manageUrl = null, forever = entitlement))
+        assertEquals(Subscription(active = true, lifetime = true), purchases.subscription.value)
+    }
+
+    @Test
+    fun plansComeShortestFirstThenLifetimeWithoutWhatTheAppCantRead() =
         runTest {
-            val client = FakeStoreClient(prices = mapOf("story.b" to "€1.99", "story.a" to "€2.99"))
-            val purchases = RevenueCatPurchases(client, "key")
+            val client =
+                FakeStoreClient(
+                    plans =
+                        listOf(
+                            StorePlan("\$rc_lifetime", "€29.99", period = null, trial = null),
+                            StorePlan("\$rc_annual", "€39.99", "P1Y", trial = "P7D"),
+                            StorePlan("odd", "€1.00", "every now and then", trial = null),
+                            StorePlan("\$rc_monthly", "€4.99", "P1M", trial = null),
+                        ),
+                )
             assertEquals(
-                listOf(Product("story.a", "€2.99"), Product("story.b", "€1.99")),
-                purchases.products(listOf("story.a", "story.unknown", "story.b")),
+                listOf(
+                    Plan("\$rc_monthly", "€4.99", Period(1, PeriodUnit.MONTH)),
+                    Plan("\$rc_annual", "€39.99", Period(1, PeriodUnit.YEAR), trial = Period(7, PeriodUnit.DAY)),
+                    Plan("\$rc_lifetime", "€29.99", period = null),
+                ),
+                RevenueCatPurchases(client, "key").plans(),
             )
-            assertEquals(emptyList(), purchases.products(emptyList()))
         }
 
     @Test
-    fun aPurchaseUnlocksItsStoryRightAway() =
+    fun periodsAreReadAsBothStoresWriteThem() {
+        assertEquals(Period(1, PeriodUnit.MONTH), Period.parse("P1M"))
+        assertEquals(Period(1, PeriodUnit.YEAR), Period.parse("P1Y"))
+        assertEquals(Period(2, PeriodUnit.WEEK), Period.parse("P2W"))
+        assertEquals(Period(3, PeriodUnit.DAY), Period.parse("P3D"))
+        for (unreadable in listOf("", "P", "P0M", "1M", "P1M2D", "PT1H")) assertNull(Period.parse(unreadable), unreadable)
+    }
+
+    @Test
+    fun subscribingOpensTheStoriesRightAway() =
         runTest {
-            val purchases = RevenueCatPurchases(FakeStoreClient(), "key")
-            assertEquals(PurchaseResult.Bought, purchases.buy("story.tiny"))
-            assertEquals(setOf("tiny"), purchases.owned.value)
+            val client = FakeStoreClient()
+            val purchases = RevenueCatPurchases(client, "key")
+            assertEquals(PurchaseResult.Subscribed, purchases.subscribe("\$rc_monthly"))
+            assertEquals("\$rc_monthly", client.subscribedTo)
+            assertTrue(purchases.subscription.value.active)
         }
 
     @Test
@@ -87,11 +137,11 @@ class RevenueCatPurchasesTest {
             val results =
                 StoreOutcome.entries.associateWith { outcome ->
                     client.outcome = outcome
-                    purchases.buy("story.tiny")
+                    purchases.subscribe("\$rc_monthly")
                 }
             assertEquals(
                 mapOf(
-                    StoreOutcome.BOUGHT to PurchaseResult.Bought,
+                    StoreOutcome.SUBSCRIBED to PurchaseResult.Subscribed,
                     StoreOutcome.CANCELLED to PurchaseResult.Cancelled,
                     StoreOutcome.PENDING to PurchaseResult.Pending,
                     StoreOutcome.NOT_ALLOWED to PurchaseResult.Unavailable(notAllowed = true),
@@ -102,15 +152,18 @@ class RevenueCatPurchasesTest {
         }
 
     @Test
-    fun restoreBringsBackWhatTheAccountOwns() =
+    fun restoreSaysWhetherTheAccountIsSubscribed() =
         runTest {
-            val client = FakeStoreClient(onTheAccount = setOf("tiny"))
+            val client = FakeStoreClient(onTheAccount = NOBODY)
             val purchases = RevenueCatPurchases(client, "key")
-            assertEquals(setOf("tiny"), purchases.restore())
-            assertEquals(setOf("tiny"), purchases.owned.value)
+            assertEquals(false, purchases.restore())
+
+            client.onTheAccount = SUBSCRIBER
+            assertEquals(true, purchases.restore())
+            assertTrue(purchases.subscription.value.active)
 
             client.onTheAccount = null
             assertNull(purchases.restore(), "the store couldn't answer")
-            assertEquals(setOf("tiny"), purchases.owned.value, "what was known stays")
+            assertTrue(purchases.subscription.value.active, "what was known stays")
         }
 }

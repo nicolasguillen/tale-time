@@ -6,7 +6,8 @@ from storytool.audio_text import TEXT
 from storytool.check import audio_clips, check_story
 from storytool.repo import REQUESTED_AUDIO, ROOT, load_json, load_story
 
-FOX = ROOT / "content" / "stories" / "fox-and-the-lantern"
+FOX = ROOT / "content" / "archive" / "fox-and-the-lantern"  # archived, still a fixture
+NOELIA = ROOT / "content" / "stories" / "noelia-and-the-baby-squirrel"
 TINY = load_story(ROOT / "schema" / "fixtures" / "tiny")
 VOICE = load_json(ROOT / "content" / "style" / "voice.json")
 
@@ -113,13 +114,16 @@ def test_an_ending_title_clip_delivered_earlier_is_left_alone(tmp_path):
 def test_each_story_has_one_file_per_language_inside_its_audio_folder():
     files = audio.outputs()
     assert REQUESTED_AUDIO in files
-    assert FOX / "audio" / "en" / "REQUESTED_AUDIO.md" in files
-    assert FOX / "audio" / "es" / "REQUESTED_AUDIO.md" in files
-    assert files.get(FOX / "REQUESTED_AUDIO.md") is None  # the story folder itself has none any more
+    assert NOELIA / "audio" / "en" / "REQUESTED_AUDIO.md" in files
+    assert NOELIA / "audio" / "es" / "REQUESTED_AUDIO.md" in files
+    assert files.get(NOELIA / "REQUESTED_AUDIO.md") is None  # the story folder itself has none any more
+    assert not [path for path in files if FOX in path.parents]  # archived: nothing is requested for it
     shared = audio.render()
-    assert "[The Fox and the Lantern](content/stories/fox-and-the-lantern/audio/en/REQUESTED_AUDIO.md)" in shared
-    assert "[El zorro y el farolito](content/stories/fox-and-the-lantern/audio/es/REQUESTED_AUDIO.md)" in shared
-    assert "`p01-meadow`" not in shared  # the clips live in the story's own files
+    assert "[Noelia and the Baby Squirrel](content/stories/noelia-and-the-baby-squirrel/audio/en/REQUESTED_AUDIO.md)" \
+        in shared
+    assert "[Noelia y la ardillita](content/stories/noelia-and-the-baby-squirrel/audio/es/REQUESTED_AUDIO.md)" in shared
+    assert "fox-and-the-lantern" not in shared
+    assert "`p01-gate`" not in shared  # the clips live in the story's own files
     assert "(../../../../../REQUESTED_AUDIO.md)" in audio.render_story(audio.Story(FOX), "en")
     assert "(../../REQUESTED_ASSETS.md)" in audio.render_story(audio.Story(FOX), "en")
 

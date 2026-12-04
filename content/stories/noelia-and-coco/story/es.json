@@ -1,0 +1,74 @@
+{
+  "id": "noelia-and-coco",
+  "version": 1,
+  "ageBand": "2-5",
+  "language": "es",
+  "title": "Noelia y Coco",
+  "cover": "cover",
+  "start": "p01-coco",
+  "nodes": {
+    "p01-coco": {
+      "text": "Esta es Noelia. Sus grandes ojos marrones lo miran todo. Su pelo largo siempre vuela. Este es Coco, su perrito. ¡Sabe trucos! \"¿Qué será? ¡Vamos a ver!\", dice Noelia.",
+      "image": "p01-coco",
+      "next": "p02-sit"
+    },
+    "p02-sit": {
+      "text": "Primer truco: \"¡Coco, sentado!\". Coco se sienta enseguida. Su colita barre el pasto. \"¡Muy bien, Coco!\" Una galleta: ¡ñam, ñam!",
+      "image": "p02-sit",
+      "next": "p03-lie-down"
+    },
+    "p03-lie-down": {
+      "text": "Segundo truco: \"¡Coco, acostado!\". Coco se acuesta panza abajo… ¡y rueda en el pasto, patas arriba! \"¡Muy bien, Coco!\" Otra galleta: ¡ñam, ñam!",
+      "image": "p03-lie-down",
+      "next": "p04-fetch"
+    },
+    "p04-fetch": {
+      "text": "El mejor truco de Coco es traer la pelota. Noelia levanta la pelota naranja. Coco está listo: mueve la cola, mueve las orejas… ¡Guau, guau!",
+      "image": "p04-fetch",
+      "question": "¿Cómo tira Noelia la pelota: rodando por el pasto, o bien alto, hacia arriba?",
+      "options": [
+        {
+          "label": "Rodando por el pasto",
+          "image": "p04-fetch-a",
+          "target": "p05a-doghouse"
+        },
+        {
+          "label": "Bien alto, hacia arriba",
+          "image": "p04-fetch-b",
+          "target": "p05b-mud"
+        }
+      ]
+    },
+    "p05a-doghouse": {
+      "text": "La pelota rueda… ¡debajo de la casita de Coco! Coco mete la nariz. No llega. \"¿Se la comió la casita?\", dice Noelia. \"¿Qué será? ¡Vamos a ver!\"",
+      "image": "p05a-doghouse",
+      "next": "e1-broom"
+    },
+    "e1-broom": {
+      "text": "Noelia busca la escoba y barre despacito. Sale la pelota… ¡y una pantufla! ¡El tesoro secreto de Coco! Y Coco trae la pelota. Noelia lo abraza: \"¡Muy bien, Coco!\"",
+      "image": "e1-broom",
+      "ending": {
+        "kind": "happy",
+        "title": "El tesoro debajo de la casita"
+      }
+    },
+    "p05b-mud": {
+      "text": "¡Bien alto! La pelota sube, sube… y baja: ¡plaf!, en el barro. ¡Coco salta al barro! ¡Uy!",
+      "image": "p05b-mud",
+      "next": "p06b-muddy"
+    },
+    "p06b-muddy": {
+      "text": "Y del barro sale… ¿un perrito de chocolate? ¡Es Coco!",
+      "image": "p06b-muddy",
+      "next": "e2-bubble-bath"
+    },
+    "e2-bubble-bath": {
+      "text": "¡A bañarse! Noelia prepara un baño de burbujas. Frota, frota, splash, splash… ¡blanquito otra vez! Coco se sacude y empapa a Noelia. Los dos se ríen, mojados y felices.",
+      "image": "e2-bubble-bath",
+      "ending": {
+        "kind": "silly",
+        "title": "Un baño de burbujas"
+      }
+    }
+  }
+}

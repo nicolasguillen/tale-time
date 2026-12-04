@@ -24,7 +24,7 @@ class LanguageTest {
 
     @Test
     fun aStoryIsReadInThePickedLanguageWhenItHasIt() {
-        val story = StoryParser.parse(CONTENT_STORIES.getValue("fox-and-the-lantern"))
+        val story = StoryParser.parse(CONTENT_STORIES.getValue("noelia-and-the-baby-squirrel"))
         assertEquals("es", story.languageFor("es"))
         assertEquals("en", story.languageFor("fr"), "else in its first language")
     }

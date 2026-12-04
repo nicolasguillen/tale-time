@@ -83,7 +83,7 @@ TEXT: dict[str, dict] = {
         "word": ("word", "words"),
         "seconds": "about {n} s",
         "minutes": "about {n} min",
-        "bands": {"3-5": "ages 3–5", "4-7": "ages 4–7", "7-10": "ages 7–10"},
+        "bands": {"2-5": "ages 2–5", "3-5": "ages 3–5", "4-7": "ages 4–7", "7-10": "ages 7–10"},
         "thousands": ",",
         # The lines at the end of every story (content/app/narration.json), in content/app/audio/<lang>/.
         "app-title": "Requested audio: the end of every story ({language})",
@@ -201,7 +201,7 @@ TEXT: dict[str, dict] = {
         "word": ("palabra", "palabras"),
         "seconds": "unos {n} s",
         "minutes": "unos {n} min",
-        "bands": {"3-5": "de 3 a 5 años", "4-7": "de 4 a 7 años", "7-10": "de 7 a 10 años"},
+        "bands": {"2-5": "de 2 a 5 años", "3-5": "de 3 a 5 años", "4-7": "de 4 a 7 años", "7-10": "de 7 a 10 años"},
         "thousands": " ",
         "app-title": "Narración solicitada: el final de cada cuento ({language})",
         "app-intro": "Las frases que dice la voz al final de cada cuento de la app, en {language}, con su guion exacto "

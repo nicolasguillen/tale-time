@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -55,6 +56,7 @@ fun ParentsScreen(
     onBack: () -> Unit,
 ) {
     val strings = LocalStrings.current
+    val uriHandler = LocalUriHandler.current
     Box(Modifier.fillMaxSize().background(TaleColors.Paper), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier
@@ -138,17 +140,29 @@ fun ParentsScreen(
                 }
             }
 
-            Section(strings.purchases) {
-                Text(strings.purchasesExplained, style = Tale.type.body)
+            Section(strings.subscription) {
+                val status =
+                    when {
+                        state.subscription.lifetime -> strings.lifetimeOwned
+                        state.subscription.active -> strings.subscribed
+                        else -> strings.notSubscribed
+                    }
+                Text(status, style = Tale.type.body)
+                // The store's own page: the grown-up changes the plan or cancels there.
+                val manage = state.subscription.manageUrl
+                if (state.subscription.active && manage != null) {
+                    PillButton(strings.manageSubscription, onClick = { uriHandler.openUri(manage) }, icon = TaleIcons.Store)
+                }
+                Text(strings.restoreExplained, style = Tale.type.body)
                 PillButton(
                     strings.restorePurchases,
                     onClick = { onEvent(ParentsEvent.RestorePurchases) },
-                    icon = TaleIcons.Store,
+                    icon = TaleIcons.Restart,
                     primary = false,
                     enabled = !state.restoring,
                 )
                 when (state.restored) {
-                    Restored.SOME -> strings.purchasesRestored
+                    Restored.SUBSCRIBED -> strings.subscriptionRestored
                     Restored.NOTHING -> strings.nothingToRestore
                     Restored.UNAVAILABLE -> strings.storeUnavailable
                     null -> null

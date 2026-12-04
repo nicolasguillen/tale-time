@@ -283,11 +283,10 @@ def test_production_leaves_out_a_story_that_fails_the_check(content, tmp_path):
     assert result.skipped == {"tiny": ["error   dangling: p2 leads nowhere"]}
 
 
-def test_a_paid_story_keeps_its_product(content, tmp_path):
-    (content / "catalog.json").write_text(json.dumps({"stories": [
-        {"id": "tiny", "access": "paid", "product": "story.tiny"}]}))
+def test_a_subscription_story_says_so(content, tmp_path):
+    (content / "catalog.json").write_text(json.dumps({"stories": [{"id": "tiny", "access": "subscription"}]}))
     _, catalog, _ = build(content, tmp_path)
-    assert catalog["stories"][0]["access"] == "paid" and catalog["stories"][0]["product"] == "story.tiny"
+    assert catalog["stories"][0]["access"] == "subscription" and "product" not in catalog["stories"][0]
     assert not list(CATALOG_SCHEMA.iter_errors(catalog))
 
 

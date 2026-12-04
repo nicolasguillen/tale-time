@@ -1,0 +1,177 @@
+{
+  "story": "noelia-and-coco",
+  "start": "p01-coco",
+  "note": "La forma de un cuento de introducción: una sola elección y ningún reencuentro de caminos. Tres páginas comunes arman la regla de tres (sentarse, acostarse y el mejor truco, traer la pelota); la elección decide cómo tira Noelia la pelota, y cada rama tiene su propio “¡uy!” (la pelota debajo de la casita de Coco, o Coco en el barro), que Noelia arregla en el final. Su imaginación se adelanta en las dos ramas, y el niño va un paso adelante de ella. Una tarde de sol que se vuelve dorada en los finales.",
+  "nodes": {
+    "p01-coco": {
+      "beat": "En el jardín soleado conocemos a Noelia: sus grandes ojos marrones lo miran todo, sobre todo a los animales, y su pelo largo siempre vuela por el aire, porque le encanta trepar. Y este es Coco, su perrito blanco. ¡Coco sabe hacer trucos! Noelia levanta el frasco de galletas para perro: ¿qué truco hará primero? “¿Qué será? ¡Vamos a ver!”",
+      "next": "p02-sit",
+      "visual": {
+        "time": "sunny early afternoon",
+        "present": [
+          "noelia (running across the lawn, hair flying, holding up the biscuit jar)",
+          "coco (snow-white, bouncing at her heels, tail wagging)",
+          "dog-biscuits (in the jar in Noelia's hand)",
+          "magnifying-glass (tucked in her hoodie pocket, handle sticking out)"
+        ],
+        "mustNot": [
+          "mud on Coco",
+          "the ball rolling or flying",
+          "the broom",
+          "the washtub"
+        ]
+      }
+    },
+    "p02-sit": {
+      "beat": "Primer truco: “¡Coco, sentado!”. Coco se sienta enseguida y barre el pasto con la cola. “¡Muy bien, Coco!”. Una galleta: ¡crunch!",
+      "next": "p03-lie-down",
+      "visual": {
+        "time": "sunny early afternoon",
+        "present": [
+          "noelia (kneeling on the lawn, one finger up, offering a biscuit)",
+          "coco (snow-white, sitting up proudly)",
+          "dog-biscuits (one in Noelia's hand, the jar on the grass)",
+          "magnifying-glass (in her hoodie pocket)"
+        ],
+        "mustNot": [
+          "mud on Coco",
+          "the ball rolling or flying"
+        ]
+      }
+    },
+    "p03-lie-down": {
+      "beat": "Segundo truco: “¡Coco, acostado!”. Coco se acuesta panza abajo, con las patitas estiradas, y después, él solito, ¡da una vuelta en el pasto! “¡Muy bien, Coco!”. Otra galleta: ¡crunch!",
+      "next": "p04-fetch",
+      "visual": {
+        "time": "sunny afternoon",
+        "present": [
+          "noelia (laughing, hands on her cheeks)",
+          "coco (snow-white, lying belly-down with both forepaws stretched forward)",
+          "dog-biscuits (the jar on the grass)",
+          "magnifying-glass (in her hoodie pocket)"
+        ],
+        "mustNot": [
+          "mud on Coco",
+          "the ball rolling or flying"
+        ]
+      }
+    },
+    "p04-fetch": {
+      "beat": "Y ahora, el mejor truco de todos: ¡traer la pelota! Noelia levanta la pelota naranja. Coco se mueve entero, de la nariz a la cola: “¡Guau, guau!”",
+      "question": "¿Cómo tira Noelia la pelota: rodando por el pasto, o bien alto, hacia arriba?",
+      "options": [
+        {
+          "label": "Rodando por el pasto",
+          "target": "p05a-doghouse",
+          "why": "Gentle and careful: a low, rolling throw for Coco to chase."
+        },
+        {
+          "label": "Bien alto, hacia arriba",
+          "target": "p05b-mud",
+          "why": "Big and bold: a high throw for a high jump."
+        }
+      ],
+      "visual": {
+        "time": "sunny afternoon, the light getting warmer",
+        "present": [
+          "noelia (holding the ball up, ready to throw)",
+          "coco (snow-white, crouched and wiggling, eyes on the ball)",
+          "ball (in Noelia's hand)",
+          "magnifying-glass (in her hoodie pocket)"
+        ],
+        "mustNot": [
+          "mud on Coco",
+          "the broom",
+          "the washtub"
+        ]
+      }
+    },
+    "p05a-doghouse": {
+      "beat": "La pelota rueda y rueda por el pasto… ¡y se mete debajo de la casita de Coco! Coco mete la nariz, pero el hueco es muy bajito para él. Noelia se imagina algo enorme: “¿Se la comió la casita?”. Se acuesta en el pasto con su lupa: “¿Qué será? ¡Vamos a ver!”",
+      "next": "e1-broom",
+      "visual": {
+        "time": "sunny afternoon, the light getting warmer",
+        "present": [
+          "noelia (lying on her tummy on the grass in front of the doghouse, peering under it through her magnifying glass, one eye huge behind the lens)",
+          "coco (snow-white, nose pushed into the gap under his doghouse, tail up)",
+          "magnifying-glass (in Noelia's hand)",
+          "ball (just visible in the shadow under the doghouse, a glint of orange)"
+        ],
+        "mustNot": [
+          "mud on Coco",
+          "the washtub",
+          "Noelia under the doghouse"
+        ]
+      }
+    },
+    "e1-broom": {
+      "beat": "Noelia trae la escoba y barre despacito debajo de la casita: sale la pelota… ¡y una pantufla, el tesoro secreto de Coco! Coco agarra la pelota y se la trae a Noelia: ¡truco cumplido! “¡Muy bien, Coco!”. (Celebración.)",
+      "ending": {
+        "kind": "happy",
+        "title": "El tesoro debajo de la casita"
+      },
+      "visual": {
+        "time": "late afternoon, golden light",
+        "present": [
+          "noelia (kneeling on the grass in front of the doghouse with the broom, laughing)",
+          "coco (snow-white with a bit of dust on his nose, proudly holding the ball in his mouth)",
+          "broom (in Noelia's hands)",
+          "ball (in Coco's mouth)",
+          "slipper (swept out from under the doghouse, on the grass)"
+        ],
+        "mustNot": [
+          "mud on Coco",
+          "the washtub"
+        ]
+      }
+    },
+    "p05b-mud": {
+      "beat": "La pelota cae en el charco de barro. Coco salta detrás de ella. ¡Uy!",
+      "next": "p06b-muddy",
+      "visual": {
+        "time": "afternoon, the light turning golden",
+        "present": ["noelia (watching from the grass)", "coco (still clean, mid-leap)", "ball (already in the shallow mud)"],
+        "mustNot": ["mud on Coco", "ball in his mouth"]
+      }
+    },
+    "p06b-muddy": {
+      "beat": "Y sale… ¿un perrito de chocolate? ¡Es Coco! Lleva la pelota en la boca.",
+      "next": "e2-bubble-bath",
+      "visual": {
+        "time": "afternoon, the light turning golden",
+        "present": [
+          "noelia (amazed, hands on her cheeks, small \"o\" mouth)",
+          "coco (covered in brown mud from ears to tail, only his eyes and bandana showing, the ball in his mouth, very pleased with himself)",
+          "ball (in Coco's mouth, muddy)",
+          "magnifying-glass (in her hoodie pocket)"
+        ],
+        "mustNot": [
+          "the broom",
+          "the washtub yet",
+          "Noelia in the mud"
+        ]
+      }
+    },
+    "e2-bubble-bath": {
+      "beat": "¡Hora del baño! Noelia prepara un baño de burbujas. Frota, frota, splash, splash: Coco vuelve a estar blanquito, y la pelota también. Entonces Coco se sacude… ¡y empapa a Noelia! Los dos se ríen. (Celebración.)",
+      "ending": {
+        "kind": "silly",
+        "title": "Un baño de burbujas"
+      },
+      "visual": {
+        "time": "late afternoon, golden light, bubbles shining",
+        "present": [
+          "noelia (laughing, raising both forearms to shield her face from the spray)",
+          "coco (snow-white again, shaking himself in a spray of water drops beside the washtub)",
+          "washtub (full of bubbles)",
+          "ball (clean, floating in the bubbles)"
+        ],
+        "mustNot": [
+          "mud on Coco",
+          "the broom",
+          "deep water"
+        ]
+      }
+    }
+  }
+}

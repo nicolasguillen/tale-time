@@ -14,6 +14,8 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ShelfViewModelTest {
@@ -26,44 +28,51 @@ class ShelfViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     @Test
-    fun withNoBooksTheShelfOpensOnTheStoreWhereAFreeBookIsFree() {
+    fun withNoBooksTheShelfOpensOnTheStore() {
         val vm = ShelfViewModel(tinyLibrary(downloaded = emptyList()), UnavailablePurchases(), FakeProgress())
         val state = vm.state.value
         assertEquals(ShelfTab.STORE, state.tab)
-        assertEquals(Price.Free, state.price(state.shown.single()))
+        assertTrue(state.shown.single().open)
     }
 
     @Test
-    fun aPaidBookShowsTheStoresPriceUntilItsBought() {
-        val purchases = FakePurchases(prices = mapOf("story.tiny" to "CHF 3.00"))
-        val vm = ShelfViewModel(tinyLibrary(access = "paid", downloaded = emptyList()), purchases, FakeProgress())
-        val forSale = vm.state.value
-        assertEquals(Price.Paid("CHF 3.00"), forSale.price(forSale.store.single()))
-
-        purchases.owned.value = setOf("tiny")
-        val bought = vm.state.value
-        assertEquals(null, bought.price(bought.myBooks.single()))
-    }
-
-    @Test
-    fun aBookBoughtWhileTheStoreIsPickedTakesTheShelfToMyBooks() {
+    fun aSubscriptionOpensTheStoresBooksWhereTheyAre() {
         val purchases = FakePurchases()
-        val vm = ShelfViewModel(tinyLibrary(access = "paid", downloaded = emptyList()), purchases, FakeProgress())
+        val vm = ShelfViewModel(tinyLibrary(access = "subscription", downloaded = emptyList()), purchases, FakeProgress())
         vm.onEvent(ShelfEvent.Pick(ShelfTab.STORE))
-        assertEquals(
-            listOf("tiny"),
+        assertFalse(
             vm.state.value.store
-                .map { it.id },
+                .single()
+                .open,
         )
 
-        purchases.owned.value = setOf("tiny")
-        assertEquals(ShelfTab.MY_BOOKS, vm.state.value.tab)
-        assertEquals(
-            listOf("tiny"),
-            vm.state.value.shown
-                .map { it.id },
-            "on My Books before it's downloaded",
+        purchases.subscribed(true)
+        assertEquals(ShelfTab.STORE, vm.state.value.tab, "nothing new on My Books until a book is downloaded")
+        assertTrue(
+            vm.state.value.store
+                .single()
+                .open,
         )
+    }
+
+    @Test
+    fun aDownloadedBookLocksOnMyBooksWhenTheSubscriptionEnds() {
+        val purchases = FakePurchases()
+        purchases.subscribed(true)
+        val vm = ShelfViewModel(tinyLibrary(access = "subscription"), purchases, FakeProgress())
+        assertTrue(
+            vm.state.value.myBooks
+                .single()
+                .open,
+        )
+
+        purchases.subscribed(false)
+        assertFalse(
+            vm.state.value.myBooks
+                .single()
+                .open,
+        )
+        assertEquals(ShelfTab.MY_BOOKS, vm.state.value.tab)
     }
 
     @Test

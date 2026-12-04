@@ -1,6 +1,6 @@
 # Step 2: Outline
 
-version: 2
+version: 4
 
 Write `content/stories/<id>/outline.json`: the whole graph, with a one-line beat per page, every fork's question and options, every ending, and the visual state of every page. The structure of the story's text (`story/<lang>.json`, in every language) will have to match it exactly.
 
@@ -8,10 +8,12 @@ Write `content/stories/<id>/outline.json`: the whole graph, with a one-line beat
 - `bible.json` (approved), especially its `craft` block.
 - `craft/structures.md`: the arc on every path, pacing, the branching notes of the bible's shape and arc, and the endings. `craft/values.md`: the fork pairs for the bible's value. `craft/ages.md`: the band.
 - The age band's budget, in `docs/story-format.md` ("Budgets per age band").
-- Example: `content/stories/fox-and-the-lantern/outline.json`.
+- Example: `content/archive/fox-and-the-lantern/outline.json`.
 
 ## Output
 `outline.json` matching `schema/outline.schema.json`.
+
+**Languages:** write the `note`, the beats, the questions, the labels and the ending titles in the story's first language (Spanish, since 2026-12-01), so `story paths` reads in it. Write `visual` in English: it feeds the image prompts. Node ids stay English slugs.
 
 **Node ids:** `pNN-slug` for pages and forks, numbered by depth, with a letter for the branch (`p04a-hedge`, `p04b-garden`), and `eN-slug` for endings. Ids become permanent once published, so make them meaningful.
 
@@ -29,6 +31,7 @@ Write `content/stories/<id>/outline.json`: the whole graph, with a one-line beat
 - **Both options sound fun.** No obviously wrong option, and none is punished. A "silly" ending is a funny mishap, never a failure.
 - **The value, two ways.** At the forks that carry the story's value, both options are good forms of it (the fork pairs in `craft/values.md`), never its opposite. If someone needs help, both options help.
 - The consequence shows up **on the next page or the one after**.
+- **Every consequence happens where it could.** Things move the way a child knows they move: a ball thrown in the garden stays in the garden. (In *Noelia y Coco*, a ball rolling from the garden into the house and under the sofa read as odd to the user; it now rolls under Coco's doghouse.)
 - `question`: one sentence, read aloud, ending in two options joined by "or" ("Should Mia hop across the stepping stones, or walk to the little bridge?").
 - `label`: 2–4 words, the two starting differently, each understandable without the question ("Hop the stones" / "Walk to the bridge").
 - `why`: the trait the option stands for, so the editor pass can check the choice means something.

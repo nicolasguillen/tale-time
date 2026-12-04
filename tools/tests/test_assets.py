@@ -5,11 +5,12 @@ import shutil
 
 from storytool.assets import Story, outputs, render, render_story
 from storytool.check import check_folder
-from storytool.repo import REQUESTED_ASSETS, STORIES, find_image, load_json
+from storytool.repo import ARCHIVE, REQUESTED_ASSETS, STORIES, find_image, load_json
 
-FOX = Story("fox-and-the-lantern")
+# The archived fox story is the richest shot list (layers, edits, places), so it stays the fixture here.
+FOX = Story("fox-and-the-lantern", stories=ARCHIVE)
 STYLE_DOC = FOX.style.doc
-ANCHOR = f"content/stories/fox-and-the-lantern/style/{STYLE_DOC['anchor']['id']}.png"
+ANCHOR = f"content/archive/fox-and-the-lantern/style/{STYLE_DOC['anchor']['id']}.png"
 
 
 def text(image_id):
@@ -77,16 +78,18 @@ def test_extras_stay_in_the_background_layer():
 
 def test_the_index_links_each_story_and_holds_no_story_style_or_character():
     doc = render()
-    assert "[The Fox and the Lantern](content/stories/fox-and-the-lantern/REQUESTED_ASSETS.md)" in doc
+    noelia = Story("noelia-and-the-baby-squirrel")
+    assert "[Noelia and the Baby Squirrel](content/stories/noelia-and-the-baby-squirrel/REQUESTED_ASSETS.md)" in doc
+    assert "fox-and-the-lantern" not in doc  # archived: nothing is requested for it
     assert "style-anchor" not in doc  # each story's anchor is in its own file
-    assert STYLE_DOC["prompt"] not in doc
-    assert "Mia: " not in doc
+    assert noelia.style.doc["prompt"] not in doc
+    assert "Abuelo: " not in doc
 
 
 def test_each_story_has_its_own_style_anchor_and_sheets_in_its_folder():
     doc = render_story(FOX)
-    assert "`content/stories/fox-and-the-lantern/style/style-anchor." in doc  # requested or delivered
-    assert "`content/stories/fox-and-the-lantern/characters/mia." in doc
+    assert "`content/archive/fox-and-the-lantern/style/style-anchor." in doc  # requested or delivered
+    assert "`content/archive/fox-and-the-lantern/characters/mia." in doc
     assert STYLE_DOC["prompt"] in doc
     noelia = render_story(Story("noelia-and-the-baby-squirrel"))
     assert STYLE_DOC["prompt"] not in noelia  # a different book, a different style
@@ -94,15 +97,15 @@ def test_each_story_has_its_own_style_anchor_and_sheets_in_its_folder():
     assert "fox-and-the-lantern" not in noelia
 
 
-def _copy(tmp_path, story_id, as_id):
+def _copy(tmp_path, source, as_id):
     folder = tmp_path / as_id
-    shutil.copytree(STORIES / story_id, folder, ignore=shutil.ignore_patterns("images", "audio", "*.md"))
+    shutil.copytree(source, folder, ignore=shutil.ignore_patterns("images", "audio", "*.md"))
     return folder
 
 
 def test_a_story_shares_a_style_or_a_character_only_when_its_bible_declares_it(tmp_path):
-    _copy(tmp_path, "fox-and-the-lantern", "fox")
-    pup = _copy(tmp_path, "fox-and-the-lantern", "pup")
+    _copy(tmp_path, FOX.folder, "fox")
+    pup = _copy(tmp_path, FOX.folder, "pup")
     shutil.rmtree(pup / "style")
     bible = load_json(pup / "bible.json")
     bible["styleFrom"] = "fox"
@@ -122,7 +125,7 @@ def test_a_story_shares_a_style_or_a_character_only_when_its_bible_declares_it(t
 
 
 def test_a_story_without_its_own_style_or_a_declared_one_fails_once_it_has_shots(tmp_path):
-    folder = _copy(tmp_path, "fox-and-the-lantern", "fox")
+    folder = _copy(tmp_path, FOX.folder, "fox")
     shutil.rmtree(folder / "style")
     issues = check_folder(folder)
     assert [i.level for i in issues if i.code == "style-missing"] == ["error"]
@@ -131,9 +134,73 @@ def test_a_story_without_its_own_style_or_a_declared_one_fails_once_it_has_shots
 def test_each_story_has_its_own_file_with_a_prompt_per_image():
     files = outputs()
     assert REQUESTED_ASSETS in files
-    assert STORIES / "fox-and-the-lantern" / "REQUESTED_ASSETS.md" in files
+    assert STORIES / "noelia-and-the-baby-squirrel" / "REQUESTED_ASSETS.md" in files
+    assert FOX.folder / "REQUESTED_ASSETS.md" not in files  # archived
     doc = render_story(FOX)
     assert doc.count("```text") >= len(FOX.ordered_images()) + len(FOX.sheets())
     assert "(../../../REQUESTED_ASSETS.md)" in doc  # back to the shared file for the style anchor
     delivered = find_image(FOX.folder / "images", "p01-meadow") is not None
     assert f"### {'✅' if delivered else '⬜'} `p01-meadow`: Page illustration" in doc
+
+
+# A recurring character's places -----------------------------------------------------------------------------------------
+
+def test_a_characters_places_are_requested_in_its_own_file_word_for_word():
+    from storytool.assets import character_places, render_places
+    from storytool.check import check_places
+    from storytool.repo import CHARACTERS, places_file
+
+    noelia = next(p for p in character_places() if p.folder.name == "noelia")
+    assert not check_places(load_json(places_file(noelia.folder)), noelia.folder)
+    assert noelia.folder / "REQUESTED_ASSETS.md" in outputs()
+    doc = render_places(noelia)
+    anchor = "content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png"
+    for story, place in noelia.all():
+        prompt = "\n".join(noelia.prompt(story, place))
+        assert f"Place: {place['look']}" in prompt
+        assert f"Style: {noelia.style.doc['prompt']}" in prompt
+        assert "no people, animals or characters" in prompt
+        assert f"`content/characters/noelia/places/{place['id']}." in doc
+    assert f"1. `{anchor}` (style anchor)" in doc
+    index = render()
+    assert f"[Noelia's places]({(noelia.folder / 'REQUESTED_ASSETS.md').relative_to(CHARACTERS.parent.parent)})" in index
+
+
+def _plan(tmp_path, story_id, place_id, look):
+    folder = tmp_path / "characters" / "pip"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "places.json").write_text(json.dumps({
+        "character": "pip", "name": "Pip", "status": "proposed", "styleFrom": "fox",
+        "stories": [{"id": story_id, "title": {"en": "Pip"}, "setting": "A sunny day in a meadow, for a test.",
+                     "places": [{"id": place_id, "name": "The meadow", "look": look, "light": "sun", "mood": "glad"}]}],
+    }))
+
+
+def test_a_place_a_character_planned_attaches_its_plate_and_keeps_its_look(tmp_path):
+    fox = _copy(tmp_path / "stories", FOX.folder, "fox")
+    bible = load_json(fox / "bible.json")
+    meadow = next(p for p in bible["places"] if p["id"] == "meadow")
+    meadow["character"] = "pip"
+    (fox / "bible.json").write_text(json.dumps(bible))
+    _plan(tmp_path, "fox", "meadow", meadow["look"])
+    story = Story("fox", stories=tmp_path / "stories")
+    refs = story.refs("p01-meadow")
+    assert refs[-1].kind == "place" and refs[-1].path.endswith("characters/pip/places/meadow.png")
+    assert story.refs("cover")[-1].path.endswith("characters/pip/places/meadow.png")  # not the first page's
+    assert not [str(i) for i in check_folder(fox) if i.level == "error"]
+    # Its look is word for word the one planned.
+    _plan(tmp_path, "fox", "meadow", "A different meadow, all purple heather and gray stones under a stormy sky.")
+    assert "place-look" in [i.code for i in check_folder(fox)]
+    # And it's planned for this story: every story has its own places.
+    _plan(tmp_path, "another-story", "meadow", meadow["look"])
+    assert "place-taken" in [i.code for i in check_folder(fox)]
+
+
+def test_a_place_belongs_to_one_story():
+    from storytool.check import check_places
+    from storytool.repo import CHARACTERS, places_file
+
+    folder = CHARACTERS / "noelia"
+    doc = load_json(places_file(folder))
+    doc["stories"][1]["places"].append(dict(doc["stories"][0]["places"][0]))
+    assert "places-duplicate" in [i.code for i in check_places(doc, folder)]

@@ -106,7 +106,7 @@ button { font: inherit; color: inherit; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .chip { display: inline-block; font-size: 0.78rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--mat); color: var(--ink); white-space: nowrap; }
 .chip.free { background: #dfe9cf; }
-.chip.paid { background: #fbe3a8; }
+.chip.subscription { background: #fbe3a8; }
 .chip.muted { background: transparent; border: 1px dashed var(--line); color: var(--ink-soft); }
 .flag { font-size: 1.1rem; line-height: 1; }
 .flags { display: flex; gap: 0.3rem; }
@@ -135,11 +135,10 @@ details.card[open] summary { margin-bottom: 0.5rem; }
 
 img[data-media] { opacity: 0; transition: opacity 0.25s; display: block; width: 100%; }
 img[data-media].ready { opacity: 1; }
-.cover, .page-img, .sheet, .sheet-big { background: var(--mat); border-radius: 10px; overflow: hidden; margin: 0; }
+.cover, .sheet, .sheet-big { background: var(--mat); border-radius: 10px; overflow: hidden; margin: 0; }
 .cover { aspect-ratio: 3 / 4; }
-.page-img { aspect-ratio: 4 / 3; }
 .sheet { aspect-ratio: 3 / 2; position: relative; }
-.cover img, .page-img img, .sheet img { height: 100%; object-fit: cover; }
+.cover img, .sheet img { height: 100%; object-fit: cover; }
 .pending { position: absolute; left: 0; right: 0; bottom: 0.5rem; text-align: center; font-size: 0.8rem; color: var(--ink-soft); }
 
 /* Stories ------------------------------------------------------------------------------------------------------------- */
@@ -174,10 +173,7 @@ img[data-media].ready { opacity: 1; }
 .block > h2::before { content: ""; width: 0.55rem; height: 1.5rem; border-radius: 3px; background: var(--gold); }
 .hint { color: var(--ink-soft); margin: -0.2rem 0 0.75rem; }
 
-.first { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; align-items: start; }
-.first-text audio { width: 100%; margin-bottom: 0.75rem; }
 .story-text { font-size: 1.1rem; line-height: 1.65; margin: 0 0 0.75rem; white-space: pre-line; }
-@media (max-width: 800px) { .first { grid-template-columns: 1fr; } }
 
 /* The tree of choices -------------------------------------------------------------------------------------------------- */
 
@@ -226,7 +222,16 @@ img[data-media].ready { opacity: 1; }
 .tn.e-silly { border-color: var(--silly); background: #f1ebf7; } .tn.e-silly .kb { background: #9a82b8; }
 .tree.focus .tn { opacity: 0.4; }
 .tree.focus .tn.on { opacity: 1; }
-.tree .tn.sel { opacity: 1; border-color: var(--night); box-shadow: 0 0 0 3px rgba(46, 63, 102, 0.25), 0 6px 16px rgba(58, 44, 36, 0.18); }
+/* The selected page: a navy border in a gold halo, a little bigger and lifted above the rest. */
+.tree .tn.sel { opacity: 1; z-index: 3; border-color: var(--night); transform: scale(1.06); box-shadow: 0 0 0 4px var(--gold), 0 0 0 6px var(--night), 0 10px 22px rgba(36, 50, 79, 0.3); }
+.tree .tn.sel .tid { color: var(--night); font-weight: 700; }
+/* Reached with "See in the tree": a ring ripples out of it a few times, once the tree has scrolled to it. */
+.tree .tn.sel.arrive { animation: arrive 0.9s ease-out 0.4s 3; }
+@keyframes arrive {
+  from { box-shadow: 0 0 0 4px var(--gold), 0 0 0 6px var(--night), 0 0 0 6px rgba(246, 196, 83, 0.9), 0 10px 22px rgba(36, 50, 79, 0.3); }
+  to { box-shadow: 0 0 0 4px var(--gold), 0 0 0 6px var(--night), 0 0 0 28px rgba(246, 196, 83, 0), 0 10px 22px rgba(36, 50, 79, 0.3); }
+}
+@media (prefers-reduced-motion: reduce) { .tree .tn.sel { transform: none; } .tree .tn.sel.arrive { animation: none; } }
 
 .reader { position: sticky; top: 5rem; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; box-shadow: var(--shadow); max-height: 82vh; overflow: auto; }
 .reader .story-text { font-size: 1.02rem; }
@@ -255,7 +260,7 @@ img[data-media].ready { opacity: 1; }
 }
 
 /* The full text */
-.fulltext { display: grid; gap: 0.75rem; max-width: 50rem; }
+.fulltext { display: grid; gap: 0.75rem; }
 .node { background: var(--cream); border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 12px; padding: 0.9rem 1.1rem; scroll-margin-top: 6rem; transition: box-shadow 0.4s; }
 .node:has(.tag.k-fork) { border-left-color: var(--amber); }
 .node:has(.tag.e-best) { border-left-color: var(--best); }
@@ -270,6 +275,53 @@ img[data-media].ready { opacity: 1; }
 .then { margin: 0; }
 .node.flash { animation: flash 1.4s ease-out; }
 @keyframes flash { 0% { box-shadow: 0 0 0 4px var(--gold); } 100% { box-shadow: 0 0 0 4px transparent; } }
+
+/* A page's picture in the reader and the full text, a card's next to its choice. Shown whole (contain), never cropped. */
+.reader-pic, .node-pic { background: var(--mat); border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; }
+.reader-pic { margin: 0 0 0.75rem; }
+.reader-pic a, .node-pic a, .pic-img a { display: block; height: 100%; cursor: zoom-in; }
+.reader-pic img, .node-pic img, .pic-img img { height: 100%; object-fit: contain; }
+/* A page in the full text: its words (or the correction being written), its picture, then its notes, side by side
+   while they fit, one under the other on a narrow screen. */
+.node-body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.9rem 1.25rem; }
+.node-main { flex: 1 1 20rem; min-width: 0; max-width: 46rem; }
+.node-pic { flex: 0 0 16rem; margin: 0; }
+.node-notes { flex: 1 1 14rem; max-width: 22rem; min-width: 0; background: #fffdf6; border: 1px dashed var(--lilac); border-radius: 10px; padding: 0.6rem 0.75rem; }
+@media (max-width: 560px) { .node-pic, .node-notes { flex-basis: 100%; max-width: none; } }
+.node-notes h4 { margin: 0 0 0.4rem; font-size: 0.85rem; color: var(--brown); }
+.node-notes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.note { border-bottom: 1px dotted var(--line); padding-bottom: 0.45rem; }
+.note:last-child { border-bottom: 0; padding-bottom: 0; }
+.note-text { margin: 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 0.95rem; }
+.note-by { display: flex; align-items: center; gap: 0.35rem; margin: 0.2rem 0 0; font-size: 0.78rem; color: var(--ink-soft); }
+.note-by .link { margin-left: auto; text-decoration: none; }
+.note-form { display: grid; gap: 0.45rem; margin-top: 0.5rem; }
+.note-form textarea { font: inherit; font-size: 0.95rem; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.6rem; width: 100%; resize: vertical; }
+.note-form textarea:focus { outline: 2px solid var(--night); outline-offset: 1px; border-color: var(--night); }
+.note-form .btn:disabled { opacity: 0.6; cursor: progress; }
+.note-form .error { margin: 0 !important; }
+.card-thumb { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 8px; overflow: hidden; background: var(--mat); }
+.card-thumb img { height: 100%; object-fit: cover; }
+.choice:has(.card-thumb) { grid-template-columns: auto 1fr auto; }
+.choice .card-thumb { grid-column: 3; grid-row: 1 / span 2; width: 3.6rem; height: 3.6rem; }
+
+/* The story's Pictures */
+.pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 1rem; align-items: start; }
+.pic { margin: 0; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.pic-img { background: var(--mat); aspect-ratio: 4 / 3; }
+.pic-img.r-cover { aspect-ratio: 3 / 4; }
+.pic-img.r-card { aspect-ratio: 1; }
+.pic-img.r-sheet { aspect-ratio: 3 / 2; }
+.pic figcaption { padding: 0.6rem 0.85rem 0.8rem; }
+.pic-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.35rem; }
+.pic-head .link { margin-left: auto; }
+.pic-words { margin: 0; font-size: 0.9rem; color: var(--ink-soft); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.asked { margin-top: 0.5rem; font-size: 0.85rem; }
+.asked summary { cursor: pointer; color: var(--night); font-weight: 700; }
+.asked p { margin: 0.35rem 0 0; }
+.tag.k-card { background: #fde7b0; }
+.tag.todo { background: transparent; border: 1px dashed var(--line); color: var(--ink-soft); }
+.pics-group { font-size: 1.15rem; margin: 2rem 0 0.4rem; color: var(--brown); }
 
 /* Details */
 .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; align-items: start; }
@@ -339,6 +391,8 @@ ul.inline li { background: var(--mat); border-radius: 999px; padding: 0.1rem 0.6
 /* Corrections ---------------------------------------------------------------------------------------------------------- */
 
 .chip.fixes { background: #f4d9a3; }
+.chip.noted { background: #e6ddf0; }
+.chip.noted.small { font-size: 0.72rem; padding: 0.05rem 0.45rem; }
 .node header .tools { margin-left: auto; display: inline-flex; gap: 0.9rem; }
 .node header .link { margin-left: 0; }
 .node.editing { border-color: var(--night); box-shadow: 0 0 0 3px rgba(46, 63, 102, 0.15); }
@@ -362,6 +416,7 @@ ul.inline li { background: var(--mat); border-radius: 999px; padding: 0.1rem 0.6
 .fix-note { margin: 0.2rem 0 0; font-size: 0.9rem; color: var(--ink-soft); font-style: italic; }
 .tn.has-fix::after { content: "✎"; position: absolute; bottom: 0.1rem; right: 0.4rem; font-size: 0.8rem; color: var(--amber); }
 .tn.has-fix { box-shadow: 0 0 0 2px #f4d9a3, 0 1px 3px rgba(58, 44, 36, 0.1); }
+.tn.has-note::before { content: "📝"; position: absolute; bottom: 0.1rem; right: 1.35rem; font-size: 0.72rem; }
 
 /* Narration: a ▶ next to every text that has its clip ------------------------------------------------------------------ */
 

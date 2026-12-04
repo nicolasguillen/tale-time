@@ -1,4 +1,4 @@
-"""The studio's Firestore collections (docs/studio.md: `corrections`, `drafts`) over Firestore's REST API, with the
+"""The studio's Firestore collections (docs/studio.md: `corrections`, `notes`, `drafts`) over Firestore's REST API, with the
 owner's gcloud login (the security rules don't apply to it), or the emulator's when FIRESTORE_EMULATOR_HOST is set. No
 key in the repo."""
 import json

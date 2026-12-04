@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.nicolasguillen.taletime.domain.Language
+import com.nicolasguillen.taletime.domain.Period
+import com.nicolasguillen.taletime.domain.PeriodUnit
 
 /**
  * Every word the app itself shows or reads to a screen reader, in one language. The stories bring their own words
@@ -18,6 +20,8 @@ data class Strings(
     val everyBookIsYours: String,
     val free: String,
     val locked: String,
+    /** A book's price on its cover: open with a subscription. */
+    val withSubscription: String,
     // A book's caption on its cover: "Ages: 4–7", "Endings: 5", "Languages: …", "Price: Free"
     val agesKey: String,
     val ageRange: (band: String) -> String,
@@ -48,16 +52,32 @@ data class Strings(
     val findEnding: String,
     /** The gold arrow on the card that shows the way to the ending a "?" badge asked for, to a screen reader. */
     val wayToEnding: String,
-    // Unlocking a paid story
-    val unlock: (title: String) -> String,
-    val unlockExplained: String,
-    val buy: String,
-    val buyFor: (price: String) -> String,
-    val buyForever: String,
+    // The subscription: the button on a locked book's cover (before the parental gate), then its sheet
+    val subscribeToRead: String,
+    val subscribeTitle: String,
+    val subscribeExplained: (title: String) -> String,
+    /** "Monthly", "Lifetime": a plan's name, from how often it renews (null: lifetime, paid once). */
+    val planName: (period: Period?) -> String,
+    /** "$4.99 a month", "$29.99, once". */
+    val planPrice: (price: String, period: Period?) -> String,
+    /** "First 7 days free". */
+    val freeTrial: (trial: Period) -> String,
+    val subscribe: String,
+    val startFreeTrial: String,
+    /** The button when lifetime is picked. */
+    val buyLifetime: String,
+    /** How the subscription renews and how to cancel it, under the button (both stores ask for it). */
+    val subscriptionTerms: String,
+    /** With a free trial, when the first payment comes. */
+    val trialTerms: String,
+    /** Lifetime: one payment, nothing renews. */
+    val lifetimeTerms: String,
+    val termsOfUse: String,
+    val privacyPolicy: String,
     val restorePurchases: String,
     val notNow: String,
     val storeUnavailable: String,
-    /** A purchase waits for a grown-up's approval (Ask to Buy) or for its payment to clear. */
+    /** The subscription waits for a grown-up's approval (Ask to Buy) or for its payment to clear. */
     val purchasePending: String,
     /** Purchases are turned off on the device (Screen Time, Google Play's parental controls). */
     val purchasesNotAllowed: String,
@@ -88,9 +108,13 @@ data class Strings(
     val yesDelete: String,
     val deleteDownloads: String,
     val downloadsDeleted: String,
-    val purchases: String,
-    val purchasesExplained: String,
-    val purchasesRestored: String,
+    val subscription: String,
+    val subscribed: String,
+    val lifetimeOwned: String,
+    val notSubscribed: String,
+    val restoreExplained: String,
+    val manageSubscription: String,
+    val subscriptionRestored: String,
     val aboutTaleTime: String,
     val aboutStories: String,
     val aboutPrivacy: String,
@@ -107,6 +131,27 @@ private fun megabytes(decimal: Char): (Long) -> String =
         if (tenths >= 100) "${(tenths + 5) / 10} MB" else "${tenths / 10}$decimal${tenths % 10} MB"
     }
 
+/** Picks the word for [period]'s unit, singular or plural by its count. */
+private fun Period.unitWord(
+    day: Pair<String, String>,
+    week: Pair<String, String>,
+    month: Pair<String, String>,
+    year: Pair<String, String>,
+): String {
+    val (one, many) =
+        when (unit) {
+            PeriodUnit.DAY -> day
+            PeriodUnit.WEEK -> week
+            PeriodUnit.MONTH -> month
+            PeriodUnit.YEAR -> year
+        }
+    return if (count == 1) one else many
+}
+
+private fun Period.english(): String = unitWord("day" to "days", "week" to "weeks", "month" to "months", "year" to "years")
+
+private fun Period.spanish(): String = unitWord("día" to "días", "semana" to "semanas", "mes" to "meses", "año" to "años")
+
 private val englishNumber = numberWords("three", "four", "five", "six", "seven", "eight", "nine")
 private val spanishNumber = numberWords("tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve")
 
@@ -118,6 +163,7 @@ val EnglishStrings =
         everyBookIsYours = "You have every book!",
         free = "Free",
         locked = "Locked",
+        withSubscription = "With a subscription",
         agesKey = "Ages",
         ageRange = { band -> band.replace("-", "–") },
         endingsKey = "Endings",
@@ -143,15 +189,44 @@ val EnglishStrings =
         tryAnotherPath = "Try another path",
         findEnding = "Find another ending",
         wayToEnding = "This way to a new ending",
-        unlock = { title -> "Unlock “$title”" },
-        unlockExplained = "A one-time purchase. It stays unlocked on every device signed in to this store account.",
-        buy = "Buy",
-        buyFor = { price -> "Buy for $price" },
-        buyForever = "Buy forever",
+        subscribeToRead = "Subscribe to read",
+        subscribeTitle = "Every story",
+        subscribeExplained = { title ->
+            "“$title” and every other story in the Store, and each new one as it comes. On every device signed in to " +
+                "this store account."
+        },
+        planName = { period ->
+            when {
+                period == null -> "Lifetime"
+                period.count > 1 -> "Every ${period.count} ${period.english()}"
+                period.unit == PeriodUnit.DAY -> "Daily"
+                period.unit == PeriodUnit.WEEK -> "Weekly"
+                period.unit == PeriodUnit.MONTH -> "Monthly"
+                else -> "Yearly"
+            }
+        },
+        planPrice = { price, period ->
+            when {
+                period == null -> "$price, once"
+                period.count == 1 -> "$price a ${period.english()}"
+                else -> "$price every ${period.count} ${period.english()}"
+            }
+        },
+        freeTrial = { trial -> if (trial.count == 1) "First ${trial.english()} free" else "First ${trial.count} ${trial.english()} free" },
+        subscribe = "Subscribe",
+        startFreeTrial = "Start the free trial",
+        buyLifetime = "Buy",
+        subscriptionTerms =
+            "It renews automatically at the price shown until it's cancelled. Cancel any time, at least a day before " +
+                "it renews, in the store's subscription settings.",
+        trialTerms = "If it isn't cancelled before the free trial ends, the first payment is charged then.",
+        lifetimeTerms = "One payment, no subscription: nothing renews, and every story stays open for good, new ones included.",
+        termsOfUse = "Terms of Use",
+        privacyPolicy = "Privacy Policy",
         restorePurchases = "Restore purchases",
         notNow = "Not now",
         storeUnavailable = "The store isn't available right now.",
-        purchasePending = "Waiting for approval. The story unlocks by itself once the purchase goes through.",
+        purchasePending = "Waiting for approval. The stories unlock by themselves once the purchase goes through.",
         purchasesNotAllowed = "Purchases are turned off on this device, in its parental controls.",
         nothingToRestore = "There's nothing to restore on this store account.",
         forGrownUps = "For grown-ups",
@@ -183,11 +258,15 @@ val EnglishStrings =
         yesDelete = "Yes, delete",
         deleteDownloads = "Delete downloaded stories",
         downloadsDeleted = "Done: each story downloads again when it's opened.",
-        purchases = "Purchases",
-        purchasesExplained =
-            "Paid stories are bought once, in the store, and stay unlocked. On a new device or after reinstalling the " +
-                "app, restore them here.",
-        purchasesRestored = "Purchases restored.",
+        subscription = "Subscription",
+        subscribed = "Subscribed: every story opens, on every device signed in to this store account.",
+        lifetimeOwned = "Lifetime: every story opens, for good, on every device signed in to this store account.",
+        notSubscribed =
+            "No subscription. The free stories are open to everyone; the others open with a subscription or the " +
+                "lifetime purchase, from their cover in the Store.",
+        restoreExplained = "On a new device or after reinstalling the app, restore the subscription or lifetime here.",
+        manageSubscription = "Manage subscription",
+        subscriptionRestored = "Purchases restored.",
         aboutTaleTime = "About Tale Time",
         aboutStories =
             "Every story is written ahead of time with the help of AI tools, then read and reviewed by a person, " +
@@ -207,6 +286,7 @@ val SpanishStrings =
         everyBookIsYours = "¡Ya tienes todos los libros!",
         free = "Gratis",
         locked = "Bloqueado",
+        withSubscription = "Con suscripción",
         agesKey = "Edad",
         ageRange = { band -> "de ${band.replace("-", " a ")} años" },
         endingsKey = "Finales",
@@ -232,18 +312,56 @@ val SpanishStrings =
         tryAnotherPath = "Probar otro camino",
         findEnding = "Buscar otro final",
         wayToEnding = "Por aquí hay un final nuevo",
-        unlock = { title -> "Desbloquear “$title”" },
-        unlockExplained =
-            "Una sola compra. Queda desbloqueado en todos los dispositivos que usen esta misma cuenta de la tienda.",
-        buy = "Comprar",
-        buyFor = { price -> "Comprar por $price" },
-        buyForever = "Comprar para siempre",
+        subscribeToRead = "Suscribirse para leer",
+        subscribeTitle = "Todos los cuentos",
+        subscribeExplained = { title ->
+            "“$title” y todos los demás cuentos de la tienda, y cada cuento nuevo que llegue. En todos los " +
+                "dispositivos con esta misma cuenta de la tienda."
+        },
+        planName = { period ->
+            when {
+                period == null -> "De por vida"
+                period.count > 1 -> "Cada ${period.count} ${period.spanish()}"
+                period.unit == PeriodUnit.DAY -> "Diaria"
+                period.unit == PeriodUnit.WEEK -> "Semanal"
+                period.unit == PeriodUnit.MONTH -> "Mensual"
+                else -> "Anual"
+            }
+        },
+        planPrice = { price, period ->
+            when {
+                period == null -> "$price, un solo pago"
+                period.count > 1 -> "$price cada ${period.count} ${period.spanish()}"
+                period.unit == PeriodUnit.WEEK -> "$price a la semana"
+                else -> "$price al ${period.spanish()}"
+            }
+        },
+        freeTrial = { trial ->
+            when {
+                trial.count > 1 && trial.unit == PeriodUnit.WEEK -> "Las primeras ${trial.count} semanas gratis"
+                trial.count > 1 -> "Los primeros ${trial.count} ${trial.spanish()} gratis"
+                trial.unit == PeriodUnit.WEEK -> "La primera semana gratis"
+                else -> "El primer ${trial.spanish()} gratis"
+            }
+        },
+        subscribe = "Suscribirse",
+        startFreeTrial = "Empezar la prueba gratis",
+        buyLifetime = "Comprar",
+        subscriptionTerms =
+            "Se renueva automáticamente al precio indicado hasta que se cancele. Puedes cancelarla cuando quieras, al " +
+                "menos un día antes de que se renueve, en los ajustes de suscripciones de la tienda.",
+        trialTerms = "Si no se cancela antes de que termine la prueba gratis, el primer pago se cobra en ese momento.",
+        lifetimeTerms =
+            "Un solo pago, sin suscripción: nada se renueva, y todos los cuentos quedan abiertos para siempre, también " +
+                "los nuevos.",
+        termsOfUse = "Términos de uso",
+        privacyPolicy = "Política de privacidad",
         restorePurchases = "Restaurar compras",
         notNow = "Ahora no",
         storeUnavailable = "La tienda no está disponible en este momento.",
-        purchasePending = "Esperando la aprobación. El cuento se desbloquea solo cuando se complete la compra.",
+        purchasePending = "Esperando la aprobación. Los cuentos se desbloquean solos cuando se complete la compra.",
         purchasesNotAllowed = "Las compras están desactivadas en este dispositivo, en sus controles parentales.",
-        nothingToRestore = "No hay compras para restaurar en esta cuenta de la tienda.",
+        nothingToRestore = "No hay nada que restaurar en esta cuenta de la tienda.",
         forGrownUps = "Para adultos",
         close = "Cerrar",
         gateAsk = "Para seguir, escribe la respuesta:",
@@ -275,11 +393,18 @@ val SpanishStrings =
         yesDelete = "Sí, borrar",
         deleteDownloads = "Borrar los cuentos descargados",
         downloadsDeleted = "Listo: cada cuento se vuelve a descargar al abrirlo.",
-        purchases = "Compras",
-        purchasesExplained =
-            "Los cuentos de pago se compran una sola vez, en la tienda, y quedan desbloqueados. En un dispositivo " +
-                "nuevo o después de reinstalar la app, restáuralos aquí.",
-        purchasesRestored = "Compras restauradas.",
+        subscription = "Suscripción",
+        subscribed = "Con suscripción: todos los cuentos se abren, en todos los dispositivos con esta misma cuenta de la tienda.",
+        lifetimeOwned =
+            "De por vida: todos los cuentos se abren, para siempre, en todos los dispositivos con esta misma cuenta de " +
+                "la tienda.",
+        notSubscribed =
+            "Sin suscripción. Los cuentos gratis están abiertos para todos; los demás se abren con una suscripción o " +
+                "con la compra de por vida, desde su portada en la tienda.",
+        restoreExplained =
+            "En un dispositivo nuevo o después de reinstalar la app, restaura aquí la suscripción o la compra de por vida.",
+        manageSubscription = "Administrar la suscripción",
+        subscriptionRestored = "Compras restauradas.",
         aboutTaleTime = "Sobre Tale Time",
         aboutStories =
             "Cada cuento se escribe con anticipación, con ayuda de herramientas de IA, y luego una persona lo lee y lo " +

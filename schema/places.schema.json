@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A character's places",
+  "description": "content/characters/<id>/places.json: every place of a recurring character's stories, planned before the stories are written, so each story gets its own places and every picture set in one matches it. Each place is drawn once with nobody in it (a place plate, delivered into content/characters/<id>/places/), in the art style of the story named by styleFrom. `story assets` writes their requests into content/characters/<id>/REQUESTED_ASSETS.md. A story's bible copies a place word for word, with \"character\": \"<id>\", and its pictures attach the plate as the location reference.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["character", "name", "status", "styleFrom", "stories"],
+  "properties": {
+    "character": { "$ref": "#/$defs/slug", "description": "The character's id: the folder's name." },
+    "name": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "description": "Proposed or approved, with the date." },
+    "styleFrom": { "$ref": "#/$defs/slug", "description": "The story whose art style and style anchor every place is drawn in." },
+    "rules": { "type": "array", "items": { "type": "string" } },
+    "taken": {
+      "type": "array",
+      "description": "Places already used by written stories, which no new place may repeat.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["story", "places"],
+        "properties": {
+          "story": { "$ref": "#/$defs/slug" },
+          "places": { "type": "string" }
+        }
+      }
+    },
+    "stories": { "type": "array", "items": { "$ref": "#/$defs/story" }, "minItems": 1 }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "setting", "places"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug", "description": "The story's id: its folder in content/stories/, once it's written." },
+        "title": {
+          "type": "object",
+          "description": "Working title per language.",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "setting": { "type": "string", "minLength": 20, "description": "The story's world: season, time of day, what kind of places." },
+        "palette": {
+          "type": "object",
+          "description": "Accents on top of the style's palette: name -> hex. A story's bible can start from them.",
+          "additionalProperties": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+        },
+        "places": { "type": "array", "items": { "$ref": "#/$defs/place" }, "minItems": 1 }
+      }
+    },
+    "place": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "look", "light", "mood"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug", "description": "Unique among all of the character's places: the plate's file name." },
+        "name": { "type": "string", "minLength": 1 },
+        "look": { "type": "string", "minLength": 40, "description": "Pasted word for word into every prompt set in this place, and into the story's bible." },
+        "light": { "type": "string", "description": "The plate's light. Each picture still says its own." },
+        "mood": { "type": "string" },
+        "mustShow": { "type": "array", "items": { "type": "string" } },
+        "avoid": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -3,7 +3,7 @@ import UIKit
 import Shared
 
 struct ComposeView: UIViewControllerRepresentable {
-    /// RevenueCat, for paid stories: one for the app's lifetime.
+    /// RevenueCat, for the subscription: one for the app's lifetime.
     private static let store = RevenueCatStore()
 
     func makeUIViewController(context: Context) -> UIViewController {

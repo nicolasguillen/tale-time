@@ -62,7 +62,7 @@ abstract class BundleContent : DefaultTask() {
 
                 @Suppress("UNCHECKED_CAST")
                 val nodes = (ordered.firstOrNull()?.get("nodes") as Map<String, Map<String, Any?>>?).orEmpty()
-                entry.filterKeys { it in listOf("id", "access", "product") } +
+                entry.filterKeys { it in listOf("id", "access") } +
                     mapOf(
                         "ageBand" to ordered.firstOrNull()?.get("ageBand"),
                         "endings" to nodes.values.count { it["ending"] != null },
@@ -80,8 +80,9 @@ abstract class BundleContent : DefaultTask() {
 
 /**
  * Writes the story format's shared fixtures into a Kotlin file for commonTest: `schema/fixtures/<name>/story/<lang>.json`,
- * every `content/stories/<id>/story/<lang>.json` and `content/catalog.json`. The app's tests then read the very files
- * the pipeline's tests read (docs/archive/plan-v1.md §10), on the JVM and on iOS alike.
+ * every `content/stories/<id>/story/<lang>.json`, every archived `content/archive/<id>/story/<lang>.json` (kept apart:
+ * they're off the shelf) and `content/catalog.json`. The app's tests then read the very files the pipeline's tests read
+ * (docs/archive/plan-v1.md §10), on the JVM and on iOS alike.
  */
 abstract class GenerateFixtures : DefaultTask() {
     @get:InputFiles
@@ -91,6 +92,10 @@ abstract class GenerateFixtures : DefaultTask() {
     @get:InputFiles
     @get:PathSensitive(PathSensitivity.RELATIVE)
     abstract val stories: ConfigurableFileCollection
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val archived: ConfigurableFileCollection
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -149,6 +154,11 @@ abstract class GenerateFixtures : DefaultTask() {
             |    mapOf(
             |${entries(content)}    )
             |
+            |/** Every `content/archive/<id>/story/<lang>.json`, off the shelf: story id → language → the file. */
+            |val ARCHIVED_STORIES: Map<String, Map<String, String>> =
+            |    mapOf(
+            |${entries(archived.files)}    )
+            |
             |/** `content/catalog.json`. */
             |val CONTENT_CATALOG: String = ${literal(catalog.get().asFile.readText())}
             |
@@ -171,6 +181,7 @@ val generateFixtures =
         val root = rootProject.layout.projectDirectory
         schemaFixtures.from(root.dir("schema/fixtures").asFileTree.matching { include("*/story/*.json") })
         stories.from(root.dir("content/stories").asFileTree.matching { include("*/story/*.json") })
+        archived.from(root.dir("content/archive").asFileTree.matching { include("*/story/*.json") })
         catalog.set(root.file("content/catalog.json"))
         outputDir.set(layout.buildDirectory.dir("generated/fixtures/kotlin"))
     }

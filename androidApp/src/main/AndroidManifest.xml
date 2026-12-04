@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- INTERNET, to download the catalog and the stories (docs/archive/plan-v1.md §7.3). RevenueCat's SDK, for paid stories
+    <!-- INTERNET, to download the catalog and the stories (docs/archive/plan-v1.md §7.3). RevenueCat's SDK, for the subscription
          (docs/purchases.md), adds BILLING (Google Play's purchases) and ACCESS_NETWORK_STATE. Nothing about the child
          is sent. -->
     <uses-permission android:name="android.permission.INTERNET" />

@@ -44,7 +44,7 @@ actual val platformModule =
         }
         // A new one for each screen that reads aloud: it releases its own.
         factory<NarrationPlayer> { IosNarrationPlayer() }
-        // RevenueCat, for paid stories (docs/purchases.md): written in Swift, handed over by MainViewController.
+        // RevenueCat, for the subscription (docs/purchases.md): written in Swift, handed over by MainViewController.
         single<StoreClient> { checkNotNull(appleStore) { "MainViewController(store:) sets the store" } }
         single { BuildInfo(debug = isDebugBinary(), version = appVersion()) }
         // An agent's switches come as launch arguments (XCUIApplication.launchArguments, `devicectl … --`), only in a

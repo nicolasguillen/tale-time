@@ -9,14 +9,15 @@ import kotlin.test.assertTrue
 
 class CatalogTest {
     @Test
-    fun readsTheRealShelfWithAFreeStoryFirst() {
+    fun readsTheRealShelf() {
         // content/catalog.json has only what the shelf that ships inside the app starts from: it parses too.
         val entries = CatalogParser.parse(CONTENT_CATALOG)
         assertTrue(entries.isNotEmpty())
-        val first = entries.first()
-        assertEquals(Access.FREE, first.access)
-        assertTrue(first.isOpen(owned = emptySet()))
-        assertFalse(first.downloadable, "nothing to download until the catalog comes from the host")
+        for (entry in entries) {
+            assertEquals(entry.access == Access.FREE, entry.isOpen(subscribed = false), entry.id)
+            assertTrue(entry.isOpen(subscribed = true), entry.id)
+            assertFalse(entry.downloadable, "nothing to download until the catalog comes from the host")
+        }
     }
 
     @Test
@@ -57,26 +58,30 @@ class CatalogTest {
     }
 
     @Test
-    fun aPaidStoryOpensOnceItsProductIsOwned() {
+    fun aSubscriptionStoryOpensWhileTheAccountIsSubscribed() {
         val entries =
             CatalogParser.parse(
                 """{ "stories": [
                     { "id": "a", "access": "free" },
-                    { "id": "b", "access": "paid", "product": "story.b", "version": 3, "somethingNew": true }
+                    { "id": "b", "access": "subscription", "version": 3, "somethingNew": true }
                 ] }""",
             )
-        val paid = entries[1]
-        assertEquals(CatalogEntry("b", Access.PAID, "story.b"), paid)
-        assertNull(paid.manifest)
-        assertFalse(paid.isOpen(owned = emptySet()))
-        assertFalse(paid.isOpen(owned = setOf("other")))
-        assertFalse(paid.isOpen(owned = setOf("story.b")), "owned holds story ids, not products")
-        assertTrue(paid.isOpen(owned = setOf("b")))
+        val locked = entries[1]
+        assertEquals(CatalogEntry("b", Access.SUBSCRIPTION), locked)
+        assertNull(locked.manifest)
+        assertFalse(locked.isOpen(subscribed = false))
+        assertTrue(locked.isOpen(subscribed = true))
+        assertTrue(entries[0].isOpen(subscribed = false))
     }
 
     @Test
-    fun aPaidStoryWithoutAProductIsLeftOff() {
-        val entries = CatalogParser.parse("""{ "stories": [ { "id": "b", "access": "paid" } ] }""")
-        assertEquals(emptyList(), entries)
+    fun aStoryOfAKindThisAppDoesntKnowStaysLocked() {
+        // An older app reading a newer catalog, or one published before subscriptions ("paid", 2026-11-29).
+        val entries =
+            CatalogParser.parse(
+                """{ "stories": [ { "id": "b", "access": "paid", "product": "story.b" }, { "id": "c", "access": "gift" } ] }""",
+            )
+        assertEquals(listOf(Access.SUBSCRIPTION, Access.SUBSCRIPTION), entries.map { it.access })
+        assertFalse(entries.any { it.isOpen(subscribed = false) })
     }
 }

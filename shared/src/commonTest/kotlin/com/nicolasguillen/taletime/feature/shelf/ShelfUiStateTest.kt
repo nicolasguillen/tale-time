@@ -17,10 +17,10 @@ class ShelfUiStateTest {
         id: String,
         downloaded: Boolean = false,
         download: Download? = null,
-        paid: Boolean = false,
+        subscription: Boolean = false,
         open: Boolean = true,
     ) = Book(
-        entry = tinyEntry(if (paid) "paid" else "free").copy(id = id),
+        entry = tinyEntry(if (subscription) "subscription" else "free").copy(id = id),
         cover = null,
         bundle = bundle.takeIf { downloaded },
         download = download,
@@ -37,24 +37,25 @@ class ShelfUiStateTest {
                 books = listOf(book("a", downloaded = true), book("b"), book("c", download = Download.Running("en", 0.5f))),
             )
         assertEquals(listOf("a"), state.myBooks.map { it.id })
-        // A free book's download stays in the Store until it's done.
+        // A book's download stays in the Store until it's done.
         assertEquals(listOf("b", "c"), state.store.map { it.id })
     }
 
     @Test
-    fun aBoughtBookIsMineBeforeItIsDownloaded() {
+    fun aSubscriptionBookIsMineOnceDownloadedOpenOrNot() {
         val state =
             ShelfUiState(
                 loading = false,
                 books =
                     listOf(
-                        book("bought", paid = true),
-                        book("downloading", paid = true, download = Download.Running("en", 0.5f)),
-                        book("locked", paid = true, open = false),
+                        book("open", subscription = true),
+                        book("downloading", subscription = true, download = Download.Running("en", 0.5f)),
+                        book("locked", subscription = true, open = false),
+                        book("lapsed", downloaded = true, subscription = true, open = false),
                     ),
             )
-        assertEquals(listOf("bought", "downloading"), state.myBooks.map { it.id })
-        assertEquals(listOf("locked"), state.store.map { it.id })
+        assertEquals(listOf("lapsed"), state.myBooks.map { it.id })
+        assertEquals(listOf("open", "downloading", "locked"), state.store.map { it.id })
         assertEquals(ShelfTab.MY_BOOKS, state.tab)
     }
 

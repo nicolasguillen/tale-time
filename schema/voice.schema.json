@@ -10,8 +10,9 @@
       "type": "object",
       "description": "Words per minute per age band, in every language. The app's Pacing.wordsPerMinute() uses the same numbers.",
       "additionalProperties": false,
-      "required": ["3-5", "4-7", "7-10"],
+      "required": ["2-5", "3-5", "4-7", "7-10"],
       "properties": {
+        "2-5": { "type": "integer", "minimum": 60, "maximum": 220 },
         "3-5": { "type": "integer", "minimum": 60, "maximum": 220 },
         "4-7": { "type": "integer", "minimum": 60, "maximum": 220 },
         "7-10": { "type": "integer", "minimum": 60, "maximum": 220 }

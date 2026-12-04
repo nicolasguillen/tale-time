@@ -26,7 +26,7 @@ One narrator for every English story in the app: a warm, unhurried grown-up read
 - **Characters:** One narrator voice for everyone. Color each character's lines lightly with the personality given for them (a little quicker and prouder for a show-off, softer for a shy one), but no funny voices: they are hard to keep the same across 50 clips. A character's refrain sounds the same every time it comes back.
 - **Sound words:** Read the sound words in the text (rustle, splash, hmm-mmm) playfully, as part of the reading. No sound effects, music or background: the app adds those.
 - **Pauses:** A short breath of silence at each full stop and before each new speaker. In a question with two choices, a small pause before the "or", so both choices sound equally fun.
-- **Pace** (words per minute; slower is better than faster): ages 3–5: 115, ages 4–7: 140, ages 7–10: 155.
+- **Pace** (words per minute; slower is better than faster): ages 2–5: 120, ages 3–5: 115, ages 4–7: 140, ages 7–10: 155.
 
 **Never, in any clip:**
 

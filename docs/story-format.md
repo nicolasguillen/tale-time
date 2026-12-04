@@ -8,7 +8,7 @@ Source content, in git:
 
 ```
 content/
-  catalog.json                       the shelf: which stories, in what order, free or paid (below)
+  catalog.json                       the shelf: which stories, in what order, free or subscription (below)
   style/voice.json                   the narrators, one per language, each written in its language (rendered into that
                                      language's REQUESTED_AUDIO.md files)
   app/assets.json, app/style.json    the app icon request and the app's own look; the delivered icon files go next to them
@@ -34,6 +34,8 @@ content/
     audio/<lang>/REQUESTED_AUDIO.md  generated: every clip still needed in that language, with its script, written in
                                      that language for its narrator
     audio/<lang>/<clip>.wav|flac|m4a delivered narration (none is generated)
+  archive/<story-id>/                a story we won't publish any more, laid out the same: off the shelf, and no tool
+                                     or app build reads it (archive/README.md)
 ```
 
 **Every story has its own art style and characters.** A story shares them with another only when its bible declares it: `styleFrom: "<story-id>"` uses that story's `style/` (style and anchor), and `from: "<story-id>"` on a cast member or prop uses that story's character, whose look must match word for word and whose sheet is in that story's `characters/` (`story check` enforces both).
@@ -48,7 +50,7 @@ Each language of a story is its own file, and each file is the **whole story in 
 |---|---|
 | `id` | Slug (`a-z`, `0-9`, `-`), the same as the folder name. The same in every language. |
 | `version` | Integer, the same in every language. Bump it when the story's structure changes. The app doesn't need it to see an update: any changed file changes the story's manifest (below). |
-| `ageBand` | `3-5`, `4-7` or `7-10`. Sets the budgets below. |
+| `ageBand` | `2-5` (the intro stories, plan.md §5), `3-5`, `4-7` or `7-10`. Sets the budgets below. |
 | `language` | The language of this file, the same as its file name. |
 | `translatedFrom` | Only in a translation: the story's first language, the one it was written in. Exactly one file, the first language's, has none. |
 | `title` | The title. |
@@ -133,8 +135,8 @@ The bible's `title` holds every language too. A reader downloads a story once, i
 ```json
 {
   "stories": [
-    { "id": "fox-and-the-lantern", "access": "free", "approved": ["en", "es"] },
-    { "id": "the-shy-dragon", "access": "paid", "product": "story.shy_dragon" }
+    { "id": "the-sleepy-owl", "access": "free", "approved": ["es", "en"] },
+    { "id": "the-shy-dragon", "access": "subscription" }
   ]
 }
 ```
@@ -142,11 +144,10 @@ The bible's `title` holds every language too. A reader downloads a story once, i
 | Field | |
 |---|---|
 | `id` | A story folder in `content/stories/`, with its text (`story/<lang>.json`). Order = shelf order. `app` is reserved (the published lines at the end of every story are in `app/`). |
-| `access` | `free`, or `paid`: a one-time purchase, unlocked behind the parental gate. |
-| `product` | Paid only: the store product id, the same on the App Store and Google Play. Lowercase letters, digits, `_` and `.` (Google Play allows no `-`). |
+| `access` | `free` (open to everyone: every character's intro story), or `subscription`: open while the store account is subscribed. One subscription, bought behind the parental gate, opens every `subscription` story; no story has a product of its own ([purchases.md](purchases.md)). |
 | `approved` | The languages approved for the production channel (release builds), e.g. `["es"]`: the story is published there in these and no other, the first language included only if it's listed. A translation listed must also be approved by a native speaker (`"status": "approved"` in `translations/<lang>.json`). Without it the story isn't published to production. The app reads a story in the app's language when it's there, else in the first one published. The draft channel has every language. |
 
-`story check` checks that every entry is a written story, ids and products are unique (and no id is `app`), each approved language is one the story is written in (and a translation a native speaker approved), and warns if the shelf doesn't open with a free story. No story ships inside the app: `story package` turns this file into the published catalog (below), and the app's build keeps only a copy of the titles (`files/shelf.json`) for a first launch offline.
+`story check` checks that every entry is a written story, ids are unique (and no id is `app`), each approved language is one the story is written in (and a translation a native speaker approved), and warns if the shelf doesn't open with a free story. No story ships inside the app: `story package` turns this file into the published catalog (below), and the app's build keeps only a copy of the titles (`files/shelf.json`) for a first launch offline.
 
 ## Published stories
 
@@ -164,7 +165,7 @@ Every file is named after its contents (the first 10 hex characters of its SHA-2
 
 **Catalog:** `format` (1), `narration`, and `stories`, one catalog entry per story. `narration` holds the lines at the end of every story: language → clip id → `{ file, bytes, sha256 }`, e.g. `{"es": {"the-end": {"file": "es-the-end-0123456789.m4a", …}, "more-endings": {…}, "all-endings": {…}}}`. A language is there once it has a clip (on production, all three); the key is left out while no language has one. Their files are in `app/`, next to the stories' folders, so no story can be called `app`.
 
-**Catalog entry:** `id`, `access`, `product`, `ageBand`, `endings` (how many, shown on its cover before it's downloaded), `title` (every published language, the first first), `languages` (per language: `bytes`, the story in that language alone, and `narration`), `cover` and `manifest` (each `{ file, bytes, sha256 }`).
+**Catalog entry:** `id`, `access` (the app reads any value but `free` as `subscription`, so a newer kind of book stays locked in an older app), `ageBand`, `endings` (how many, shown on its cover before it's downloaded), `title` (every published language, the first first), `languages` (per language: `bytes`, the story in that language alone, and `narration`), `cover` and `manifest` (each `{ file, bytes, sha256 }`).
 
 **Manifest:** `images` (image id → file, the same in every language), `languages` (per language: `story`, its text, `audio`, clip id → file, and `timings`, once a page's clip is there), and `files` (every file named: `bytes` and `sha256`). The app downloads every file it lists (the pictures, and every language's text, clips and timings), so a story can switch language offline, and checks every file's size and SHA-256.
 
@@ -183,6 +184,7 @@ Every file is named after its contents (the first 10 hex characters of its SHA-2
 
 | Band | Words per page | Pages per play-through | Forks per play-through | Pages in total | Endings | Images at most |
 |---|---|---|---|---|---|---|
+| 2–5 (intro) | 10–30 | 4–6 | 1 | 5–8 | 2 | 12 |
 | 3–5 | 15–40 | 6–8 | 2–3 | 10–16 | 3 | 30 |
 | 4–7 | 40–80 | 8–12 | 3–5 | 18–28 | 4–6 | 50 |
 | 7–10 | 80–150 | 12–18 | 5–7 | 30–45 | 6–8 | 80 |

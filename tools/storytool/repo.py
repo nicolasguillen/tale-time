@@ -7,6 +7,12 @@ ROOT = Path(os.environ.get("STORY_ROOT") or Path(__file__).resolve().parents[2])
 SCHEMA = ROOT / "schema" / "story.schema.json"
 CONTENT = ROOT / "content"
 STORIES = CONTENT / "stories"
+# Stories we won't publish any more (content/archive/README.md): laid out like a story, but off the shelf, and no command
+# reads them but `story originals`. The tests still read the fox there, as a fixture.
+ARCHIVE = CONTENT / "archive"
+# The recurring characters (plan.md §3): notes, and the places planned for their stories (places.json), whose plates are
+# delivered into places/ and requested in the character's own REQUESTED_ASSETS.md.
+CHARACTERS = CONTENT / "characters"
 VOICE = CONTENT / "style" / "voice.json"
 PLACEHOLDERS = CONTENT / "placeholders"
 CATALOG = CONTENT / "catalog.json"
@@ -52,6 +58,16 @@ def style_dir(folder: Path) -> Path:
 def characters_dir(folder: Path) -> Path:
     """A story's delivered reference sheets, one per character or prop."""
     return folder / "characters"
+
+
+def places_file(character: Path) -> Path:
+    """A recurring character's places (schema/places.schema.json), `character` being its folder in content/characters/."""
+    return character / "places.json"
+
+
+def plates_dir(character: Path) -> Path:
+    """Where a recurring character's place plates are delivered."""
+    return character / "places"
 
 
 def audio_dir(folder: Path, lang: str) -> Path:

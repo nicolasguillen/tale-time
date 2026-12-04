@@ -6,15 +6,16 @@ in Claude Code by the /new-story skill, following tools/prompts/. This CLI does 
 import argparse
 import sys
 
-from . import assets, audio, corrections, drafts, graph, icons, originals, package, publish, recorded, studio
+from . import assets, audio, corrections, drafts, graph, icons, notes, originals, package, publish, recorded, studio
 from .check import (ERROR, REQUEST, STAGES, WARNING, Issue, check_app_assets, check_app_narration, check_catalog,
-                    check_folder, check_style, check_voice)
-from .repo import (APP, APP_ASSETS, APP_NARRATION, APP_STYLE, CATALOG, ROOT, STORIES, VOICE, characters_dir, find_image,
-                   has_story, load_json, load_story, story_dir, story_file, story_ids, style_dir, translation_file)
+                    check_folder, check_places, check_style, check_voice)
+from .repo import (APP, APP_ASSETS, APP_NARRATION, APP_STYLE, CATALOG, CHARACTERS, ROOT, STORIES, VOICE, characters_dir,
+                   find_image, has_story, load_json, load_story, places_file, story_dir, story_file, story_ids, style_dir,
+                   translation_file)
 
 
 def _repo_issues(strict: bool = False):
-    """The catalog (the shelf, free and paid), the narrators, the app's own images and the lines at the end of every
+    """The catalog (the shelf: free stories and subscription stories), the narrators, the app's own images and the lines at the end of every
     story."""
     found = []
     narrators = {}
@@ -46,6 +47,10 @@ def _repo_issues(strict: bool = False):
     else:
         found.append(("app/narration.json", Issue(ERROR, "app-narration", "content/app/narration.json is missing: the "
                                                                           "lines at the end of every story")))
+    for folder in sorted(p for p in CHARACTERS.iterdir() if p.is_dir()) if CHARACTERS.is_dir() else []:
+        if places_file(folder).is_file():
+            found += [(f"characters/{folder.name}/places.json", i)
+                      for i in check_places(load_json(places_file(folder)), folder)]
     missing, unpushed = originals.quick_check()
     if missing:
         found.append(("originals.json", Issue(WARNING, "originals-missing", f"{len(missing)} delivered originals aren't "
@@ -278,6 +283,10 @@ def cmd_drafts(args) -> int:
     return drafts.run(args.action, " ".join(args.draft))
 
 
+def cmd_notes(args) -> int:
+    return notes.run(args.stories)
+
+
 def cmd_originals(args) -> int:
     if args.action == "push":
         done = originals.push(dry_run=args.dry_run, forget=args.forget)
@@ -358,6 +367,11 @@ def main(argv: list[str] | None = None) -> int:
                    help="list (the default) or show (one draft: the idea and every page in reading order)")
     p.add_argument("draft", nargs="*", help="show: the draft's code (or its first characters) or its title")
     p.set_defaults(func=cmd_drafts)
+
+    p = sub.add_parser("notes", help="the notes left on the studio website's pages (anything to change in a picture, a "
+                       "choice or the words), per story and page")
+    p.add_argument("stories", nargs="*", help="only these stories (default: every one)")
+    p.set_defaults(func=cmd_notes)
 
     p = sub.add_parser("originals", help="the delivered pictures and narration, which aren't in git: kept in Firebase "
                        "Storage (originals/, private) and listed in content/originals.json")

@@ -7,7 +7,9 @@ import com.nicolasguillen.taletime.domain.HostedFile
 import com.nicolasguillen.taletime.domain.Installed
 import com.nicolasguillen.taletime.domain.LanguageOffer
 import com.nicolasguillen.taletime.domain.Library
-import com.nicolasguillen.taletime.domain.Product
+import com.nicolasguillen.taletime.domain.Period
+import com.nicolasguillen.taletime.domain.PeriodUnit
+import com.nicolasguillen.taletime.domain.Plan
 import com.nicolasguillen.taletime.domain.ProgressRepository
 import com.nicolasguillen.taletime.domain.PurchaseResult
 import com.nicolasguillen.taletime.domain.Purchases
@@ -16,6 +18,7 @@ import com.nicolasguillen.taletime.domain.SettingsRepository
 import com.nicolasguillen.taletime.domain.StoryBundle
 import com.nicolasguillen.taletime.domain.StoryLibrary
 import com.nicolasguillen.taletime.domain.StoryProgress
+import com.nicolasguillen.taletime.domain.Subscription
 import com.nicolasguillen.taletime.fixtures.SCHEMA_FIXTURES
 import com.nicolasguillen.taletime.platform.NarrationPlayer
 import com.nicolasguillen.taletime.story.Step
@@ -33,12 +36,11 @@ import kotlinx.coroutines.flow.update
 /** The tiny fixture: language → its `story/<lang>.json`. */
 val TINY: Map<String, String> = SCHEMA_FIXTURES.getValue("tiny")
 
-/** The tiny fixture on the shelf, in English and Spanish. */
+/** The tiny fixture on the shelf, in English and Spanish: [access] is "free" or "subscription". */
 fun tinyEntry(access: String = "free"): CatalogEntry =
     CatalogEntry(
         id = "tiny",
-        access = if (access == "paid") Access.PAID else Access.FREE,
-        product = if (access == "paid") "story.tiny" else null,
+        access = if (access == "subscription") Access.SUBSCRIPTION else Access.FREE,
         ageBand = "3-5",
         endings = 2,
         title = mapOf("en" to "Tiny", "es" to "Chiquito"),
@@ -232,28 +234,39 @@ class FakeSettings(
     override suspend fun update(transform: (Settings) -> Settings) = state.update(transform)
 }
 
+/** The monthly subscription, picked first, and lifetime, paid once: what the store offers in most tests. */
+val MONTHLY = Plan("\$rc_monthly", "CHF 4.50", Period(1, PeriodUnit.MONTH), trial = Period(7, PeriodUnit.DAY))
+val LIFETIME = Plan("\$rc_lifetime", "CHF 28.00", period = null)
+
 /**
- * A store that sells [prices] and remembers what was bought, by story id: product `story.<id>` unlocks story `<id>`.
- * A restore finds [onTheAccount] (null: the store can't answer).
+ * A store that offers [plans] and ends every subscription with [result]; once [PurchaseResult.Subscribed], the
+ * subscription is active. A restore finds [onTheAccount]: a subscription or not (null: the store can't answer).
  */
 class FakePurchases(
-    private val prices: Map<String, String> = emptyMap(),
-    private val result: PurchaseResult = PurchaseResult.Bought,
-    private val onTheAccount: Set<String>? = emptySet(),
+    private val plans: List<Plan> = listOf(MONTHLY, LIFETIME),
+    private val result: PurchaseResult = PurchaseResult.Subscribed,
+    private val onTheAccount: Boolean? = false,
 ) : Purchases {
-    override val owned = MutableStateFlow(emptySet<String>())
+    override val subscription = MutableStateFlow(Subscription())
     var restored = 0
 
-    override suspend fun products(ids: List<String>): List<Product> = ids.mapNotNull { id -> prices[id]?.let { Product(id, it) } }
+    /** The plans asked to subscribe to, in order. */
+    val subscribedTo = mutableListOf<String>()
 
-    override suspend fun buy(productId: String): PurchaseResult {
-        if (result == PurchaseResult.Bought) owned.update { it + productId.removePrefix("story.") }
+    /** Turns the subscription on or off, as RevenueCat would after an approval, a renewal or a lapse. */
+    fun subscribed(active: Boolean) = subscription.update { it.copy(active = active) }
+
+    override suspend fun plans(): List<Plan> = plans
+
+    override suspend fun subscribe(planId: String): PurchaseResult {
+        subscribedTo += planId
+        if (result == PurchaseResult.Subscribed) subscribed(true)
         return result
     }
 
-    override suspend fun restore(): Set<String>? {
+    override suspend fun restore(): Boolean? {
         restored++
-        onTheAccount?.let { found -> owned.update { it + found } }
-        return onTheAccount?.let { owned.value }
+        if (onTheAccount == true) subscribed(true)
+        return onTheAccount?.let { subscription.value.active }
     }
 }

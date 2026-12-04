@@ -24,7 +24,7 @@ Una sola voz para todos los cuentos en español de la app: una persona adulta, c
 - **Personajes:** Una sola voz de narrador para todos. Dale un toque ligero a las frases de cada personaje según la personalidad que se indica (un poco más rápida y orgullosa para un presumido, más suave para alguien tímido), pero sin voces chistosas: es difícil mantenerlas iguales en 50 clips. El estribillo de un personaje suena igual cada vez que vuelve.
 - **Onomatopeyas:** Lee las onomatopeyas del texto (cris, cras, splash, mmm-mmm) con juego, como parte de la lectura. Sin efectos de sonido, música ni fondo: eso lo agrega la app.
 - **Pausas:** Una pausa breve en cada punto y antes de cada personaje que habla. En una pregunta con dos opciones, una pequeña pausa antes de la "o", para que las dos opciones suenen igual de divertidas.
-- **Ritmo** (palabras por minuto; mejor más lento que más rápido): de 3 a 5 años: 115, de 4 a 7 años: 140, de 7 a 10 años: 155.
+- **Ritmo** (palabras por minuto; mejor más lento que más rápido): de 2 a 5 años: 120, de 3 a 5 años: 115, de 4 a 7 años: 140, de 7 a 10 años: 155.
 
 **Nunca, en ningún clip:**
 

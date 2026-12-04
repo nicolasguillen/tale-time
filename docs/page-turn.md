@@ -272,9 +272,9 @@ back. Never commit that.
   `-openStory <id>` (straight to that story's reader, from its first page) and `-autoTurn` (pages turn by themselves,
   a fork picks each card in turn, an ending tries another path). iOS: launch arguments (`xcrun devicectl device
   process launch --device <id> --terminate-existing com.nicolasguillen.taletime -- -skipReading -autoTurn -openStory
-  fox-and-the-lantern`, or `xcrun simctl launch booted com.nicolasguillen.taletime -skipReading …`); Android: intent
-  extras (`adb shell am start -S -n com.nicolasguillen.taletime/.MainActivity --ez skipReading true --ez autoTurn
-  true --es openStory fox-and-the-lantern`). With `-autoTurn` the app prints its frame counts every 10 s ("TaleTime
+  noelia-and-the-baby-squirrel`, or `xcrun simctl launch booted com.nicolasguillen.taletime -skipReading …`); Android:
+  intent extras (`adb shell am start -S -n com.nicolasguillen.taletime/.MainActivity --ez skipReading true --ez autoTurn
+  true --es openStory noelia-and-the-baby-squirrel`), for a story downloaded on that device. With `-autoTurn` the app prints its frame counts every 10 s ("TaleTime
   frames: …"), on iOS to the console of `devicectl … launch --console`, on Android to logcat.
 - On a phone and a tablet emulator, both orientations on the tablet: the corner, a tap turn, a drag dropped back, a
   flick, a choice, reduced motion on, TalkBack/VoiceOver on. Look at the screenshots. Steady 60 fps through a turn

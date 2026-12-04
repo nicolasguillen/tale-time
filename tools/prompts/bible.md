@@ -9,7 +9,7 @@ Write `content/stories/<id>/bible.json`: about one page that every later step re
 - The craft guides, in full: `craft/values.md`, `craft/structures.md`, `craft/ages.md`.
 - The other stories' `style/style.json`: this story's style must be clearly its own, not theirs.
 - A recurring character from another story **only if the user asks for it**: then copy its look word for word and set `from` (below).
-- Example: `content/stories/fox-and-the-lantern/bible.json`.
+- Example: `content/archive/fox-and-the-lantern/bible.json`.
 
 ## Output
 `bible.json` matching `schema/bible.schema.json`. The `id` is a short slug of the title (also the folder name). And `style/style.json` matching `schema/style.schema.json`.
@@ -44,7 +44,7 @@ Then fill `craft`, before the cast and the places, because it decides what they'
 - Groups of extras (frogs, fireflies) go in `extras` with a look that keeps them cute and simple.
 
 ## World
-- `places`: 4–7, each a visual description (layout, colors, landmark), arranged so the journey makes geographic sense (where the paths split and where they meet again). Like a `look`, it's pasted word for word into the prompt of every picture set there, so describe the place itself, not a moment in it.
+- `places`: 4–7, each a visual description (layout, colors, landmark), arranged so the journey makes geographic sense (where the paths split and where they meet again). Like a `look`, it's pasted word for word into the prompt of every picture set there, so describe the place itself, not a moment in it. **For a recurring character** with a `content/characters/<id>/places.json`, use the places planned there for this story (its id is the story's), copied word for word with `"character": "<id>"`, and start the palette from its accents. Never use a place planned for another story or listed in `taken`; if the story needs one more, add it to `places.json` first and ask the user.
 - `worldRules`: what's magical and what isn't, and the safety frame.
 - `palette`: 5–8 story accents (name → hex) for the cast's colors and the story's light. They must sit well on the story's own style palette.
 - `theme` in a sentence, `tone` 1–2 words, `pitch` in 2–3 sentences.

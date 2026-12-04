@@ -1,8 +1,9 @@
 rules_version = '2';
 
-// Tale Time Studio's corrections and drafts (docs/studio.md), on the family's private website. A correction suggests a
-// change to a page's words; `uv run story corrections approve` writes the pending ones into
-// content/stories/<id>/story/<lang>.json (the master text). A draft is a story being imagined, its tree of pages built
+// Tale Time Studio's corrections, notes and drafts (docs/studio.md), on the family's private website. A correction
+// suggests a change to a page's words; `uv run story corrections approve` writes the pending ones into
+// content/stories/<id>/story/<lang>.json (the master text). A note is anything else to change on a page (`uv run story
+// notes` lists them). A draft is a story being imagined, its tree of pages built
 // by hand; `uv run story drafts` reads it for the pipeline. Both commands use the owner's gcloud login, which these rules
 // don't apply to. Nothing else lives here.
 service cloud.firestore {
@@ -54,6 +55,23 @@ service cloud.firestore {
       // Whoever wrote a correction can take it back while it's pending.
       allow delete: if isStudioReader() && resource.data.status == 'pending'
         && resource.data.author == request.auth.token.email;
+    }
+
+    // A note on a page of a story: anything to change in its picture, its choice or its words, written whenever (with
+    // the language being read). `uv run story notes` lists them. Both accounts can delete any note, once it's dealt with.
+    match /notes/{id} {
+      allow read: if isStudioReader();
+      allow create: if isStudioReader()
+        && request.resource.data.keys().hasAll(['story', 'node', 'text', 'author', 'created'])
+        && request.resource.data.keys().hasOnly(['story', 'node', 'lang', 'text', 'author', 'authorName', 'created'])
+        && request.resource.data.author == request.auth.token.email
+        && request.resource.data.created == request.time
+        && isText(request.resource.data.story, 100)
+        && isText(request.resource.data.node, 100)
+        && isText(request.resource.data.text, 5000) && request.resource.data.text.size() > 0
+        && (!('lang' in request.resource.data) || isText(request.resource.data.lang, 10))
+        && (!('authorName' in request.resource.data) || isText(request.resource.data.authorName, 200));
+      allow delete: if isStudioReader();
     }
 
     // A draft's fields (studio/draft.js): its title, idea, category, character and language, its first page and its

@@ -1,5 +1,6 @@
 package com.nicolasguillen.taletime.feature.parents
 
+import com.nicolasguillen.taletime.domain.Subscription
 import com.nicolasguillen.taletime.fakes.FakeProgress
 import com.nicolasguillen.taletime.fakes.FakePurchases
 import com.nicolasguillen.taletime.fakes.FakeSettings
@@ -16,6 +17,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ParentsViewModelTest {
@@ -30,13 +32,14 @@ class ParentsViewModelTest {
 
     @Test
     fun restoringSaysWhatTheStoreFound() {
-        val purchases = FakePurchases(onTheAccount = setOf("tiny"))
+        val purchases = FakePurchases(onTheAccount = true)
         val vm = parents(purchases)
         assertNull(vm.state.value.restored)
+        assertFalse(vm.state.value.subscription.active)
         vm.onEvent(ParentsEvent.RestorePurchases)
-        assertEquals(Restored.SOME, vm.state.value.restored)
+        assertEquals(Restored.SUBSCRIBED, vm.state.value.restored)
         assertFalse(vm.state.value.restoring)
-        assertEquals(setOf("tiny"), purchases.owned.value)
+        assertTrue(vm.state.value.subscription.active)
 
         assertEquals(
             Restored.NOTHING,
@@ -50,5 +53,14 @@ class ParentsViewModelTest {
                 .also { it.onEvent(ParentsEvent.RestorePurchases) }
                 .state.value.restored,
         )
+    }
+
+    @Test
+    fun theSubscriptionShowsWithTheStoresPageToManageIt() {
+        val purchases = FakePurchases()
+        val vm = parents(purchases)
+        val url = "https://apps.apple.com/account/subscriptions"
+        purchases.subscription.value = Subscription(active = true, manageUrl = url)
+        assertEquals(Subscription(active = true, manageUrl = url), vm.state.value.subscription)
     }
 }

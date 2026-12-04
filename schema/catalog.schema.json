@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Catalog",
-  "description": "The bookshelf (content/catalog.json): which stories the app offers, in shelf order, and which are free or paid. Hand-edited. `story package` turns it into the catalog the app downloads (schema/published-catalog.schema.json). See docs/story-format.md.",
+  "description": "The bookshelf (content/catalog.json): which stories the app offers, in shelf order, and which are free or need the subscription. Hand-edited. `story package` turns it into the catalog the app downloads (schema/published-catalog.schema.json). See docs/story-format.md.",
   "type": "object",
   "additionalProperties": false,
   "required": ["stories"],
@@ -16,12 +16,7 @@
       "required": ["id", "access"],
       "properties": {
         "id": { "$ref": "#/$defs/slug", "description": "A story folder in content/stories/." },
-        "access": { "enum": ["free", "paid"], "description": "Free stories are open to everyone. A paid one opens once its product is bought (behind the parental gate)." },
-        "product": {
-          "type": "string",
-          "pattern": "^[a-z0-9][a-z0-9_.]{0,99}$",
-          "description": "Store product id of the one-time purchase that unlocks a paid story, the same id on the App Store and Google Play (lowercase letters, digits, '_' and '.'; Google Play allows no '-')."
-        },
+        "access": { "enum": ["free", "subscription"], "description": "Free stories are open to everyone. A subscription story opens while the store account has an active subscription (one subscription opens them all; it's bought behind the parental gate, docs/purchases.md)." },
         "approved": {
           "type": "array",
           "items": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
@@ -29,10 +24,7 @@
           "uniqueItems": true,
           "description": "The languages approved for the production channel (release builds), the story's first language included only if it's listed. The story is published there in these and no other, once every picture is delivered. A translation listed must be approved by a native speaker too (its status in translations/<lang>.json). Without this list the story isn't published to production. The draft channel has every language."
         }
-      },
-      "if": { "properties": { "access": { "const": "paid" } } },
-      "then": { "required": ["product"] },
-      "else": { "not": { "required": ["product"] } }
+      }
     }
   }
 }

@@ -203,6 +203,9 @@ export function highlight(root, doc, lay, id) {
   for (const el of tree.querySelectorAll(".tn")) {
     const n = el.dataset.node;
     el.classList.toggle("sel", n === id);
+    // The ripple of "See in the tree" is for the page it was asked for: off once another is selected, so it doesn't
+    // ripple again when this one is selected later.
+    if (n !== id) el.classList.remove("arrive");
     el.classList.toggle("on", up.has(n) || down.has(n));
   }
   lay.edges.forEach((e, i) => {
