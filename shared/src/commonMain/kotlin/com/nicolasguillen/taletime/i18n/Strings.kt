@@ -273,7 +273,8 @@ val EnglishStrings =
                 "path by path, before it's published. Nothing is generated while your child reads.",
         aboutPrivacy =
             "Tale Time collects nothing about your child: no accounts, no ads, no analytics, no tracking. Progress " +
-                "and settings never leave this device. Purchases are checked with RevenueCat under a random ID.",
+                "and settings never leave this device. Purchases, and the welcome a grown-up sees on the first launch, " +
+                "go through RevenueCat under a random ID.",
         version = { version -> "Version $version" },
     )
 
@@ -411,8 +412,8 @@ val SpanishStrings =
                 "revisa, camino por camino, antes de publicarlo. Nada se genera mientras tu hijo o hija lee.",
         aboutPrivacy =
             "Tale Time no recopila nada sobre tu hijo o hija: ni cuentas, ni anuncios, ni analíticas, ni rastreo. El " +
-                "progreso y los ajustes nunca salen de este dispositivo. Las compras se verifican con RevenueCat con " +
-                "un identificador aleatorio.",
+                "progreso y los ajustes nunca salen de este dispositivo. Las compras, y la bienvenida que ve un adulto " +
+                "la primera vez que se abre la app, pasan por RevenueCat con un identificador aleatorio.",
         version = { version -> "Versión $version" },
     )
 

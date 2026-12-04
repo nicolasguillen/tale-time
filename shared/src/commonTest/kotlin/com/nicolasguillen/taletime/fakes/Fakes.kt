@@ -5,6 +5,7 @@ import com.nicolasguillen.taletime.domain.CatalogEntry
 import com.nicolasguillen.taletime.domain.Download
 import com.nicolasguillen.taletime.domain.HostedFile
 import com.nicolasguillen.taletime.domain.Installed
+import com.nicolasguillen.taletime.domain.Language
 import com.nicolasguillen.taletime.domain.LanguageOffer
 import com.nicolasguillen.taletime.domain.Library
 import com.nicolasguillen.taletime.domain.Period
@@ -19,6 +20,7 @@ import com.nicolasguillen.taletime.domain.StoryBundle
 import com.nicolasguillen.taletime.domain.StoryLibrary
 import com.nicolasguillen.taletime.domain.StoryProgress
 import com.nicolasguillen.taletime.domain.Subscription
+import com.nicolasguillen.taletime.domain.WelcomePaywall
 import com.nicolasguillen.taletime.fixtures.SCHEMA_FIXTURES
 import com.nicolasguillen.taletime.platform.NarrationPlayer
 import com.nicolasguillen.taletime.story.Step
@@ -268,5 +270,14 @@ class FakePurchases(
         restored++
         if (onTheAccount == true) subscribed(true)
         return onTheAccount?.let { subscription.value.active }
+    }
+}
+
+/** RevenueCat's paywall, never drawn: the languages it was opened in, in order. */
+class FakeWelcomePaywall : WelcomePaywall {
+    val shown = mutableListOf<Language>()
+
+    override fun show(language: Language) {
+        shown += language
     }
 }

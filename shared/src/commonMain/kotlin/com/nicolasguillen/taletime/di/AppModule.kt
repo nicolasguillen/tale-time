@@ -15,6 +15,7 @@ import com.nicolasguillen.taletime.feature.cover.CoverViewModel
 import com.nicolasguillen.taletime.feature.parents.ParentsViewModel
 import com.nicolasguillen.taletime.feature.reader.ReaderViewModel
 import com.nicolasguillen.taletime.feature.shelf.ShelfViewModel
+import com.nicolasguillen.taletime.feature.welcome.WelcomeViewModel
 import com.nicolasguillen.taletime.platform.AgentFlags
 import com.nicolasguillen.taletime.platform.BuildInfo
 import com.nicolasguillen.taletime.platform.LibraryDirectory
@@ -75,6 +76,7 @@ val featureModule =
             )
         }
         viewModelOf(::ParentsViewModel)
+        viewModelOf(::WelcomeViewModel)
     }
 
 /** All Koin modules, in the order they're loaded. */

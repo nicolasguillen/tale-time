@@ -10,6 +10,8 @@ final class WalkthroughTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
+        // Not the first launch's welcome: testTheWelcomeOpensRevenueCatsPaywallBehindTheGate asks for it.
+        app.launchArguments = ["-skipWelcome"]
         app.launch()
     }
 
@@ -159,6 +161,31 @@ final class WalkthroughTests: XCTestCase {
         screenshot.name = "Lifetime bought"
         screenshot.lifetime = .keepAlways
         add(screenshot)
+    }
+
+    /// The first launch's welcome, shown again with `-showWelcome`: the parental gate over the shelf once the store's
+    /// plans are there, then RevenueCat's paywall over the whole app (docs/purchases.md, "The welcome"). Online only.
+    func testTheWelcomeOpensRevenueCatsPaywallBehindTheGate() {
+        app.terminate()
+        app.launchArguments = ["-showWelcome"]
+        app.launch()
+        let question = app.staticTexts.matching(NSPredicate(format: "label CONTAINS ' por '")).firstMatch
+        XCTAssertTrue(question.waitForExistence(timeout: 20), "No gate on the welcome: are the store's plans there?")
+        let gate = XCTAttachment(screenshot: app.screenshot())
+        gate.name = "Welcome gate"
+        gate.lifetime = .keepAlways
+        add(gate)
+        passTheGate()
+        // RevenueCat's paywall is presented full screen, over the app's own screen.
+        XCTAssertTrue(element("Mis libros").waitForNonExistence(timeout: 20), "RevenueCat's paywall didn't open")
+        // Its words are the dashboard's, so any text will do; none means it opened blank (a published paywall that
+        // iOS can't draw, docs/purchases.md, "The welcome").
+        XCTAssertTrue(app.staticTexts.firstMatch.waitForExistence(timeout: 20), "RevenueCat's paywall is blank")
+        sleep(1)
+        let paywall = XCTAttachment(screenshot: app.screenshot())
+        paywall.name = "Welcome paywall"
+        paywall.lifetime = .keepAlways
+        add(paywall)
     }
 
     /// Opens Noelia's cover: in My Books once downloaded, else in the Store. Returns its tile.

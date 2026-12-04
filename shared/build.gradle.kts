@@ -424,6 +424,7 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.ktor.client.okhttp)
             implementation(libs.revenuecat.purchases)
+            implementation(libs.revenuecat.purchases.ui)
         }
         iosMain.dependencies {
             implementation(libs.ktor.client.darwin)

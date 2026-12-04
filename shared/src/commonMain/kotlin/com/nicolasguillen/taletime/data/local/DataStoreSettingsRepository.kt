@@ -3,6 +3,7 @@ package com.nicolasguillen.taletime.data.local
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.nicolasguillen.taletime.domain.Language
@@ -38,6 +39,7 @@ class DataStoreSettingsRepository(
             prefs[Keys.textSize] = next.textSize.name
             // Only a real choice is kept: the default stays a default, not a pick.
             if (next.language != current.language) prefs[Keys.language] = next.language.code
+            prefs[Keys.welcomed] = next.welcomed
         }
     }
 
@@ -46,11 +48,13 @@ class DataStoreSettingsRepository(
         return Settings(
             textSize = TextSize.entries.firstOrNull { it.name == this[Keys.textSize] } ?: defaults.textSize,
             language = Language.of(this[Keys.language]) ?: defaults.language,
+            welcomed = this[Keys.welcomed] ?: defaults.welcomed,
         )
     }
 
     private object Keys {
         val textSize = stringPreferencesKey("text_size")
         val language = stringPreferencesKey("language")
+        val welcomed = booleanPreferencesKey("welcomed")
     }
 }

@@ -15,7 +15,7 @@ final class PageTurnPerformanceTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
-        app.launchArguments = ["-skipReading"]
+        app.launchArguments = ["-skipReading", "-skipWelcome"]
         app.launch()
     }
 

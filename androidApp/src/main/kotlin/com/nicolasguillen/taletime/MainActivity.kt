@@ -8,6 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.nicolasguillen.taletime.data.PlayPaywall
 import com.nicolasguillen.taletime.data.PlayStoreClient
 import com.nicolasguillen.taletime.platform.takeAgentFlags
 
@@ -28,11 +29,14 @@ class MainActivity : ComponentActivity() {
         takeAgentFlags(intent)
         // Google Play's purchase sheet opens over this activity.
         PlayStoreClient.attach(this)
+        // So does RevenueCat's paywall, for the first launch's welcome.
+        PlayPaywall.attach(this)
         setContent { App() }
     }
 
     override fun onDestroy() {
         PlayStoreClient.detach(this)
+        PlayPaywall.detach(this)
         super.onDestroy()
     }
 }
