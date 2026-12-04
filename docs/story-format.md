@@ -147,7 +147,7 @@ The bible's `title` holds every language too. A reader downloads a story once, i
 | `access` | `free` (open to everyone: every character's intro story), or `subscription`: open while the store account has the monthly subscription or lifetime, either of which, bought behind the parental gate, opens every `subscription` story; no story has a product of its own ([purchases.md](purchases.md)). |
 | `approved` | The languages approved for the production channel (release builds), e.g. `["es"]`: the story is published there in these and no other, the first language included only if it's listed. A translation listed must also be approved by a native speaker (`"status": "approved"` in `translations/<lang>.json`). Without it the story isn't published to production. The app reads a story in the app's language when it's there, else in the first one published. The draft channel has every language. |
 
-`story check` checks that every entry is a written story, ids are unique (and no id is `app`), each approved language is one the story is written in (and a translation a native speaker approved), and warns if the shelf doesn't open with a free story. No story ships inside the app: `story package` turns this file into the published catalog (below), and the app's build keeps only a copy of the titles (`files/shelf.json`) for a first launch offline.
+`story check` checks that every entry is a written story, ids are unique (and no id is `app`), each approved language is one the story is written in (and a translation a native speaker approved), and warns if the shelf doesn't open with a free story. `story package` turns this file into the published catalog (below). The app's build keeps a copy of the titles (`files/shelf.json`) for a first launch offline, and puts inside the app the free stories of the intro band (`2-5`), as they're published in the channel the build reads (production for a release build, draft for a debug one: AGENTS.md, "Distribution").
 
 ## Published stories
 
@@ -184,7 +184,7 @@ Every file is named after its contents (the first 10 hex characters of its SHA-2
 
 | Band | Words per page | Pages per play-through | Forks per play-through | Pages in total | Endings | Images at most |
 |---|---|---|---|---|---|---|
-| 2–5 (intro) | 10–30 | 4–6 | 1 | 5–8 | 2 | 12 |
+| 2–5 (intro) | 10–30 | 4–7 | 1 | 5–9 | 2 | 12 |
 | 3–5 | 15–40 | 6–8 | 2–3 | 10–16 | 3 | 30 |
 | 4–7 | 40–80 | 8–12 | 3–5 | 18–28 | 4–6 | 50 |
 | 7–10 | 80–150 | 12–18 | 5–7 | 30–45 | 6–8 | 80 |

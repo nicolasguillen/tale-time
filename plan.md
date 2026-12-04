@@ -91,7 +91,7 @@ Each story is written for one category, named in its bible and shown on its cove
 
 | Category | Words per page | Pages per play-through | Forks per play-through | Pages in total | Endings | Images at most | Narrator's pace |
 |---|---|---|---|---|---|---|---|
-| Intro | 10–30 | 4–6 | 1 | 5–8 | 2 | 12 | 120 wpm |
+| Intro | 10–30 | 4–7 | 1 | 5–9 | 2 | 12 | 120 wpm |
 | Principiante | 5–20 | 5–7 | 1–2 | 8–12 | 2 | 20 | 110 wpm |
 | Avanzado | 20–50 | 7–10 | 2–3 | 12–20 | 3–4 | 35 | 130 wpm |
 | Muy avanzado | 50–100 | 10–14 | 3–5 | 18–28 | 4–6 | 50 | 145 wpm |
@@ -113,7 +113,7 @@ One per character, free, inside the app from the first launch. The launch has th
 1. **Meet the character**: their look, name, refrain, a friend, their home.
 2. **Learn the app by doing it**: listen while the words appear, turn a page by its folded corner, pick a card at the fork, reach an ending, then tap the "?" badge to go back and find the other one.
 
-**Shape:** 5–8 pages, **one fork**, two endings, both happy. About two minutes. Written between Principiante and Avanzado, so it works for the youngest reader and doesn't bore an older one. The story's own words stay in its world ("¿Y ahora qué hacemos? ¡Elige tú!" is fine; "tap the corner" isn't).
+**Shape:** 5–9 pages, **one fork**, two endings, both happy. About two minutes. Written between Principiante and Avanzado, so it works for the youngest reader and doesn't bore an older one. The story's own words stay in its world ("¿Y ahora qué hacemos? ¡Elige tú!" is fine; "tap the corner" isn't).
 
 **Teaching without words** (app work): the first time, a small animated hand shows the folded corner, the cards glow a little longer at the fork, and the "?" badge pulses at the end. The hints show in the first story a child reads, whichever it is, and never again once each one has been done. No text and no extra clip.
 
@@ -241,7 +241,7 @@ Everything built in the app carries over: the reader, narration, the page turn, 
 - [ ] Translate it into English and German; a native read-through of each
 - [ ] Pick the English and German narrators (ElevenLabs voice library, [docs/audio.md](docs/audio.md))
 - [ ] Its pictures (ChatGPT) and narration in every approved language (ElevenLabs)
-- [ ] App: intro stories ship inside the app and are installed at the first launch; My Books has it from the start
+- [x] App: intro stories ship inside the app and are installed at the first launch; My Books has it from the start (2026-12-04: the build fetches the free stories of the intro band from the channel it reads, production for release builds, draft for debug ones)
 - [ ] App: the first-run hints (the hand on the corner, the cards, the "?")
 - [ ] Try it on a phone and a tablet; a first playtest with kids of each category's age
 

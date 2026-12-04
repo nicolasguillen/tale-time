@@ -27,6 +27,6 @@ uv run pytest -q
 - **Android:** `./gradlew :androidApp:installDebug`, or run `androidApp` from Android Studio.
 - **iOS:** open `iosApp/iosApp.xcodeproj` in Xcode and run. The project is generated from `iosApp/project.yml` with XcodeGen (`cd iosApp && xcodegen generate`).
 - **Tests:** `./gradlew :shared:allTests` (JVM + iOS simulator), or `./gradlew :shared:testAndroidHostTest` for the JVM only. **Lint:** `./gradlew ktlintCheck`.
-- No story ships inside the app: each is downloaded in the language a reader picks, kept for offline reading and updated when the app opens online. `story package` builds the downloads from `content/`, and `story publish draft` / `story publish production` upload them to Firebase Storage for debug and release builds (see AGENTS.md, "Distribution").
+- Only the free intro stories ship inside the app (fetched from the published channel at build time, on My Books from the first launch); every other story is downloaded in the language a reader picks, kept for offline reading and updated when the app opens online. `story package` builds the downloads from `content/`, and `story publish draft` / `story publish production` upload them to Firebase Storage for debug and release builds (see AGENTS.md, "Distribution").
 
 Firebase project: `tale-time-b537d` (Storage for story downloads, rules in `backend/`).

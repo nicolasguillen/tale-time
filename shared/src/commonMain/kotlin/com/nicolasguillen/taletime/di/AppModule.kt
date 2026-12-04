@@ -23,6 +23,7 @@ import com.nicolasguillen.taletime.resources.Res
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
 import okio.FileSystem
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -33,14 +34,20 @@ val dataModule =
         // Lives as long as the app: downloads and updates outlive the screen that started them.
         single<CoroutineScope> { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
         single<StoryLibrary> {
+            val settings = get<SettingsRepository>()
             HostedStoryLibrary(
                 http = get(),
                 fileSystem = FileSystem.SYSTEM,
                 directory = get<LibraryDirectory>().path,
                 // Debug builds read every story as it is (`story publish draft`); release builds, the finished ones.
                 source = if (get<BuildInfo>().debug) ContentSource.Draft else ContentSource.Production,
-                readBundledShelf = { Res.readBytes("files/shelf.json") },
+                readInsideTheApp = { path -> Res.readBytes("files/$path") },
                 scope = get(),
+                preferredLanguage = {
+                    settings.settings
+                        .first()
+                        .language.code
+                },
             )
         }
         single<ProgressRepository> { RoomProgressRepository(get<TaleTimeDatabase>().progress()) }

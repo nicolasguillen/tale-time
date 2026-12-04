@@ -23,8 +23,8 @@ final class WalkthroughTests: XCTestCase {
         e.tap()
     }
 
-    /// No story ships inside the app: a debug build downloads them from the draft channel on Firebase Storage, so
-    /// publish it first (`cd tools && uv run story publish draft`).
+    /// Only the intro story ships inside the app: a debug build downloads the others from the draft channel on
+    /// Firebase Storage, so publish it first (`cd tools && uv run story publish draft`).
     func testReadToAnEndingAndVisitTheParentsArea() {
         openNoelia()
         if !element("Leer").waitForExistence(timeout: 3) && !element("Empezar de nuevo").exists {

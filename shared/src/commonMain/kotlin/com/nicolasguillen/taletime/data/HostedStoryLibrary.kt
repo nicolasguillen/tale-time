@@ -55,35 +55,55 @@ import kotlin.time.TimeSource
 const val CATALOG_PATH = "catalog.json"
 
 /**
- * Where the stories are downloaded from: a path in one channel's folder on the content host (`catalog.json`,
- * `<id>/<file>`) → its URL. The files are written by `story package` and uploaded by `story publish <channel>`
- * (tools/storytool/package.py, publish.py).
+ * Where the stories are downloaded from: one channel's folder on the content host (`catalog.json`, `<id>/<file>`). The
+ * files are written by `story package` and uploaded by `story publish <channel>` (tools/storytool/package.py,
+ * publish.py).
+ *
+ * @property channel [DRAFT] or [PRODUCTION].
  */
-fun interface ContentSource {
-    fun url(path: String): String
+class ContentSource(
+    val channel: String,
+    private val urlOf: (path: String) -> String,
+) {
+    /** A path in the channel's folder → its URL. */
+    fun url(path: String): String = urlOf(path)
 
     companion object {
         const val BUCKET = "tale-time-b537d.firebasestorage.app"
+        const val DRAFT = "draft"
+        const val PRODUCTION = "production"
 
         /** The finished stories, for release builds: `stories/production/`. */
-        val Production = firebase("production")
+        val Production = firebase(PRODUCTION)
 
         /**
          * Every story as it is, for debug builds: `stories/draft/`, with draft translations and whatever pictures and
          * clips are delivered so far.
          */
-        val Draft = firebase("draft")
+        val Draft = firebase(DRAFT)
 
         /**
          * A channel's folder on Firebase Storage: plain HTTPS, no Firebase SDK. backend/storage.rules lets anyone read
          * single files under stories/. Paths are `[a-z0-9-./]`, so only the slashes need escaping.
          */
         private fun firebase(channel: String) =
-            ContentSource { path ->
+            ContentSource(channel) { path ->
                 "https://firebasestorage.googleapis.com/v0/b/$BUCKET/o/${"stories/$channel/$path".replace("/", "%2F")}?alt=media"
             }
     }
 }
+
+/**
+ * The intro stories inside the app (`files/intro/catalog.json`, plan.md §5): their entries in the catalog of the
+ * [channel] the build fetched them from, and the clips every story shares. Their files are next to it, in
+ * `files/intro/stories/<id>/` and `files/intro/app/` (shared/build.gradle.kts, FetchIntroStories).
+ */
+@Serializable
+internal data class IntroInsideTheApp(
+    val channel: String,
+    val stories: List<CatalogEntry> = emptyList(),
+    val narration: Map<String, Map<String, HostedFile>> = emptyMap(),
+)
 
 /** `stories/<id>/manifest-<hash>.json` (schema/manifest.schema.json): every file of one version of a story. */
 @Serializable
@@ -133,7 +153,7 @@ internal data class Timings(
  * The stories from the content host ([source]), kept in [directory] to read offline:
  *
  * ```
- * catalog.json            the last catalog fetched (the copy that ships inside the app stands in until then)
+ * catalog.json            the last catalog fetched (the shelf inside the app stands in until then)
  * installed.json          story id → its manifest, the languages downloaded and the one it's read in
  * stories/<id>/<file>     its files, named after their contents: cover, manifests, texts, pictures, clips
  * app/<file>              the clips every story shares (the end of a story), named after their contents
@@ -145,8 +165,13 @@ internal data class Timings(
  * read is never pulled from under the reader. A story is downloaded whole, in every language it's published in, so it
  * can switch language offline. One download, update or delete runs at a time.
  *
- * @param readBundledShelf the shelf that ships inside the app (`files/shelf.json`): only titles, until the first
- *   launch online.
+ * The intro stories come inside the app ([IntroInsideTheApp]): each launch puts on the device the ones it doesn't have
+ * that are on the shelf, so they're on My Books from the first launch, offline, and come back after the parents area
+ * deletes every story. From then on they're like any other: the catalog brings their new versions.
+ *
+ * @param readInsideTheApp a file in the app's `files/` folder: `shelf.json`, the shelf until the first launch online
+ *   (only titles), and the intro stories in `intro/`. Throws when there's no such file.
+ * @param preferredLanguage the language to read an intro story in, when it has it: the app's.
  * @param scope where downloads run: they outlive the screen that started them.
  * @param refreshEvery how often [refresh] goes online: once per launch, not again when the app comes back to the
  *   front a moment later.
@@ -156,8 +181,9 @@ class HostedStoryLibrary(
     private val fileSystem: FileSystem,
     private val directory: Path,
     private val source: ContentSource,
-    private val readBundledShelf: suspend () -> ByteArray,
+    private val readInsideTheApp: suspend (path: String) -> ByteArray,
     private val scope: CoroutineScope,
+    private val preferredLanguage: suspend () -> String? = { null },
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val refreshEvery: Duration = 1.minutes,
     private val clock: TimeSource = TimeSource.Monotonic,
@@ -297,13 +323,14 @@ class HostedStoryLibrary(
 
     // Catalog ---------------------------------------------------------------------------------------------------------
 
-    /** The catalog and what's downloaded, as saved on the device. */
+    /** The catalog and what's downloaded, as saved on the device, with the intro stories inside the app. */
     private suspend fun readSaved() {
         val saved =
             withContext(io) {
+                val intro = introInsideTheApp()
                 val catalog =
                     readText(catalogFile)?.let { runCatching { CatalogParser.parseCatalog(it) }.getOrNull() }
-                        ?: runCatching { CatalogParser.parseCatalog(readBundledShelf().decodeToString()) }.getOrDefault(Catalog())
+                        ?: shelfInsideTheApp(intro)
                 val stories = catalog.stories
                 sharedClips = catalog.narration
                 val installed =
@@ -311,9 +338,96 @@ class HostedStoryLibrary(
                         ?.let { runCatching { json.decodeFromString<Map<String, Installed>>(it) }.getOrNull() }
                         .orEmpty()
                         .filter { (id, story) -> fileSystem.exists(storiesDir / id / story.manifest) }
+                        .let { if (intro != null) installIntro(intro, stories, it) else it }
                 Library(ready = true, stories = stories, covers = covers(stories), installed = installed, narration = sharedOnDevice())
             }
         mutableState.update { saved.copy(downloads = it.downloads) }
+    }
+
+    // Inside the app --------------------------------------------------------------------------------------------------
+
+    /** The intro stories inside the app, unless a release build finds them as they are in the draft channel. */
+    private suspend fun introInsideTheApp(): IntroInsideTheApp? =
+        runCatching { json.decodeFromString<IntroInsideTheApp>(readInsideTheApp(INTRO_CATALOG).decodeToString()) }
+            .getOrNull()
+            ?.takeIf { it.channel == source.channel || it.channel == ContentSource.PRODUCTION }
+
+    /** The shelf inside the app, with the intro stories' own entries (their cover and their manifest). */
+    private suspend fun shelfInsideTheApp(intro: IntroInsideTheApp?): Catalog {
+        val shelf = runCatching { CatalogParser.parseCatalog(readInsideTheApp(SHELF).decodeToString()) }.getOrDefault(Catalog())
+        val entries = intro?.stories.orEmpty().associateBy { it.id }
+        return Catalog(
+            stories = shelf.stories.map { entries[it.id] ?: it },
+            narration = shelf.narration.ifEmpty { intro?.narration.orEmpty() },
+        )
+    }
+
+    /**
+     * Puts on the device the intro stories inside the app that it doesn't have and that are on [shelf] (one taken off
+     * the shelf isn't put back), and the clips every story shares that the app has. Returns what's on the device then.
+     */
+    private suspend fun installIntro(
+        intro: IntroInsideTheApp,
+        shelf: List<CatalogEntry>,
+        installed: Map<String, Installed>,
+    ): Map<String, Installed> {
+        val onShelf = shelf.map { it.id }.toSet()
+        val added =
+            intro.stories
+                .filter { it.id !in installed && it.id in onShelf }
+                .mapNotNull { entry ->
+                    runCatching { entry.id to copyIntro(entry) }
+                        .onFailure { if (it is CancellationException) throw it }
+                        .getOrNull()
+                }.toMap()
+        val shared =
+            intro.narration.values
+                .flatMap { it.values }
+                .map { it.file }
+                .toSet()
+        for (clip in sharedClips.values.flatMap { it.values }.filter { it.file in shared }) {
+            runCatching { copyInsideTheApp("$INTRO/$SHARED_FOLDER/${clip.file}", sharedDir / clip.file, clip.bytes, clip.sha256) }
+                .onFailure { if (it is CancellationException) throw it }
+        }
+        if (added.isEmpty()) return installed
+        val all = installed + added
+        write(installedFile, json.encodeToString(all).encodeToByteArray())
+        return all
+    }
+
+    /** Copies an intro story from inside the app: its manifest, its cover and every file of every language. */
+    private suspend fun copyIntro(entry: CatalogEntry): Installed {
+        val ref = entry.manifest ?: throw IllegalStateException("'${entry.id}' has no manifest")
+        val folder = storiesDir / entry.id
+
+        suspend fun copy(file: HostedFile) =
+            copyInsideTheApp("$INTRO/stories/${entry.id}/${file.file}", folder / file.file, file.bytes, file.sha256)
+
+        copy(ref)
+        entry.cover?.let { copy(it) }
+        val manifest = readManifest(entry.id, ref.file)
+        val langs = manifest.languages.keys.toList()
+        for (name in manifest.filesFor(langs)) {
+            val info = manifest.files[name] ?: throw StoryFormatException("The manifest doesn't describe '$name'")
+            copy(HostedFile(name, info.bytes, info.sha256))
+        }
+        val preferred = preferredLanguage()
+        return Installed(ref.file, langs, preferred?.takeIf { it in langs } ?: langs.first())
+    }
+
+    /** Copies a file from inside the app to [to], unless it's on the device already, and checks its size and SHA-256. */
+    private suspend fun copyInsideTheApp(
+        path: String,
+        to: Path,
+        bytes: Long,
+        sha256: String,
+    ) {
+        if (fileSystem.metadataOrNull(to)?.size == bytes) return
+        val data = readInsideTheApp(path)
+        check(
+            data.size.toLong() == bytes && data.toByteString().sha256().hex() == sha256.lowercase(),
+        ) { "$path doesn't match its checksum" }
+        write(to, data)
     }
 
     /** The catalog from the host, saved for offline launches, or null when it can't be fetched. */
@@ -613,6 +727,11 @@ class HostedStoryLibrary(
     private companion object {
         /** The folder of the clips every story shares, in a channel's folder on the host and on the device. */
         const val SHARED_FOLDER = "app"
+
+        /** The shelf inside the app, and the intro stories' folder and catalog. */
+        const val SHELF = "shelf.json"
+        const val INTRO = "intro"
+        const val INTRO_CATALOG = "$INTRO/catalog.json"
 
         /** Files downloaded at the same time. */
         const val PARALLEL_DOWNLOADS = 4

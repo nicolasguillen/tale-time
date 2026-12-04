@@ -15,7 +15,7 @@ class Budget:
 INTRO_BAND = "2-5"  # the intro stories: one per recurring character, free and in the app (plan.md §5)
 
 BANDS: dict[str, Budget] = {
-    INTRO_BAND: Budget((10, 30), (4, 6), (1, 1), (5, 8), (2, 2), 12),
+    INTRO_BAND: Budget((10, 30), (4, 7), (1, 1), (5, 9), (2, 2), 12),
     "3-5": Budget((15, 40), (6, 8), (2, 3), (10, 16), (3, 3), 30),
     "4-7": Budget((40, 80), (8, 12), (3, 5), (18, 28), (4, 6), 50),
     "7-10": Budget((80, 150), (12, 18), (5, 7), (30, 45), (6, 8), 80),

@@ -1,6 +1,6 @@
 # Store releases
 
-How the app gets to the App Store and Google Play: fastlane (`fastlane/Fastfile`, run from the repo root, installed with Homebrew) builds a signed release, uploads it and moves it toward production. Stories aren't part of a release: release builds download the **production** channel, so publish it first (`cd tools && uv run story publish production`, only when the user asks). Every `build` lane checks that the production catalog is online and stops otherwise (`skip_catalog_check:true` skips the check).
+How the app gets to the App Store and Google Play: fastlane (`fastlane/Fastfile`, run from the repo root, installed with Homebrew) builds a signed release, uploads it and moves it toward production. Stories aren't part of a release, except the intro stories: release builds download the **production** channel, and a release build puts inside the app the intro stories published there when it's built (*Noelia and Coco* isn't yet), so publish it first (`cd tools && uv run story publish production`, only when the user asks). Every `build` lane checks that the production catalog is online and stops otherwise (`skip_catalog_check:true` skips the check).
 
 ## Versions
 

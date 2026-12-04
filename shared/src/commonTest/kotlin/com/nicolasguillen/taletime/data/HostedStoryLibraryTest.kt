@@ -14,6 +14,11 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
 import okio.ByteString.Companion.toByteString
 import okio.Path.Companion.toPath
 import okio.fakefilesystem.FakeFileSystem
@@ -21,6 +26,7 @@ import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration
@@ -44,6 +50,15 @@ class HostedStoryLibraryTest {
     private val shelfInsideTheApp =
         """{ "format": 1, "stories": [ { "id": "tiny", "access": "free", "ageBand": "3-5", "title": { "en": "Tiny" } } ] }"""
 
+    /** The app's `files/` folder: the shelf, and the intro stories once [putInsideTheApp] puts them there. */
+    private val insideTheApp = mutableMapOf("shelf.json" to shelfInsideTheApp.encodeToByteArray())
+
+    /** The channel the app downloads from: a debug build's, unless a test makes it a release build. */
+    private var channel = ContentSource.DRAFT
+
+    /** The language the app speaks, or null when nothing's known. */
+    private var appLanguage: String? = null
+
     private fun TestScope.library(scope: CoroutineScope = backgroundScope): HostedStoryLibrary {
         val engine =
             MockEngine { request ->
@@ -62,9 +77,10 @@ class HostedStoryLibraryTest {
             fileSystem = disk,
             directory = dir,
             // The channel's folder is stories/ on the fake host.
-            source = { path -> "https://host.test/stories/$path" },
-            readBundledShelf = { shelfInsideTheApp.encodeToByteArray() },
+            source = ContentSource(channel) { path -> "https://host.test/stories/$path" },
+            readInsideTheApp = { path -> insideTheApp[path] ?: throw IllegalStateException("$path isn't inside the app") },
             scope = scope,
+            preferredLanguage = { appLanguage },
             // Everything on the test's thread: the fake disk isn't made for threads.
             io = StandardTestDispatcher(testScheduler),
             refreshEvery = Duration.ZERO,
@@ -149,6 +165,25 @@ class HostedStoryLibraryTest {
                 """"$lang":{$entries}"""
             }
         host["stories/catalog.json"] = """{ "format": 1, "narration": {$narration}, "stories": [] }""".encodeToByteArray()
+    }
+
+    /**
+     * Puts what the host serves inside the app, like the build does (shared/build.gradle.kts, FetchIntroStories): the
+     * tiny story's files, the clips every story shares, and the catalog, with the [from] channel and [narration].
+     */
+    private fun putInsideTheApp(
+        from: String = ContentSource.DRAFT,
+        narration: JsonElement? = null,
+    ) {
+        for ((path, data) in host) {
+            when {
+                path.startsWith("stories/tiny/") -> insideTheApp["intro/$path"] = data
+                path.startsWith("stories/app/") -> insideTheApp["intro/${path.removePrefix("stories/")}"] = data
+            }
+        }
+        val catalog = Json.parseToJsonElement(host.getValue("stories/catalog.json").decodeToString()).jsonObject
+        val intro = catalog + ("channel" to JsonPrimitive(from)) + listOfNotNull(narration?.let { "narration" to it })
+        insideTheApp["intro/catalog.json"] = JsonObject(intro).toString().encodeToByteArray()
     }
 
     private suspend fun HostedStoryLibrary.downloaded(storyId: String): Installed =
@@ -451,5 +486,107 @@ class HostedStoryLibraryTest {
                 library.state.value.narration["es"]
                     ?.keys,
             )
+        }
+
+    @Test
+    fun theIntroStoryInsideTheAppIsOnTheDeviceFromTheFirstLaunchOffline() =
+        runTest {
+            publishShared(mapOf("es" to mapOf("the-end" to "fin")))
+            val narration = Json.parseToJsonElement(host.getValue("stories/catalog.json").decodeToString()).jsonObject.getValue("narration")
+            val manifest = publish()
+            putInsideTheApp(narration = narration)
+            online = false
+            appLanguage = "en"
+            val library = library()
+            library.refresh()
+            val state = library.state.value
+            assertEquals(Installed(manifest, listOf("en", "es"), "en"), state.installed["tiny"], "read in the app's language")
+            assertTrue(state.stories.single().downloadable, "its own entry stands in for the shelf's")
+            assertNotNull(state.covers["tiny"])
+            val bundle = library.load("tiny")
+            assertEquals("en", bundle.reading)
+            assertContentEquals("page one".encodeToByteArray(), disk.read(bundle.image("p1")!!.toPath()) { readByteArray() })
+            assertEquals(setOf("the-end"), state.narration["es"]?.keys, "with the clips every story shares")
+            assertTrue(requests.none { it.startsWith("stories/tiny/") }, "nothing from the host")
+        }
+
+    @Test
+    fun theNextLaunchOnlineBringsTheIntroStorysNewVersionDownloadingOnlyWhatChanged() =
+        runTest {
+            publish()
+            putInsideTheApp()
+            online = false
+            library().refresh()
+
+            online = true
+            val changed = publish(pictures = mapOf("cover" to "a cover", "p1" to "page one, redrawn"))
+            requests.clear()
+            val library = library()
+            library.refresh()
+            assertEquals(
+                changed,
+                library.state.value.installed["tiny"]
+                    ?.manifest,
+            )
+            assertEquals(
+                setOf("manifest", "p1"),
+                requests.filter { it.startsWith("stories/tiny/") }.map { it.substringAfterLast('/').substringBeforeLast('-') }.toSet(),
+            )
+        }
+
+    @Test
+    fun aReleaseBuildLeavesAnIntroStoryFromTheDraftChannelAlone() =
+        runTest {
+            publish()
+            putInsideTheApp(from = ContentSource.DRAFT)
+            channel = ContentSource.PRODUCTION
+            online = false
+            val library = library()
+            library.refresh()
+            assertEquals(emptyMap(), library.state.value.installed)
+            assertFalse(
+                library.state.value.stories
+                    .single()
+                    .downloadable,
+                "the shelf inside the app, titles only",
+            )
+        }
+
+    @Test
+    fun anIntroStoryTakenOffTheShelfIsntPutBack() =
+        runTest {
+            publish()
+            putInsideTheApp()
+            val library = library()
+            library.refresh()
+            assertTrue("tiny" in library.state.value.installed)
+
+            host["stories/catalog.json"] = """{ "format": 1, "stories": [] }""".encodeToByteArray()
+            library.refresh()
+            assertEquals(emptyMap(), library.state.value.installed)
+            val next = library()
+            next.refresh()
+            assertEquals(emptyMap(), next.state.value.installed)
+        }
+
+    @Test
+    fun anIntroStoryComesBackAtTheNextLaunchAfterEveryStoryIsDeleted() =
+        runTest {
+            val manifest = publish()
+            putInsideTheApp()
+            val library = library()
+            library.refresh()
+            library.deleteAll()
+            assertEquals(emptyMap(), library.state.value.installed)
+
+            requests.clear()
+            val next = library()
+            next.refresh()
+            assertEquals(
+                manifest,
+                next.state.value.installed["tiny"]
+                    ?.manifest,
+            )
+            assertTrue(requests.none { it.startsWith("stories/tiny/") }, "from inside the app, not the host")
         }
 }
