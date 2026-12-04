@@ -2,12 +2,15 @@ package com.nicolasguillen.taletime.feature.shelf
 
 import androidx.lifecycle.viewModelScope
 import com.nicolasguillen.taletime.domain.Book
+import com.nicolasguillen.taletime.domain.Language
+import com.nicolasguillen.taletime.domain.Paywall
 import com.nicolasguillen.taletime.domain.ProgressRepository
 import com.nicolasguillen.taletime.domain.Purchases
 import com.nicolasguillen.taletime.domain.StoryBundle
 import com.nicolasguillen.taletime.domain.StoryLibrary
 import com.nicolasguillen.taletime.domain.shelf
 import com.nicolasguillen.taletime.feature.StateViewModel
+import com.nicolasguillen.taletime.feature.Unlocking
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -15,59 +18,34 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-/** The shelf's two tabs: the books on this device, and the rest of the catalog. */
-enum class ShelfTab { MY_BOOKS, STORE }
-
-/** @property picked the tab a reader tapped, or null until they tap one. */
 data class ShelfUiState(
     val loading: Boolean = true,
     val books: List<Book> = emptyList(),
-    val picked: ShelfTab? = null,
-) {
-    /** The downloaded books, ready to read offline (locked again if they need the subscription and it ended). */
-    val myBooks: List<Book> get() = books.filter { it.mine }
-
-    /**
-     * Every other book in the catalog: free ones to download, and the subscription's, to download or to unlock. A
-     * book's download stays here until it's done.
-     */
-    val store: List<Book> get() = books.filterNot { it.mine }
-
-    /**
-     * The tab picked, or until one is: My Books, or the Store while My Books is empty. Null while the shelf is read,
-     * so it never shows My Books first only to switch to the Store.
-     */
-    val tab: ShelfTab?
-        get() =
-            when {
-                picked != null -> picked
-                loading -> null
-                myBooks.isEmpty() -> ShelfTab.STORE
-                else -> ShelfTab.MY_BOOKS
-            }
-
-    /** The books on the shelf of [tab]. */
-    val shown: List<Book>
-        get() =
-            when (tab) {
-                ShelfTab.MY_BOOKS -> myBooks
-                ShelfTab.STORE -> store
-                null -> emptyList()
-            }
-}
+)
 
 sealed interface ShelfEvent {
-    data class Pick(
-        val tab: ShelfTab,
+    /**
+     * A grown-up passed the gate over a locked book: RevenueCat's paywall opens in [language], the app's, and the book
+     * downloads once a subscription opens it.
+     */
+    data class Unlock(
+        val storyId: String,
+        val language: Language,
     ) : ShelfEvent
 }
 
-/** The bookshelf: every story in the catalog, in My Books once downloaded, and in the Store until then. */
+/**
+ * The bookshelf: every story in the catalog, in shelf order, downloaded or not. A book that needs the subscription
+ * shows a lock while there's none; a grown-up unlocks it from here, behind the parental gate.
+ */
 class ShelfViewModel(
     library: StoryLibrary,
     purchases: Purchases,
     progress: ProgressRepository,
+    paywall: Paywall,
 ) : StateViewModel<ShelfUiState, ShelfEvent>(ShelfUiState()) {
+    private val unlocking = Unlocking(paywall, library)
+
     init {
         viewModelScope.launch {
             val ready = library.state.filter { it.ready }
@@ -75,18 +53,18 @@ class ShelfViewModel(
             combine(ready, library.downloadedBundles(), subscribed, progress.all()) { lib, bundles, active, saved ->
                 shelf(lib, bundles, active, saved)
             }.collect { books ->
-                setState {
-                    // Once the last book is deleted, the shelf goes back to opening on the Store.
-                    val emptied = myBooks.isNotEmpty() && books.none { it.mine }
-                    copy(loading = false, books = books, picked = if (emptied) null else picked)
-                }
+                setState { copy(loading = false, books = books) }
+                unlocking.onShelf(books)
             }
         }
     }
 
     override fun onEvent(event: ShelfEvent) {
         when (event) {
-            is ShelfEvent.Pick -> setState { copy(picked = event.tab) }
+            is ShelfEvent.Unlock -> {
+                val book = currentState.books.firstOrNull { it.id == event.storyId }?.takeIf { !it.open } ?: return
+                unlocking.open(book, event.language)
+            }
         }
     }
 }

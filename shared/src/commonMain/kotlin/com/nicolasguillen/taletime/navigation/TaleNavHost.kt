@@ -3,7 +3,6 @@ package com.nicolasguillen.taletime.navigation
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -21,14 +20,10 @@ import com.nicolasguillen.taletime.feature.cover.CoverRoute
 import com.nicolasguillen.taletime.feature.parents.ParentsRoute
 import com.nicolasguillen.taletime.feature.reader.ReaderRoute
 import com.nicolasguillen.taletime.feature.shelf.ShelfRoute
-import com.nicolasguillen.taletime.feature.welcome.WelcomeRoute
 import com.nicolasguillen.taletime.platform.AgentFlags
 import org.koin.compose.koinInject
 
-/**
- * Shelf → cover → reader, and the parents area behind the gate (docs/archive/plan-v1.md §3.1). Over them, once, the
- * first launch's welcome (feature/welcome).
- */
+/** Shelf → cover → reader, and the parents area behind the gate (docs/archive/plan-v1.md §3.1). */
 @Composable
 fun TaleNavHost(modifier: Modifier = Modifier) {
     val nav = rememberNavController()
@@ -48,21 +43,19 @@ fun TaleNavHost(modifier: Modifier = Modifier) {
             nav.navigate(ReaderRoute(story, restart = true, at = agent.openEnding))
         }
     }
-    Box(modifier) {
-        TaleNavGraph(nav, ::backToShelf)
-        WelcomeRoute()
-    }
+    TaleNavGraph(nav, ::backToShelf, modifier.fillMaxSize())
 }
 
 @Composable
 private fun TaleNavGraph(
     nav: NavHostController,
     backToShelf: () -> Unit,
+    modifier: Modifier,
 ) {
     NavHost(
         navController = nav,
         startDestination = ShelfRoute,
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier,
         enterTransition = { fadeIn(tween(300)) },
         exitTransition = { fadeOut(tween(300)) },
     ) {

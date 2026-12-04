@@ -1,7 +1,6 @@
 package com.nicolasguillen.taletime.feature.shelf
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -29,7 +27,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -39,8 +36,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -49,16 +44,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nicolasguillen.taletime.designsystem.ImageKind
-import com.nicolasguillen.taletime.designsystem.PillButton
-import com.nicolasguillen.taletime.designsystem.PillTab
-import com.nicolasguillen.taletime.designsystem.PillTabs
 import com.nicolasguillen.taletime.designsystem.RoundButton
 import com.nicolasguillen.taletime.designsystem.StoryImage
 import com.nicolasguillen.taletime.designsystem.Tale
 import com.nicolasguillen.taletime.designsystem.TaleColors
 import com.nicolasguillen.taletime.designsystem.TaleIcons
 import com.nicolasguillen.taletime.designsystem.squish
-import com.nicolasguillen.taletime.domain.Access
 import com.nicolasguillen.taletime.domain.Book
 import com.nicolasguillen.taletime.domain.Download
 import com.nicolasguillen.taletime.feature.parents.ParentalGate
@@ -77,6 +68,16 @@ fun ShelfRoute(
     ShelfScreen(state, viewModel::onEvent, onOpenBook, onOpenParents)
 }
 
+/** What the parental gate stands in front of. */
+private sealed interface Gate {
+    data object Parents : Gate
+
+    /** A locked book: RevenueCat's paywall, once it's answered. */
+    data class Unlock(
+        val storyId: String,
+    ) : Gate
+}
+
 @Composable
 fun ShelfScreen(
     state: ShelfUiState,
@@ -85,7 +86,8 @@ fun ShelfScreen(
     onOpenParents: () -> Unit,
 ) {
     val strings = LocalStrings.current
-    var gate by remember { mutableStateOf(false) }
+    val language = LocalLanguage.current
+    var gate by remember { mutableStateOf<Gate?>(null) }
     Box(Modifier.fillMaxSize().background(TaleColors.Paper)) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             Row(
@@ -96,62 +98,29 @@ fun ShelfScreen(
                 RoundButton(
                     icon = TaleIcons.Parents,
                     contentDescription = strings.forGrownUps,
-                    onClick = { gate = true },
+                    onClick = { gate = Gate.Parents },
                     size = 48.dp,
                     container = TaleColors.Cream,
                     content = TaleColors.InkSoft,
                 )
             }
-            Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
-                PillTabs(
-                    tabs = listOf(PillTab(strings.myBooks, TaleIcons.Books), PillTab(strings.store, TaleIcons.Store)),
-                    selected = state.tab?.ordinal ?: -1,
-                    onSelect = { onEvent(ShelfEvent.Pick(ShelfTab.entries[it])) },
-                    modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth(),
-                )
-            }
-            // Each tab is its own shelf, scrolled to the top when it's picked.
-            key(state.tab) {
-                Bookshelf(
-                    books = state.shown,
-                    onOpenBook = onOpenBook,
-                    // In the Store, a tag under each free book. A book that needs the subscription has a lock instead.
-                    tag =
-                        if (state.tab == ShelfTab.STORE) {
-                            { book -> if (book.entry.access == Access.FREE) FreeTag() }
-                        } else {
-                            null
-                        },
-                    empty = {
-                        if (!state.loading) {
-                            when (state.tab) {
-                                ShelfTab.MY_BOOKS -> {
-                                    EmptyShelf(strings.noBooksYet, strings.store, TaleIcons.Store) {
-                                        onEvent(ShelfEvent.Pick(ShelfTab.STORE))
-                                    }
-                                }
-
-                                ShelfTab.STORE -> {
-                                    EmptyShelf(strings.everyBookIsYours, strings.myBooks, TaleIcons.Books) {
-                                        onEvent(ShelfEvent.Pick(ShelfTab.MY_BOOKS))
-                                    }
-                                }
-
-                                null -> {}
-                            }
-                        }
-                    },
-                    modifier = Modifier.weight(1f).fillMaxWidth(),
-                )
-            }
+            Bookshelf(
+                books = state.books,
+                // An open book opens its cover; a locked one asks for a grown-up, then RevenueCat's paywall.
+                onTap = { book -> if (book.open) onOpenBook(book.id) else gate = Gate.Unlock(book.id) },
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+            )
         }
-        if (gate) {
+        gate?.let { asked ->
             ParentalGate(
                 onPassed = {
-                    gate = false
-                    onOpenParents()
+                    gate = null
+                    when (asked) {
+                        Gate.Parents -> onOpenParents()
+                        is Gate.Unlock -> onEvent(ShelfEvent.Unlock(asked.storyId, language))
+                    }
                 },
-                onDismiss = { gate = false },
+                onDismiss = { gate = null },
             )
         }
     }
@@ -165,8 +134,7 @@ private val ShelfSide = 24.dp
 private val BookGap = 20.dp
 
 /**
- * A plank: its top, its front edge (deep enough for the Store's price labels), and its shadow. Books stand a little way
- * into the top, so they look set on it. Every shelf is the same, so switching tabs moves nothing.
+ * A plank: its top, its front edge, and its shadow. Books stand a little way into the top, so they look set on it.
  */
 private val PlankTop = 10.dp
 private val PlankFront = 24.dp
@@ -175,16 +143,13 @@ private val BookSink = 5.dp
 private val BelowBooks = PlankTop + PlankFront + PlankShadow - BookSink
 
 /**
- * Wooden shelves with the books standing on them, as many to a shelf as fit, each with its [tag] on the shelf's edge
- * under it if there's one. Whole shelves fill the screen, down to its bottom, empty ones too; more books than that
- * scroll. With no books, [empty] stands on the first shelf.
+ * Wooden shelves with the books standing on them, as many to a shelf as fit. Whole shelves fill the screen, down to
+ * its bottom, empty ones too; more books than that scroll.
  */
 @Composable
 private fun Bookshelf(
     books: List<Book>,
-    onOpenBook: (String) -> Unit,
-    tag: (@Composable (Book) -> Unit)?,
-    empty: @Composable () -> Unit,
+    onTap: (Book) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier) {
@@ -203,41 +168,26 @@ private fun Bookshelf(
         val shelves = maxOf(rows.size, onScreen)
         LazyColumn(Modifier.fillMaxSize()) {
             items(shelves) { index ->
-                val row = rows.getOrNull(index)
-                Shelf(
-                    Modifier.fillMaxWidth().height(shelfHeight),
-                    books = {
-                        if (row != null) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(BookGap)) {
-                                for (book in row) {
-                                    BookOnShelf(book, onClick = { onOpenBook(book.id) }, Modifier.width(bookWidth))
-                                }
-                            }
-                        } else if (index == 0) {
-                            Box(Modifier.fillMaxWidth().height(bookHeight), contentAlignment = Alignment.Center) { empty() }
-                        }
-                    },
-                    tags = {
-                        if (row != null && tag != null) {
-                            Row(horizontalArrangement = Arrangement.spacedBy(BookGap), verticalAlignment = Alignment.CenterVertically) {
-                                for (book in row) {
-                                    Box(Modifier.width(bookWidth), contentAlignment = Alignment.Center) { tag(book) }
-                                }
+                Shelf(Modifier.fillMaxWidth().height(shelfHeight)) {
+                    val row = rows.getOrNull(index)
+                    if (row != null) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(BookGap)) {
+                            for (book in row) {
+                                BookOnShelf(book, onClick = { onTap(book) }, Modifier.width(bookWidth))
                             }
                         }
-                    },
-                )
+                    }
+                }
             }
         }
     }
 }
 
-/** One shelf: a wooden plank across the screen with [books] standing on it, and [tags] on its front edge. */
+/** One shelf: a wooden plank across the screen with [books] standing on it. */
 @Composable
 private fun Shelf(
     modifier: Modifier,
     books: @Composable () -> Unit,
-    tags: @Composable () -> Unit,
 ) {
     Box(modifier) {
         Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = ShelfSide - 10.dp)) {
@@ -262,34 +212,7 @@ private fun Shelf(
         Box(Modifier.align(Alignment.BottomStart).padding(start = ShelfSide, end = ShelfSide, bottom = BelowBooks)) {
             books()
         }
-        Box(
-            Modifier
-                .align(Alignment.BottomStart)
-                .padding(start = ShelfSide, end = ShelfSide, bottom = PlankShadow)
-                .height(PlankFront),
-            contentAlignment = Alignment.CenterStart,
-        ) {
-            tags()
-        }
     }
-}
-
-/** A price label on the shelf's front edge, square like the ones in a shop: "FREE" in capitals. */
-@Composable
-private fun FreeTag() {
-    Text(
-        LocalStrings.current.free.uppercase(),
-        style = Tale.type.label.copy(fontSize = 14.sp, lineHeight = 16.sp, letterSpacing = 1.sp),
-        textAlign = TextAlign.Center,
-        maxLines = 1,
-        modifier =
-            Modifier
-                .shadow(1.dp, RectangleShape)
-                .background(TaleColors.Cream)
-                .border(1.dp, TaleColors.Line, RectangleShape)
-                .widthIn(min = 64.dp)
-                .padding(horizontal = 10.dp, vertical = 1.dp),
-    )
 }
 
 @Composable
@@ -305,24 +228,6 @@ private fun BookOnShelf(
             .squish(interaction)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick),
     )
-}
-
-/** What an empty shelf says, with a button to the other tab. */
-@Composable
-private fun EmptyShelf(
-    text: String,
-    button: String,
-    icon: ImageVector,
-    onClick: () -> Unit,
-) {
-    Column(
-        Modifier.padding(horizontal = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
-    ) {
-        Text(text, style = Tale.type.label, color = TaleColors.InkSoft, textAlign = TextAlign.Center)
-        PillButton(button, onClick = onClick, icon = icon)
-    }
 }
 
 /** A book's spine, beside its cover, as a share of the cover's width. */

@@ -15,7 +15,7 @@ final class PageTurnPerformanceTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
-        app.launchArguments = ["-skipReading", "-skipWelcome"]
+        app.launchArguments = ["-skipReading"]
         app.launch()
     }
 
@@ -31,13 +31,12 @@ final class PageTurnPerformanceTests: XCTestCase {
         // Its tile's label starts with "Locked" without a subscription.
         let story = app.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@",
                                                      "Noelia and the Baby Squirrel", "Noelia y la ardillita")).firstMatch
-        // Not downloaded yet: it's in the store.
-        if !story.waitForExistence(timeout: 10) { any(["Store", "Tienda"]).tap() }
-        XCTAssertTrue(story.waitForExistence(timeout: 10), "No Noelia on the shelf:\n\(app.debugDescription)")
-        story.tap()
-        if any(["Subscribe to read", "Suscribirse para leer"]).waitForExistence(timeout: 3) {
+        XCTAssertTrue(story.waitForExistence(timeout: 20), "No Noelia on the shelf:\n\(app.debugDescription)")
+        // A locked book opens the parental gate, not its cover.
+        if story.label.contains("Locked") || story.label.contains("Bloqueado") {
             throw XCTSkip("This device isn't subscribed: run WalkthroughTests.testSubscribeInTheTestStore")
         }
+        story.tap()
         let download = any(["Download", "Descargar"])
         let read = any(["Read", "Leer"])
         let startOver = any(["Start over", "Empezar de nuevo"])

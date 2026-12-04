@@ -48,14 +48,13 @@ class ShelfTest {
     }
 
     @Test
-    fun aSubscriptionBookIsLockedWithoutASubscriptionAndStaysOnMyBooks() {
+    fun aSubscriptionBookIsLockedWithoutASubscriptionDownloadedOrNot() {
         val lapsed = shelf(locked, downloaded, false, emptyMap()).single()
-        assertFalse(lapsed.open)
-        assertTrue(lapsed.mine, "downloaded, so on My Books, locked")
+        assertFalse(lapsed.open, "downloaded, and locked")
+        assertTrue(lapsed.downloaded)
+        assertFalse(shelf(locked, emptyMap(), false, emptyMap()).single().open)
         assertTrue(shelf(locked, downloaded, true, emptyMap()).single().open)
-        val inTheStore = shelf(locked, emptyMap(), true, emptyMap()).single()
-        assertTrue(inTheStore.open)
-        assertFalse(inTheStore.mine, "open, but in the Store until it's downloaded")
+        assertTrue(shelf(locked, emptyMap(), true, emptyMap()).single().open)
     }
 
     @Test

@@ -30,17 +30,12 @@ class BuildInfo(
  * @property autoTurn the reader turns its pages by itself: a plain page from its corner (the tap turn) a moment after
  *   the corner is up, a fork by picking a card (the one that shows the way, else each one in turn), an ending by
  *   tapping its first "?" badge, or "Try another path" once every ending is found. It never stops.
- * @property skipWelcome the first launch's welcome (the gate, then RevenueCat's paywall) never shows, as with
- *   [openStory]: for UI tests and agents on a fresh install.
- * @property showWelcome the welcome shows again at this launch, even though it was offered before.
  */
 class AgentFlags(
     val skipReading: Boolean = false,
     val openStory: String? = null,
     val autoTurn: Boolean = false,
     val openEnding: String? = null,
-    val skipWelcome: Boolean = false,
-    val showWelcome: Boolean = false,
 )
 
 /**

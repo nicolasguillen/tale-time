@@ -10,7 +10,7 @@
 - **Three categories**, named for now **Principiante**, **Avanzado** and **Muy avanzado**, for ages about 2–3, 4–5 and 6–8 (§4). Each story is written for one category.
 - **The launch is the first character only**: its **intro story** (very short, one choice, **free**, **shipped inside the app**, introducing the character and teaching how the app works, §5) and its **first story in each category**, opened by a **monthly subscription** (4.99) or **lifetime** (29.99, paid once), either of which opens every story but the free intros (decided 2026-12-04, instead of a one-time purchase per story: [docs/purchases.md](docs/purchases.md)). Four books.
 - **Three languages.** **Spanish** (Latin American) is the core: every story is written in it first, and the launch needs it. **English** (American) and **German** (Swiss spelling, with *ss*) are translated from it, planned for every story from the start, and each ships as soon as it's approved and narrated. The launch doesn't wait for them (§8).
-- **The Store gets a new look**, organized by character and category (§6).
+- **The shelf gets a new look**, organized by character and category (§6).
 - **Narration** is made with the ElevenLabs connector ([docs/audio.md](docs/audio.md)). **Pictures**, now called **assets**, are made with Codex’s image tool or in ChatGPT ([docs/assets.md](docs/assets.md)). Both are made outside the repo, and only when you ask. Nothing in the repo generates either.
 
 The launch shelf, 4 books:
@@ -32,7 +32,7 @@ The launch shelf, 4 books:
 | Selling | Each paid story bought once, on its own | **A monthly subscription or lifetime** opens every story but the free intros (2026-12-04) |
 | Narration | English with Gemini, Spanish with ElevenLabs | **ElevenLabs for every language**, through the connector |
 | Pictures | ChatGPT or the GPT Image API | **ChatGPT**, and they're called **assets** |
-| The Store | Two tabs of wooden shelves, books in catalog order | **By character and category** |
+| The shelf | One wooden bookshelf, every book in catalog order (two tabs, My Books and Store, until 2026-12-04) | **By character and category** |
 | The website | English | **Spanish, English and German** |
 
 **What stays:** no runtime AI in the app; collect nothing about the child; RevenueCat for what's sold (now the subscription), behind the parental gate; the reader, the page turn and the end of a story; the story format, with node ids that never change; the draft and production channels; delivered originals kept in Firebase, not in git; no text in pictures; and you read every path, look at every picture and hear every clip before a story is published.
@@ -84,7 +84,7 @@ Each story is written for one category, named in its bible and shown on its cove
 | **Muy avanzado** | 6–8 | `6-8` |
 
 - **The names are only words in the app.** The files keep the ages as ids (`ageBand` in the story, the budgets), so a name can change at any time with no change to a story. Each name lives in the app's `Strings`, in every language. Proposed: *Beginner, Advanced, Very advanced* in English, *Anfänger, Fortgeschritten, Sehr fortgeschritten* in German (a native speaker checks them).
-- **Children don't read the names**, so each category gets a simple icon (one, two or three stars, say: plain UI chrome, drawn in code), the same on the Store, the covers and the badges.
+- **Children don't read the names**, so each category gets a simple icon (one, two or three stars, say: plain UI chrome, drawn in code), the same on the shelf, the covers and the badges.
 - The ages are shown small next to the name, as a guide for grown-ups (proposed, §12).
 
 **Budgets.** A **proposal**: confirm or adjust them while writing the first story of each category. They replace the old bands' budgets in `tools/storytool/budgets.py`. "Pages" counts every node (pages, forks, endings).
@@ -117,27 +117,27 @@ One per character, free, inside the app from the first launch. The launch has th
 
 **Teaching without words** (app work): the first time, a small animated hand shows the folded corner, the cards glow a little longer at the fork, and the "?" badge pulses at the end. The hints show in the first story a child reads, whichever it is, and never again once each one has been done. No text and no extra clip.
 
-**Inside the app:** the intro stories are the one exception to "nothing ships inside the app". At build time, the app takes each intro story's production package (WebP pictures, and every approved language's text, AAC narration and word timings: the same files the host serves) and installs it into the library at the first launch. So the intro story is on **My Books** from the first launch, offline, in every language it has, with nothing to download. About 3–4 MB each (10 or so pictures, and 11 or so clips per language). If an intro story changes later, or gains a language, the catalog brings the new version like any other story's: only the changed files are downloaded.
+**Inside the app:** the intro stories are the one exception to "nothing ships inside the app". At build time, the app takes each intro story's production package (WebP pictures, and every approved language's text, AAC narration and word timings: the same files the host serves) and installs it into the library at the first launch. So the intro story is on the shelf from the first launch, offline, in every language it has, with nothing to download. About 3–4 MB each (10 or so pictures, and 11 or so clips per language). If an intro story changes later, or gains a language, the catalog brings the new version like any other story's: only the changed files are downloaded.
 
 **A pilot for each character.** Each intro story is written, illustrated and narrated first. It tests the character's look, art style and the narrators' voices before the subscription stories depend on them.
 
-**No sales pitch in the story.** The intro's last page doesn't advertise the subscription. The closing line every story already shares says there are more stories to discover, and the Store shows the character's other books (§6). Whether the end screen of an intro story should link to the character's books is an open question (§12): both stores are strict about nudging children to buy.
+**No sales pitch in the story.** The intro's last page doesn't advertise the subscription. The closing line every story already shares says there are more stories to discover, and the shelf shows the character's other books (§6). Whether the end screen of an intro story should link to the character's books is an open question (§12): both stores are strict about nudging children to buy.
 
-## 6. The Store: look and feel
+## 6. The shelf: look and feel
 
-Today the home screen has two tabs: **My Books** and **Store**, each a wooden bookshelf with the books standing on it, a "Free" tag under each free book in the Store, and a cover screen with the ages, the number of endings, the language flags and one button (Download, or Subscribe to read behind the parental gate). That works for a few books. With characters and categories, a family has to find **their child's category** and **their child's favorite character** at a glance, and a child who can't read has to recognize books by their pictures.
+Today (since 2026-12-04, decided with you) the home screen is **one wooden bookshelf with every book** in the catalog, downloaded or not: the My Books and Store tabs are gone. A book that needs the subscription has a lock, and a tap on it asks for a grown-up (the parental gate), then opens RevenueCat's paywall; no paywall shows at launch any more. An open book's cover has the ages, the number of endings, the language flags and one button (Download, or Read once it's downloaded). That works for a few books. With characters and categories, a family has to find **their child's category** and **their child's favorite character** at a glance, and a child who can't read has to recognize books by their pictures.
 
 **The proposal** (to mock up and pick before building), designed for many characters and books:
 
-- **My Books** opens with the intro book already there, so the app never opens empty and the first thing a child sees is the character. Downloaded books join it, on one shelf per character.
-- **The Store** has **one shelf per character**: a banner with the character's portrait (its name drawn by the app, never inside the picture), then that character's books, from Principiante to Muy avanzado.
+- **The shelf** opens with the intro book already there (it ships inside the app), so the app never opens empty and the first thing a child sees is the character.
+- **One shelf per character**: a banner with the character's portrait (its name drawn by the app, never inside the picture), then that character's books, from Principiante to Muy avanzado.
 - **Every cover carries its category**: the icon and the name, and a ribbon in its character's color, so a character's books read as a set.
-- **The cover screen** adds the character (a small portrait) and the category, big, with the ages as a guide. Subscribe to read stays behind the parental gate, as today.
-- **A category filter** at the top of the Store: Principiante, Avanzado, Muy avanzado (plus "all"), with their icons. The Store remembers the last pick **on the device only**. It's a shelf setting, not data about the child, and it's never sent anywhere.
+- **The cover screen** adds the character (a small portrait) and the category, big, with the ages as a guide.
+- **A category filter** at the top of the shelf: Principiante, Avanzado, Muy avanzado (plus "all"), with their icons. The shelf remembers the last pick **on the device only**. It's a shelf setting, not data about the child, and it's never sent anywhere.
 - **A character page**: tapping a character's banner opens their page: a big portrait, and their books in a row per category, the intro first.
 - ~~**Bundles**~~: not needed since 2026-12-04: the subscription opens every story.
 
-**For the launch**, with one character and four books, the Store needs its character shelf and the category on every cover. The category filter and the character page earn their place once the second character arrives (proposed): they can be built then.
+**For the launch**, with one character and four books, the home screen needs its character shelf and the category on every cover. The category filter and the character page earn their place once the second character arrives (proposed): they can be built then.
 
 **What it needs:**
 
@@ -145,8 +145,8 @@ Today the home screen has two tabs: **My Books** and **Store**, each a wooden bo
 |---|---|
 | Content | `content/catalog.json` gets `character` and `kind` (`intro` or `story`) per entry; the published catalog lists the characters (id, name per language, portrait, color). New schema fields, `story check` rules |
 | Assets | Per character: a store portrait and a store banner, in the character's style, no text ([docs/assets.md](docs/assets.md)). Covers with a calm bottom quarter, as today |
-| App | The Store's character shelves, the category on covers (icon, name, ribbon), the cover screen's character and category, the intro book preinstalled on My Books, the first-run hints, new `Strings` in every language the app speaks, phone and tablet layouts in both orientations (with German's longer words). Later: the category filter, the character page (a new route) |
-| Design first | Screenshots of today's shelf, two or three mockups of the new Store on a phone and a tablet, pick one, then build. Visual tokens stay in `designsystem` |
+| App | The character shelves, the category on covers (icon, name, ribbon), the cover screen's character and category, the intro book preinstalled on the shelf (done 2026-12-04), the first-run hints, new `Strings` in every language the app speaks, phone and tablet layouts in both orientations (with German's longer words). Later: the category filter, the character page (a new route) |
+| Design first | Screenshots of today's shelf, two or three mockups of the new shelf on a phone and a tablet, pick one, then build. Visual tokens stay in `designsystem` |
 | Stores | New App Store and Google Play screenshots showing the character, in each language, and the Play feature graphic redone with it if you want |
 
 ## 7. Production
@@ -164,7 +164,7 @@ Each story goes through the same steps as today, through the `/new-story` skill:
 
 **For the launch** (the first character, four books): about **100 pictures** (with the character's anchor, sheets and store art), and per language about **100 clips** and 17,000 characters of narration (Spanish; English runs about 15% shorter, German about 15% longer). All three languages: about **310 clips and 58,000 ElevenLabs credits** with retakes ([docs/audio.md](docs/audio.md), "Asking, batches and credits"). The second character takes about the same again.
 
-**Order of work:** the first character, then its intro story (the pilot), then **Avanzado** (closest to what the pipeline already makes), then Principiante and Muy avanzado, which stretch it in each direction. Each story's cover comes with its first batch of pictures, so the Store can be designed with real covers. The English and German translations follow each story as soon as its Spanish is approved.
+**Order of work:** the first character, then its intro story (the pilot), then **Avanzado** (closest to what the pipeline already makes), then Principiante and Muy avanzado, which stretch it in each direction. Each story's cover comes with its first batch of pictures, so the shelf can be designed with real covers. The English and German translations follow each story as soon as its Spanish is approved.
 
 **Narrators:** one per language, for every story of every character, at each category's pace: Lily in Spanish (the voice already used), and a native voice to pick for English and for German ([docs/audio.md](docs/audio.md)). A voice per character is a later option.
 
@@ -241,11 +241,11 @@ Everything built in the app carries over: the reader, narration, the page turn, 
 - [ ] Translate it into English and German; a native read-through of each
 - [ ] Pick the English and German narrators (ElevenLabs voice library, [docs/audio.md](docs/audio.md))
 - [ ] Its pictures (ChatGPT) and narration in every approved language (ElevenLabs)
-- [x] App: intro stories ship inside the app and are installed at the first launch; My Books has it from the start (2026-12-04: the build fetches the free stories of the intro band from the channel it reads, production for release builds, draft for debug ones)
+- [x] App: intro stories ship inside the app and are installed at the first launch; the shelf has it from the start (2026-12-04: the build fetches the free stories of the intro band from the channel it reads, production for release builds, draft for debug ones)
 - [ ] App: the first-run hints (the hand on the corner, the cards, the "?")
 - [ ] Try it on a phone and a tablet; a first playtest with kids of each category's age
 
-### Phase D: The new Store
+### Phase D: The new shelf
 - [ ] Mockups on a phone and a tablet; pick one
 - [ ] Build for the launch: the character shelf, the category on covers (icon, name, ribbon), the cover screen's character and category, `Strings` in every language
 - [ ] The character's store portrait and banner delivered
@@ -265,7 +265,7 @@ Everything built in the app carries over: the reader, narration, the page turn, 
 
 ### After the launch
 - [ ] The second character: seeds that differ from the first, its bible, style and art; its intro story (inside the app, in an app update) and a story in each category
-- [ ] The Store's category filter and character page, once there are two characters (§6)
+- [ ] The shelf's category filter and character page, once there are two characters (§6)
 - [ ] More stories per category for each character
 - [ ] Still open from the first plan: the story map, "I read myself" mode, bedtime mode, page-turn sounds and music, the rest of the parents area, a tablet and accessibility pass
 
@@ -289,7 +289,7 @@ Already changed (2026-11-29): narration is made with ElevenLabs in every languag
 3. **The categories:** ~~names~~ *decided for now (2026-11-29): Principiante, Avanzado, Muy avanzado*. Still open: show the ages next to the names, as a guide for grown-ups (proposed), and the English and German names (proposed in §4).
 4. **Narrator:** one narrator per language for everything (proposed), or a voice per character, at least for their refrain?
 5. **Prices:** *decided 2026-12-04: a monthly subscription at 4.99 and lifetime at 29.99, instead of a price per story (no yearly plan).* Still open: a free trial for the monthly plan, or not (how long)? Apple wants a subscription to keep bringing something new (guideline 3.1.2): how often do new stories come after launch? A story can go from subscription to free, never from free to subscription after launch, so decide each story's access before launch.
-6. **The end of an intro story:** a button to the character's books in the Store, or nothing beyond the shared closing line (proposed, safest with both stores' kids policies)?
+6. **The end of an intro story:** a button to the character's books on the shelf, or nothing beyond the shared closing line (proposed, safest with both stores' kids policies)?
 7. **Silly endings in Principiante:** none, only cozy and happy (proposed)?
 8. **Where to sell at launch:** every storefront, or only where a language with stories is spoken (Latin America, Spain and the US for Spanish; more as English and German arrive)?
 9. **Apple Kids category** or a general family app? (Still open from the first plan.)

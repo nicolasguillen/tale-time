@@ -11,7 +11,7 @@ import com.nicolasguillen.taletime.data.local.SETTINGS_FILE_NAME
 import com.nicolasguillen.taletime.data.local.TaleTimeDatabase
 import com.nicolasguillen.taletime.data.local.buildTaleTimeDatabase
 import com.nicolasguillen.taletime.data.local.createPreferencesDataStore
-import com.nicolasguillen.taletime.domain.WelcomePaywall
+import com.nicolasguillen.taletime.domain.Paywall
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.darwin.Darwin
 import io.ktor.client.plugins.HttpTimeout
@@ -48,8 +48,8 @@ actual val platformModule =
         factory<NarrationPlayer> { IosNarrationPlayer() }
         // RevenueCat, for the subscription (docs/purchases.md): written in Swift, handed over by MainViewController.
         single<StoreClient> { checkNotNull(appleStore) { "MainViewController(store:) sets the store" } }
-        // RevenueCat's paywall, for the first launch's welcome (feature/welcome): written in Swift too.
-        single<WelcomePaywall> { checkNotNull(applePaywall) { "MainViewController(paywall:) sets the paywall" } }
+        // RevenueCat's paywall, for a locked book (behind the parental gate): written in Swift too.
+        single<Paywall> { checkNotNull(applePaywall) { "MainViewController(paywall:) sets the paywall" } }
         single { BuildInfo(debug = isDebugBinary(), version = appVersion()) }
         // An agent's switches come as launch arguments (XCUIApplication.launchArguments, `devicectl … --`), only in a
         // debug build.
@@ -57,8 +57,7 @@ actual val platformModule =
     }
 
 /**
- * An agent's switches in the app's launch arguments: `-skipReading -autoTurn -openStory <id> -openEnding <id>
- * -skipWelcome -showWelcome`.
+ * An agent's switches in the app's launch arguments: `-skipReading -autoTurn -openStory <id> -openEnding <id>`.
  */
 private fun agentFlags(arguments: List<String>) =
     AgentFlags(
@@ -66,8 +65,6 @@ private fun agentFlags(arguments: List<String>) =
         openStory = arguments.valueOf("-openStory"),
         autoTurn = "-autoTurn" in arguments,
         openEnding = arguments.valueOf("-openEnding"),
-        skipWelcome = "-skipWelcome" in arguments,
-        showWelcome = "-showWelcome" in arguments,
     )
 
 /** The argument after [name], if [name] is there. */

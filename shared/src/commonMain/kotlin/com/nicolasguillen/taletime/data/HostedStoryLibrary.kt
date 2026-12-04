@@ -166,7 +166,7 @@ internal data class Timings(
  * can switch language offline. One download, update or delete runs at a time.
  *
  * The intro stories come inside the app ([IntroInsideTheApp]): each launch puts on the device the ones it doesn't have
- * that are on the shelf, so they're on My Books from the first launch, offline, and come back after the parents area
+ * that are on the shelf, so they're there from the first launch, offline, and come back after the parents area
  * deletes every story. From then on they're like any other: the catalog brings their new versions.
  *
  * @param readInsideTheApp a file in the app's `files/` folder: `shelf.json`, the shelf until the first launch online

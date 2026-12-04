@@ -1,13 +1,15 @@
 package com.nicolasguillen.taletime.data
 
-import com.nicolasguillen.taletime.domain.Period
-import com.nicolasguillen.taletime.domain.Plan
-import com.nicolasguillen.taletime.domain.PurchaseResult
+import com.nicolasguillen.taletime.domain.Language
 import com.nicolasguillen.taletime.domain.Purchases
 import com.nicolasguillen.taletime.domain.Subscription
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlin.coroutines.resume
 
@@ -18,27 +20,27 @@ import kotlin.coroutines.resume
  * callback may come on any thread, and comes once.
  *
  * Every implementation configures the SDK with an anonymous user only (no `logIn`, no attributes, no integrations) and
- * device identifier collection off.
+ * device identifier collection off. Nothing is bought through it: RevenueCat's paywall buys by itself
+ * ([com.nicolasguillen.taletime.domain.Paywall]), and [start]'s listener hears of it.
  */
 interface StoreClient {
     /**
-     * Configures the SDK with [apiKey], once, at launch. [onCustomer] gets what the store account has as soon as it's
-     * known, from the device's cache first, and again after every change: a subscription, a restore, an Ask to Buy
-     * approved while the app was closed, a renewal, a lapse, a refund.
+     * Configures the SDK with [apiKey], once, at launch, with its paywall in [language] (a code like "es"). [onCustomer]
+     * gets what the store account has as soon as it's known, from the device's cache first, and again after every
+     * change: a purchase on the paywall, a restore, an Ask to Buy approved while the app was closed, a renewal, a lapse,
+     * a refund.
      */
     fun start(
         apiKey: String,
+        language: String,
         onCustomer: (StoreCustomer) -> Unit,
     )
 
-    /** [done] gets the plans of RevenueCat's current offering: empty when the store can't answer. */
-    fun plans(done: (List<StorePlan>) -> Unit)
-
-    /** Subscribes to the plan [planId]. [done] gets the outcome and, once [StoreOutcome.SUBSCRIBED], the customer. */
-    fun subscribe(
-        planId: String,
-        done: (StoreOutcome, StoreCustomer?) -> Unit,
-    )
+    /**
+     * The paywall's language from now on (RevenueCat's `overridePreferredUILocale`). A new one throws away the offerings
+     * the SDK has in memory and fetches them again; the same one changes nothing.
+     */
+    fun speak(language: String)
 
     /** Restores the store account's purchases. [done] gets the customer, or null when the store couldn't answer. */
     fun restore(done: (StoreCustomer?) -> Unit)
@@ -57,36 +59,6 @@ data class StoreCustomer(
     val manageUrl: String?,
     val forever: Set<String> = emptySet(),
 )
-
-/**
- * A package of RevenueCat's current offering.
- *
- * @property planId the package's identifier (`$rc_monthly`, `$rc_annual`).
- * @property price as the store writes it.
- * @property period how often it renews, in ISO 8601 ("P1M", "P1Y"), or null for a one-time purchase: lifetime.
- * @property trial the free trial this store account would get first, in ISO 8601 ("P7D"), or null.
- */
-data class StorePlan(
-    val planId: String,
-    val price: String,
-    val period: String?,
-    val trial: String?,
-)
-
-/** How a purchase ended, as a [StoreClient] reports it. */
-enum class StoreOutcome {
-    SUBSCRIBED,
-    CANCELLED,
-
-    /** Ask to Buy, or a payment that clears later: see [PurchaseResult.Pending]. */
-    PENDING,
-
-    /** Purchases are turned off on the device (Screen Time, Play's parental controls). */
-    NOT_ALLOWED,
-
-    /** Offline, the store not reachable, the plan not sold here, anything else. */
-    UNAVAILABLE,
-}
 
 /**
  * RevenueCat's public SDK keys (docs/purchases.md, "What exists in RevenueCat"). They're made to ship inside apps: they
@@ -111,30 +83,24 @@ internal expect val platformStoreKey: String
 /**
  * [Purchases] through RevenueCat. Created once, at launch (App): a subscription that went through while the app was
  * closed arrives then, and RevenueCat has to be listening.
+ *
+ * RevenueCat's paywall speaks the app's language ([languages], from the parents area) from launch on, not only once it
+ * opens: a new language makes the SDK fetch its offerings again, and a paywall opened then waits for the network
+ * instead of drawing what the SDK fetched at launch (docs/purchases.md, "The paywall").
  */
 class RevenueCatPurchases(
     private val client: StoreClient,
     apiKey: String,
+    languages: Flow<Language>,
+    scope: CoroutineScope,
 ) : Purchases {
     private val current = MutableStateFlow(Subscription())
     override val subscription: StateFlow<Subscription> = current.asStateFlow()
 
     init {
-        client.start(apiKey) { current.value = it.subscription }
-    }
-
-    override suspend fun plans(): List<Plan> = await(client::plans).mapNotNull { it.plan }.sortedBy { it.period?.days ?: Int.MAX_VALUE }
-
-    override suspend fun subscribe(planId: String): PurchaseResult {
-        val (outcome, customer) = await { done -> client.subscribe(planId) { outcome, customer -> done(outcome to customer) } }
-        customer?.let { current.value = it.subscription }
-        return when (outcome) {
-            StoreOutcome.SUBSCRIBED -> PurchaseResult.Subscribed
-            StoreOutcome.CANCELLED -> PurchaseResult.Cancelled
-            StoreOutcome.PENDING -> PurchaseResult.Pending
-            StoreOutcome.NOT_ALLOWED -> PurchaseResult.Unavailable(notAllowed = true)
-            StoreOutcome.UNAVAILABLE -> PurchaseResult.Unavailable()
-        }
+        // The default until the settings are read: what most families keep, so it's usually right from the start.
+        client.start(apiKey, Language.DEFAULT.code) { current.value = it.subscription }
+        scope.launch { languages.distinctUntilChanged().collect { client.speak(it.code) } }
     }
 
     override suspend fun restore(): Boolean? = await(client::restore)?.subscription?.also { current.value = it }?.active
@@ -152,13 +118,6 @@ private val StoreCustomer.subscription: Subscription
             lifetime = RevenueCatPurchases.ENTITLEMENT in forever,
             manageUrl = manageUrl,
         )
-
-/** A plan the app can show: lifetime without a period, or null for a period it can't read. */
-private val StorePlan.plan: Plan?
-    get() {
-        val period = period ?: return Plan(planId, price, period = null)
-        return Period.parse(period)?.let { Plan(planId, price, it, trial?.let(Period::parse)) }
-    }
 
 /** Waits for a callback that comes once, on any thread. */
 private suspend fun <T> await(call: (done: (T) -> Unit) -> Unit): T =

@@ -4,7 +4,7 @@ import androidx.compose.ui.window.ComposeUIViewController
 import com.nicolasguillen.taletime.data.StoreClient
 import com.nicolasguillen.taletime.data.applePaywall
 import com.nicolasguillen.taletime.data.appleStore
-import com.nicolasguillen.taletime.domain.WelcomePaywall
+import com.nicolasguillen.taletime.domain.Paywall
 import platform.UIKit.UIApplication
 import platform.UIKit.UIViewController
 import kotlin.experimental.ExperimentalNativeApi
@@ -19,7 +19,7 @@ import kotlin.experimental.ExperimentalNativeApi
 @Suppress("ktlint:standard:function-naming", "FunctionName")
 fun MainViewController(
     store: StoreClient,
-    paywall: WelcomePaywall,
+    paywall: Paywall,
 ): UIViewController {
     appleStore = store
     applePaywall = paywall

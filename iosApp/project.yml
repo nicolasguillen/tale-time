@@ -23,7 +23,7 @@ targets:
     dependencies:
       - package: RevenueCat
         product: RevenueCat
-      # RevenueCat's paywall, for the first launch's welcome (RevenueCatPaywall.swift, docs/purchases.md).
+      # RevenueCat's paywall, for a locked book (RevenueCatPaywall.swift, docs/purchases.md).
       - package: RevenueCat
         product: RevenueCatUI
     info:

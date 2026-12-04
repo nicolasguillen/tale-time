@@ -1,17 +1,15 @@
 import XCTest
 
-/// Walks the whole app the way a child and a grown-up would: shelf, Noelia's cover (subscribed in the Test Store if this
-/// simulator isn't yet, its download and its language cog), a
-/// play-through to an ending (turning the device on the way), "Try another path", the parental gate and the parents
-/// area, in Spanish, the app's language until a grown-up picks one (domain/Language). It fails if the app crashes.
+/// Walks the whole app the way a child and a grown-up would: the shelf, Noelia's cover (subscribed in the Test Store from
+/// its locked tile if this simulator isn't yet, its download and its language cog), a play-through to an ending
+/// (turning the device on the way), "Try another path", the parental gate and the parents area, in Spanish, the app's
+/// language until a grown-up picks one (domain/Language). It fails if the app crashes.
 final class WalkthroughTests: XCTestCase {
     private let app = XCUIApplication()
 
     override func setUp() {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
-        // Not the first launch's welcome: testTheWelcomeOpensRevenueCatsPaywallBehindTheGate asks for it.
-        app.launchArguments = ["-skipWelcome"]
         app.launch()
     }
 
@@ -28,20 +26,17 @@ final class WalkthroughTests: XCTestCase {
     /// Only the intro story ships inside the app: a debug build downloads the others from the draft channel on
     /// Firebase Storage, so publish it first (`cd tools && uv run story publish draft`).
     func testReadToAnEndingAndVisitTheParentsArea() {
-        openNoelia()
-        if !element("Leer").waitForExistence(timeout: 3) && !element("Empezar de nuevo").exists {
-            let either = app.descendants(matching: .any)
-                .matching(NSPredicate(format: "label IN %@", ["Suscribirse para leer", "Descargar"])).firstMatch
-            XCTAssertTrue(either.waitForExistence(timeout: 10), "Nothing to unlock or download: is the draft channel published?")
-            if element("Suscribirse para leer").exists {
-                // Not subscribed on this simulator yet: once subscribed, the book downloads at once, every language.
-                subscribeInTheTestStore()
-            } else {
-                // Subscribed, not downloaded: one download brings every language.
-                tap("Descargar")
-            }
+        if noelia().label.contains("Bloqueado") {
+            // Not subscribed on this simulator yet: once subscribed, the book downloads at once, every language.
+            subscribeInTheTestStore()
         }
-        _ = element("Leer").waitForExistence(timeout: 60) || element("Empezar de nuevo").waitForExistence(timeout: 1)
+        noelia().tap()
+        // Subscribed, not downloaded: one download brings every language.
+        if element("Descargar").waitForExistence(timeout: 3) { tap("Descargar") }
+        XCTAssertTrue(
+            element("Leer").waitForExistence(timeout: 120) || element("Empezar de nuevo").waitForExistence(timeout: 1),
+            "Noelia didn't download: is the draft channel published?"
+        )
         // The cog lists every language it's published in.
         tap("Idioma del cuento")
         let english = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "English")).firstMatch
@@ -90,7 +85,7 @@ final class WalkthroughTests: XCTestCase {
         tap("Borrar todo el progreso", timeout: 10)
         tap("Sí, olvidar")
         tap("Volver a los cuentos")
-        XCTAssertTrue(element("Mis libros").waitForExistence(timeout: 5))
+        XCTAssertTrue(shelf.waitForExistence(timeout: 5))
     }
 
     /// Restore purchases, in the parents area, asks RevenueCat (its Test Store, in a debug build) and says whether the
@@ -118,15 +113,18 @@ final class WalkthroughTests: XCTestCase {
     }
 
     /// Deleting the downloaded stories, in the parents area, deletes only the subscription's (`Library.deletable`):
-    /// *Noelia and Coco*, free and inside the app, stays on My Books. On a simulator with every story open, it downloads
-    /// *Noelia and the Baby Squirrel* first, so there's something to delete.
+    /// *Noelia and Coco*, free and inside the app, stays downloaded. Both stay on the shelf. On a simulator with every
+    /// story open, it downloads *Noelia and the Baby Squirrel* first, so there's something to delete.
     func testDeletingTheDownloadsKeepsTheFreeStory() {
-        openNoelia()
-        if element("Descargar").waitForExistence(timeout: 10) {
-            tap("Descargar")
-            XCTAssertTrue(element("Leer").waitForExistence(timeout: 120), "The download didn't finish")
+        let subscribed = !noelia().label.contains("Bloqueado")
+        if subscribed {
+            noelia().tap()
+            if element("Descargar").waitForExistence(timeout: 10) {
+                tap("Descargar")
+                XCTAssertTrue(element("Leer").waitForExistence(timeout: 120), "The download didn't finish")
+            }
+            tap("Volver a los cuentos")
         }
-        tap("Volver a los cuentos")
         tap("Para adultos")
         passTheGate()
         let delete = element("Borrar los cuentos de la suscripción")
@@ -149,138 +147,134 @@ final class WalkthroughTests: XCTestCase {
         let back = element("Volver a los cuentos")
         for _ in 0..<6 where !back.isHittable { app.swipeDown() }
         // A tap while the page still glides only stops it, so tap again until the shelf is there.
-        let myBooks = element("Mis libros")
-        for _ in 0..<4 where !myBooks.exists {
+        for _ in 0..<4 where !shelf.exists {
             back.tap()
-            _ = myBooks.waitForExistence(timeout: 3)
+            _ = shelf.waitForExistence(timeout: 3)
         }
-        myBooks.tap()
+        let shelfShot = XCTAttachment(screenshot: app.screenshot())
+        shelfShot.name = "The shelf after deleting"
+        shelfShot.lifetime = .keepAlways
+        add(shelfShot)
+        // The free story is still on the device: its cover reads it at once.
         let coco = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Noelia y Coco'")).firstMatch
-        XCTAssertTrue(coco.waitForExistence(timeout: 10) && coco.isHittable, "The free story was deleted")
-        let squirrel = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Noelia y la ardillita'")).firstMatch
-        XCTAssertFalse(squirrel.exists && squirrel.isHittable, "A subscription story is still on My Books")
-        let shelf = XCTAttachment(screenshot: app.screenshot())
-        shelf.name = "My Books after deleting"
-        shelf.lifetime = .keepAlways
-        add(shelf)
+        XCTAssertTrue(coco.waitForExistence(timeout: 10) && coco.isHittable, "The free story isn't on the shelf")
+        coco.tap()
+        let read = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label IN %@", ["Leer", "Seguir leyendo"])).firstMatch
+        XCTAssertTrue(read.waitForExistence(timeout: 10), "The free story was deleted")
+        tap("Volver a los cuentos")
+        // The subscription story is on the shelf still, to download again.
+        if subscribed {
+            noelia().tap()
+            XCTAssertTrue(element("Descargar").waitForExistence(timeout: 10), "A subscription story is still downloaded")
+        }
     }
 
-    /// Subscribes in RevenueCat's Test Store (a debug build pays nothing) from the cover of *Noelia and the Baby
-    /// Squirrel*, a subscription story on the draft channel: Subscribe to read, the gate, the subscription sheet with
-    /// the store's plans, then the Test Store's own dialog. The book opens and downloads at once. Once subscribed, this
-    /// simulator stays subscribed for the Test Store's period, so the test skips itself meanwhile.
+    /// Subscribes in RevenueCat's Test Store (a debug build pays nothing) from the shelf: the locked tile of *Noelia and
+    /// the Baby Squirrel*, a subscription story on the draft channel, the gate, RevenueCat's paywall (its pages, then the
+    /// monthly plan), then the Test Store's own dialog. The paywall closes, and the book opens and downloads at once.
+    /// Once subscribed, this simulator stays subscribed for the Test Store's period, so the test skips itself meanwhile.
     func testSubscribeInTheTestStore() throws {
-        openNoelia()
-        guard element("Suscribirse para leer").waitForExistence(timeout: 10) else {
+        guard noelia().label.contains("Bloqueado") else {
             throw XCTSkip("This simulator is subscribed already (or Noelia isn't a subscription story on the draft channel)")
         }
         subscribeInTheTestStore()
-        let open = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label IN %@", ["Descargando", "Leer", "Seguir leyendo"])).firstMatch
-        XCTAssertTrue(open.waitForExistence(timeout: 30), "The book didn't open and download after subscribing")
-        let screenshot = XCTAttachment(screenshot: app.screenshot())
-        screenshot.name = "Subscribed"
-        screenshot.lifetime = .keepAlways
-        add(screenshot)
-        // Once downloaded, it's on My Books.
+        // Open on the shelf at once: no lock on its tile, and its download under way.
+        let open = app.buttons
+            .matching(NSPredicate(format: "label CONTAINS 'Noelia y la ardillita' AND NOT (label CONTAINS 'Bloqueado')"))
+            .firstMatch
+        XCTAssertTrue(open.waitForExistence(timeout: 30), "Still locked on the shelf after subscribing")
+        let shelfShot = XCTAttachment(screenshot: app.screenshot())
+        shelfShot.name = "Subscribed"
+        shelfShot.lifetime = .keepAlways
+        add(shelfShot)
+        open.tap()
         XCTAssertTrue(element("Leer").waitForExistence(timeout: 120), "The download didn't finish")
-        tap("Volver a los cuentos")
-        tap("Mis libros")
-        // Found again: the test report names an element by the label it was first found with, and the tile found
-        // before subscribing said "Bloqueado".
-        let noelia = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Noelia y la ardillita'")).firstMatch
-        XCTAssertTrue(noelia.waitForExistence(timeout: 10) && noelia.isHittable, "Noelia isn't on My Books")
-        // Open on the shelf too, at once: no lock on its tile.
-        XCTAssertFalse(noelia.label.contains("Bloqueado"), "Still locked on My Books: '\(noelia.label)'")
-        let shelf = XCTAttachment(screenshot: app.screenshot())
-        shelf.name = "My Books"
-        shelf.lifetime = .keepAlways
-        add(shelf)
     }
 
-    /// Buys lifetime in RevenueCat's Test Store from Noelia's cover: the sheet, its lifetime tile, Comprar, the Test
-    /// Store's dialog; the book opens and downloads. Lifetime never ends, so this simulator skips this test and
-    /// testSubscribeInTheTestStore from then on: run it on a simulator kept for that.
+    /// Buys lifetime in RevenueCat's Test Store from Noelia's locked tile: the gate, the paywall's lifetime plan, its
+    /// button, the Test Store's dialog; the book opens and downloads. Lifetime never ends, so this simulator skips this
+    /// test and testSubscribeInTheTestStore from then on: run it on a simulator kept for that.
     func testBuyLifetimeInTheTestStore() throws {
-        openNoelia()
-        guard element("Suscribirse para leer").waitForExistence(timeout: 10) else {
+        guard noelia().label.contains("Bloqueado") else {
             throw XCTSkip("Every story is open on this simulator already (subscribed, or lifetime bought)")
         }
         subscribeInTheTestStore(plan: "De por vida")
-        let open = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label IN %@", ["Descargando", "Leer", "Seguir leyendo"])).firstMatch
-        XCTAssertTrue(open.waitForExistence(timeout: 30), "The book didn't open and download after buying lifetime")
+        let open = app.buttons
+            .matching(NSPredicate(format: "label CONTAINS 'Noelia y la ardillita' AND NOT (label CONTAINS 'Bloqueado')"))
+            .firstMatch
+        XCTAssertTrue(open.waitForExistence(timeout: 30), "Still locked on the shelf after buying lifetime")
         let screenshot = XCTAttachment(screenshot: app.screenshot())
         screenshot.name = "Lifetime bought"
         screenshot.lifetime = .keepAlways
         add(screenshot)
     }
 
-    /// The first launch's welcome, shown again with `-showWelcome`: the parental gate over the shelf once the store's
-    /// plans are there, then RevenueCat's paywall over the whole app (docs/purchases.md, "The welcome"). Online only.
-    func testTheWelcomeOpensRevenueCatsPaywallBehindTheGate() {
-        app.terminate()
-        app.launchArguments = ["-showWelcome"]
-        app.launch()
+    /// A locked book's tile opens the parental gate, then RevenueCat's paywall over the whole app (docs/purchases.md,
+    /// "The paywall"). Online only, on a simulator that isn't subscribed.
+    func testALockedBookOpensRevenueCatsPaywallBehindTheGate() throws {
+        guard noelia().label.contains("Bloqueado") else {
+            throw XCTSkip("Every story is open on this simulator already (subscribed, or lifetime bought)")
+        }
+        noelia().tap()
         let question = app.staticTexts.matching(NSPredicate(format: "label CONTAINS ' por '")).firstMatch
-        XCTAssertTrue(question.waitForExistence(timeout: 20), "No gate on the welcome: are the store's plans there?")
+        XCTAssertTrue(question.waitForExistence(timeout: 5), "No gate in front of a locked book")
         let gate = XCTAttachment(screenshot: app.screenshot())
-        gate.name = "Welcome gate"
+        gate.name = "The gate"
         gate.lifetime = .keepAlways
         add(gate)
         passTheGate()
         // RevenueCat's paywall is presented full screen, over the app's own screen.
-        XCTAssertTrue(element("Mis libros").waitForNonExistence(timeout: 20), "RevenueCat's paywall didn't open")
+        XCTAssertTrue(shelf.waitForNonExistence(timeout: 20), "RevenueCat's paywall didn't open")
         // Its words are the dashboard's, so any text will do; none means it opened blank (a published paywall that
-        // iOS can't draw, docs/purchases.md, "The welcome").
+        // iOS can't draw, docs/purchases.md, "The paywall").
         XCTAssertTrue(app.staticTexts.firstMatch.waitForExistence(timeout: 20), "RevenueCat's paywall is blank")
         sleep(1)
         let paywall = XCTAttachment(screenshot: app.screenshot())
-        paywall.name = "Welcome paywall"
+        paywall.name = "The paywall"
         paywall.lifetime = .keepAlways
         add(paywall)
     }
 
-    /// Opens Noelia's cover: in My Books once downloaded, else in the Store. Returns its tile.
-    @discardableResult
-    private func openNoelia() -> XCUIElement {
-        XCTAssertTrue(element("Mis libros").waitForExistence(timeout: 20), "No shelf")
-        // The book's tile: its title, after "Bloqueado" (Locked) without a subscription.
-        let noelia = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Noelia y la ardillita'")).firstMatch
-        if !(noelia.waitForExistence(timeout: 5) && noelia.isHittable) { tap("Tienda") }
-        XCTAssertTrue(noelia.waitForExistence(timeout: 10), "Noelia isn't on the shelf")
-        noelia.tap()
-        return noelia
+    /// The shelf's title: on screen while the shelf is.
+    private var shelf: XCUIElement { element("Tale Time") }
+
+    /// Noelia's tile on the shelf, downloaded or not; its label starts with "Bloqueado" (Locked) without a subscription.
+    private func noelia() -> XCUIElement {
+        XCTAssertTrue(shelf.waitForExistence(timeout: 20), "No shelf")
+        let tile = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Noelia y la ardillita'")).firstMatch
+        XCTAssertTrue(tile.waitForExistence(timeout: 10), "Noelia isn't on the shelf")
+        return tile
     }
 
-    /// On a locked book's cover: Subscribe to read, the gate, the sheet (its button is enabled once the store's plans
-    /// are there, the monthly one picked), the tile of [plan] ("Mensual" or "De por vida"), then the Test Store's own
-    /// dialog (a debug build pays nothing).
+    /// From the shelf: Noelia's locked tile, the gate, RevenueCat's paywall (Siguiente through its pages about Tale
+    /// Time to the plans), the tile of [plan] ("Mensual" or "De por vida"), its button, then the Test Store's own
+    /// dialog (a debug build pays nothing). The paywall closes by itself once it's bought.
     private func subscribeInTheTestStore(plan: String = "Mensual") {
-        tap("Suscribirse para leer")
+        noelia().tap()
         passTheGate()
-        let buttons = ["Suscribirse", "Empezar la prueba gratis", "Comprar"]
-        let subscribe = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label IN %@ AND enabled == true", buttons)).firstMatch
-        XCTAssertTrue(subscribe.waitForExistence(timeout: 20), "No plans from the store")
-        let sheet = XCTAttachment(screenshot: app.screenshot())
-        sheet.name = "Subscription sheet"
-        sheet.lifetime = .keepAlways
-        add(sheet)
-        let tile = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", plan)).firstMatch
-        XCTAssertTrue(tile.waitForExistence(timeout: 5), "No '\(plan)' plan")
-        tile.tap()
-        if plan == "De por vida" {
-            XCTAssertTrue(element("Comprar").waitForExistence(timeout: 5), "Lifetime picked, but the button isn't Comprar")
-            let picked = XCTAttachment(screenshot: app.screenshot())
-            picked.name = "Lifetime picked"
-            picked.lifetime = .keepAlways
-            add(picked)
+        let buy = element("Abre todos los cuentos")
+        let next = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Siguiente'"))
+        for _ in 0..<6 where !(buy.exists && buy.isHittable) {
+            _ = next.firstMatch.waitForExistence(timeout: 10)
+            next.allElementsBoundByIndex.first(where: \.isHittable)?.tap()
+            _ = buy.waitForExistence(timeout: 2)
         }
-        subscribe.tap()
+        XCTAssertTrue(buy.exists && buy.isHittable, "No plans on RevenueCat's paywall")
+        let tiles = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", plan))
+        guard let tile = tiles.allElementsBoundByIndex.first(where: \.isHittable) else {
+            return XCTFail("No '\(plan)' plan on RevenueCat's paywall")
+        }
+        tile.tap()
+        let plans = XCTAttachment(screenshot: app.screenshot())
+        plans.name = "The paywall's plans, \(plan) picked"
+        plans.lifetime = .keepAlways
+        add(plans)
+        buy.tap()
         let dialog = app.alerts["Test Store Purchase"]
         XCTAssertTrue(dialog.waitForExistence(timeout: 20), "No Test Store dialog")
         dialog.buttons["Test valid purchase"].tap()
+        XCTAssertTrue(shelf.waitForExistence(timeout: 20), "The paywall didn't close after the purchase")
     }
 
     /// Answers the parental gate: a multiplication written in Spanish words, typed on its number pad.

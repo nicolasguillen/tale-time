@@ -1,7 +1,6 @@
 package com.nicolasguillen.taletime.feature.cover
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -37,7 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -45,7 +42,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -64,13 +60,10 @@ import com.nicolasguillen.taletime.domain.Access
 import com.nicolasguillen.taletime.domain.Book
 import com.nicolasguillen.taletime.domain.Download
 import com.nicolasguillen.taletime.domain.Language
-import com.nicolasguillen.taletime.domain.Plan
 import com.nicolasguillen.taletime.feature.parents.ParentalGate
 import com.nicolasguillen.taletime.feature.shelf.BookCover
 import com.nicolasguillen.taletime.i18n.LocalLanguage
 import com.nicolasguillen.taletime.i18n.LocalStrings
-import com.nicolasguillen.taletime.platform.PRIVACY_POLICY_URL
-import com.nicolasguillen.taletime.platform.termsOfUseUrl
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -106,6 +99,7 @@ fun CoverScreen(
     onRead: (restart: Boolean) -> Unit,
     onBack: () -> Unit,
 ) {
+    val appLanguage = LocalLanguage.current
     var gate by remember { mutableStateOf(false) }
     var languages by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxSize().background(TaleColors.Paper)) {
@@ -114,7 +108,7 @@ fun CoverScreen(
             BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
                 val wide = maxWidth > maxHeight && maxWidth >= 600.dp
                 // The language it's read in first: the app's own, when the story is published in it.
-                val first = book.entry.firstChoice(LocalLanguage.current.code)
+                val first = book.entry.firstChoice(appLanguage.code)
                 val download = first?.let { { onEvent(CoverEvent.Download(it)) } }
                 // Tapping the cover opens the book, like the big button: it continues a story that's under way. Before
                 // the book is downloaded, it downloads it.
@@ -187,9 +181,6 @@ fun CoverScreen(
                 PillButton(LocalStrings.current.backToShelf, onClick = onBack, icon = TaleIcons.Home)
             }
         }
-        state.subscribe?.let { subscribe ->
-            if (book != null) SubscribeSheet(book, subscribe, onEvent)
-        }
         if (languages && book != null) {
             LanguageSheet(
                 book,
@@ -204,7 +195,7 @@ fun CoverScreen(
             ParentalGate(
                 onPassed = {
                     gate = false
-                    onEvent(CoverEvent.OpenSubscribe)
+                    onEvent(CoverEvent.Unlock(appLanguage))
                 },
                 onDismiss = { gate = false },
             )
@@ -286,8 +277,8 @@ private fun CaptionLine(
 }
 
 /**
- * The bottom of the cover. From the Store (not downloaded): one big button, Download, or Subscribe to read for a locked
- * book (behind the parental gate), and how far the download is. Once downloaded: the endings found so far, then the
+ * The bottom of the cover. Not downloaded yet: one big button, Download, or Subscribe to read for a locked book (behind
+ * the parental gate, then RevenueCat's paywall), and how far the download is. Once downloaded: the endings found so far, then the
  * big button to read it (Continue, with Start over beside or under it, once a reading is under way).
  *
  * @param download downloads it, in every language, or null when it can't be downloaded yet (the shelf inside the app).
@@ -403,20 +394,17 @@ private fun LanguageSheet(
     }
 }
 
-/**
- * A card over the cover, on a dimmed background, scrolling when it's taller than the screen. A tap on the background
- * closes it through [onDismiss]; without one, it's ignored.
- */
+/** A card over the cover, on a dimmed background, scrolling when it's taller than the screen. A tap on the background closes it. */
 @Composable
 private fun Sheet(
-    onDismiss: (() -> Unit)? = null,
+    onDismiss: () -> Unit,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Box(
         Modifier
             .fillMaxSize()
             .background(TaleColors.Scrim)
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = { onDismiss?.invoke() }),
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onDismiss),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -458,113 +446,5 @@ private fun DownloadBar(fraction: Float) {
                     .background(TaleColors.NightBlue),
             )
         }
-    }
-}
-
-/**
- * Every story, for a grown-up past the gate: what it opens, its plans with their prices (the monthly subscription,
- * picked, then lifetime), how the picked one renews (or that lifetime doesn't), and the links both stores ask for.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun SubscribeSheet(
-    book: Book,
-    subscribe: SubscribeUiState,
-    onEvent: (CoverEvent) -> Unit,
-) {
-    val strings = LocalStrings.current
-    val appLanguage = LocalLanguage.current.code
-    val uriHandler = LocalUriHandler.current
-    // Once the book opens, it downloads at once, to read in the app's language when it's published in it.
-    val language = book.entry.firstChoice(appLanguage)
-    val plan = subscribe.plan
-    Sheet {
-        Text(strings.subscribeTitle, style = Tale.type.heading)
-        Text(strings.subscribeExplained(book.title(appLanguage)), style = Tale.type.body)
-        for (each in subscribe.plans.orEmpty()) {
-            PlanChoice(each, selected = each.id == subscribe.picked, enabled = !subscribe.busy) {
-                onEvent(CoverEvent.PickPlan(each.id))
-            }
-        }
-        when (subscribe.notice) {
-            SubscribeNotice.STORE_UNAVAILABLE -> strings.storeUnavailable
-            SubscribeNotice.NOT_ALLOWED -> strings.purchasesNotAllowed
-            SubscribeNotice.PENDING -> strings.purchasePending
-            SubscribeNotice.NOTHING_TO_RESTORE -> strings.nothingToRestore
-            null -> null
-        }?.let { Text(it, style = Tale.type.label, color = TaleColors.EarthBrown) }
-        PillButton(
-            when {
-                plan?.lifetime == true -> strings.buyLifetime
-                plan?.trial != null -> strings.startFreeTrial
-                else -> strings.subscribe
-            },
-            onClick = { onEvent(CoverEvent.Subscribe(language)) },
-            enabled = plan != null && !subscribe.busy,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Text(
-            when {
-                plan?.lifetime == true -> strings.lifetimeTerms
-                plan?.trial != null -> "${strings.subscriptionTerms} ${strings.trialTerms}"
-                else -> strings.subscriptionTerms
-            },
-            style = Tale.type.small,
-            color = TaleColors.InkSoft,
-        )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            termsOfUseUrl?.let { url -> Link(strings.termsOfUse) { uriHandler.openUri(url) } }
-            Link(strings.privacyPolicy) { uriHandler.openUri(PRIVACY_POLICY_URL) }
-        }
-        PillButton(
-            strings.restorePurchases,
-            onClick = { onEvent(CoverEvent.Restore(language)) },
-            primary = false,
-            enabled = !subscribe.busy,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        PillButton(strings.notNow, onClick = { onEvent(CoverEvent.CloseSubscribe) }, primary = false, modifier = Modifier.fillMaxWidth())
-    }
-}
-
-/** One plan: a tile with its name, its price and its free trial, filled in when it's picked. */
-@Composable
-private fun PlanChoice(
-    plan: Plan,
-    selected: Boolean,
-    enabled: Boolean,
-    onClick: () -> Unit,
-) {
-    val strings = LocalStrings.current
-    val shape = RoundedCornerShape(16.dp)
-    val color = if (selected) TaleColors.Cream else TaleColors.Ink
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 64.dp)
-            .clip(shape)
-            .background(if (selected) TaleColors.NightBlue else TaleColors.Paper)
-            .border(2.dp, if (selected) TaleColors.NightBlue else TaleColors.Line, shape)
-            .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        Text(strings.planName(plan.period), style = Tale.type.label, color = color)
-        Text(strings.planPrice(plan.price, plan.period), style = Tale.type.body, color = color)
-        plan.trial?.let { Text(strings.freeTrial(it), style = Tale.type.small, color = color) }
-    }
-}
-
-/** A link out of the app, underlined; the sheet it's in is behind the parental gate. */
-@Composable
-private fun Link(
-    text: String,
-    onClick: () -> Unit,
-) {
-    Box(
-        Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onClick),
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        Text(text, style = Tale.type.small.copy(textDecoration = TextDecoration.Underline), color = TaleColors.NightBlue)
     }
 }

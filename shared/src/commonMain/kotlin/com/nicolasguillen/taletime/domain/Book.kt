@@ -25,12 +25,6 @@ data class Book(
     val downloaded: Boolean get() = bundle != null
     val downloading: Boolean get() = download is Download.Running
 
-    /**
-     * On My Books: downloaded. A subscription book stays there, locked, if the subscription ends; until it's downloaded
-     * it's in the Store, like a free one.
-     */
-    val mine: Boolean get() = downloaded
-
     val endings: List<Ending> get() = bundle?.story?.endings.orEmpty()
 
     /** The languages it can be read in, its first language first: the ones it's published in, and any other on the device. */

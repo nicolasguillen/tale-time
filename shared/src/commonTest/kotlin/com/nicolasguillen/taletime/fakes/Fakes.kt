@@ -8,11 +8,8 @@ import com.nicolasguillen.taletime.domain.Installed
 import com.nicolasguillen.taletime.domain.Language
 import com.nicolasguillen.taletime.domain.LanguageOffer
 import com.nicolasguillen.taletime.domain.Library
-import com.nicolasguillen.taletime.domain.Period
-import com.nicolasguillen.taletime.domain.PeriodUnit
-import com.nicolasguillen.taletime.domain.Plan
+import com.nicolasguillen.taletime.domain.Paywall
 import com.nicolasguillen.taletime.domain.ProgressRepository
-import com.nicolasguillen.taletime.domain.PurchaseResult
 import com.nicolasguillen.taletime.domain.Purchases
 import com.nicolasguillen.taletime.domain.Settings
 import com.nicolasguillen.taletime.domain.SettingsRepository
@@ -20,7 +17,6 @@ import com.nicolasguillen.taletime.domain.StoryBundle
 import com.nicolasguillen.taletime.domain.StoryLibrary
 import com.nicolasguillen.taletime.domain.StoryProgress
 import com.nicolasguillen.taletime.domain.Subscription
-import com.nicolasguillen.taletime.domain.WelcomePaywall
 import com.nicolasguillen.taletime.fixtures.SCHEMA_FIXTURES
 import com.nicolasguillen.taletime.platform.NarrationPlayer
 import com.nicolasguillen.taletime.story.Step
@@ -236,35 +232,18 @@ class FakeSettings(
     override suspend fun update(transform: (Settings) -> Settings) = state.update(transform)
 }
 
-/** The monthly subscription, picked first, and lifetime, paid once: what the store offers in most tests. */
-val MONTHLY = Plan("\$rc_monthly", "CHF 4.50", Period(1, PeriodUnit.MONTH), trial = Period(7, PeriodUnit.DAY))
-val LIFETIME = Plan("\$rc_lifetime", "CHF 28.00", period = null)
-
 /**
- * A store that offers [plans] and ends every subscription with [result]; once [PurchaseResult.Subscribed], the
- * subscription is active. A restore finds [onTheAccount]: a subscription or not (null: the store can't answer).
+ * A store account with no subscription until [subscribed] turns it on, as RevenueCat would after a purchase on the
+ * paywall, an approval, a renewal or a lapse. A restore finds [onTheAccount]: a subscription or not (null: the store
+ * can't answer).
  */
 class FakePurchases(
-    private val plans: List<Plan> = listOf(MONTHLY, LIFETIME),
-    private val result: PurchaseResult = PurchaseResult.Subscribed,
     private val onTheAccount: Boolean? = false,
 ) : Purchases {
     override val subscription = MutableStateFlow(Subscription())
     var restored = 0
 
-    /** The plans asked to subscribe to, in order. */
-    val subscribedTo = mutableListOf<String>()
-
-    /** Turns the subscription on or off, as RevenueCat would after an approval, a renewal or a lapse. */
     fun subscribed(active: Boolean) = subscription.update { it.copy(active = active) }
-
-    override suspend fun plans(): List<Plan> = plans
-
-    override suspend fun subscribe(planId: String): PurchaseResult {
-        subscribedTo += planId
-        if (result == PurchaseResult.Subscribed) subscribed(true)
-        return result
-    }
 
     override suspend fun restore(): Boolean? {
         restored++
@@ -274,7 +253,7 @@ class FakePurchases(
 }
 
 /** RevenueCat's paywall, never drawn: the languages it was opened in, in order. */
-class FakeWelcomePaywall : WelcomePaywall {
+class FakePaywall : Paywall {
     val shown = mutableListOf<Language>()
 
     override fun show(language: Language) {

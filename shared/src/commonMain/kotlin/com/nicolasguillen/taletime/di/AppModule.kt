@@ -15,7 +15,6 @@ import com.nicolasguillen.taletime.feature.cover.CoverViewModel
 import com.nicolasguillen.taletime.feature.parents.ParentsViewModel
 import com.nicolasguillen.taletime.feature.reader.ReaderViewModel
 import com.nicolasguillen.taletime.feature.shelf.ShelfViewModel
-import com.nicolasguillen.taletime.feature.welcome.WelcomeViewModel
 import com.nicolasguillen.taletime.platform.AgentFlags
 import com.nicolasguillen.taletime.platform.BuildInfo
 import com.nicolasguillen.taletime.platform.LibraryDirectory
@@ -25,6 +24,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import okio.FileSystem
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.module.dsl.viewModelOf
@@ -53,15 +53,23 @@ val dataModule =
         }
         single<ProgressRepository> { RoomProgressRepository(get<TaleTimeDatabase>().progress()) }
         single<SettingsRepository> { DataStoreSettingsRepository(get()) }
-        // RevenueCat (docs/purchases.md): its Test Store in debug builds, the App Store or Google Play in release builds.
-        single<Purchases> { RevenueCatPurchases(get(), RevenueCatKeys.forBuild(debug = get<BuildInfo>().debug)) }
+        // RevenueCat (docs/purchases.md): its Test Store in debug builds, the App Store or Google Play in release builds;
+        // its paywall in the app's language from launch on.
+        single<Purchases> {
+            RevenueCatPurchases(
+                client = get(),
+                apiKey = RevenueCatKeys.forBuild(debug = get<BuildInfo>().debug),
+                languages = get<SettingsRepository>().settings.map { it.language },
+                scope = get(),
+            )
+        }
     }
 
 val featureModule =
     module {
         viewModelOf(::ShelfViewModel)
         viewModel { params ->
-            CoverViewModel(storyId = params.get(), library = get(), purchases = get(), progress = get(), player = get())
+            CoverViewModel(storyId = params.get(), library = get(), purchases = get(), progress = get(), player = get(), paywall = get())
         }
         viewModel { params ->
             ReaderViewModel(
@@ -76,7 +84,6 @@ val featureModule =
             )
         }
         viewModelOf(::ParentsViewModel)
-        viewModelOf(::WelcomeViewModel)
     }
 
 /** All Koin modules, in the order they're loaded. */
