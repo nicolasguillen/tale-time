@@ -1,6 +1,6 @@
 # Assets: pictures made with ChatGPT
 
-> 2026-11-29. Every picture in the app is an **asset**: story pages, choice cards, covers, each character's style anchor, reference sheets and store art, and the app's own icon. **You make them in ChatGPT, outside the repo**, from the prompts the pipeline writes. Nothing in the repo, the pipeline or a coding agent generates, renders or draws a picture (AGENTS.md, "Hard rule"). See [plan.md](../plan.md) for why each one is needed.
+> 2026-11-29. Every picture in the app is an **asset**: story pages, choice cards, covers, each character's style anchor, reference sheets and store art, and the app's own icon. You can ask Codex to create or correct an asset with its built-in image tool, or make it yourself in ChatGPT. Both workflows use the pipeline’s asset requests and references. See [plan.md](../plan.md) for why each one is needed.
 
 ## Where the requests are
 
@@ -82,18 +82,18 @@ Every story of a recurring character has **its own places**, never another story
 - The main action is inside the middle 80%; a cover's bottom quarter is calm; an ending's key moment is in the center.
 - A card reads at thumbnail size, and its partner card looks clearly different.
 - Nothing scary for the category: no menacing faces, sharp teeth or dark, frightening light.
-- Optionally, Claude can look at a delivered picture and compare it with its shot and the sheets. It only checks; it never makes or changes a picture.
+- Optionally, Claude can look at a delivered picture and compare it with its shot and the sheets. Codex can make requested corrections against those same references and inspect the result before delivery.
 
 ## Delivery
 
 1. **Name** the file after its asset id, as `.png`, `.webp` or `.jpg`.
 2. **Put it** in the folder its entry names: a character's anchor in `content/characters/<id>/style/`, its sheets in `sheets/`, its place plates in `places/`, a story's pictures in `content/stories/<id>/images/`, the app's in `content/app/`.
-3. Add an `images` step to the story's (or character's) `provenance.json`: `via` (`chatgpt`), the model as ChatGPT names it, the date, the ids, and notes (edits, retries, layers).
+3. Add an `images` step to the story's (or character's) `provenance.json`: `via` (`chatgpt` or `codex-imagegen`), the model name when provided, the date, the ids, and notes (edits, retries, layers).
 4. Run `cd tools && uv run story assets` (the ⬜ entries turn ✅).
 5. Run `uv run story originals push`: delivered pictures aren't in git, and until then the file exists only on this computer.
 6. Only if you ask, `uv run story publish draft`, to see them in a debug build.
 
-Delivered files are read-only from then on. Packaging only scales them down and converts them to WebP (cover 900×1200, pages 1600×1200, cards 768×768 at most). The intro stories' pictures are packaged into the app too, so they must be final before the app build that ships them.
+Keep delivered originals read-only during packaging. A requested correction is a new delivery under the same asset ID. Packaging only scales them down and converts them to WebP (cover 900×1200, pages 1600×1200, cards 768×768 at most). The intro stories' pictures are packaged into the app too, so they must be final before the app build that ships them.
 
 ## Volume and time
 

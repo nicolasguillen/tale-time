@@ -2,7 +2,7 @@
 
 # Requested assets
 
-Every image the app needs, with its size, the images to attach and a prompt to paste. **The images are generated with AI, outside the repo:** you paste each prompt into an AI image tool that takes reference images (ChatGPT, see [docs/assets.md](docs/assets.md)), attach the listed images, and drop the result into the folder in its entry, named exactly as shown. Nothing in this repo or its pipeline calls an image model. Until an image arrives, the app and the previewer show a static placeholder from `content/placeholders/`.
+Every image the app needs, with its size, the images to attach and a prompt to paste. **The images are generated with AI, outside the repo:** ask Codex to use its image tool or paste the prompt into ChatGPT with the reference images (see [docs/assets.md](docs/assets.md)), and deliver the result into the folder in its entry, named exactly as shown. Nothing in this repo or its pipeline calls an image model. Until an image arrives, the app and the previewer show a static placeholder from `content/placeholders/`.
 
 **Each story is requested in its own file,** next to its folders (`content/stories/<id>/REQUESTED_ASSETS.md`, linked below), **with its own art style, style anchor and characters.** Stories don't share a style or a character unless a story's `bible.json` declares it: `styleFrom` to reuse another story's art style, `from` on a cast member or prop to reuse another story's character. This file is only the index, the method and the app's own images.
 

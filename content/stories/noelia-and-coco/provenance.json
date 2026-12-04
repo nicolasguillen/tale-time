@@ -153,6 +153,20 @@
       "via": "claude-code",
       "date": "2026-12-01",
       "notes": "The user approved the Spanish text first. 11 images (cover, 8 pages, 2 cards), all in the garden; p03 edited from p02; the fork's picture shows both the doghouse and the mud patch. Noelia's and Coco's sheets already delivered."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "date": "2026-12-04",
+      "ids": [
+        "p01-coco",
+        "p02-sit",
+        "p04-fetch",
+        "p06b-muddy",
+        "e1-broom",
+        "e2-bubble-bath"
+      ],
+      "notes": "Edited the delivered pages using the built-in image tool. Matched the yellow pocket magnifier to p05b-mud, removed the fetch ball stripes, corrected the open palm and extended the broom in a second edit. Scaled proportionally to 1600×1200 for delivery."
     }
   ]
 }

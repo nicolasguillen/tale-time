@@ -526,20 +526,20 @@
       "sha256": "490005667faf0a2fbe0ddb451e5bfa078c31b8da3950f6de3979e084bc3c98b7"
     },
     "stories/noelia-and-coco/images/e1-broom.png": {
-      "bytes": 3429195,
-      "sha256": "6a2770e3870f424d55b15b4316d5413d2713e9331466d962f30c1a9c8f76bee0"
+      "bytes": 3158801,
+      "sha256": "e9dcf90a158c33b08b0b2fd8c6415abde4570b32e0b00a4e131dc8664522452a"
     },
     "stories/noelia-and-coco/images/e2-bubble-bath.png": {
-      "bytes": 3409219,
-      "sha256": "28435a48fc2f3d0fdc87d57846b62b81504cb769d977e0e4f8af098086fd5f79"
+      "bytes": 3018789,
+      "sha256": "7c8288943e7f4a92a1e4886dda25544c61333b6cc4a98b2d8b1293c210938d73"
     },
     "stories/noelia-and-coco/images/p01-coco.png": {
-      "bytes": 3349637,
-      "sha256": "ff915ec398c7ac90baf0a862ca5e6f20fece5bc655bfdc9a5037e38e4b771776"
+      "bytes": 3076255,
+      "sha256": "e7fcbb9b21748c6102def87f3dd4adb63ad710c5497748fee9a12ae3c15ee00e"
     },
     "stories/noelia-and-coco/images/p02-sit.png": {
-      "bytes": 3402827,
-      "sha256": "8bfc3c397ff3d02af265736bf2d55591d8964ecb8934c1be67fb5a68e27953c9"
+      "bytes": 3192074,
+      "sha256": "8c9b79364317f0375c5fd6e291f0721ad3d95762ae536a02f8ab1c290ae39cf2"
     },
     "stories/noelia-and-coco/images/p03-lie-down.png": {
       "bytes": 3388739,
@@ -554,8 +554,8 @@
       "sha256": "5841e927ea333258a23c1d542a028325758f592ea6b5b3b01c3082967bfe042e"
     },
     "stories/noelia-and-coco/images/p04-fetch.png": {
-      "bytes": 3365773,
-      "sha256": "1c2f21000ee4bd06feba8d64b107aac26e70f435b96ac3409d6e42d4c9bfbcb6"
+      "bytes": 3136872,
+      "sha256": "473517712c7c19a4ed338aff80873a7e489efa5480bbf10318b0a1992d1a5f8a"
     },
     "stories/noelia-and-coco/images/p05a-doghouse.png": {
       "bytes": 3390496,
@@ -566,8 +566,8 @@
       "sha256": "f688d59cb1361dda0ae7d327ee87843d8ff08aeb19ed724ac847e220f08efb21"
     },
     "stories/noelia-and-coco/images/p06b-muddy.png": {
-      "bytes": 3338128,
-      "sha256": "0f7b6bea0d1e26ff23c4dfd22ff8e629a1b688efda19930ba98834f3297ab4a8"
+      "bytes": 2971023,
+      "sha256": "91f5afa28c8e49b0eb6cfe6a38b1c8860379810264a22ab2bc23e97153ae1fd1"
     },
     "stories/noelia-and-the-baby-squirrel/audio/en/p01-gate.wav": {
       "bytes": 4118502,

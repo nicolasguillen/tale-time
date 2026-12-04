@@ -4,7 +4,7 @@ characters' reference sheets (characters/). Stories share a style or a character
 (`styleFrom`, or `from` on a cast member or prop). The file at the repository root is an index: the status of each
 story with a link to its file, how to make and deliver the images, and the app's own images.
 
-The images are generated with AI by the user, outside the repo: each one is requested here with its size, the
+The images are generated with AI in Codex or ChatGPT, outside the pipeline: each one is requested here with its size, the
 images to attach and a prompt to paste into an AI image tool that takes reference images (ChatGPT; see
 docs/assets.md), then dropped into the folder named in its entry. Nothing in this repo calls an image model. Until then the app and the previewer show a static placeholder from content/placeholders/.
 
@@ -531,8 +531,8 @@ def render(stories: list[Story] | None = None) -> str:
     out: list[str] = [HEADER, "", "# Requested assets", ""]
     out += [
         "Every image the app needs, with its size, the images to attach and a prompt to paste. **The images are "
-        "generated with AI, outside the repo:** you paste each prompt into an AI image tool that takes reference images "
-        "(ChatGPT, see [docs/assets.md](docs/assets.md)), attach the listed images, and drop the result into the "
+        "generated with AI, outside the repo:** ask Codex to use its image tool or paste the prompt into ChatGPT with the reference images "
+        "(see [docs/assets.md](docs/assets.md)), and deliver the result into the "
         "folder in its entry, named exactly as shown. Nothing in this repo or its pipeline calls an image model. Until an image arrives, "
         f"the app and the previewer show a static placeholder from `{_rel(PLACEHOLDERS)}/`.",
         "",
