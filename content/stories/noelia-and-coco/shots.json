@@ -31,7 +31,7 @@
         { "id": "noelia", "state": "mid-run toward the viewer, one arm holding the biscuit jar up, hair flying out behind her, big open smile" },
         { "id": "coco", "state": "bouncing at her heels, all four paws off the grass, ears flapping, tail curled high, snow-white" },
         { "id": "dog-biscuits", "state": "the jar held up in Noelia's hand" },
-        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket, the yellow handle sticking out" }
+        { "id": "magnifying-glass", "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening" }
       ],
       "mustShow": ["Noelia's hair flying as she runs", "Coco bouncing beside her", "the yellow doghouse in the garden"],
       "avoid": ["mud on Coco", "the ball", "any grown-up"]
@@ -48,7 +48,7 @@
         { "id": "noelia", "state": "kneeling on the lawn, one finger raised, holding out a biscuit in the other hand, smiling" },
         { "id": "coco", "state": "sitting up straight and proud, chin up, tail sweeping the grass, snow-white" },
         { "id": "dog-biscuits", "state": "one biscuit in Noelia's hand, the jar on the grass beside her" },
-        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket" }
+        { "id": "magnifying-glass", "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening" }
       ],
       "mustShow": ["Coco clearly sitting", "the biscuit in Noelia's hand"],
       "avoid": ["mud on Coco", "the ball", "any grown-up"]
@@ -66,7 +66,7 @@
         { "id": "coco", "state": "snow-white, chest and belly resting on the grass, both forepaws extended forward" },
         { "id": "noelia", "state": "kneeling, laughing, hands on her cheeks" },
         { "id": "dog-biscuits", "state": "the jar on the grass beside Noelia" },
-        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket" }
+        { "id": "magnifying-glass", "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening" }
       ],
       "mustShow": ["Coco belly-down with his forepaws extended", "Noelia laughing"],
       "avoid": ["mud on Coco", "the ball", "any grown-up"]
@@ -83,7 +83,7 @@
         { "id": "noelia", "state": "standing, arm back with the ball held up, ready to throw, hair lifting, bright eager smile" },
         { "id": "coco", "state": "crouched in a play bow, front legs down, tail up and wiggling, eyes fixed on the ball, snow-white" },
         { "id": "ball", "state": "held up in Noelia's hand" },
-        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket" }
+        { "id": "magnifying-glass", "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening" }
       ],
       "mustShow": ["the ball in Noelia's raised hand", "Coco crouched and ready", "both the doghouse and the mud patch visible in the background"],
       "avoid": ["the ball in the air yet", "mud on Coco", "the broom", "the washtub", "any grown-up"]
@@ -135,7 +135,7 @@
         { "id": "ball", "state": "in Coco's mouth" },
         { "id": "broom", "state": "lying on the grass beside them" },
         { "id": "slipper", "state": "on the grass beside the broom, a little dusty" },
-        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket" }
+        { "id": "magnifying-glass", "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening" }
       ],
       "mustShow": ["the hug, with the ball in Coco's mouth, in the center", "the slipper on the grass"],
       "avoid": ["mud on Coco", "the washtub", "any grown-up"]
@@ -152,7 +152,7 @@
         { "id": "noelia", "state": "standing on clean grass with her hands on her cheeks" },
         { "id": "coco", "state": "clean and airborne, front paws reaching for the ball" },
         { "id": "ball", "state": "in the shallow mud" },
-        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket" }
+        { "id": "magnifying-glass", "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening" }
       ],
       "mustShow": ["clear air between Coco and the puddle", "the ball already in the mud"],
       "avoid": ["mud on Coco", "a splash", "deep water"]
@@ -170,7 +170,7 @@
         { "id": "coco", "state": "standing in the mud, covered in brown mud from ears to tail, only his eyes, nose and a corner of his bandana showing, very pleased with himself" },
         { "id": "ball", "state": "in Coco's mouth, muddy" },
         { "id": "noelia", "state": "standing on the clean grass, amazed, hands on her cheeks, a small \"o\" mouth" },
-        { "id": "magnifying-glass", "state": "tucked in Noelia's hoodie pocket" }
+        { "id": "magnifying-glass", "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening" }
       ],
       "mustShow": ["Coco brown with mud from ears to tail, still recognizable by his shape and bandana", "Noelia amazed"],
       "avoid": ["Noelia in the mud", "deep mud", "the washtub", "the broom", "any grown-up"]
@@ -185,7 +185,7 @@
       "setting": "the lawn, the washtub on the grass",
       "cast": [
         { "id": "coco", "state": "shaking himself dry, fur fluffed out, water drops flying all around, snow-white again" },
-        { "id": "noelia", "state": "laughing and shielding herself with both arms raised, sleeves pushed up" },
+        { "id": "noelia", "state": "laughing and shielding herself with both arms raised, sleeves pushed up, each open palm showing four fingers and one thumb" },
         { "id": "washtub", "state": "on the grass, full of bubbles" },
         { "id": "ball", "state": "clean, floating among the bubbles" }
       ],

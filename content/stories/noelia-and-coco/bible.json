@@ -57,7 +57,7 @@
     {
       "id": "ball",
       "name": "Coco's ball",
-      "look": "A small, bouncy orange rubber ball, about the size of an orange."
+      "look": "A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface."
     },
     {
       "id": "dog-biscuits",
@@ -72,7 +72,7 @@
     {
       "id": "broom",
       "name": "The broom",
-      "look": "A long wooden broom with soft straw-colored bristles tied with a red band."
+      "look": "A broom with a wooden handle about as long as Noelia is tall, and soft straw-colored bristles tied with a red band."
     },
     {
       "id": "slipper",

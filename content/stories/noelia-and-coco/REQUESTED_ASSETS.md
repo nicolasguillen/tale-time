@@ -39,10 +39,10 @@ Pasted word for word into every prompt the character, prop or place is in. To ch
 
 - **Noelia** (`noelia`): A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps. Reference sheet: `noelia`.
 - **Coco** (`coco`): Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband. Reference sheet: `coco`.
-- **Coco's ball** (`ball`): A small, bouncy orange rubber ball, about the size of an orange.
+- **Coco's ball** (`ball`): A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 - **Coco's dog biscuits** (`dog-biscuits`): Small bone-shaped dog biscuits, golden brown, in a round glass jar with a red lid.
 - **Noelia's magnifying glass** (`magnifying-glass`): A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
-- **The broom** (`broom`): A long wooden broom with soft straw-colored bristles tied with a red band.
+- **The broom** (`broom`): A broom with a wooden handle about as long as Noelia is tall, and soft straw-colored bristles tied with a red band.
 - **The lost slipper** (`slipper`): A big, soft slipper in brown-and-red tartan, with a cream fleece lining.
 - **The washtub** (`washtub`): A small, round metal washtub, low and wide, filled only a hand deep with water and heaped with white soap bubbles, with a fluffy turquoise towel hanging over its rim.
 - **Place** `garden`: The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco.
@@ -135,7 +135,7 @@ Scene: Noelia runs across the lawn toward us, holding up Coco's jar of dog biscu
 - Noelia: mid-run toward the viewer, one arm holding the biscuit jar up, hair flying out behind her, big open smile
 - Coco: bouncing at her heels, all four paws off the grass, ears flapping, tail curled high, snow-white
 - Coco's dog biscuits: the jar held up in Noelia's hand
-- Noelia's magnifying glass: tucked in Noelia's hoodie pocket, the yellow handle sticking out
+- Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
 Framing: medium-wide. Light: bright early-afternoon sun, crisp small shadows. Mood: bouncy, happy, hello.
 Must show: Noelia's hair flying as she runs; Coco bouncing beside her; the yellow doghouse in the garden.
 Avoid here: mud on Coco; the ball; any grown-up.
@@ -179,7 +179,7 @@ Scene: Noelia kneels on the lawn, one finger raised, holding out a dog biscuit. 
 - Noelia: kneeling on the lawn, one finger raised, holding out a biscuit in the other hand, smiling
 - Coco: sitting up straight and proud, chin up, tail sweeping the grass, snow-white
 - Coco's dog biscuits: one biscuit in Noelia's hand, the jar on the grass beside her
-- Noelia's magnifying glass: tucked in Noelia's hoodie pocket
+- Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
 Framing: medium. Light: bright early-afternoon sun, crisp small shadows. Mood: proud, sweet.
 Must show: Coco clearly sitting; the biscuit in Noelia's hand.
 Avoid here: mud on Coco; the ball; any grown-up.
@@ -222,7 +222,7 @@ Scene: Coco lies belly-down on the lawn, both front paws stretched forward, chin
 - Coco: snow-white, chest and belly resting on the grass, both forepaws extended forward
 - Noelia: kneeling, laughing, hands on her cheeks
 - Coco's dog biscuits: the jar on the grass beside Noelia
-- Noelia's magnifying glass: tucked in Noelia's hoodie pocket
+- Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
 Framing: medium. Light: bright early-afternoon sun, crisp small shadows. Mood: silly, giggly.
 Must show: Coco belly-down with his forepaws extended; Noelia laughing.
 Avoid here: mud on Coco; the ball; any grown-up.
@@ -253,7 +253,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
-Coco's ball: A small, bouncy orange rubber ball, about the size of an orange.
+Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
@@ -266,7 +266,7 @@ Scene: Noelia stands on the lawn holding the orange ball up, ready to throw. Coc
 - Noelia: standing, arm back with the ball held up, ready to throw, hair lifting, bright eager smile
 - Coco: crouched in a play bow, front legs down, tail up and wiggling, eyes fixed on the ball, snow-white
 - Coco's ball: held up in Noelia's hand
-- Noelia's magnifying glass: tucked in Noelia's hoodie pocket
+- Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
 Framing: medium-wide. Light: afternoon sun, the light getting warmer. Mood: excited, ready, what happens next?
 Must show: the ball in Noelia's raised hand; Coco crouched and ready; both the doghouse and the mud patch visible in the background.
 Avoid here: the ball in the air yet; mud on Coco; the broom; the washtub; any grown-up.
@@ -291,7 +291,7 @@ Image 1 is the art style reference: match its medium, brush texture, paper grain
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, ball orange #F08A2E, mud brown #7A5236, bubble blue #CFE8F5, doghouse roof red #C8402F.
 
-Coco's ball: A small, bouncy orange rubber ball, about the size of an orange.
+Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
@@ -320,7 +320,7 @@ Image 1 is the art style reference: match its medium, brush texture, paper grain
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, ball orange #F08A2E, mud brown #7A5236, bubble blue #CFE8F5, doghouse roof red #C8402F.
 
-Coco's ball: A small, bouncy orange rubber ball, about the size of an orange.
+Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
@@ -358,7 +358,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
-Coco's ball: A small, bouncy orange rubber ball, about the size of an orange.
+Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
@@ -401,8 +401,8 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
-Coco's ball: A small, bouncy orange rubber ball, about the size of an orange.
-The broom: A long wooden broom with soft straw-colored bristles tied with a red band.
+Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
+The broom: A broom with a wooden handle about as long as Noelia is tall, and soft straw-colored bristles tied with a red band.
 The lost slipper: A big, soft slipper in brown-and-red tartan, with a cream fleece lining.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
@@ -418,7 +418,7 @@ Scene: In the center, Noelia kneels on the grass and hugs Coco, who proudly hold
 - Coco's ball: in Coco's mouth
 - The broom: lying on the grass beside them
 - The lost slipper: on the grass beside the broom, a little dusty
-- Noelia's magnifying glass: tucked in Noelia's hoodie pocket
+- Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
 Framing: medium, the hug in the center. Light: late afternoon, warm golden light, long soft shadows. Mood: proud, cozy, happy.
 Must show: the hug, with the ball in Coco's mouth, in the center; the slipper on the grass.
 Avoid here: mud on Coco; the washtub; any grown-up.
@@ -450,7 +450,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
-Coco's ball: A small, bouncy orange rubber ball, about the size of an orange.
+Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
@@ -463,7 +463,7 @@ Scene: The orange ball has landed in the shallow mud beneath the tap. Coco leaps
 - Noelia: standing on clean grass with her hands on her cheeks
 - Coco: clean and airborne, front paws reaching for the ball
 - Coco's ball: in the shallow mud
-- Noelia's magnifying glass: tucked in Noelia's hoodie pocket
+- Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
 Framing: medium. Light: afternoon sun, the light turning golden. Mood: playful anticipation.
 Must show: clear air between Coco and the puddle; the ball already in the mud.
 Avoid here: mud on Coco; a splash; deep water.
@@ -492,7 +492,7 @@ Style: Children's picture-book illustration made as a cut-paper collage of hand-
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, ball orange #F08A2E, mud brown #7A5236, bubble blue #CFE8F5, doghouse roof red #C8402F.
 
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
-Coco's ball: A small, bouncy orange rubber ball, about the size of an orange.
+Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
@@ -506,7 +506,7 @@ Scene: Coco stands in the mud patch by the garden tap, covered in brown mud from
 - Coco: standing in the mud, covered in brown mud from ears to tail, only his eyes, nose and a corner of his bandana showing, very pleased with himself
 - Coco's ball: in Coco's mouth, muddy
 - Noelia: standing on the clean grass, amazed, hands on her cheeks, a small "o" mouth
-- Noelia's magnifying glass: tucked in Noelia's hoodie pocket
+- Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
 Framing: medium. Light: afternoon sun, the light turning golden. Mood: surprised, funny, woops!
 Must show: Coco brown with mud from ears to tail, still recognizable by his shape and bandana; Noelia amazed.
 Avoid here: Noelia in the mud; deep mud; the washtub; the broom; any grown-up.
@@ -538,7 +538,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 The washtub: A small, round metal washtub, low and wide, filled only a hand deep with water and heaped with white soap bubbles, with a fluffy turquoise towel hanging over its rim.
-Coco's ball: A small, bouncy orange rubber ball, about the size of an orange.
+Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
@@ -548,7 +548,7 @@ Place: The back garden of Noelia's house: a square of soft green lawn with small
 Where exactly: the lawn, the washtub on the grass.
 Scene: Coco, snow-white again, shakes himself dry beside the washtub. Laughing, Noelia lifts both forearms between her face and the spray. The ball floats among the bubbles.
 - Coco: shaking himself dry, fur fluffed out, water drops flying all around, snow-white again
-- Noelia: laughing and shielding herself with both arms raised, sleeves pushed up
+- Noelia: laughing and shielding herself with both arms raised, sleeves pushed up, each open palm showing four fingers and one thumb
 - The washtub: on the grass, full of bubbles
 - Coco's ball: clean, floating among the bubbles
 Framing: medium, Coco's shake in the center. Light: late afternoon, warm golden light, the water drops and bubbles shining. Mood: silly, giggly, happy.
@@ -582,7 +582,7 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
-Coco's ball: A small, bouncy orange rubber ball, about the size of an orange.
+Coco's ball: A small, bouncy, solid orange rubber ball, about the size of an orange, with a plain unstriped surface.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.

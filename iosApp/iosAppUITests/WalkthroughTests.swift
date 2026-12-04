@@ -170,7 +170,7 @@ final class WalkthroughTests: XCTestCase {
     /// the store's plans, then the Test Store's own dialog. The book opens and downloads at once. Once subscribed, this
     /// simulator stays subscribed for the Test Store's period, so the test skips itself meanwhile.
     func testSubscribeInTheTestStore() throws {
-        let noelia = openNoelia()
+        openNoelia()
         guard element("Suscribirse para leer").waitForExistence(timeout: 10) else {
             throw XCTSkip("This simulator is subscribed already (or Noelia isn't a subscription story on the draft channel)")
         }
@@ -186,7 +186,12 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(element("Leer").waitForExistence(timeout: 120), "The download didn't finish")
         tap("Volver a los cuentos")
         tap("Mis libros")
+        // Found again: the test report names an element by the label it was first found with, and the tile found
+        // before subscribing said "Bloqueado".
+        let noelia = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Noelia y la ardillita'")).firstMatch
         XCTAssertTrue(noelia.waitForExistence(timeout: 10) && noelia.isHittable, "Noelia isn't on My Books")
+        // Open on the shelf too, at once: no lock on its tile.
+        XCTAssertFalse(noelia.label.contains("Bloqueado"), "Still locked on My Books: '\(noelia.label)'")
         let shelf = XCTAttachment(screenshot: app.screenshot())
         shelf.name = "My Books"
         shelf.lifetime = .keepAlways
