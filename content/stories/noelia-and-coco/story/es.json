@@ -8,17 +8,17 @@
   "start": "p01-coco",
   "nodes": {
     "p01-coco": {
-      "text": "Esta es Noelia. Sus grandes ojos marrones lo miran todo. Su pelo largo siempre vuela. Este es Coco, su perrito. ¡Sabe trucos! \"¿Qué será? ¡Vamos a ver!\", dice Noelia.",
+      "text": "Esta es Noelia. Sus grandes ojos marrones lo miran todo. Cuando corre, su pelo largo ¡parece volar! Este es Coco, su perrito. ¡Sabe muchos trucos! \"¿Qué hará? ¡Vamos, Coco!\", dice Noelia.",
       "image": "p01-coco",
       "next": "p02-sit"
     },
     "p02-sit": {
-      "text": "Primer truco: \"¡Coco, sentado!\". Coco se sienta enseguida. Su colita barre el pasto. \"¡Muy bien, Coco!\" Una galleta: ¡ñam, ñam!",
+      "text": "Primer truco: \"¡Coco, sentado!\". Coco se sienta enseguida. Su colita barre el pasto. \"¡Muy bien, Coco!\" Noelia le da una galleta. Coco feliz hace: ¡Ñam, ñam!",
       "image": "p02-sit",
       "next": "p03-lie-down"
     },
     "p03-lie-down": {
-      "text": "Segundo truco: \"¡Coco, acostado!\". Coco se acuesta panza abajo… ¡y rueda en el pasto, patas arriba! \"¡Muy bien, Coco!\" Otra galleta: ¡ñam, ñam!",
+      "text": "Segundo truco: \"¡Coco, acostado!\", le pide Noelia. Coco se acuesta panza abajo… ¡y rueda en el pasto, patas arriba! \"¡Muy bien, Coco!\", le dice Noelia feliz y le da otra galleta. \"¡Ñam, ñam!\", repite Coco.",
       "image": "p03-lie-down",
       "next": "p04-fetch"
     },
@@ -40,7 +40,7 @@
       ]
     },
     "p05a-doghouse": {
-      "text": "La pelota rueda… ¡debajo de la casita de Coco! Coco mete la nariz. No llega. \"¿Se la comió la casita?\", dice Noelia. \"¿Qué será? ¡Vamos a ver!\"",
+      "text": "La pelota rueda… ¡debajo de la casita de Coco! Coco mete la nariz. No llega a la pelota. \"¿Se la comió la casita?\", dice Noelia. \"¿Dónde estará? ¡Vamos a ver!\"",
       "image": "p05a-doghouse",
       "next": "e1-broom"
     },
@@ -58,12 +58,12 @@
       "next": "p06b-muddy"
     },
     "p06b-muddy": {
-      "text": "Y del barro sale… ¿un perrito de chocolate? ¡Es Coco!",
+      "text": "Y del barro sale… ¿un perrito de chocolate? ¡Nooo! ¡Es Coco!",
       "image": "p06b-muddy",
       "next": "e2-bubble-bath"
     },
     "e2-bubble-bath": {
-      "text": "¡A bañarse! Noelia prepara un baño de burbujas. Frota, frota, splash, splash… ¡blanquito otra vez! Coco se sacude y empapa a Noelia. Los dos se ríen, mojados y felices.",
+      "text": "\"¡Coco, a bañarse!\" Noelia prepara un baño de burbujas. Frota, frota, splash, splash… \"¡Blanquito otra vez!\" Coco se sacude y empapa a Noelia. Los dos se ríen, mojados y felices.",
       "image": "e2-bubble-bath",
       "ending": {
         "kind": "silly",

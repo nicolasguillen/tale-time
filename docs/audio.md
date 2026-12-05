@@ -27,7 +27,7 @@ The end-of-story lines: Spanish delivered; English written, to record; German to
 - **One native narrator per language, for every story of every character.** The same voice in every clip of a language. Don't make one voice speak another language: each language gets a voice made for it, with its own accent.
 - The narrators are described in `content/style/voice.json`, one per language, each written in its own language, `proposed` until you approve it. Its English entry describes the voice to look for; the Gemini voice is retired. German gets an entry, in German with Swiss spelling.
 - **Picking a voice**: three or four warm storytellers from the voice library, native in the language (for German, a neutral Standard German accent; *ss* and *ß* sound the same, so the Swiss spelling doesn't change the voice, and a Swiss Standard German voice can be one of the candidates if you like). Each reads the same short test script in that language: a page from an intro story, its question and a label. You choose by ear, and the voice id goes in the table above and in `voice.json`.
-- **Pace per category** (words per minute, `voice.json`'s `pace`, to update with the categories): intro 120, Principiante 110, Avanzado 130, Muy avanzado 145, the end of every story 115. Slower is better than faster. Lily's natural pace suits Avanzado; for Principiante, try a `[slowly]` tag on the first intro story's clips and measure, then write here what worked. German has longer words, so its words per minute come out lower at the same speed: judge German's pace by ear against the Spanish, not by the number.
+- **Pace per category** (words per minute, `voice.json`'s `pace`, to update with the categories): intro 120, Principiante 110, Avanzado 130, Muy avanzado 145, the end of every story 115. Slower is better than faster. Lily's natural pace suits Avanzado. The first intro story, *Noelia y Coco* (2026-12-05), was recorded without `[slowly]` (your choice): its pages came out at 111–143 wpm, about 126 on average, and its question at 156. For Principiante, try a `[slowly]` tag and measure, then write here what worked. German has longer words, so its words per minute come out lower at the same speed: judge German's pace by ear against the Spanish, not by the number.
 
 ## The recipe
 
@@ -36,6 +36,7 @@ The end-of-story lines: Spanish delivered; English written, to record; German to
 - **Send words only.** The text sent is the clip's script exactly as written in `REQUESTED_AUDIO.md`, with its tags in front, and nothing else. The voice reads every symbol aloud: the slashes of `/tuk/` (IPA) came out as "barra" in *El zorro y el farolito*. Never send slashes, IPA, phonetic spellings, quotes or parentheses around a name, notes, clip ids or markdown.
 - **Tags:** start each script with `[warmly]`, and add `[curious]` on questions. The end of every story's `the-end` ("¡Fin!", "The End!", "Ende!") starts with `[cheerfully]` instead: it's joyful. The tags stay in English whatever the language: that's how they worked in Spanish. Try them on the first English and German clips, and write here if a language needs others.
 - **Names:** a name the voice would read wrong is respelled in plain letters of that language, following its `pronounce` hint (the Spanish one in the bible, or the character's once characters have their own folder; a translation's sheet for English and German). Tuck was sent to the Spanish voice as `Tuk`. Names that the language already reads as their hint stay as written. A character's respelling is the same in every story of that language.
+- **The run's status cuts each prompt at 200 characters.** To check that a long script was read in full, look at the take's word timings (`words`), not the prompt it shows.
 - **Check before sending:** compare the text with the script. Only the tags and the plain-letter respellings may differ. A `/`, `\`, `*`, `_`, `#`, `<`, `>`, `{`, `}` or `|` that isn't in the script means stop and fix it.
 - **When:** a story's narration in a language is made only after its text in that language is final: for Spanish, the read-through of every path; for English and German, a native speaker's approval of the translation (`"status": "approved"` in its sheet). A change to the text later means a new take of each changed clip, and a change to the Spanish usually changes the translations too.
 
@@ -97,7 +98,7 @@ change in the other languages first, so their clips go in the same batch.
 
 ## Mastering and delivery
 
-1. Pad the silence to about 0.3 s before the first word and 0.5 s after the last. Don't trim or edit anything else.
+1. Pad the silence to about 0.3 s before the first word and 0.5 s after the last. Don't trim or edit anything else, except a 10 ms fade over the take's last 10 ms, once the voice has died away: some MP3 takes end on a small step that would tick against the padding.
 2. Set the gain to about −16 LUFS integrated, with a fast peak limiter, so the true peak is at most −1 dBTP.
 3. Write a mono 24-bit WAV at 44.1 kHz.
 4. Save it as `content/stories/<id>/audio/<lang>/<clip id>.wav`, or `content/app/audio/<lang>/<clip id>.wav` for the end of every story.

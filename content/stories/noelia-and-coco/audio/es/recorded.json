@@ -1,0 +1,56 @@
+{
+  "clips": {
+    "e1-broom": {
+      "sha256": "279ef87f03ebb3ea9de298dc7ef693ef1d00154fec1e06edd9c419bd8fb97537",
+      "words": "Noelia busca la escoba y barre despacito. Sale la pelota… ¡y una pantufla! ¡El tesoro secreto de Coco! Y Coco trae la pelota. Noelia lo abraza: \"¡Muy bien, Coco!\""
+    },
+    "e2-bubble-bath": {
+      "sha256": "442d0d891cd2b2100e1d48eadcb82c0e251b1b5a87468d8bd81bb6cfbbbb8971",
+      "words": "\"¡Coco, a bañarse!\" Noelia prepara un baño de burbujas. Frota, frota, splash, splash… \"¡Blanquito otra vez!\" Coco se sacude y empapa a Noelia. Los dos se ríen, mojados y felices."
+    },
+    "p01-coco": {
+      "sha256": "b433103d013023e61643938d68ee956cc97f98b51737f1d04e105b08db8e263b",
+      "words": "Esta es Noelia. Sus grandes ojos marrones lo miran todo. Cuando corre, su pelo largo ¡parece volar! Este es Coco, su perrito. ¡Sabe muchos trucos! \"¿Qué hará? ¡Vamos, Coco!\", dice Noelia."
+    },
+    "p02-sit": {
+      "sha256": "009aac45b14c6f50c6743ef5011137727c2e168baa2774693381d2f96b3f0747",
+      "words": "Primer truco: \"¡Coco, sentado!\". Coco se sienta enseguida. Su colita barre el pasto. \"¡Muy bien, Coco!\" Noelia le da una galleta. Coco feliz hace: ¡Ñam, ñam!"
+    },
+    "p03-lie-down": {
+      "sha256": "bf6684fd9155dba848070289fee874da081038d3862d42d44a0ea0b2ca2e22bc",
+      "words": "Segundo truco: \"¡Coco, acostado!\", le pide Noelia. Coco se acuesta panza abajo… ¡y rueda en el pasto, patas arriba! \"¡Muy bien, Coco!\", le dice Noelia feliz y le da otra galleta. \"¡Ñam, ñam!\", repite Coco."
+    },
+    "p04-fetch": {
+      "sha256": "86171e50bea9f26d5d38da1ef2beb91e331f949f1e7e52156a020b229c19d4d4",
+      "words": "El mejor truco de Coco es traer la pelota. Noelia levanta la pelota naranja. Coco está listo: mueve la cola, mueve las orejas… ¡Guau, guau!"
+    },
+    "p04-fetch-a": {
+      "sha256": "b0b2d5e196449b6864f18f49142708f086db256573c4025620d73212794ccdcb",
+      "words": "Rodando por el pasto"
+    },
+    "p04-fetch-b": {
+      "sha256": "3010d70d7a6ba36c3eb47e811271264efe4ef3f83dee393225ff4f150a9f7a75",
+      "words": "Bien alto, hacia arriba"
+    },
+    "p04-fetch-q": {
+      "sha256": "feba046bf86d2b5496f952b80b4729c804a58598a34df2cbd1c512b7c2552981",
+      "words": "¿Cómo tira Noelia la pelota: rodando por el pasto, o bien alto, hacia arriba?"
+    },
+    "p05a-doghouse": {
+      "sha256": "34c59ba53384fcd8c4384eb776178a2e0539edc9ddba9829598820daa0a76356",
+      "words": "La pelota rueda… ¡debajo de la casita de Coco! Coco mete la nariz. No llega a la pelota. \"¿Se la comió la casita?\", dice Noelia. \"¿Dónde estará? ¡Vamos a ver!\""
+    },
+    "p05b-mud": {
+      "sha256": "e74eb418cf95cf73334b7568dc2d4ad29fddfdb80ab19288ed12443e20c61116",
+      "words": "¡Bien alto! La pelota sube, sube… y baja: ¡plaf!, en el barro. ¡Coco salta al barro! ¡Uy!"
+    },
+    "p06b-muddy": {
+      "sha256": "3d8deef6d3b71c6801c37d4363fc9a120f907a9a02d0e35ec764c315779f2493",
+      "words": "Y del barro sale… ¿un perrito de chocolate? ¡Nooo! ¡Es Coco!"
+    },
+    "title": {
+      "sha256": "2404abcc5caedfd3af2c3a377611170018127ae206421cec7448ad3ed9cadd16",
+      "words": "Noelia y Coco"
+    }
+  }
+}

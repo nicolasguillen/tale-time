@@ -87,11 +87,11 @@ Each story is written for one category, named in its bible and shown on its cove
 - **Children don't read the names**, so each category gets a simple icon (one, two or three stars, say: plain UI chrome, drawn in code), the same on the shelf, the covers and the badges.
 - The ages are shown small next to the name, as a guide for grown-ups (proposed, §12).
 
-**Budgets.** In the pipeline since 2026-12-05 (`tools/storytool/budgets.py`), replacing the old bands' budgets; adjust them while writing the first stories of each category. Two minimums were lowered then so the stories already written fit: Avanzado's (6 pages per play-through, 10 in all) for *En la montaña con Noelia*, and Muy avanzado's (8 pages per play-through) for the archived fox. "Pages" counts every node (pages, forks, endings).
+**Budgets.** In the pipeline since 2026-12-05 (`tools/storytool/budgets.py`), replacing the old bands' budgets; adjust them while writing the first stories of each category. Two minimums were lowered then so the stories already written fit: Avanzado's (6 pages per play-through, 10 in all) for *En la montaña con Noelia*, and Muy avanzado's (8 pages per play-through) for the archived fox. The intro's words per page were raised from 10–30 to 10–45 the same day, so *Noelia y Coco*'s corrected pages (up to 35 words) fit with room to spare. "Pages" counts every node (pages, forks, endings).
 
 | Category | Words per page | Pages per play-through | Forks per play-through | Pages in total | Endings | Images at most | Narrator's pace |
 |---|---|---|---|---|---|---|---|
-| Intro | 10–30 | 4–7 | 1 | 5–9 | 2 | 12 | 120 wpm |
+| Intro | 10–45 | 4–7 | 1 | 5–9 | 2 | 12 | 120 wpm |
 | Principiante | 5–20 | 5–7 | 1–2 | 8–12 | 2 | 20 | 110 wpm |
 | Avanzado | 20–50 | 6–10 | 2–3 | 10–20 | 3–4 | 35 | 130 wpm |
 | Muy avanzado | 50–100 | 8–14 | 3–5 | 18–28 | 4–6 | 50 | 145 wpm |

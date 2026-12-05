@@ -28,7 +28,7 @@ These numbers fit together. The skill's word counts per book match the budgets p
 
 ## 2–5: the intro stories
 
-**What it's for.** One per recurring character, free and inside the app (plan.md §5): meet the character, their friend and their home, and learn the app by doing it: listen while the words appear, turn a page, pick a card, reach an ending, then tap the "?" to find the other one. About two minutes. Budget: 10–30 words per page, 4–7 pages per play-through (9 pages in all), **one fork, two endings**.
+**What it's for.** One per recurring character, free and inside the app (plan.md §5): meet the character, their friend and their home, and learn the app by doing it: listen while the words appear, turn a page, pick a card, reach an ending, then tap the "?" to find the other one. About two minutes. Budget: 10–45 words per page, 4–7 pages per play-through (9 pages in all), **one fork, two endings**.
 
 **Who's listening.** From a two-year-old who barely talks yet to a five-year-old. Write between Principiante (2–3) and Avanzado (4–5): simple enough for the youngest, with a small joke or mystery so an older child isn't bored. Children love being one step ahead of the hero: let the pictures and the text tell them the answer before the hero knows it.
 

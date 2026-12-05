@@ -167,6 +167,46 @@
         "e2-bubble-bath"
       ],
       "notes": "Edited the delivered pages using the built-in image tool. Matched the yellow pocket magnifier to p05b-mud, removed the fetch ball stripes, corrected the open palm and extended the broom in a second edit. Scaled proportionally to 1600×1200 for delivery."
+    },
+    {
+      "step": "revision",
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-05",
+      "notes": "Applied the family's Spanish corrections from the studio on p01, p02, p03, p05a, p06b and e2 (an earlier p01 correction rejected, superseded by a later one); then fixed only their punctuation (¡ before 'parece volar', a stray quote on p01, commas after the closing quotes on p03, 'No!!!!' to '¡Nooo!'). A later correction to e2 (quotes around '¡A bañarse!' and '¡Blanquito otra vez!') was made on the page as it was before, so it was merged by hand with the earlier one: \"¡Coco, a bañarse!\". p01 (31 words) and p03 (35) go over the intro band's 30: the user said to ignore the limit."
+    },
+    {
+      "step": "approval",
+      "what": "text",
+      "lang": "es",
+      "by": "Sandra Marisa Bigé",
+      "via": "studio",
+      "date": "2026-12-05",
+      "notes": "Every path read and the text approved in es by Sandra Marisa Bigé, on the studio."
+    },
+    {
+      "step": "narration",
+      "language": "es",
+      "via": "elevenlabs",
+      "model": "eleven_v4",
+      "voice": "zl7szWVBXnpgrJmAalgz (Lily - Spanish Storyteller, ElevenLabs voice library)",
+      "date": "2026-12-05",
+      "clips": [
+        "title",
+        "p01-coco",
+        "p02-sit",
+        "p03-lie-down",
+        "p04-fetch",
+        "p04-fetch-q",
+        "p04-fetch-a",
+        "p04-fetch-b",
+        "p05a-doghouse",
+        "e1-broom",
+        "p05b-mud",
+        "p06b-muddy",
+        "e2-bubble-bath"
+      ],
+      "notes": "The user asked for the Spanish narration after the text was approved on the studio, and chose to record without a [slowly] tag. Each script sent exactly as in REQUESTED_AUDIO.md (story/es.json), with a [warmly] tag (plus [curious] on the question); Noelia and Coco left as written. One take per clip, 1,596 credits; no retakes. Checked before delivery: pages 111-143 wpm (about 126 on average; the question 156), no cut-off endings, no gap over 0.65 s, noise floor -62 dBFS or lower. Delivered as WAV mono 24-bit 44.1 kHz from the 128 kbps MP3: a 10 ms fade on each take's last 10 ms, after the voice has died away (the MP3 of e2 and p05a ended on a small step that would tick against the padding), silence padded to about 0.3 s before and 0.5 s after, gain to about -16 LUFS with a fast peak limiter (true peak -1.5 dBTP). ElevenLabs flow 98CxYsqAz9SqpZU5296x. Commercial use allowed by the account's Creator plan; its terms still to be filed with the clips."
     }
   ]
 }

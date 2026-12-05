@@ -143,7 +143,7 @@ Avoid here: mud on Coco; the ball; any grown-up.
 
 - **Story moment** (the page text, for you, not part of the prompt):
 
-> Esta es Noelia. Sus grandes ojos marrones lo miran todo. Su pelo largo siempre vuela. Este es Coco, su perrito. ¡Sabe trucos! "¿Qué será? ¡Vamos a ver!", dice Noelia.
+> Esta es Noelia. Sus grandes ojos marrones lo miran todo. Cuando corre, su pelo largo ¡parece volar! Este es Coco, su perrito. ¡Sabe muchos trucos! "¿Qué hará? ¡Vamos, Coco!", dice Noelia.
 
 ### ✅ `p02-sit`: Page illustration
 
@@ -187,7 +187,7 @@ Avoid here: mud on Coco; the ball; any grown-up.
 
 - **Story moment** (the page text, for you, not part of the prompt):
 
-> Primer truco: "¡Coco, sentado!". Coco se sienta enseguida. Su colita barre el pasto. "¡Muy bien, Coco!" Una galleta: ¡ñam, ñam!
+> Primer truco: "¡Coco, sentado!". Coco se sienta enseguida. Su colita barre el pasto. "¡Muy bien, Coco!" Noelia le da una galleta. Coco feliz hace: ¡Ñam, ñam!
 
 ### ✅ `p03-lie-down`: Page illustration
 
@@ -230,7 +230,7 @@ Avoid here: mud on Coco; the ball; any grown-up.
 
 - **Story moment** (the page text, for you, not part of the prompt):
 
-> Segundo truco: "¡Coco, acostado!". Coco se acuesta panza abajo… ¡y rueda en el pasto, patas arriba! "¡Muy bien, Coco!" Otra galleta: ¡ñam, ñam!
+> Segundo truco: "¡Coco, acostado!", le pide Noelia. Coco se acuesta panza abajo… ¡y rueda en el pasto, patas arriba! "¡Muy bien, Coco!", le dice Noelia feliz y le da otra galleta. "¡Ñam, ñam!", repite Coco.
 
 ### ✅ `p04-fetch`: Page illustration
 
@@ -378,7 +378,7 @@ Avoid here: Noelia under the doghouse; mud on Coco; the washtub; any grown-up; a
 
 - **Story moment** (the page text, for you, not part of the prompt):
 
-> La pelota rueda… ¡debajo de la casita de Coco! Coco mete la nariz. No llega. "¿Se la comió la casita?", dice Noelia. "¿Qué será? ¡Vamos a ver!"
+> La pelota rueda… ¡debajo de la casita de Coco! Coco mete la nariz. No llega a la pelota. "¿Se la comió la casita?", dice Noelia. "¿Dónde estará? ¡Vamos a ver!"
 
 ### ✅ `e1-broom`: Ending illustration
 
@@ -514,7 +514,7 @@ Avoid here: Noelia in the mud; deep mud; the washtub; the broom; any grown-up.
 
 - **Story moment** (the page text, for you, not part of the prompt):
 
-> Y del barro sale… ¿un perrito de chocolate? ¡Es Coco!
+> Y del barro sale… ¿un perrito de chocolate? ¡Nooo! ¡Es Coco!
 
 ### ✅ `e2-bubble-bath`: Ending illustration
 
@@ -559,7 +559,7 @@ Avoid here: mud on Coco; deep water; the broom; any grown-up.
 - **Ending:** "Un baño de burbujas" (silly)
 - **Story moment** (the page text, for you, not part of the prompt):
 
-> ¡A bañarse! Noelia prepara un baño de burbujas. Frota, frota, splash, splash… ¡blanquito otra vez! Coco se sacude y empapa a Noelia. Los dos se ríen, mojados y felices.
+> "¡Coco, a bañarse!" Noelia prepara un baño de burbujas. Frota, frota, splash, splash… "¡Blanquito otra vez!" Coco se sacude y empapa a Noelia. Los dos se ríen, mojados y felices.
 
 ### ✅ `cover`: Cover
 

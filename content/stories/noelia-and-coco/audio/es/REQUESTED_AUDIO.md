@@ -8,14 +8,14 @@ Este archivo se genera solo. Para cambiar un pedido, edita el `story/es.json` de
 
 | Título | Páginas | Preguntas | Opciones | Total |
 |---|---|---|---|---|
-| 0/1 | 0/9 | 0/1 | 0/2 | **0/13** |
+| 1/1 | 9/9 | 1/1 | 2/2 | **13/13** |
 
 Noelia, a curious girl with bright brown eyes and long hair that's always flying, shows off what her little white dog Coco can do in the garden: he sits, he lies down, and now for his best trick, fetching the ball. But Noelia's throw sends the ball somewhere it shouldn't go: rolling across the grass and under Coco's doghouse, where he can't reach it and Noelia sweeps it out with a broom, or flying high and, splosh, into the mud, where Coco dives in after it and comes out a brown dog, so Noelia gives him a bubble bath. Woops!
 
 - **Carpeta:** `content/stories/noelia-and-coco/audio/es/`
 - **Ritmo:** unas 120 palabras por minuto (de 2 a 5 años).
 - **Tono:** playful, cozy.
-- **Guion:** 13 clips, 234 palabras, 1323 caracteres, unos 2 min en total.
+- **Guion:** 13 clips, 259 palabras, 1469 caracteres, unos 2 min en total.
 
 ## Voz: Voz cálida de cuentacuentos (propuesta, aún sin aprobar)
 
@@ -68,119 +68,119 @@ Primero los nombres, luego cómo las frases de cada personaje deben teñir la vo
 
 En orden de lectura. La pregunta de una página con opciones y sus dos opciones van después de la página.
 
-### ⬜ `title`: Título
+### ✅ `title`: Título
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/title.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/title.wav`
 - **Indicación:** El título del cuento, como lo leerías en la portada de un libro: despacio, con un poco de asombro. Solo el título.
 - **Duración:** 3 palabras, unos 2 s.
 - **Guion:**
 
 > Noelia y Coco
 
-### ⬜ `p01-coco`: Página
+### ✅ `p01-coco`: Página
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/p01-coco.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/p01-coco.wav`
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: bouncy, happy, hello.
-- **Duración:** 29 palabras, unos 15 s.
+- **Duración:** 31 palabras, unos 16 s.
 - **Guion:**
 
-> Esta es Noelia. Sus grandes ojos marrones lo miran todo. Su pelo largo siempre vuela. Este es Coco, su perrito. ¡Sabe trucos! "¿Qué será? ¡Vamos a ver!", dice Noelia.
+> Esta es Noelia. Sus grandes ojos marrones lo miran todo. Cuando corre, su pelo largo ¡parece volar! Este es Coco, su perrito. ¡Sabe muchos trucos! "¿Qué hará? ¡Vamos, Coco!", dice Noelia.
 
-### ⬜ `p02-sit`: Página
+### ✅ `p02-sit`: Página
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/p02-sit.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/p02-sit.wav`
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: proud, sweet.
-- **Duración:** 20 palabras, unos 11 s.
+- **Duración:** 26 palabras, unos 14 s.
 - **Guion:**
 
-> Primer truco: "¡Coco, sentado!". Coco se sienta enseguida. Su colita barre el pasto. "¡Muy bien, Coco!" Una galleta: ¡ñam, ñam!
+> Primer truco: "¡Coco, sentado!". Coco se sienta enseguida. Su colita barre el pasto. "¡Muy bien, Coco!" Noelia le da una galleta. Coco feliz hace: ¡Ñam, ñam!
 
-### ⬜ `p03-lie-down`: Página
+### ✅ `p03-lie-down`: Página
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/p03-lie-down.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/p03-lie-down.wav`
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: silly, giggly.
-- **Duración:** 23 palabras, unos 12 s.
+- **Duración:** 35 palabras, unos 18 s.
 - **Guion:**
 
-> Segundo truco: "¡Coco, acostado!". Coco se acuesta panza abajo… ¡y rueda en el pasto, patas arriba! "¡Muy bien, Coco!" Otra galleta: ¡ñam, ñam!
+> Segundo truco: "¡Coco, acostado!", le pide Noelia. Coco se acuesta panza abajo… ¡y rueda en el pasto, patas arriba! "¡Muy bien, Coco!", le dice Noelia feliz y le da otra galleta. "¡Ñam, ñam!", repite Coco.
 
-### ⬜ `p04-fetch`: Página (antes de elegir)
+### ✅ `p04-fetch`: Página (antes de elegir)
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/p04-fetch.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/p04-fetch.wav`
 - **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: excited, ready, what happens next?.
 - **Duración:** 25 palabras, unos 13 s.
 - **Guion:**
 
 > El mejor truco de Coco es traer la pelota. Noelia levanta la pelota naranja. Coco está listo: mueve la cola, mueve las orejas… ¡Guau, guau!
 
-### ⬜ `p04-fetch-q`: Pregunta
+### ✅ `p04-fetch-q`: Pregunta
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/p04-fetch-q.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/p04-fetch-q.wav`
 - **Indicación:** Una pregunta de verdad, abierta, para el niño o la niña: cálida y curiosa. No te inclines por ninguna de las dos opciones. Las dos opciones: "Rodando por el pasto" o "Bien alto, hacia arriba".
 - **Duración:** 14 palabras, unos 8 s.
 - **Guion:**
 
 > ¿Cómo tira Noelia la pelota: rodando por el pasto, o bien alto, hacia arriba?
 
-### ⬜ `p04-fetch-a`: Opción
+### ✅ `p04-fetch-a`: Opción
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/p04-fetch-a.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/p04-fetch-a.wav`
 - **Indicación:** La etiqueta de una tarjeta de opción, como si leyeras un botón en voz alta: corta y luminosa. Lee las dos etiquetas de una misma pregunta de la misma manera. Opción A de *¿Cómo tira Noelia la pelota: rodando por el pasto, o bien alto, hacia arriba?* La otra opción: "Bien alto, hacia arriba".
 - **Duración:** 4 palabras, unos 3 s.
 - **Guion:**
 
 > Rodando por el pasto
 
-### ⬜ `p04-fetch-b`: Opción
+### ✅ `p04-fetch-b`: Opción
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/p04-fetch-b.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/p04-fetch-b.wav`
 - **Indicación:** La etiqueta de una tarjeta de opción, como si leyeras un botón en voz alta: corta y luminosa. Lee las dos etiquetas de una misma pregunta de la misma manera. Opción B de *¿Cómo tira Noelia la pelota: rodando por el pasto, o bien alto, hacia arriba?* La otra opción: "Rodando por el pasto".
 - **Duración:** 4 palabras, unos 3 s.
 - **Guion:**
 
 > Bien alto, hacia arriba
 
-### ⬜ `p05a-doghouse`: Página
+### ✅ `p05a-doghouse`: Página
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/p05a-doghouse.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/p05a-doghouse.wav`
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: curious, funny.
-- **Duración:** 27 palabras, unos 14 s.
+- **Duración:** 30 palabras, unos 16 s.
 - **Guion:**
 
-> La pelota rueda… ¡debajo de la casita de Coco! Coco mete la nariz. No llega. "¿Se la comió la casita?", dice Noelia. "¿Qué será? ¡Vamos a ver!"
+> La pelota rueda… ¡debajo de la casita de Coco! Coco mete la nariz. No llega a la pelota. "¿Se la comió la casita?", dice Noelia. "¿Dónde estará? ¡Vamos a ver!"
 
-### ⬜ `e1-broom`: Página (un final)
+### ✅ `e1-broom`: Página (un final)
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/e1-broom.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/e1-broom.wav`
 - **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: proud, cozy, happy.
 - **Duración:** 29 palabras, unos 15 s.
 - **Guion:**
 
 > Noelia busca la escoba y barre despacito. Sale la pelota… ¡y una pantufla! ¡El tesoro secreto de Coco! Y Coco trae la pelota. Noelia lo abraza: "¡Muy bien, Coco!"
 
-### ⬜ `p05b-mud`: Página
+### ✅ `p05b-mud`: Página
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/p05b-mud.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/p05b-mud.wav`
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: playful anticipation.
 - **Duración:** 17 palabras, unos 9 s.
 - **Guion:**
 
 > ¡Bien alto! La pelota sube, sube… y baja: ¡plaf!, en el barro. ¡Coco salta al barro! ¡Uy!
 
-### ⬜ `p06b-muddy`: Página
+### ✅ `p06b-muddy`: Página
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/p06b-muddy.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/p06b-muddy.wav`
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: surprised, funny, woops!.
-- **Duración:** 10 palabras, unos 6 s.
+- **Duración:** 11 palabras, unos 6 s.
 - **Guion:**
 
-> Y del barro sale… ¿un perrito de chocolate? ¡Es Coco!
+> Y del barro sale… ¿un perrito de chocolate? ¡Nooo! ¡Es Coco!
 
-### ⬜ `e2-bubble-bath`: Página (un final)
+### ✅ `e2-bubble-bath`: Página (un final)
 
-- **Archivo:** `content/stories/noelia-and-coco/audio/es/e2-bubble-bath.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-and-coco/audio/es/e2-bubble-bath.wav`
 - **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: silly, giggly, happy.
-- **Duración:** 29 palabras, unos 15 s.
+- **Duración:** 30 palabras, unos 16 s.
 - **Guion:**
 
-> ¡A bañarse! Noelia prepara un baño de burbujas. Frota, frota, splash, splash… ¡blanquito otra vez! Coco se sacude y empapa a Noelia. Los dos se ríen, mojados y felices.
+> "¡Coco, a bañarse!" Noelia prepara un baño de burbujas. Frota, frota, splash, splash… "¡Blanquito otra vez!" Coco se sacude y empapa a Noelia. Los dos se ríen, mojados y felices.

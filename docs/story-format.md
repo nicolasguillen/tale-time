@@ -204,7 +204,7 @@ Every file is named after its contents (the first 10 hex characters of its SHA-2
 
 | Category | Words per page | Pages per play-through | Forks per play-through | Pages in total | Endings | Images at most |
 |---|---|---|---|---|---|---|
-| 2–5 (intro) | 10–30 | 4–7 | 1 | 5–9 | 2 | 12 |
+| 2–5 (intro) | 10–45 | 4–7 | 1 | 5–9 | 2 | 12 |
 | 2–3 (Principiante) | 5–20 | 5–7 | 1–2 | 8–12 | 2 | 20 |
 | 4–5 (Avanzado) | 20–50 | 6–10 | 2–3 | 10–20 | 3–4 | 35 |
 | 6–8 (Muy avanzado) | 50–100 | 8–14 | 3–5 | 18–28 | 4–6 | 50 |
