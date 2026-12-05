@@ -1,0 +1,25 @@
+# RevenueCat, for the subscription (docs/purchases.md), included by project.yml only with TALETIME_PURCHASES=YES while
+# the app sells nothing ("Off in v1"). PURCHASES compiles RevenueCatStore.swift and RevenueCatPaywall.swift, and lets
+# the UI tests that buy run (they launch the app with -purchases).
+packages:
+  # RevenueCat's iOS SDK: RevenueCatStore.swift hands it to the Kotlin side. An exact version keeps release builds
+  # reproducible; bump it on purpose. Never add purchases-kmp as well: it contains purchases-ios, and linking it twice
+  # crashes at launch.
+  RevenueCat:
+    url: https://github.com/RevenueCat/purchases-ios-spm.git
+    exactVersion: 5.105.0
+targets:
+  iosApp:
+    dependencies:
+      - package: RevenueCat
+        product: RevenueCat
+      # RevenueCat's paywall, for a locked book (RevenueCatPaywall.swift, docs/purchases.md).
+      - package: RevenueCat
+        product: RevenueCatUI
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) PURCHASES
+  iosAppUITests:
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) PURCHASES

@@ -169,7 +169,12 @@ fun CoverScreen(
                     ) {
                         cover(Modifier.fillMaxHeight())
                         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(24.dp)) {
-                            Caption(book, centered = false, Modifier.weight(1f).verticalScroll(rememberScrollState()).then(details))
+                            Caption(
+                                book,
+                                centered = false,
+                                price = state.selling,
+                                Modifier.weight(1f).verticalScroll(rememberScrollState()).then(details),
+                            )
                             actions(Modifier.widthIn(max = 560.dp).fillMaxWidth())
                         }
                     }
@@ -186,7 +191,7 @@ fun CoverScreen(
                             verticalArrangement = Arrangement.spacedBy(20.dp),
                         ) {
                             cover(Modifier.padding(top = 64.dp).widthIn(max = 320.dp).fillMaxWidth(0.72f))
-                            Caption(book, centered = true, details)
+                            Caption(book, centered = true, price = state.selling, details)
                         }
                         actions(
                             Modifier
@@ -272,12 +277,13 @@ private fun TappableCover(
 /**
  * What the book is, under its cover like a caption: its title (unless it's on the cover, which has no picture yet),
  * then one "key: value" line each: the ages it's for, its languages' flags, and until it's downloaded how many endings
- * it has and its price (free, or with a subscription).
+ * it has and, with [price] (while the app sells the subscription), its price (free, or with a subscription).
  */
 @Composable
 private fun Caption(
     book: Book,
     centered: Boolean,
+    price: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val strings = LocalStrings.current
@@ -307,7 +313,7 @@ private fun Caption(
                 valueSize = 20.sp,
             )
         }
-        if (!book.downloaded) {
+        if (price && !book.downloaded) {
             CaptionLine(strings.priceKey, if (book.entry.access == Access.FREE) strings.free else strings.withSubscription)
         }
     }

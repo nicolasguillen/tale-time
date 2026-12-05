@@ -7,10 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1C81D6F669B7BB6D2FFCCEB3 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = 1CD52D4E4E08653A055AB61A /* RevenueCat */; };
 		22EA1CB33A17DCC6FC82406D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F543015C899423D4B01CEB2E /* Assets.xcassets */; };
 		307C2654CD5972A25FB7FD87 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 668CECA83ACC03A83C85A623 /* iOSApp.swift */; };
-		445C052442747365B7CB2124 /* RevenueCatUI in Frameworks */ = {isa = PBXBuildFile; productRef = EE94991ED1F1A97014871991 /* RevenueCatUI */; };
 		56B0305B5D3847FC6B326502 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8509E5A49E4A5CAAEB3ADB /* ContentView.swift */; };
 		69A523BB928F28A36A0C2741 /* PageTurnPerformanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8C4E091B3E5099EC3C08E50 /* PageTurnPerformanceTests.swift */; };
 		9071293D309484E1B6C030F7 /* RevenueCatPaywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD318E34D788874813D745C /* RevenueCatPaywall.swift */; };
@@ -40,18 +38,6 @@
 		DBD318E34D788874813D745C /* RevenueCatPaywall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevenueCatPaywall.swift; sourceTree = "<group>"; };
 		F543015C899423D4B01CEB2E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFrameworksBuildPhase section */
-		EF8A6E9BFD470986D9D5C9B5 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				1C81D6F669B7BB6D2FFCCEB3 /* RevenueCat in Frameworks */,
-				445C052442747365B7CB2124 /* RevenueCatUI in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		1DB4B685CAEE8BEFEBBAEF94 /* iosApp */ = {
@@ -104,7 +90,6 @@
 				4B44A75E2FD10EFE3C97FCF5 /* Compile Kotlin Framework */,
 				297B59D9CE634556D6007C40 /* Sources */,
 				1623B02D10928C8101C1F806 /* Resources */,
-				EF8A6E9BFD470986D9D5C9B5 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -112,8 +97,6 @@
 			);
 			name = iosApp;
 			packageProductDependencies = (
-				1CD52D4E4E08653A055AB61A /* RevenueCat */,
-				EE94991ED1F1A97014871991 /* RevenueCatUI */,
 			);
 			productName = iosApp;
 			productReference = 86038AE1032E284E79B32AD6 /* iosApp.app */;
@@ -166,9 +149,6 @@
 			);
 			mainGroup = 38B69C3F79CD97858CF7B609;
 			minimizedProjectReferenceProxies = 1;
-			packageReferences = (
-				FE01E2B426B38DCFABFA17B6 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
-			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 94C98B8B3A2BFC1966447269 /* Products */;
 			projectDirPath = "";
@@ -509,30 +489,6 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		FE01E2B426B38DCFABFA17B6 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/RevenueCat/purchases-ios-spm.git";
-			requirement = {
-				kind = exactVersion;
-				version = 5.105.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		1CD52D4E4E08653A055AB61A /* RevenueCat */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = FE01E2B426B38DCFABFA17B6 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
-			productName = RevenueCat;
-		};
-		EE94991ED1F1A97014871991 /* RevenueCatUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = FE01E2B426B38DCFABFA17B6 /* XCRemoteSwiftPackageReference "purchases-ios-spm" */;
-			productName = RevenueCatUI;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 242FB5348943441C388468CE /* Project object */;
 }

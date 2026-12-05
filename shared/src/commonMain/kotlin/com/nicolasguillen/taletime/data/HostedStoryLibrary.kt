@@ -315,7 +315,7 @@ class HostedStoryLibrary(
                 .sumOf { fileSystem.metadataOrNull(it)?.takeIf { m -> m.isRegularFile }?.size ?: 0L }
         }
 
-    override suspend fun deleteSubscriptionStories() {
+    override suspend fun deleteDownloadedStories() {
         jobs.withLock {
             for (id in state.value.deletable) forget(id)
         }
@@ -339,7 +339,19 @@ class HostedStoryLibrary(
                         .orEmpty()
                         .filter { (id, story) -> fileSystem.exists(storiesDir / id / story.manifest) }
                         .let { if (intro != null) installIntro(intro, stories, it) else it }
-                Library(ready = true, stories = stories, covers = covers(stories), installed = installed, narration = sharedOnDevice())
+                Library(
+                    ready = true,
+                    stories = stories,
+                    covers = covers(stories),
+                    installed = installed,
+                    narration = sharedOnDevice(),
+                    insideTheApp =
+                        intro
+                            ?.stories
+                            .orEmpty()
+                            .map { it.id }
+                            .toSet(),
+                )
             }
         mutableState.update { saved.copy(downloads = it.downloads) }
     }

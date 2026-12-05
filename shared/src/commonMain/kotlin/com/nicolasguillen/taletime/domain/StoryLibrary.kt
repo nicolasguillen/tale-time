@@ -72,6 +72,7 @@ sealed interface Download {
  * @property downloads story id → the download running or failed.
  * @property narration language → clip id ([SharedClip]) → its path on the device: the clips every story shares, the
  *   ones on the device. They come with the catalog, at every launch online.
+ * @property insideTheApp the intro stories that come inside the app (plan.md §5), put on the device at the first launch.
  */
 data class Library(
     val ready: Boolean = false,
@@ -80,16 +81,13 @@ data class Library(
     val installed: Map<String, Installed> = emptyMap(),
     val downloads: Map<String, Download> = emptyMap(),
     val narration: Map<String, Map<String, String>> = emptyMap(),
+    val insideTheApp: Set<String> = emptySet(),
 ) {
     /**
-     * The downloaded stories the parents area may delete: the subscription's. A free story (every character's intro
-     * story, inside the app) is never deleted; one that left the shelf isn't free any more.
+     * The downloaded stories the parents area may delete: all but the intro stories inside the app, which are never
+     * deleted. Every other story downloads again when it's opened.
      */
-    val deletable: Set<String>
-        get() {
-            val free = stories.filter { it.access == Access.FREE }.map { it.id }.toSet()
-            return installed.keys - free
-        }
+    val deletable: Set<String> get() = installed.keys - insideTheApp
 }
 
 /**
@@ -121,6 +119,6 @@ interface StoryLibrary {
     /** The space the downloaded stories take, in bytes. */
     suspend fun bytesOnDevice(): Long
 
-    /** Deletes the downloaded subscription stories ([Library.deletable]; the parents area). The free ones, the shelf and the covers stay. */
-    suspend fun deleteSubscriptionStories()
+    /** Deletes the downloaded stories ([Library.deletable]; the parents area). The intro stories, the shelf and the covers stay. */
+    suspend fun deleteDownloadedStories()
 }

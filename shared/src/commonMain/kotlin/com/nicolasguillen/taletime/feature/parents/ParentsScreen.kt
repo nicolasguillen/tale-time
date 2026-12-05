@@ -56,7 +56,6 @@ fun ParentsScreen(
     onBack: () -> Unit,
 ) {
     val strings = LocalStrings.current
-    val uriHandler = LocalUriHandler.current
     Box(Modifier.fillMaxSize().background(TaleColors.Paper), contentAlignment = Alignment.TopCenter) {
         Column(
             Modifier
@@ -140,41 +139,54 @@ fun ParentsScreen(
                 }
             }
 
-            Section(strings.subscription) {
-                val status =
-                    when {
-                        state.subscription.lifetime -> strings.lifetimeOwned
-                        state.subscription.active -> strings.subscribed
-                        else -> strings.notSubscribed
-                    }
-                Text(status, style = Tale.type.body)
-                // The store's own page: the grown-up changes the plan or cancels there.
-                val manage = state.subscription.manageUrl
-                if (state.subscription.active && manage != null) {
-                    PillButton(strings.manageSubscription, onClick = { uriHandler.openUri(manage) }, icon = TaleIcons.Store)
-                }
-                Text(strings.restoreExplained, style = Tale.type.body)
-                PillButton(
-                    strings.restorePurchases,
-                    onClick = { onEvent(ParentsEvent.RestorePurchases) },
-                    icon = TaleIcons.Restart,
-                    primary = false,
-                    enabled = !state.restoring,
-                )
-                when (state.restored) {
-                    Restored.SUBSCRIBED -> strings.subscriptionRestored
-                    Restored.NOTHING -> strings.nothingToRestore
-                    Restored.UNAVAILABLE -> strings.storeUnavailable
-                    null -> null
-                }?.let { Text(it, style = Tale.type.small) }
-            }
+            // Only while the app sells it (docs/purchases.md, "Off in v1").
+            if (state.selling) Subscription(state, onEvent)
 
             Section(strings.aboutTaleTime) {
                 Text(strings.aboutStories, style = Tale.type.body)
                 Text(strings.aboutPrivacy, style = Tale.type.body)
+                if (state.selling) Text(strings.aboutPurchases, style = Tale.type.body)
                 Text(strings.version(state.version), style = Tale.type.small)
             }
         }
+    }
+}
+
+/** What this store account has, the store's page to manage it, and Restore purchases. */
+@Composable
+private fun Subscription(
+    state: ParentsUiState,
+    onEvent: (ParentsEvent) -> Unit,
+) {
+    val strings = LocalStrings.current
+    val uriHandler = LocalUriHandler.current
+    Section(strings.subscription) {
+        val status =
+            when {
+                state.subscription.lifetime -> strings.lifetimeOwned
+                state.subscription.active -> strings.subscribed
+                else -> strings.notSubscribed
+            }
+        Text(status, style = Tale.type.body)
+        // The store's own page: the grown-up changes the plan or cancels there.
+        val manage = state.subscription.manageUrl
+        if (state.subscription.active && manage != null) {
+            PillButton(strings.manageSubscription, onClick = { uriHandler.openUri(manage) }, icon = TaleIcons.Store)
+        }
+        Text(strings.restoreExplained, style = Tale.type.body)
+        PillButton(
+            strings.restorePurchases,
+            onClick = { onEvent(ParentsEvent.RestorePurchases) },
+            icon = TaleIcons.Restart,
+            primary = false,
+            enabled = !state.restoring,
+        )
+        when (state.restored) {
+            Restored.SUBSCRIBED -> strings.subscriptionRestored
+            Restored.NOTHING -> strings.nothingToRestore
+            Restored.UNAVAILABLE -> strings.storeUnavailable
+            null -> null
+        }?.let { Text(it, style = Tale.type.small) }
     }
 }
 

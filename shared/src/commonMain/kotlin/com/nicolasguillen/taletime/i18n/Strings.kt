@@ -87,6 +87,8 @@ data class Strings(
     val aboutTaleTime: String,
     val aboutStories: String,
     val aboutPrivacy: String,
+    /** Only while the app sells the subscription (docs/purchases.md, "Off in v1"). */
+    val aboutPurchases: String,
     val version: (version: String) -> String,
 )
 
@@ -161,10 +163,10 @@ val EnglishStrings =
                 "a story download by themselves."
         },
         deleteDownloadsAsk =
-            "Delete the subscription stories on this device? The free stories stay, and so do progress and endings " +
-                "found. A story downloads again when it's opened.",
+            "Delete the downloaded stories on this device? The stories that come with the app stay, and so do " +
+                "progress and endings found. A story downloads again when it's opened.",
         yesDelete = "Yes, delete",
-        deleteDownloads = "Delete downloaded subscription stories",
+        deleteDownloads = "Delete downloaded stories",
         downloadsDeleted = "Done: each story downloads again when it's opened.",
         subscription = "Subscription",
         subscribed = "Subscribed: every story opens, on every device signed in to this store account.",
@@ -181,8 +183,10 @@ val EnglishStrings =
                 "path by path, before it's published. Nothing is generated while your child reads.",
         aboutPrivacy =
             "Tale Time collects nothing about your child: no accounts, no ads, no analytics, no tracking. Progress " +
-                "and settings never leave this device. Purchases, and the subscription pages a grown-up opens from a " +
-                "locked book, go through RevenueCat under a random ID.",
+                "and settings never leave this device.",
+        aboutPurchases =
+            "Purchases, and the subscription pages a grown-up opens from a locked book, go through RevenueCat under a " +
+                "random ID.",
         version = { version -> "Version $version" },
     )
 
@@ -246,10 +250,10 @@ val SpanishStrings =
                 "cambios de un cuento se descargan solos."
         },
         deleteDownloadsAsk =
-            "¿Borrar los cuentos de la suscripción de este dispositivo? Los cuentos gratis se quedan, y también el " +
-                "progreso y los finales encontrados. Cada cuento se vuelve a descargar al abrirlo.",
+            "¿Borrar los cuentos descargados de este dispositivo? Los cuentos que vienen con la app se quedan, y " +
+                "también el progreso y los finales encontrados. Cada cuento se vuelve a descargar al abrirlo.",
         yesDelete = "Sí, borrar",
-        deleteDownloads = "Borrar los cuentos de la suscripción",
+        deleteDownloads = "Borrar los cuentos descargados",
         downloadsDeleted = "Listo: cada cuento se vuelve a descargar al abrirlo.",
         subscription = "Suscripción",
         subscribed = "Con suscripción: todos los cuentos se abren, en todos los dispositivos con esta misma cuenta de la tienda.",
@@ -269,8 +273,10 @@ val SpanishStrings =
                 "revisa, camino por camino, antes de publicarlo. Nada se genera mientras tu hijo o hija lee.",
         aboutPrivacy =
             "Tale Time no recopila nada sobre tu hijo o hija: ni cuentas, ni anuncios, ni analíticas, ni rastreo. El " +
-                "progreso y los ajustes nunca salen de este dispositivo. Las compras, y las páginas de la suscripción que " +
-                "un adulto abre desde un cuento con candado, pasan por RevenueCat con un identificador aleatorio.",
+                "progreso y los ajustes nunca salen de este dispositivo.",
+        aboutPurchases =
+            "Las compras, y las páginas de la suscripción que un adulto abre desde un cuento con candado, pasan por " +
+                "RevenueCat con un identificador aleatorio.",
         version = { version -> "Versión $version" },
     )
 

@@ -2,6 +2,7 @@ package com.nicolasguillen.taletime.feature.cover
 
 import com.nicolasguillen.taletime.domain.Download
 import com.nicolasguillen.taletime.domain.Language
+import com.nicolasguillen.taletime.domain.NoPurchases
 import com.nicolasguillen.taletime.domain.StoryProgress
 import com.nicolasguillen.taletime.domain.UnavailablePurchases
 import com.nicolasguillen.taletime.fakes.FakeNarrationPlayer
@@ -35,6 +36,19 @@ class CoverViewModelTest {
 
     @AfterTest
     fun tearDown() = Dispatchers.resetMain()
+
+    @Test
+    fun withNothingSoldTheCoverHasNoPriceAndADownloadedBookIsOpen() {
+        val vm = CoverViewModel("tiny", tinyLibrary(access = "subscription"), NoPurchases(), progress, FakeNarrationPlayer(), paywall)
+        assertFalse(vm.state.value.selling)
+        assertTrue(
+            vm.state.value.book!!
+                .open,
+        )
+        assertTrue(
+            CoverViewModel("tiny", tinyLibrary(), UnavailablePurchases(), progress, FakeNarrationPlayer(), paywall).state.value.selling,
+        )
+    }
 
     @Test
     fun aFreeStoryIsOpenAndShowsContinueOnceStarted() {

@@ -7,25 +7,18 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-packages:
-  # RevenueCat's iOS SDK, for paid stories (docs/purchases.md): RevenueCatStore.swift hands it to the Kotlin side. An
-  # exact version keeps release builds reproducible; bump it on purpose. Never add purchases-kmp as well: it contains
-  # purchases-ios, and linking it twice crashes at launch.
-  RevenueCat:
-    url: https://github.com/RevenueCat/purchases-ios-spm.git
-    exactVersion: 5.105.0
+# RevenueCat, for the subscription (purchases.yml, docs/purchases.md). Not in the app while it sells nothing ("Off in
+# v1": the Kids category's first review sees no third-party SDK): `TALETIME_PURCHASES=YES xcodegen generate` adds it to
+# work on the subscription; don't commit that project. When the subscription goes on sale, include purchases.yml always.
+include:
+  - path: purchases.yml
+    enable: ${TALETIME_PURCHASES}
 targets:
   iosApp:
     type: application
     platform: iOS
     sources:
       - path: iosApp
-    dependencies:
-      - package: RevenueCat
-        product: RevenueCat
-      # RevenueCat's paywall, for a locked book (RevenueCatPaywall.swift, docs/purchases.md).
-      - package: RevenueCat
-        product: RevenueCatUI
     info:
       path: iosApp/Info.plist
       properties:

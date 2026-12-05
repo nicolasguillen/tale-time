@@ -58,6 +58,16 @@ class ShelfTest {
     }
 
     @Test
+    fun withNothingSoldTheShelfHasTheFreeStoriesAndTheOnesOnTheDeviceAllOpen() {
+        val free = shelf(free, emptyMap(), false, emptyMap(), selling = false).single()
+        assertTrue(free.open)
+        assertEquals(emptyList(), shelf(locked, emptyMap(), false, emptyMap(), selling = false), "no lock no one can open")
+        val kept = shelf(locked, downloaded, false, emptyMap(), selling = false).single()
+        assertTrue(kept.open, "a story that stopped being free stays open on a device that has it")
+        assertTrue(kept.downloaded)
+    }
+
+    @Test
     fun progressShowsAsEndingsFoundAndContinue() {
         val saved = StoryProgress(path = listOf(Step("p1"), Step("f1")), endingsFound = setOf("e1", "removed-in-v2"))
         val book = shelf(free, downloaded, false, mapOf("tiny" to saved)).single()

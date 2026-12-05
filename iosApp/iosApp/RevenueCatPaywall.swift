@@ -1,3 +1,5 @@
+// Only with RevenueCat in the build (TALETIME_PURCHASES=YES xcodegen generate, docs/purchases.md, "Off in v1").
+#if PURCHASES
 import UIKit
 import RevenueCat
 import RevenueCatUI
@@ -73,3 +75,4 @@ private final class PaywallSheet: UIViewController {
         paywall.didMove(toParent: self)
     }
 }
+#endif

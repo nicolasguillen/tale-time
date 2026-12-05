@@ -416,16 +416,16 @@ class HostedStoryLibraryTest {
         }
 
     @Test
-    fun deletingTheSubscriptionStoriesKeepsTheShelfAndItsCovers() =
+    fun deletingTheDownloadedStoriesKeepsTheShelfAndItsCovers() =
         runTest {
-            publish(access = "subscription")
+            publish()
             val library = library()
             library.refresh()
             library.download("tiny", "es")
             library.downloaded("tiny")
             assertTrue(library.bytesOnDevice() > 0)
             assertEquals(setOf("tiny"), library.state.value.deletable)
-            library.deleteSubscriptionStories()
+            library.deleteDownloadedStories()
             assertEquals(emptyMap(), library.state.value.installed)
             assertEquals(0L, library.bytesOnDevice())
             assertEquals(
@@ -573,7 +573,7 @@ class HostedStoryLibraryTest {
         }
 
     @Test
-    fun aFreeStoryIsNeverDeleted() =
+    fun anIntroStoryInsideTheAppIsNeverDeleted() =
         runTest {
             val manifest = publish()
             putInsideTheApp()
@@ -581,7 +581,7 @@ class HostedStoryLibraryTest {
             library.refresh()
             val bytes = library.bytesOnDevice()
             assertEquals(emptySet(), library.state.value.deletable)
-            library.deleteSubscriptionStories()
+            library.deleteDownloadedStories()
             assertEquals(
                 manifest,
                 library.state.value.installed["tiny"]

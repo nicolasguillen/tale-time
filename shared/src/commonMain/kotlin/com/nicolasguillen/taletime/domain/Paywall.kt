@@ -10,3 +10,11 @@ interface Paywall {
     /** Opens it over the app, full screen, in [language] (the app's language, not the device's). */
     fun show(language: Language)
 }
+
+/**
+ * No paywall: RevenueCat isn't in this build (iOS without `TALETIME_PURCHASES=YES`, docs/purchases.md, "Off in v1").
+ * Nothing is sold then, so no book is locked and nothing opens it.
+ */
+object NoPaywall : Paywall {
+    override fun show(language: Language) = Unit
+}

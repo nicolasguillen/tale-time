@@ -11,6 +11,7 @@ import com.nicolasguillen.taletime.data.local.SETTINGS_FILE_NAME
 import com.nicolasguillen.taletime.data.local.TaleTimeDatabase
 import com.nicolasguillen.taletime.data.local.buildTaleTimeDatabase
 import com.nicolasguillen.taletime.data.local.createPreferencesDataStore
+import com.nicolasguillen.taletime.domain.NoPaywall
 import com.nicolasguillen.taletime.domain.Paywall
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.darwin.Darwin
@@ -46,18 +47,20 @@ actual val platformModule =
         }
         // A new one for each screen that reads aloud: it releases its own.
         factory<NarrationPlayer> { IosNarrationPlayer() }
-        // RevenueCat, for the subscription (docs/purchases.md): written in Swift, handed over by MainViewController.
+        // RevenueCat, for the subscription (docs/purchases.md), once the app sells it: written in Swift, handed over by
+        // MainViewController, when the host links it (`TALETIME_PURCHASES=YES xcodegen generate`, "Off in v1").
         single<StoreClient> { checkNotNull(appleStore) { "MainViewController(store:) sets the store" } }
         // RevenueCat's paywall, for a locked book (behind the parental gate): written in Swift too.
-        single<Paywall> { checkNotNull(applePaywall) { "MainViewController(paywall:) sets the paywall" } }
-        single { BuildInfo(debug = isDebugBinary(), version = appVersion()) }
+        single<Paywall> { applePaywall ?: NoPaywall }
+        single { BuildInfo(debug = isDebugBinary(), version = appVersion(), revenueCat = appleStore != null) }
         // An agent's switches come as launch arguments (XCUIApplication.launchArguments, `devicectl … --`), only in a
         // debug build.
         single { if (isDebugBinary()) agentFlags(NSProcessInfo.processInfo.arguments.map { it.toString() }) else AgentFlags() }
     }
 
 /**
- * An agent's switches in the app's launch arguments: `-skipReading -autoTurn -openStory <id> -openEnding <id> -skipGate`.
+ * An agent's switches in the app's launch arguments: `-skipReading -autoTurn -openStory <id> -openEnding <id> -skipGate
+ * -purchases`.
  */
 private fun agentFlags(arguments: List<String>) =
     AgentFlags(
@@ -66,6 +69,7 @@ private fun agentFlags(arguments: List<String>) =
         autoTurn = "-autoTurn" in arguments,
         openEnding = arguments.valueOf("-openEnding"),
         skipGate = "-skipGate" in arguments,
+        purchases = "-purchases" in arguments,
     )
 
 /** The argument after [name], if [name] is there. */

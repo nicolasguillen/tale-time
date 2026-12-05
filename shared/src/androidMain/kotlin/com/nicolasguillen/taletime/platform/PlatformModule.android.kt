@@ -46,7 +46,7 @@ actual val platformModule =
         }
         // A new one for each screen that reads aloud: it releases its own.
         factory<NarrationPlayer> { AndroidNarrationPlayer(androidContext()) }
-        // RevenueCat, for the subscription (docs/purchases.md).
+        // RevenueCat, for the subscription (docs/purchases.md), once the app sells it.
         single<StoreClient> { PlayStoreClient(androidContext()) }
         // RevenueCat's paywall, for a locked book (behind the parental gate), in the sheet MainActivity puts over App.
         single { PlayPaywall() }
@@ -70,7 +70,7 @@ private var launchedWith = AgentFlags()
  * with `-S`, so the app starts afresh with them: `adb shell am start -S -n com.nicolasguillen.taletime/.MainActivity
  * --ez skipReading true --ez autoTurn true --es openStory noelia-and-the-baby-squirrel`, or `--es openStory
  * noelia-and-the-baby-squirrel --es openEnding e1-up-up-up` to try an ending, `--ez skipGate true` to pass the parental
- * gate without its question.
+ * gate without its question, `--ez purchases true` to sell the subscription in RevenueCat's Test Store.
  */
 fun takeAgentFlags(intent: Intent) {
     launchedWith =
@@ -80,6 +80,7 @@ fun takeAgentFlags(intent: Intent) {
             autoTurn = intent.getBooleanExtra("autoTurn", false),
             openEnding = intent.getStringExtra("openEnding"),
             skipGate = intent.getBooleanExtra("skipGate", false),
+            purchases = intent.getBooleanExtra("purchases", false),
         )
 }
 

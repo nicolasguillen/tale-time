@@ -9,13 +9,14 @@
 - **Recurring characters.** Two are planned to start, more later. We don't know them yet: designing the first one is the first piece of content work (§3).
 - **Three categories**, named for now **Principiante**, **Avanzado** and **Muy avanzado**, for ages about 2–3, 4–5 and 6–8 (§4). Each story is written for one category.
 - **The launch is the first character only**: its **intro story** (very short, one choice, **free**, **shipped inside the app**, introducing the character and teaching how the app works, §5) and its **first story in each category**, opened by a **monthly subscription** (4.99) or **lifetime** (29.99, paid once), either of which opens every story but the free intros (decided 2026-12-04, instead of a one-time purchase per story: [docs/purchases.md](docs/purchases.md)). Four books.
+- **The first release sells nothing** (decided 2026-12-05): every story on the shelf is free, there are no in-app purchases, and the app goes in **Apple's Kids category**. The subscription is built and stays in the code, off; a later version turns it on, still in the Kids category ([docs/purchases.md](docs/purchases.md), "Off in v1").
 - **Three languages.** **Spanish** (Latin American) is the core: every story is written in it first, and the launch needs it. **English** (American) and **German** (Swiss spelling, with *ss*) are translated from it, planned for every story from the start, and each ships as soon as it's approved and narrated. The launch doesn't wait for them (§8).
 - **The shelf gets a new look**, organized by character and category (§6).
 - **Narration** is made with the ElevenLabs connector ([docs/audio.md](docs/audio.md)). **Pictures**, now called **assets**, are made with Codex’s image tool or in ChatGPT ([docs/assets.md](docs/assets.md)). Both are made outside the repo, and only when you ask. Nothing in the repo generates either.
 
-The launch shelf, 4 books:
+The launch shelf, 4 books (all free in the first release; which ones the subscription opens later is decided then: a story free in the first release stays open on the devices that have it):
 
-| | Intro (free, in the app) | Principiante (subscription) | Avanzado (subscription) | Muy avanzado (subscription) |
+| | Intro (free, in the app) | Principiante | Avanzado | Muy avanzado |
 |---|---|---|---|---|
 | **First character** | 1 | 1 | 1 | 1 |
 
@@ -28,14 +29,14 @@ The launch shelf, 4 books:
 | Who's in a story | Each story has its own cast and its own art style | **Recurring characters.** Every story of a character shares its look, art style, reference sheets, friends and world. Side characters can still be one story's own |
 | Age bands | 3–5, 4–7, 7–10 (4–7 by default) | **Principiante (2–3), Avanzado (4–5), Muy avanzado (6–8)** |
 | Languages | Written in English, translated to Spanish | **Written in Spanish**, translated into **English and German** |
-| The launch shelf | *The Fox and the Lantern* free, *Noelia* paid, nothing inside the app | **The first character: 1 free intro story inside the app, 3 subscription stories** to download |
-| Selling | Each paid story bought once, on its own | **A monthly subscription or lifetime** opens every story but the free intros (2026-12-04) |
+| The launch shelf | *The Fox and the Lantern* free, *Noelia* paid, nothing inside the app | **The first character: 1 free intro story inside the app, 3 stories** to download, free in the first release |
+| Selling | Each paid story bought once, on its own | **Nothing in the first release** (2026-12-05); after it, **a monthly subscription or lifetime** opens every story but the free intros (2026-12-04) |
 | Narration | English with Gemini, Spanish with ElevenLabs | **ElevenLabs for every language**, through the connector |
 | Pictures | ChatGPT or the GPT Image API | **ChatGPT**, and they're called **assets** |
 | The shelf | One wooden bookshelf, every book in catalog order (two tabs, My Books and Store, until 2026-12-04) | **By character and category** |
 | The website | English | **Spanish, English and German** |
 
-**What stays:** no runtime AI in the app; collect nothing about the child; RevenueCat for what's sold (now the subscription), behind the parental gate; the reader, the page turn and the end of a story; the story format, with node ids that never change; the draft and production channels; delivered originals kept in Firebase, not in git; no text in pictures; and you read every path, look at every picture and hear every clip before a story is published.
+**What stays:** no runtime AI in the app; collect nothing about the child; RevenueCat for what's sold (the subscription, once it's on sale), behind the parental gate; the reader, the page turn and the end of a story; the story format, with node ids that never change; the draft and production channels; delivered originals kept in Firebase, not in git; no text in pictures; and you read every path, look at every picture and hear every clip before a story is published.
 
 ## 3. The characters
 
@@ -214,7 +215,7 @@ Three languages, planned for every story from the start. Spanish is the core; En
 
 **Proposal:** take them **off the launch shelf** (out of `content/catalog.json` before the first production release), and keep them in the repo as the pipeline's worked examples and as test fixtures for the app (`generateFixtures` reads every story). Their delivered pictures and clips stay in Firebase (`originals/`). Noelia's old one-time product existed only in RevenueCat's Test Store, never on the App Store or Google Play, so nothing is lost there (since 2026-12-04 it's a subscription story). Open question (§12).
 
-**The fox, decided 2026-12-01: archived.** We won't use *The Fox and the Lantern*. It's off the shelf and in `content/archive/fox-and-the-lantern/` ([content/archive/README.md](content/archive/README.md)), where no tool, the studio or the app's build sees it. It's still the prompts' worked example and a test fixture (`ARCHIVED_STORIES` for the app), and its originals are kept. The published channels still list it until the next `story publish` of each (`draft` then also deletes its files; `production` never deletes). *Noelia* is still open.
+**The fox, decided 2026-12-01: archived.** We won't use *The Fox and the Lantern*. It's off the shelf and in `content/archive/fox-and-the-lantern/` ([content/archive/README.md](content/archive/README.md)), where no tool, the studio or the app's build sees it. It's still the prompts' worked example and a test fixture (`ARCHIVED_STORIES` for the app), and its originals are kept. The published channels still list it until the next `story publish` of each (`draft` then also deletes its files; `production` never deletes). *Noelia*, decided 2026-12-05: on the launch shelf, free like every story in the first release (§12.1).
 
 Everything built in the app carries over: the reader, narration, the page turn, the end of a story, downloads, the subscription, the parental gate, the parents area.
 
@@ -253,17 +254,19 @@ Everything built in the app carries over: the reader, narration, the page turn, 
 ### Phase E: The three subscription stories
 - [ ] Avanzado, Principiante, Muy avanzado: written in Spanish, read through, pictures, Spanish narration
 - [ ] Each in English and German: translated, a native read-through, narrated (as each is ready; the launch doesn't wait)
-- [ ] The free trial decided (§12.5); the monthly plan and lifetime on both stores and in RevenueCat, sandbox-tested ([docs/purchases.md](docs/purchases.md))
+- [x] The first release without purchases: every story free, RevenueCat off and out of the iOS build (2026-12-05, [docs/purchases.md](docs/purchases.md), "Off in v1")
+- [ ] For the release that sells (after the launch): the free trial decided (§12.5); the monthly plan and lifetime on both stores and in RevenueCat, sandbox-tested
 - [ ] Every story through the gate: `story check --strict`, every path read, every picture seen, every clip heard
 
 ### Phase F: Release
 - [ ] The old stories off the shelf (if §12.1 says so); `story publish production`
 - [ ] The website in Spanish, English and German: privacy policy and support page (`web/`), deployed with your OK
-- [ ] Store listings, subscription names and screenshots in Spanish, English and German (§8), the AI disclosure
-- [ ] Privacy answers, Data safety, Kids category or not (§12.9)
+- [ ] Store listings and screenshots in Spanish, English and German (§8), the AI disclosure (subscription names come with the release that sells)
+- [ ] Privacy answers ("Data Not Collected"; Data safety: no data collected), the Kids category and Play's Families program (§12.9); the plans left out of the App Store submission and deactivated on Play ([docs/purchases.md](docs/purchases.md), "Off in v1")
 - [ ] TestFlight and Play internal testing, playtests with kids of each category's age, launch
 
 ### After the launch
+- [ ] The subscription on sale ([docs/purchases.md](docs/purchases.md), "Turning it on"), still in the Kids category
 - [ ] The second character: seeds that differ from the first, its bible, style and art; its intro story (inside the app, in an app update) and a story in each category
 - [ ] The shelf's category filter and character page, once there are two characters (§6)
 - [ ] More stories per category for each character
@@ -284,15 +287,15 @@ Already changed (2026-11-29): narration is made with ElevenLabs in every languag
 
 ## 12. Open questions
 
-1. **The two existing stories:** off the launch shelf and kept as examples (proposed), or kept on the shelf as extras outside the characters? *The fox: decided 2026-12-01, archived (§9). Still open for Noelia.*
+1. ~~**The two existing stories:**~~ *The fox: decided 2026-12-01, archived (§9). Noelia: decided 2026-12-05, on the launch shelf, free.*
 2. **The first character:** who is it? Phase B proposes seeds. (Each character gets its own art style, proposed.)
 3. **The categories:** ~~names~~ *decided for now (2026-11-29): Principiante, Avanzado, Muy avanzado*. Still open: show the ages next to the names, as a guide for grown-ups (proposed), and the English and German names (proposed in §4).
 4. **Narrator:** one narrator per language for everything (proposed), or a voice per character, at least for their refrain?
-5. **Prices:** *decided 2026-12-04: a monthly subscription at 4.99 and lifetime at 29.99, instead of a price per story (no yearly plan).* Still open: a free trial for the monthly plan, or not (how long)? Apple wants a subscription to keep bringing something new (guideline 3.1.2): how often do new stories come after launch? A story can go from subscription to free, never from free to subscription after launch, so decide each story's access before launch.
+5. **Prices:** *decided 2026-12-04: a monthly subscription at 4.99 and lifetime at 29.99, instead of a price per story (no yearly plan). Decided 2026-12-05: the first release sells nothing and every story in it is free; the subscription comes in a later release.* Still open, for that release: a free trial for the monthly plan, or not (how long)? Apple wants a subscription to keep bringing something new (guideline 3.1.2): how often do new stories come after launch? A story can go from subscription to free, never from free to subscription after launch, so decide each story's access before launch.
 6. **The end of an intro story:** a button to the character's books on the shelf, or nothing beyond the shared closing line (proposed, safest with both stores' kids policies)?
 7. **Silly endings in Principiante:** none, only cozy and happy (proposed)?
 8. **Where to sell at launch:** every storefront, or only where a language with stories is spoken (Latin America, Spain and the US for Spanish; more as English and German arrive)?
-9. **Apple Kids category** or a general family app? (Still open from the first plan.)
+9. ~~**Apple Kids category** or a general family app?~~ *Decided 2026-12-05: the Kids category (and Play's Families program). Its rules hold for every later version, even out of the category; subscriptions behind the parental gate are allowed (guidelines 1.3, 3.1.2).*
 10. **Spanish first** (proposed), or keep writing in English and translating?
 11. ~~**Which German?**~~ *Decided 2026-11-29: Swiss spelling, with ss, never ß.*
 12. ~~**English variety?**~~ *Decided 2026-11-29: American.*

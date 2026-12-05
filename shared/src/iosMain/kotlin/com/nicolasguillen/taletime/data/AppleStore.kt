@@ -6,7 +6,8 @@ internal actual val platformStoreKey: String = RevenueCatKeys.APP_STORE
 
 /**
  * RevenueCat on iOS, written in Swift with purchases-ios (`iosApp/iosApp/RevenueCatStore.swift`) and handed over by
- * `MainViewController(store:)` before the app starts.
+ * `MainViewController(store:)` before the app starts. Null while the host doesn't link RevenueCat (docs/purchases.md,
+ * "Off in v1").
  */
 internal var appleStore: StoreClient? = null
 

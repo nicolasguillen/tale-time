@@ -36,7 +36,8 @@ sealed interface ShelfEvent {
 
 /**
  * The bookshelf: every story in the catalog, in shelf order, downloaded or not. A book that needs the subscription
- * shows a lock while there's none; a grown-up unlocks it from here, behind the parental gate.
+ * shows a lock while there's none; a grown-up unlocks it from here, behind the parental gate. While nothing is sold
+ * ([Purchases.selling]), the shelf has the free stories and the ones on the device, all open ([shelf]).
  */
 class ShelfViewModel(
     library: StoryLibrary,
@@ -51,7 +52,7 @@ class ShelfViewModel(
             val ready = library.state.filter { it.ready }
             val subscribed = purchases.subscription.map { it.active }.distinctUntilChanged()
             combine(ready, library.downloadedBundles(), subscribed, progress.all()) { lib, bundles, active, saved ->
-                shelf(lib, bundles, active, saved)
+                shelf(lib, bundles, active, saved, purchases.selling)
             }.collect { books ->
                 setState { copy(loading = false, books = books) }
                 unlocking.onShelf(books)

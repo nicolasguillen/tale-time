@@ -12,14 +12,14 @@ import kotlin.experimental.ExperimentalNativeApi
 /**
  * The app, for SwiftUI. [store] is RevenueCat on iOS (`RevenueCatStore.swift`) and [paywall] its paywall
  * (`RevenueCatPaywall.swift`): purchases-ios and RevenueCatUI are Swift packages, so the host implements them in Swift
- * and hands them over here. PascalCase on purpose: Swift calls it as
- * `MainViewControllerKt.MainViewController(store:paywall:)`.
+ * and hands them over here. Both are nil while RevenueCat isn't in the build (docs/purchases.md, "Off in v1"): nothing
+ * is sold then. PascalCase on purpose: Swift calls it as `MainViewControllerKt.MainViewController(store:paywall:)`.
  */
 @OptIn(ExperimentalNativeApi::class)
 @Suppress("ktlint:standard:function-naming", "FunctionName")
 fun MainViewController(
-    store: StoreClient,
-    paywall: Paywall,
+    store: StoreClient?,
+    paywall: Paywall?,
 ): UIViewController {
     appleStore = store
     applePaywall = paywall

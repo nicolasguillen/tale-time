@@ -22,10 +22,12 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
+/** @property selling the app sells the subscription, so the cover says what a book costs ([Purchases.selling]). */
 data class CoverUiState(
     val loading: Boolean = true,
     val missing: Boolean = false,
     val book: Book? = null,
+    val selling: Boolean = true,
 )
 
 sealed interface CoverEvent {
@@ -76,7 +78,7 @@ class CoverViewModel(
     progress: ProgressRepository,
     private val player: NarrationPlayer,
     paywall: Paywall,
-) : StateViewModel<CoverUiState, CoverEvent>(CoverUiState()) {
+) : StateViewModel<CoverUiState, CoverEvent>(CoverUiState(selling = purchases.selling)) {
     private var title: Job? = null
 
     /** The language the title was last read in. */
@@ -89,7 +91,7 @@ class CoverViewModel(
             val ready = library.state.filter { it.ready }
             val subscribed = purchases.subscription.map { it.active }.distinctUntilChanged()
             combine(ready, library.downloadedBundles(), subscribed, progress.all()) { lib, bundles, active, saved ->
-                shelf(lib, bundles, active, saved).firstOrNull { it.id == storyId }
+                shelf(lib, bundles, active, saved, purchases.selling).firstOrNull { it.id == storyId }
             }.collect { book ->
                 if (book == null) {
                     setState { copy(loading = false, missing = true, book = null) }

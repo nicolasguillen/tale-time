@@ -54,6 +54,7 @@ fun tinyEntry(access: String = "free"): CatalogEntry =
  * @param images story id → (image id → path) of its delivered images.
  * @param audio story id → language → (clip id → path) of its delivered clips.
  * @param timings story id → language → page id → when its words are said.
+ * @param insideTheApp the intro stories that come inside the app, never deleted.
  */
 class FakeStoryLibrary(
     entries: List<CatalogEntry>,
@@ -62,8 +63,9 @@ class FakeStoryLibrary(
     installed: Map<String, Installed> = emptyMap(),
     private val audio: Map<String, Map<String, Map<String, String>>> = emptyMap(),
     private val timings: Map<String, Map<String, Map<String, List<WordTime>>>> = emptyMap(),
+    insideTheApp: Set<String> = emptySet(),
 ) : StoryLibrary {
-    override val state = MutableStateFlow(Library(ready = true, stories = entries, installed = installed))
+    override val state = MutableStateFlow(Library(ready = true, stories = entries, installed = installed, insideTheApp = insideTheApp))
     private val published = entries.associate { it.id to it.languages.keys.toList() }
     var refreshed = 0
     var failDownloads = false
@@ -105,7 +107,7 @@ class FakeStoryLibrary(
 
     override suspend fun bytesOnDevice(): Long = state.value.installed.size * 1_000_000L
 
-    override suspend fun deleteSubscriptionStories() = state.update { it.copy(installed = it.installed - it.deletable) }
+    override suspend fun deleteDownloadedStories() = state.update { it.copy(installed = it.installed - it.deletable) }
 }
 
 /**
@@ -118,6 +120,7 @@ fun tinyLibrary(
     downloaded: List<String> = listOf("en"),
     clips: Map<String, List<String>> = emptyMap(),
     timings: Map<String, Map<String, List<WordTime>>> = emptyMap(),
+    insideTheApp: Boolean = false,
 ): FakeStoryLibrary =
     FakeStoryLibrary(
         entries = listOf(tinyEntry(access)),
@@ -131,6 +134,7 @@ fun tinyLibrary(
             },
         audio = mapOf("tiny" to clips.mapValues { (lang, ids) -> ids.associateWith { clipPath(lang, it) } }),
         timings = mapOf("tiny" to timings),
+        insideTheApp = if (insideTheApp) setOf("tiny") else emptySet(),
     )
 
 /** Where [tinyLibrary] puts a clip. */

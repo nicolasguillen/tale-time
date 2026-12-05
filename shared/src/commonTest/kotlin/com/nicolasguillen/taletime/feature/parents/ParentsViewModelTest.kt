@@ -1,5 +1,7 @@
 package com.nicolasguillen.taletime.feature.parents
 
+import com.nicolasguillen.taletime.domain.NoPurchases
+import com.nicolasguillen.taletime.domain.Purchases
 import com.nicolasguillen.taletime.domain.Subscription
 import com.nicolasguillen.taletime.fakes.FakeProgress
 import com.nicolasguillen.taletime.fakes.FakePurchases
@@ -29,13 +31,13 @@ class ParentsViewModelTest {
     fun tearDown() = Dispatchers.resetMain()
 
     private fun parents(
-        purchases: FakePurchases,
+        purchases: Purchases,
         library: FakeStoryLibrary = tinyLibrary(),
     ) = ParentsViewModel(FakeSettings(), FakeProgress(), library, purchases, BuildInfo(debug = true, version = "1.0 (1)"))
 
     @Test
-    fun aFreeStoryIsNeverDeleted() {
-        val library = tinyLibrary(access = "free")
+    fun anIntroStoryInsideTheAppIsNeverDeleted() {
+        val library = tinyLibrary(insideTheApp = true)
         val vm = parents(FakePurchases(), library)
         assertFalse(vm.state.value.canDelete, "nothing to delete: the button is off")
         vm.onEvent(ParentsEvent.AskDelete)
@@ -44,18 +46,27 @@ class ParentsViewModelTest {
     }
 
     @Test
-    fun deletingRemovesTheSubscriptionStories() {
-        val library = tinyLibrary(access = "subscription")
-        val vm = parents(FakePurchases(), library)
-        assertTrue(vm.state.value.canDelete)
-        vm.onEvent(ParentsEvent.AskDelete)
-        vm.onEvent(ParentsEvent.ConfirmDelete)
-        assertTrue(
-            library.state.value.installed
-                .isEmpty(),
-        )
-        assertFalse(vm.state.value.canDelete)
-        assertTrue(vm.state.value.deleteDone)
+    fun deletingRemovesTheDownloadedStoriesFreeOrNot() {
+        for (access in listOf("free", "subscription")) {
+            val library = tinyLibrary(access = access)
+            val vm = parents(FakePurchases(), library)
+            assertTrue(vm.state.value.canDelete, access)
+            vm.onEvent(ParentsEvent.AskDelete)
+            vm.onEvent(ParentsEvent.ConfirmDelete)
+            assertTrue(
+                library.state.value.installed
+                    .isEmpty(),
+                access,
+            )
+            assertFalse(vm.state.value.canDelete)
+            assertTrue(vm.state.value.deleteDone)
+        }
+    }
+
+    @Test
+    fun withNothingSoldThereIsNoSubscription() {
+        assertFalse(parents(NoPurchases()).state.value.selling)
+        assertTrue(parents(FakePurchases()).state.value.selling)
     }
 
     @Test

@@ -1,6 +1,7 @@
 package com.nicolasguillen.taletime.feature.shelf
 
 import com.nicolasguillen.taletime.domain.Language
+import com.nicolasguillen.taletime.domain.NoPurchases
 import com.nicolasguillen.taletime.domain.UnavailablePurchases
 import com.nicolasguillen.taletime.fakes.FakePaywall
 import com.nicolasguillen.taletime.fakes.FakeProgress
@@ -135,6 +136,20 @@ class ShelfViewModelTest {
     }
 
     @Test
+    fun withNothingSoldNoBookIsLockedOrOpensThePaywall() {
+        val notDownloaded =
+            ShelfViewModel(tinyLibrary(access = "subscription", downloaded = emptyList()), NoPurchases(), FakeProgress(), paywall)
+        assertEquals(emptyList(), notDownloaded.state.value.books, "a subscription story isn't on the shelf")
+        val vm = ShelfViewModel(tinyLibrary(access = "subscription"), NoPurchases(), FakeProgress(), paywall)
+        val book =
+            vm.state.value.books
+                .single()
+        assertTrue(book.open, "a story on the device is open")
+        vm.onEvent(ShelfEvent.Unlock("tiny", Language.ENGLISH))
+        assertEquals(emptyList(), paywall.shown)
+    }
+
+    @Test
     fun deletedSubscriptionBooksStayOnTheShelf() =
         runTest {
             val library = tinyLibrary(access = "subscription")
@@ -145,7 +160,7 @@ class ShelfViewModelTest {
                     .downloaded,
             )
 
-            library.deleteSubscriptionStories()
+            library.deleteDownloadedStories()
             val book =
                 vm.state.value.books
                     .single()

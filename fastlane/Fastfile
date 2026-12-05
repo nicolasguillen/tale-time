@@ -65,8 +65,9 @@ platform :ios do
     build_number = latest_testflight_build_number(api_key: api_key, initial_build_number: 0) + 1
     UI.message("Building #{marketing_version} (#{build_number})")
 
-    # project.yml is the source of truth for the Xcode project.
-    sh("cd #{ROOT}/iosApp && xcodegen generate")
+    # project.yml is the source of truth for the Xcode project: as it says, whatever the shell has. While the app sells
+    # nothing, that's without RevenueCat (docs/purchases.md, "Off in v1").
+    sh("cd #{ROOT}/iosApp && env -u TALETIME_PURCHASES xcodegen generate")
 
     # Lets Xcode create or refresh the distribution certificate and profile with the API key. gym adds the same
     # flags to the export step itself (from app_store_connect_api_key), so they're only passed to the archive.
@@ -134,8 +135,9 @@ platform :ios do
         content_rights_contains_third_party_content: false,
         export_compliance_uses_encryption: false,
       },
-      # The monthly subscription and lifetime are added to the version's submission in App Store Connect, the first time
-      # (docs/purchases.md, "The plans on the stores"); precheck can't read them with an API key.
+      # Once the app sells the subscription (not v1: docs/purchases.md, "Off in v1"), the monthly plan and lifetime are
+      # added to the version's submission in App Store Connect, the first time ("The plans on the stores"); precheck
+      # can't read them with an API key.
       precheck_include_in_app_purchases: false,
       run_precheck_before_submit: false,
       force: true, # skip the HTML preview

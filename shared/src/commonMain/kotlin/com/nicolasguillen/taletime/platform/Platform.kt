@@ -9,10 +9,13 @@ import org.koin.core.module.Module
  * @property debug a debug build: a debuggable APK on Android, a debug Kotlin framework (Xcode's Debug configuration)
  *   on iOS.
  * @property version the version parents see, with the build number: "1.0 (6)".
+ * @property revenueCat RevenueCat is in this build: always on Android; on iOS only when the host links it
+ *   (`TALETIME_PURCHASES=YES xcodegen generate`, docs/purchases.md, "Off in v1"). Without it nothing is sold.
  */
 class BuildInfo(
     val debug: Boolean,
     val version: String,
+    val revenueCat: Boolean = true,
 )
 
 /**
@@ -20,7 +23,8 @@ class BuildInfo(
  * its icon, never has any. Bound in [platformModule]. On iOS they're launch arguments (`-skipReading`, `-openStory
  * <id>`), on Android intent extras (`--ez skipReading true`, `--es openStory <id>`). For trying and measuring the page
  * turn without a UI test, whose accessibility queries cost the app frames (docs/page-turn.md §11), for trying an
- * ending without reading the whole story, and for reaching the paywall or the parents area without solving the gate.
+ * ending without reading the whole story, for reaching the paywall or the parents area without solving the gate, and
+ * for working on the subscription while the app doesn't sell it.
  *
  * @property skipReading every page shows all its words at once and nothing is read aloud, so a plain page's corner
  *   folds up about a second after the page is shown, and a fork's cards rise right away.
@@ -32,6 +36,9 @@ class BuildInfo(
  *   tapping its first "?" badge, or flipping back to the last fork once every ending is found. It never stops.
  * @property skipGate the parental gate lets the agent through at once, without its question: a locked book opens
  *   RevenueCat's paywall, the grown-ups' button the parents area. The gate's own UI test still answers it.
+ * @property purchases the app sells the subscription, through RevenueCat's Test Store, although this version doesn't
+ *   ([com.nicolasguillen.taletime.domain.SELLS_SUBSCRIPTION], docs/purchases.md, "Off in v1"). On iOS RevenueCat must
+ *   be in the build too ([BuildInfo.revenueCat]).
  */
 class AgentFlags(
     val skipReading: Boolean = false,
@@ -39,6 +46,7 @@ class AgentFlags(
     val autoTurn: Boolean = false,
     val openEnding: String? = null,
     val skipGate: Boolean = false,
+    val purchases: Boolean = false,
 )
 
 /**

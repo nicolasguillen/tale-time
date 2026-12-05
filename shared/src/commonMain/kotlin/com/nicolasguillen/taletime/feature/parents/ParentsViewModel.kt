@@ -22,10 +22,12 @@ data class ParentsUiState(
     val resetDone: Boolean = false,
     /** The space the downloaded stories take. */
     val downloadedBytes: Long = 0,
-    /** A subscription story is downloaded: the free ones are never deleted ([com.nicolasguillen.taletime.domain.Library.deletable]). */
+    /** A story is downloaded: the intro stories inside the app are never deleted ([com.nicolasguillen.taletime.domain.Library.deletable]). */
     val canDelete: Boolean = false,
     val confirmingDelete: Boolean = false,
     val deleteDone: Boolean = false,
+    /** The app sells the subscription ([Purchases.selling]): without it, the parents area doesn't mention it. */
+    val selling: Boolean = true,
     /** This store account's subscription, as RevenueCat last said. */
     val subscription: Subscription = Subscription(),
     val restoring: Boolean = false,
@@ -69,8 +71,8 @@ sealed interface ParentsEvent {
 }
 
 /**
- * The parents area (behind the gate): language, reading settings, forgetting progress, deleting the downloaded subscription stories,
- * the subscription (managing it in the store, restoring it), and what Tale Time is made of.
+ * The parents area (behind the gate): language, reading settings, forgetting progress, deleting the downloaded stories,
+ * the subscription while the app sells it (managing it in the store, restoring it), and what Tale Time is made of.
  */
 class ParentsViewModel(
     private val settings: SettingsRepository,
@@ -78,7 +80,7 @@ class ParentsViewModel(
     private val library: StoryLibrary,
     private val purchases: Purchases,
     buildInfo: BuildInfo,
-) : StateViewModel<ParentsUiState, ParentsEvent>(ParentsUiState(version = buildInfo.version)) {
+) : StateViewModel<ParentsUiState, ParentsEvent>(ParentsUiState(version = buildInfo.version, selling = purchases.selling)) {
     init {
         viewModelScope.launch {
             settings.settings.collect { s -> setState { copy(language = s.language, textSize = s.textSize) } }
@@ -122,7 +124,7 @@ class ParentsViewModel(
 
             ParentsEvent.ConfirmDelete -> {
                 viewModelScope.launch {
-                    library.deleteSubscriptionStories()
+                    library.deleteDownloadedStories()
                     val bytes = library.bytesOnDevice()
                     setState { copy(confirmingDelete = false, deleteDone = true, downloadedBytes = bytes) }
                 }

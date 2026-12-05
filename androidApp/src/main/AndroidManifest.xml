@@ -4,7 +4,7 @@
 
     <!-- INTERNET, to download the catalog and the stories (docs/archive/plan-v1.md §7.3). RevenueCat's SDK, for the subscription
          (docs/purchases.md), adds BILLING (Google Play's purchases) and ACCESS_NETWORK_STATE. Nothing about the child
-         is sent. -->
+         is sent. While the app sells nothing, the release build removes BILLING (src/release/AndroidManifest.xml). -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- No advertising ID, ever (Google Play's Families policy): no library may bring this permission in. -->
     <uses-permission

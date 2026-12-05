@@ -10,7 +10,19 @@ final class WalkthroughTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
+        #if PURCHASES
+        // RevenueCat is in this build: sell the subscription in its Test Store, although the app doesn't sell it yet
+        // (docs/purchases.md, "Off in v1").
+        app.launchArguments += ["-purchases"]
+        #endif
         app.launch()
+    }
+
+    /// The tests that buy need RevenueCat in the build: `TALETIME_PURCHASES=YES xcodegen generate`.
+    private func needsPurchases() throws {
+        #if !PURCHASES
+        throw XCTSkip("RevenueCat isn't in this build (docs/purchases.md, \"Off in v1\")")
+        #endif
     }
 
     private func element(_ label: String) -> XCUIElement {
@@ -90,7 +102,8 @@ final class WalkthroughTests: XCTestCase {
 
     /// Restore purchases, in the parents area, asks RevenueCat (its Test Store, in a debug build) and says whether the
     /// store account has the subscription or lifetime (docs/purchases.md).
-    func testRestorePurchasesInTheParentsArea() {
+    func testRestorePurchasesInTheParentsArea() throws {
+        try needsPurchases()
         tap("Para adultos", timeout: 20)
         passTheGate()
         XCTAssertTrue(element("Suscripción").waitForExistence(timeout: 10), "No Subscription section")
@@ -112,12 +125,12 @@ final class WalkthroughTests: XCTestCase {
         add(screenshot)
     }
 
-    /// Deleting the downloaded stories, in the parents area, deletes only the subscription's (`Library.deletable`):
-    /// *Noelia and Coco*, free and inside the app, stays downloaded. Both stay on the shelf. On a simulator with every
-    /// story open, it downloads *Noelia and the Baby Squirrel* first, so there's something to delete.
-    func testDeletingTheDownloadsKeepsTheFreeStory() {
-        let subscribed = !noelia().label.contains("Bloqueado")
-        if subscribed {
+    /// Deleting the downloaded stories, in the parents area, deletes all but the intro stories (`Library.deletable`):
+    /// *Noelia and Coco*, inside the app, stays downloaded. Both stay on the shelf. Unless Noelia is locked on this
+    /// simulator, it downloads *Noelia and the Baby Squirrel* first, so there's something to delete.
+    func testDeletingTheDownloadsKeepsTheIntroStory() {
+        let open = !noelia().label.contains("Bloqueado")
+        if open {
             noelia().tap()
             if element("Descargar").waitForExistence(timeout: 10) {
                 tap("Descargar")
@@ -127,7 +140,7 @@ final class WalkthroughTests: XCTestCase {
         }
         tap("Para adultos")
         passTheGate()
-        let delete = element("Borrar los cuentos de la suscripción")
+        let delete = element("Borrar los cuentos descargados")
         for _ in 0..<6 where !(delete.exists && delete.isHittable) { app.swipeUp() }
         XCTAssertTrue(delete.exists, "No delete button")
         if delete.isEnabled {
@@ -139,9 +152,9 @@ final class WalkthroughTests: XCTestCase {
             yes.tap()
             XCTAssertTrue(element("Listo: cada cuento se vuelve a descargar al abrirlo.").waitForExistence(timeout: 10))
         }
-        XCTAssertFalse(delete.isEnabled, "Only free stories are left: nothing to delete")
+        XCTAssertFalse(delete.isEnabled, "Only the intro stories are left: nothing to delete")
         let parents = XCTAttachment(screenshot: app.screenshot())
-        parents.name = "Subscription stories deleted"
+        parents.name = "Downloaded stories deleted"
         parents.lifetime = .keepAlways
         add(parents)
         let back = element("Volver a los cuentos")
@@ -155,18 +168,18 @@ final class WalkthroughTests: XCTestCase {
         shelfShot.name = "The shelf after deleting"
         shelfShot.lifetime = .keepAlways
         add(shelfShot)
-        // The free story is still on the device: its cover reads it at once.
+        // The intro story is still on the device: its cover reads it at once.
         let coco = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Noelia y Coco'")).firstMatch
-        XCTAssertTrue(coco.waitForExistence(timeout: 10) && coco.isHittable, "The free story isn't on the shelf")
+        XCTAssertTrue(coco.waitForExistence(timeout: 10) && coco.isHittable, "The intro story isn't on the shelf")
         coco.tap()
         let read = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label IN %@", ["Leer", "Seguir leyendo"])).firstMatch
-        XCTAssertTrue(read.waitForExistence(timeout: 10), "The free story was deleted")
+        XCTAssertTrue(read.waitForExistence(timeout: 10), "The intro story was deleted")
         tap("Volver a los cuentos")
-        // The subscription story is on the shelf still, to download again.
-        if subscribed {
+        // The other story is on the shelf still, to download again.
+        if open {
             noelia().tap()
-            XCTAssertTrue(element("Descargar").waitForExistence(timeout: 10), "A subscription story is still downloaded")
+            XCTAssertTrue(element("Descargar").waitForExistence(timeout: 10), "A deleted story is still downloaded")
         }
     }
 
@@ -175,6 +188,7 @@ final class WalkthroughTests: XCTestCase {
     /// monthly plan), then the Test Store's own dialog. The paywall closes, and the book opens and downloads at once.
     /// Once subscribed, this simulator stays subscribed for the Test Store's period, so the test skips itself meanwhile.
     func testSubscribeInTheTestStore() throws {
+        try needsPurchases()
         guard noelia().label.contains("Bloqueado") else {
             throw XCTSkip("This simulator is subscribed already (or Noelia isn't a subscription story on the draft channel)")
         }
@@ -196,6 +210,7 @@ final class WalkthroughTests: XCTestCase {
     /// Test Store's dialog; the book opens and downloads. Lifetime never ends, so this simulator skips this
     /// test and testSubscribeInTheTestStore from then on: run it on a simulator kept for that.
     func testBuyLifetimeInTheTestStore() throws {
+        try needsPurchases()
         guard noelia().label.contains("Bloqueado") else {
             throw XCTSkip("Every story is open on this simulator already (subscribed, or lifetime bought)")
         }
@@ -213,6 +228,7 @@ final class WalkthroughTests: XCTestCase {
     /// A locked book's tile opens the parental gate, then RevenueCat's paywall over the whole app (docs/purchases.md,
     /// "The paywall"). Online only, on a simulator that isn't subscribed.
     func testALockedBookOpensRevenueCatsPaywallBehindTheGate() throws {
+        try needsPurchases()
         guard noelia().label.contains("Bloqueado") else {
             throw XCTSkip("Every story is open on this simulator already (subscribed, or lifetime bought)")
         }

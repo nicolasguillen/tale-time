@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The release build, while the app sells nothing (docs/purchases.md, "Off in v1"): RevenueCat's SDK is in it but never
+     started, so it doesn't ask for Google Play's billing either. Delete this file when the subscription goes on sale.
+     Debug builds keep BILLING, to work on the subscription in RevenueCat's Test Store (the agent switch purchases, docs/app.md). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission
+        android:name="com.android.vending.BILLING"
+        tools:node="remove" />
+</manifest>

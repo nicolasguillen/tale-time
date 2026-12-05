@@ -9,7 +9,8 @@ import com.nicolasguillen.taletime.story.Reading
  * @property cover the cover picture on the device, or null for the placeholder.
  * @property bundle the story, once it's downloaded.
  * @property download a download running or failed.
- * @property open free, or there's an active subscription: a closed one shows a lock and asks for a grown-up.
+ * @property open free, or there's an active subscription, or nothing is sold: a closed one shows a lock and asks for a
+ *   grown-up.
  * @property inProgress a play-through stopped before its ending, which "Continue" picks up.
  */
 data class Book(
@@ -45,14 +46,18 @@ data class Book(
  * order.
  *
  * @param bundles story id → the downloaded story, for the ones the device has.
+ * @param selling the app sells the subscription ([Purchases.selling]). When it doesn't (docs/purchases.md, "Off in
+ *   v1"), the shelf has the free stories and any other story already on the device, and every one is open: nothing
+ *   shows a lock no one can open, and a story that stops being free stays on the devices that have it.
  */
 fun shelf(
     library: Library,
     bundles: Map<String, StoryBundle>,
     subscribed: Boolean,
     progress: Map<String, StoryProgress>,
+    selling: Boolean = true,
 ): List<Book> =
-    library.stories.map { entry ->
+    library.stories.filter { selling || it.access == Access.FREE || it.id in bundles }.map { entry ->
         val bundle = bundles[entry.id]
         val saved = progress[entry.id] ?: StoryProgress()
         val story = bundle?.story
@@ -62,7 +67,7 @@ fun shelf(
             cover = bundle?.image(bundle.story.cover) ?: library.covers[entry.id],
             bundle = bundle,
             download = library.downloads[entry.id],
-            open = entry.isOpen(subscribed),
+            open = !selling || entry.isOpen(subscribed),
             // Endings a new version removed don't count any more.
             endingsFound = story?.let { s -> saved.endingsFound intersect s.endings.map { it.id }.toSet() } ?: saved.endingsFound,
             inProgress = reading != null && !reading.atEnding && reading.path.size > 1,

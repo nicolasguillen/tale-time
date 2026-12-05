@@ -7,10 +7,12 @@ import com.nicolasguillen.taletime.data.RevenueCatPurchases
 import com.nicolasguillen.taletime.data.local.DataStoreSettingsRepository
 import com.nicolasguillen.taletime.data.local.RoomProgressRepository
 import com.nicolasguillen.taletime.data.local.TaleTimeDatabase
+import com.nicolasguillen.taletime.domain.NoPurchases
 import com.nicolasguillen.taletime.domain.ProgressRepository
 import com.nicolasguillen.taletime.domain.Purchases
 import com.nicolasguillen.taletime.domain.SettingsRepository
 import com.nicolasguillen.taletime.domain.StoryLibrary
+import com.nicolasguillen.taletime.domain.sellsSubscription
 import com.nicolasguillen.taletime.feature.cover.CoverViewModel
 import com.nicolasguillen.taletime.feature.parents.ParentsViewModel
 import com.nicolasguillen.taletime.feature.reader.ReaderViewModel
@@ -53,12 +55,15 @@ val dataModule =
         }
         single<ProgressRepository> { RoomProgressRepository(get<TaleTimeDatabase>().progress()) }
         single<SettingsRepository> { DataStoreSettingsRepository(get()) }
-        // RevenueCat (docs/purchases.md): its Test Store in debug builds, the App Store or Google Play in release builds;
-        // its paywall in the app's language from launch on.
+        // RevenueCat (docs/purchases.md), once the app sells the subscription: not this version ("Off in v1"), where it's
+        // never started and nothing leaves the device, unless an agent turns it on in a debug build. Its Test Store in
+        // debug builds, the App Store or Google Play in release builds; its paywall in the app's language from launch on.
         single<Purchases> {
+            val build = get<BuildInfo>()
+            if (!sellsSubscription(build.revenueCat, get<AgentFlags>().purchases)) return@single NoPurchases()
             RevenueCatPurchases(
                 client = get(),
-                apiKey = RevenueCatKeys.forBuild(debug = get<BuildInfo>().debug),
+                apiKey = RevenueCatKeys.forBuild(debug = build.debug),
                 languages = get<SettingsRepository>().settings.map { it.language },
                 scope = get(),
             )
