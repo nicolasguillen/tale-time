@@ -13,7 +13,8 @@ The website's pages are public (they're only code), but what they show isn't. It
                                app's sizes, the narration as AAC, and the placeholders (SVG) for what isn't delivered yet
 
 `story studio publish` uploads it to studio/ in the content bucket, which only the two accounts in
-backend/storage.rules can read, signed in on the website with Google. It's never part of what the app downloads.
+backend/storage.rules can read, signed in on the website with Google. It's never part of what the app downloads. Every
+command that changes content/ or uploads to Firebase ends with it, so the website is never behind the repo (cli.py).
 Like packaging, it only converts (with the same cache): it never makes or changes a picture or a sound.
 """
 import json
@@ -339,9 +340,12 @@ def _target() -> str:
     return f"gs://{BUCKET}/{FOLDER}/"
 
 
-def upload(result: Result, dry_run: bool = False) -> None:
-    """The media first, never replacing one already there (they're named after their contents), then data.json."""
-    media = sorted(p for p in (result.root / MEDIA).iterdir() if p.is_file())
+def upload(result: Result, have: list[str] = (), dry_run: bool = False) -> None:
+    """The media the host doesn't have yet (`have`: its gs:// URLs), never replacing one already there (they're named
+    after their contents), then data.json."""
+    have = set(have)
+    media = sorted(p for p in (result.root / MEDIA).iterdir()
+                   if p.is_file() and f"{_target()}{MEDIA}/{p.name}" not in have)
     for ext, kind in TYPES.items():
         batch = [str(p) for p in media if p.suffix == ext]
         if batch:
@@ -364,10 +368,13 @@ def publish(dry_run: bool = False) -> int:
     result = build()
     for line in describe(result):
         print(line)
-    upload(result, dry_run=dry_run)
+    # One listing of the host, so only the new media is uploaded: checking every file costs 40 s, and the commands that
+    # change content/ publish the studio every time (cli.py, _publish_studio).
+    have = [] if dry_run else _remote(_target())
+    upload(result, have=have, dry_run=dry_run)
     if dry_run:
         print(f"  would delete the files in {_target()} that this build doesn't use")
-    elif old := stale(_remote(_target()), result):
+    elif old := stale(have, result):
         _gcloud("rm", *old, dry_run=False)
         print(f"Deleted {len(old)} old studio {'file' if len(old) == 1 else 'files'} from the host.")
     print(("Would publish" if dry_run else "Published") + f" the studio's data to {_target()}{DATA}")

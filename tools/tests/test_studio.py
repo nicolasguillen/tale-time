@@ -170,6 +170,27 @@ def test_upload_sends_the_media_first_and_the_data_last(content, tmp_path, monke
     assert all(args[-1] == f"gs://{studio.BUCKET}/studio/media/" and "--no-clobber" in args for args in media)
 
 
+def test_upload_skips_the_media_the_host_has(content, tmp_path, monkeypatch):
+    stage(content)
+    deliver_images(content, ["cover", "p1"])
+    result, _ = build(content, tmp_path)
+    media = sorted(p.name for p in (result.root / "media").iterdir())
+    base = f"gs://{studio.BUCKET}/studio/media/"
+
+    def sent(have):
+        calls = []
+        monkeypatch.setattr(studio, "_gcloud", lambda *args, dry_run: calls.append(args))
+        studio.upload(result, have=[base + name for name in have])
+        *uploads, data = calls
+        assert data[-1] == f"gs://{studio.BUCKET}/studio/data.json"
+        return sorted(a.rsplit("/", 1)[-1] for args in uploads for a in args if a.startswith(str(result.root)))
+
+    assert len(media) > 1
+    assert sent([]) == media
+    assert sent(media[1:]) == media[:1]
+    assert sent(media) == []  # nothing new: only data.json
+
+
 def test_only_what_the_build_no_longer_has_is_deleted(content, tmp_path):
     stage(content)
     result, data = build(content, tmp_path)

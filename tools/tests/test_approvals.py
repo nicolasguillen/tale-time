@@ -97,7 +97,7 @@ def test_the_command_records_and_marks_them(content, capsys):
     assert approvals.run("apply", [], store=store, content=content) == 0
     assert store.marked == [("a1", "recorded")]
     out = capsys.readouterr().out
-    assert "Recorded: a1  tiny · en · the text · Sandra · 2026-12-05" in out and "studio publish" in out
+    assert "Recorded: a1  tiny · en · the text · Sandra · 2026-12-05" in out and "git diff content" in out
     assert "@" not in (folder(content) / "provenance.json").read_text()
 
 

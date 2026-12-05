@@ -197,5 +197,5 @@ def run(action: str, ids: list[str], dry_run: bool = False, store: Firestore | N
         print(f"Approved for production: {', '.join(ready)}. Publish when the user says so: "
               "`uv run story publish production --dry-run`, then without --dry-run.")
     if any(o.status == "recorded" for o in outcomes) and not dry_run:
-        print("Next: look at `git diff content`, then `uv run story studio publish` so the website shows it.")
+        print("Next: look at `git diff content`.")
     return 1 if any(o.status == "conflict" for o in outcomes) else 0

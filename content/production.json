@@ -4,10 +4,10 @@
     "noelia-and-coco": {
       "languages": {
         "es": {
-          "narration": false
+          "narration": true
         }
       },
-      "manifest": "058fc6e46a4fdb5fd0386d0a23b2608d035cfad78e037174409e699361ab92f6"
+      "manifest": "8519bf242490e126e2cfc3647e9f9fb8f0ea2a4b9e8abeb09157e949f0a6f026"
     },
     "noelia-and-the-baby-squirrel": {
       "languages": {

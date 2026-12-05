@@ -49,18 +49,20 @@ uv run story check [<id>…] [--strict] [-v]   validate the catalog, the app ima
 uv run story status [<id>…]                  which steps are done, what's next, and the stages in each language with
                                              what's left to do and by whom (docs/studio.md, "Stages")
 uv run story paths <id> [--all] [--lang es]  print play-throughs as Markdown (from the outline until story/ exists)
-uv run story assets [--check]                regenerate every REQUESTED_ASSETS.md and REQUESTED_AUDIO.md (root, per story, per language)
+uv run story assets [--check]                regenerate every REQUESTED_ASSETS.md and REQUESTED_AUDIO.md (root, per story, per language), then publish the studio
 uv run story icons [--check]                 put the delivered app icon into both apps (Android launcher layers as WebP per density, iOS AppIcon)
 uv run story package [draft] [production]    build what the app downloads into content/.build/stories/<channel>/ (WebP, AAC, word timings, manifests, catalog)
 uv run story publish <draft|production> [--dry-run]  upload a channel to Firebase Storage (stories/<channel>/), only when the user asks
 uv run story originals [push|pull] [--dry-run]  the delivered pictures and clips (not in git): status, upload new ones to Firebase
-                                             Storage (originals/) after a delivery, download missing ones after a clone
-                                             (package and publish pull what's missing first; publish also pushes)
+                                             Storage (originals/) after a delivery, then publish the studio; download
+                                             missing ones after a clone (package and publish pull what's missing first;
+                                             publish also pushes)
 uv run story studio [publish] [--dry-run]    build what the family's website shows (content/.build/studio/), or upload it to
-                                             studio/ in the bucket (docs/studio.md)
+                                             studio/ in the bucket (docs/studio.md). assets, originals push, publish,
+                                             approvals apply and corrections approve end with it (--no-studio skips it)
 uv run story corrections [list|approve|reject] [<id>…]  the text corrections suggested on the website: approve writes them
                                              into story/<lang>.json (the master text) and lists the narration clips to
-                                             record again with their credits; look at git diff, then studio publish
+                                             record again with their credits; look at git diff
 uv run story notes [<id>…]                   the notes left on the website's pages (anything to change in a picture, a
                                              choice or the words), per story and page: Claude acts on them when asked
 uv run story drafts [show <idea>]            the ideas started on the website (+ Nueva idea): list them, or print one as
@@ -69,7 +71,7 @@ uv run story drafts propose <idea> --file <f>  check two or three proposed trees
                                              the idea, for the family to pick one
 uv run story approvals [list|apply|reject] [<id>…] [--dry-run]  the approvals given on the website (a text, publishing):
                                              apply records them (provenance, translation sheet, the shelf); look at git
-                                             diff, then studio publish
+                                             diff
 uv run pytest -q                             tests (they also fail if either requests file or the apps' icons are stale, or an original isn't here)
 ```
 
@@ -83,7 +85,7 @@ uv run pytest -q                             tests (they also fail if either req
 ## Delivery
 
 - Deliver assets into the folders named in their requests. For a requested image correction, stage a new take, inspect it, and deliver it as a replacement. Treat originals as read-only during packaging. Packaging may resize and convert images to WebP, and convert audio to AAC and even out its loudness, nothing else.
-- **After every delivery run `cd tools && uv run story originals push`**: until then the file exists only on this computer. It's a private backup, not publishing, so it needs no extra ask.
+- **After every delivery run `cd tools && uv run story originals push`**: until then the file exists only on this computer. It's a private backup, not publishing, so it needs no extra ask. It ends by publishing the studio, so the family sees the new files.
 
 ## Originals: the delivered files, outside git
 

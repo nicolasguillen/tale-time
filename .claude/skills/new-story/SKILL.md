@@ -38,8 +38,8 @@ You are the pipeline's writer and editor. The user is the editor-in-chief and ar
   language's text once they've read every path, and later approves it for production (free or subscription, if it
   isn't on the shelf yet). `uv run story approvals` lists the ones waiting; `uv run story approvals apply` records
   them in the repo (the text: a provenance step, or a translation sheet's `approved`; publishing: the shelf in
-  `content/catalog.json`) and marks them recorded; `--dry-run` shows first. Show the user `git diff content`, then run
-  `uv run story studio publish` so the website shows it. Recording an approval for production doesn't publish:
+  `content/catalog.json`) and marks them recorded (and publishes the studio, so the website shows it); `--dry-run` shows first. Show the user
+  `git diff content`. Recording an approval for production doesn't publish:
   `story publish production` still waits for the user to ask.
 - **An existing story:** run `uv run story status <id>`. It shows which steps are done, the story's stages in each language (idea, story, images, audio, publish; docs/studio.md, "Stages") and what's left to do, and by whom.
 - **A new language for a story:** step 6, once the story's first language is approved (step 4). Spanish means Latin American Spanish. The app speaks English and Spanish; another language also needs a narrator in `content/style/voice.json`, its closing lines in `content/app/narration.json` ("The End" and the lines after it, recorded once for every story), its wording in `tools/storytool/audio_text.py`, and the app's strings (`shared/.../i18n/`): say so before starting.

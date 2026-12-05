@@ -4,6 +4,7 @@ It never calls a model and needs no API key. The writing steps (bible, outline, 
 in Claude Code by the /new-story skill, following tools/prompts/. This CLI does the deterministic parts.
 """
 import argparse
+import subprocess
 import sys
 
 from pathlib import Path
@@ -213,7 +214,9 @@ def cmd_assets(args) -> int:
             print(f"{label}: out of date, run `story assets`: {names}")
         else:
             print(f"{label}: wrote {names}")
-    return 1 if args.check and stale else 0
+    if args.check:
+        return 1 if stale else 0
+    return _publish_studio(args, "after `story assets`")
 
 
 def cmd_icons(args) -> int:
@@ -252,7 +255,32 @@ def cmd_publish(args) -> int:
         return 1
     if not args.dry_run:
         _record_what_clips_say()
-    return publish.publish(args.channel, dry_run=args.dry_run)
+    done = publish.publish(args.channel, dry_run=args.dry_run)
+    if done != 0 or args.dry_run:
+        return done
+    return _publish_studio(args, f"after `story publish {args.channel}`")
+
+
+def _publish_studio(args, after: str) -> int:
+    """The end of every command that changes content/ or uploads to Firebase: the studio shows content/ as it is here,
+    so it's published again, and the family's website is never behind (docs/studio.md, "When it's published").
+    --no-studio skips it (offline, say); a failure is reported, and the command fails, so it isn't missed."""
+    if args.no_studio:
+        print("The studio wasn't published (--no-studio): run `uv run story studio publish` when you can.")
+        return 0
+    print(f"Publishing the studio {after}:", flush=True)
+    try:
+        originals.ensure_here()
+        return studio.publish()
+    except (SystemExit, subprocess.CalledProcessError, OSError) as e:
+        print(f"The studio wasn't published: {e}\nOnce that's fixed, run `uv run story studio publish`.",
+              file=sys.stderr)
+        return 1
+
+
+def _no_studio(p) -> None:
+    p.add_argument("--no-studio", action="store_true", help="don't publish the studio afterwards (it does by default, "
+                   "so the family's website shows what changed)")
 
 
 def cmd_studio(args) -> int:
@@ -265,7 +293,10 @@ def cmd_studio(args) -> int:
 
 
 def cmd_corrections(args) -> int:
-    return corrections.run(args.action, args.ids, dry_run=args.dry_run)
+    done = corrections.run(args.action, args.ids, dry_run=args.dry_run)
+    if args.dry_run or args.action != "approve":
+        return done
+    return max(done, _publish_studio(args, "after `story corrections approve`"))  # a conflict still applies the rest
 
 
 def cmd_drafts(args) -> int:
@@ -273,7 +304,10 @@ def cmd_drafts(args) -> int:
 
 
 def cmd_approvals(args) -> int:
-    return approvals.run(args.action, args.ids, dry_run=args.dry_run)
+    done = approvals.run(args.action, args.ids, dry_run=args.dry_run)
+    if args.dry_run or args.action != "apply":
+        return done
+    return max(done, _publish_studio(args, "after `story approvals apply`"))  # a conflict still records the rest
 
 
 def cmd_notes(args) -> int:
@@ -283,9 +317,10 @@ def cmd_notes(args) -> int:
 def cmd_originals(args) -> int:
     if args.action == "push":
         done = originals.push(dry_run=args.dry_run, forget=args.forget)
-        if not args.dry_run:
-            _record_what_clips_say()
-        return done
+        if done != 0 or args.dry_run:
+            return done
+        _record_what_clips_say()
+        return _publish_studio(args, "after `story originals push`")
     if args.action == "pull":
         return originals.pull(dry_run=args.dry_run)
     return originals.status(verbose=args.verbose)
@@ -315,6 +350,7 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("assets", help="write the REQUESTED_ASSETS.md and REQUESTED_AUDIO.md files, at the root, in each story folder and in its audio/<lang>/ folders (every image and narration clip to make, "
                        "with its spec and description)")
     p.add_argument("--check", action="store_true", help="only report whether the file is up to date")
+    _no_studio(p)
     p.set_defaults(func=cmd_assets)
 
     p = sub.add_parser("icons", help="put the delivered app icon (content/app/) into the Android and iOS apps, "
@@ -335,10 +371,12 @@ def main(argv: list[str] | None = None) -> int:
                    help="draft (every story as it is, for debug builds) or production (finished stories, for release "
                    "builds)")
     p.add_argument("--dry-run", action="store_true", help="package and show what would be uploaded, upload nothing")
+    _no_studio(p)
     p.set_defaults(func=cmd_publish)
 
     p = sub.add_parser("studio", help="the family's private website (studio/): build what it shows into "
-                       "content/.build/studio/, or publish it to Firebase Storage, studio/ (only when the user asks)")
+                       "content/.build/studio/, or publish it to Firebase Storage, studio/ (assets, originals push, "
+                       "publish, approvals apply and corrections approve publish it too)")
     p.add_argument("action", nargs="?", choices=("build", "publish"), default="build",
                    help="build (the default) or publish (build, then upload to studio/ and delete what it doesn't use)")
     p.add_argument("--dry-run", action="store_true", help="publish: build and show what would be uploaded, upload "
@@ -352,6 +390,7 @@ def main(argv: list[str] | None = None) -> int:
                    "the narration clips to record again) or reject")
     p.add_argument("ids", nargs="*", help="approve or reject only these (default for approve: every pending one)")
     p.add_argument("--dry-run", action="store_true", help="show what would change, change nothing")
+    _no_studio(p)
     p.set_defaults(func=cmd_corrections)
 
     p = sub.add_parser("drafts", help="the ideas on the studio website (+ Nueva idea): list them, show one as Markdown "
@@ -371,6 +410,7 @@ def main(argv: list[str] | None = None) -> int:
                    "status, the shelf) or reject")
     p.add_argument("ids", nargs="*", help="apply or reject only these (default for apply: every pending one)")
     p.add_argument("--dry-run", action="store_true", help="show what would change, change nothing")
+    _no_studio(p)
     p.set_defaults(func=cmd_approvals)
 
     p = sub.add_parser("notes", help="the notes left on the studio website's pages (anything to change in a picture, a "
@@ -387,6 +427,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--forget", action="store_true", help="push: drop the listed originals that aren't here any more "
                    "(they stay in the bucket)")
     p.add_argument("-v", "--verbose", action="store_true", help="status: list every file, not a count per folder")
+    _no_studio(p)
     p.set_defaults(func=cmd_originals)
 
     args = parser.parse_args(argv)

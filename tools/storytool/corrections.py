@@ -13,7 +13,7 @@ A correction is approved only while the page still says what it said when it was
 left pending and reported. Approving changes nothing else in the file. A clip that said the changed words is now out of
 date (recorded.py records what every clip says, first): it's listed with the credits a new take costs, requested again
 in its REQUESTED_AUDIO.md, and recorded again with ElevenLabs once that batch is confirmed (docs/audio.md). Nothing here
-makes audio. Look at `git diff` before committing, then `story studio publish`.
+makes audio. Look at `git diff` before committing; the command publishes the studio last (cli.py).
 
 It talks to Firestore with the owner's gcloud login (or to the emulator, with FIRESTORE_EMULATOR_HOST), never with a
 key in the repo.
@@ -248,7 +248,7 @@ def run(action: str, ids: list[str], dry_run: bool = False, store: Firestore | N
             print("\n".join(batch))
         print("Next: " + ("record those clips again (ask Claude: it confirms the batch and its credits, then records them "
                           "with ElevenLabs and runs `uv run story originals push`), " if batch else "")
-              + "look at `git diff content/stories`, then `uv run story studio publish` so the website shows it.")
+              + "look at `git diff content/stories`.")
     return 1 if any(o.status == "conflict" for o in outcomes) else 0
 
 

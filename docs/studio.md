@@ -50,7 +50,7 @@ The page opens in Spanish; the button at the top switches to English and remembe
 | Piece | Where |
 |---|---|
 | The pages (plain HTML, CSS and JavaScript modules, no build step; Firebase's SDK from gstatic) | `studio/` |
-| What they show: `data.json` and `media/` (every delivered picture as WebP at the app's sizes, style anchors and sheets too, every delivered clip as AAC, the placeholders) | built by `uv run story studio` into `content/.build/studio/`, uploaded by `uv run story studio publish` to `studio/` in the bucket |
+| What they show: `data.json` and `media/` (every delivered picture as WebP at the app's sizes, style anchors and sheets too, every delivered clip as AAC, the placeholders) | built by `uv run story studio` into `content/.build/studio/`, uploaded by `uv run story studio publish` to `studio/` in the bucket (below, "When it's published") |
 | Who can read it | `backend/storage.rules` (`studio/`) |
 | The corrections, the notes, the ideas and the approvals | Firestore, collections `corrections`, `notes`, `drafts` (the ideas) and `approvals`; `backend/firestore.rules` |
 | Where each story is, and its tasks | `tools/storytool/stages.py`, from the repo, into `data.json` (each story's `tracks` and `tasks`); `studio/stages.js` adds what only Firestore knows (the ideas, the approvals not recorded yet, the corrections, the notes) |
@@ -90,7 +90,7 @@ the words change"): `approve` lists them as one batch with its credits, `REQUEST
 the studio marks their ▶ with a **!**, and `story publish production` waits for them. Nothing in the repo makes audio,
 so the batch is recorded with ElevenLabs like any narration: confirmed first, one take per clip. In practice, ask
 Claude to "approve the corrections": it runs `approve`, shows you the batch and its credits, records it once you say
-yes, delivers the clips, runs `story originals push`, `story assets` and `story studio publish`, and shows you
+yes, delivers the clips, runs `story originals push` and `story assets` (each publishes the studio), and shows you
 `git diff` to commit.
 
 ## Notes
@@ -186,8 +186,19 @@ uv run story approvals apply [<id>…]    record them in the repo and mark them 
 uv run story approvals reject <id>…     mark them rejected
 ```
 
-Then look at `git diff content`, and `uv run story studio publish` so the website shows it. Only names go into the
+`apply` publishes the studio last, so the website shows it; then look at `git diff content`. Only names go into the
 repo, never an email.
+
+## When it's published
+
+The website shows `content/` as it is on this computer, and only what's uploaded to `studio/`: it can't read the repo,
+and the originals in the bucket are full-size and private. So **every `story` command that changes `content/` or
+uploads to Firebase ends by publishing the studio** (since 2026-12-05, after the website showed Noelia y Coco with no
+clips for hours): `story assets`, `story originals push`, `story publish`, `story approvals apply` and `story
+corrections approve`, but never with `--dry-run` or `--check`. `--no-studio` skips it (offline, say). When it fails,
+the command says so and fails too. It lists the bucket once and uploads only the media that isn't there yet, then
+`data.json`, so it takes seconds. Publish it by hand (`story studio publish`) after a change none of those commands
+follow, like the editor pass's text.
 
 ## Commands
 
