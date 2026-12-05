@@ -931,13 +931,12 @@ const placeholderFor = (kind) => ({ cover: "cover", card: "card", sheet: "sheet"
 function storiesView() {
   const d = state.data;
   const cards = d.stories.map((s) => {
-    const stats = s.stats;
+    const cat = CATEGORIES[bandCategory(s.ageBand)];
     return `<a class="book" href="#/story/${encodeURIComponent(s.id)}">
       <div class="cover">${img(s.cover, "cover")}</div>
       <div class="book-meta">
         <h2>${esc(storyTitle(s))}</h2>
-        <p class="pitch">${esc(pick(s.pitch, state.lang, s.languages[0]))}</p>
-        <div class="chips">${s.ageBand ? chip(t().ages(s.ageBand)) : ""}${shelfChip(s)}${stats ? chip(t().endingsN(stats.endings)) : ""}${stats?.paths ? chip(t().pathsN(stats.paths)) : ""}</div>
+        ${cat ? `<div class="chips">${chip(cat.name[state.lang] || cat.name.es)}</div>` : ""}
         ${tracksHtml(s)}
       </div>
     </a>`;
@@ -1588,6 +1587,9 @@ function splitKey(key) {
   const i = key.indexOf(":");
   return [key.slice(0, i), key.slice(i + 1)];
 }
+
+// A story's category, from its age band (budgets.py: the intro stories are 2-5, the others' band is their key).
+const bandCategory = (band) => (band === "2-5" ? "intro" : band);
 
 function catLabel(key) {
   const c = CATEGORIES[key];

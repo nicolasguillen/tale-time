@@ -17,7 +17,8 @@ does.
   **＋ Nueva idea** starts an idea. **Idioma** above the columns shows one language (Spanish when the page opens), or
   **Todos**; the counts, the cards and the tasks follow it.
 - **Historias / Stories:** the ideas not written yet (below), then every story that has started the pipeline, the
-  shelf's first, each with its stages in every language, Spanish first: five numbered steps, the one it's at ringed, the done ones
+  shelf's first, each with its cover, its title, its category (Intro, Principiante, Avanzado or Muy avanzado) and its
+  stages in every language, Spanish first: five numbered steps, the one it's at ringed, the done ones
   green, and a line on where it is. Each story has:
   - its cover, its title in every language, and its pitch;
   - its **stages** in each language, and the approvals they wait for: **Aprobar el texto en …** once every path has
