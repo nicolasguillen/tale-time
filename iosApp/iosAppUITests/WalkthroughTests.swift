@@ -2,7 +2,7 @@ import XCTest
 
 /// Walks the whole app the way a child and a grown-up would: the shelf, Noelia's cover (subscribed in the Test Store from
 /// its locked tile if this simulator isn't yet, its download and its language cog), a play-through to an ending
-/// (turning the device on the way), "Try another path", the parental gate and the parents area, in Spanish, the app's
+/// (turning the device on the way), a "?" badge back toward another ending, the parental gate and the parents area, in Spanish, the app's
 /// language until a grown-up picks one (domain/Language). It fails if the app crashes.
 final class WalkthroughTests: XCTestCase {
     private let app = XCUIApplication()
@@ -74,8 +74,8 @@ final class WalkthroughTests: XCTestCase {
             }
         }
         XCTAssertTrue(element("Fin").waitForExistence(timeout: 5), "Never reached an ending")
-        // The buttons rise last, after "Fin", the badges and the closing line (said aloud).
-        tap("Probar otro camino", timeout: 30)
+        // A "?" badge flips the book back toward an ending not found yet.
+        tap("Buscar otro final", timeout: 30)
         XCTAssertTrue(element("Siguiente").exists || !element("Fin").exists)
         XCUIDevice.shared.orientation = .portrait
         tap("Volver a los cuentos")

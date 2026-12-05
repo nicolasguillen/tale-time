@@ -65,7 +65,7 @@ enum class Closing {
      */
     OUTRO,
 
-    /** The buttons: try another path, back to the shelf. */
+    /** The house back to the shelf. */
     DONE,
 }
 
@@ -165,7 +165,10 @@ sealed interface ReaderEvent {
         val endingId: String,
     ) : ReaderEvent
 
-    /** "Try another path" on the ending screen: the book flips back to the last fork and reads it again. */
+    /**
+     * At an ending, the book flips back to the last fork and reads it again, looking for nothing. No button sends it
+     * any more (the "?" badges do the looking); the agent's auto-turn does, once every ending is found.
+     */
     data object TryAnotherPath : ReaderEvent
 
     /** The reader went out of sight (the app went to the background): the narration pauses. */

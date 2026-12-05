@@ -124,11 +124,12 @@ No folded corner on a fork or an ending: what comes next is on the same page.
   itself to open them.
 - **Ending.** Once its text is read, after a longer pause (1.6 s, so the last line lands), the closing rises on the
   same page, one part after the other as the narrator says it (`Closing`, 2026-11-27): "The End" with 40 sparkles
-  drifting down over the page; every ending's badge in one row (as big as the row allows, this one a third bigger
-  with a soft gold glow; a new one turns from "?" into its picture with a pop, a burst of sparkles and a "New!"
-  ribbon); the closing line, while the "?" badges wiggle now and then; and last the buttons. The ending's name isn't
+  drifting down over the page; every ending's badge in one row (all one size, as big as the row allows, this one
+  with a soft gold glow; a new one turns from "?" into its picture with a pop and a burst of sparkles, no
+  "New!" ribbon); the closing line, while the "?" badges wiggle now and then; and last, only once every ending is found, a
+  button back to the shelf. The ending's name isn't
   shown or said. Without a clip, each part waits a moment (`THE_END_MILLIS`, `BADGES_MILLIS`, `OUTRO_MILLIS`).
-- **Back to a fork** (a "?" badge, or "Try another path"): the ending is held as it was while blank leaves come back
+- **Back to a fork** (a "?" badge): the ending is held as it was while blank leaves come back
   over it from the left, the way a turn took them (`PageTurn.returnNow`: a turn's arc run backward), one for each page
   read since the fork, up to three (330, 380, 430 ms), then the fork page itself (640 ms, ease-out-cubic), with gold
   dust off the crease going right. Only the leaves and pages read on this path ever show. The fork page is then read
@@ -142,12 +143,11 @@ No folded corner on a fork or an ending: what comes next is on the same page.
 
 ## 6. No back arrow
 
-The back arrow goes, on pages and at forks. A child can't go back a page: forward, and back to a fork (a "?" badge
-or "Try another path", §5) at an
-ending.
+The back arrow goes, on pages and at forks. A child can't go back a page: forward, and back to a fork (a "?" badge,
+§5) at an ending.
 
 - Remove `ReaderEvent.Previous`, `ReaderUiState.canGoBack`, `PageArrows` and `Strings.previousPage` (both languages).
-  `Reading.previous()` goes too if nothing else uses it. `Reading.back()` stays ("Try another path").
+  `Reading.previous()` goes too if nothing else uses it. `Reading.back()` stays (`ReaderEvent.TryAnotherPath`, which only `-autoTurn` sends now).
 - Once a fork's cards are out, the text isn't shown again.
 
 ## 7. The home button
@@ -270,7 +270,7 @@ back. Never commit that.
 - **Agent switches** for trying the turn again and again, in a debug build only (`platform/AgentFlags`):
   `-skipReading` (every page's words at once, nothing read aloud, so its corner folds up 0.7 s after it lands),
   `-openStory <id>` (straight to that story's reader, from its first page) and `-autoTurn` (pages turn by themselves,
-  a fork picks each card in turn, an ending tries another path). iOS: launch arguments (`xcrun devicectl device
+  a fork picks each card in turn, an ending taps its first "?", or flips back to the last fork once every ending is found). iOS: launch arguments (`xcrun devicectl device
   process launch --device <id> --terminate-existing com.nicolasguillen.taletime -- -skipReading -autoTurn -openStory
   noelia-and-the-baby-squirrel`, or `xcrun simctl launch booted com.nicolasguillen.taletime -skipReading …`); Android:
   intent extras (`adb shell am start -S -n com.nicolasguillen.taletime/.MainActivity --ez skipReading true --ez autoTurn

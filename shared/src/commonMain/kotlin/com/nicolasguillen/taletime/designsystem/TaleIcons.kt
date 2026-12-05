@@ -29,19 +29,6 @@ object TaleIcons {
         }
     }
 
-    /** Back to the last fork: a curved "undo" arrow. */
-    val Rewind: ImageVector by lazy {
-        stroke("rewind") {
-            moveTo(9f, 14f)
-            lineTo(4f, 9f)
-            lineTo(9f, 4f)
-            moveTo(4f, 9f)
-            lineTo(14f, 9f)
-            arcToRelative(5.5f, 5.5f, 0f, isMoreThanHalf = false, isPositiveArc = true, 0f, 11f)
-            lineTo(10f, 20f)
-        }
-    }
-
     /** Back to the shelf: a solid little house with a round-topped door, easy to read at a glance. */
     val Home: ImageVector by lazy {
         builder("home")

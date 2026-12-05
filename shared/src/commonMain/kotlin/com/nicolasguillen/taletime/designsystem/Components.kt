@@ -36,9 +36,11 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -219,7 +221,8 @@ fun PillButton(
 
 /**
  * An ending's badge: its illustration cropped to a circle once found, a "?" until then, so a child can see how many
- * are left to find.
+ * are left to find. A [mystery] "?" is one a child taps to go and look for that ending, at the end of a story: night
+ * blue with a gold ring and a big gold "?", raised like a button, so it's the brightest thing on the screen.
  */
 @Composable
 fun EndingBadge(
@@ -227,19 +230,37 @@ fun EndingBadge(
     found: Boolean,
     modifier: Modifier = Modifier,
     size: Dp = 56.dp,
+    mystery: Boolean = false,
 ) {
+    val inviting = mystery && !found
+    // In dp, whatever the system's font size: the "?" fills the badge, never more.
+    val mark = with(LocalDensity.current) { (size * if (inviting) 0.62f else 0.45f).toSp() }
     Box(
         modifier
             .size(size)
+            .shadow(if (inviting) 5.dp else 0.dp, CircleShape)
             .clip(CircleShape)
-            .background(if (found) TaleColors.PictureMat else TaleColors.Cream)
-            .border(3.dp, if (found) TaleColors.LanternGold else TaleColors.Line, CircleShape),
+            .background(
+                when {
+                    found -> TaleColors.PictureMat
+                    inviting -> TaleColors.NightBlue
+                    else -> TaleColors.Cream
+                },
+            ).border(
+                if (inviting) 4.dp else 3.dp,
+                if (found || inviting) TaleColors.LanternGold else TaleColors.Line,
+                CircleShape,
+            ),
         contentAlignment = Alignment.Center,
     ) {
         if (found) {
             StoryImage(imageUri, ImageKind.PAGE, contentDescription = null, modifier = Modifier.fillMaxSize())
         } else {
-            Text("?", style = Tale.type.heading.copy(fontSize = (size.value * 0.45f).sp), color = TaleColors.InkSoft)
+            Text(
+                "?",
+                style = Tale.type.heading.copy(fontSize = mark, fontWeight = if (inviting) FontWeight.ExtraBold else FontWeight.Bold),
+                color = if (inviting) TaleColors.LanternGold else TaleColors.InkSoft,
+            )
         }
     }
 }

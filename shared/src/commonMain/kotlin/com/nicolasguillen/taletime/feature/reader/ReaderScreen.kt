@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -43,7 +42,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -201,10 +199,15 @@ private const val REWIND_FROM_MILLIS = 450L
 private val REWIND_LEAF_MILLIS = listOf(330L, 380L, 430L)
 private const val REWIND_PAGE_MILLIS = 640L
 
-/** The endings' badges: the gap between two, the smallest one, and how much bigger the one just read is. */
-private val BADGE_GAP = 8.dp
-private val SMALLEST_BADGE = 36.dp
-private const val BIG_BADGE = 1.3f
+/**
+ * The endings' badges, all one size: the gap between two, and the smallest one (still a comfortable touch target).
+ * The "?" ones are the buttons a child looks for at the end, so they're as big as a row allows, up to [BADGE_PHONE] on
+ * a phone and [BADGE_TABLET] on a tablet.
+ */
+private val BADGE_GAP = 10.dp
+private val SMALLEST_BADGE = 44.dp
+private val BADGE_PHONE = 76.dp
+private val BADGE_TABLET = 100.dp
 
 /** An ending's closing shorter than this (beside the picture, on a phone in landscape) sits closer together. */
 private val COMPACT_END_HEIGHT = 480.dp
@@ -697,9 +700,10 @@ private class Magic(
 }
 
 /**
- * The book flips back from an ending to a fork read on the way there (a "?" badge, or "Try another path"): the ending
- * as it was, [from], is held while blank leaves come back over it from the left, one for each of the [pages] read in
- * between (up to [LEAVES]), then the fork page itself, [to] (its key). No page the reader hasn't read ever shows.
+ * The book flips back from an ending to a fork read on the way there (a "?" badge, or [ReaderEvent.TryAnotherPath]):
+ * the ending as it was, [from], is held while blank leaves come back over it from the left, one for each of the
+ * [pages] read in between (up to [LEAVES]), then the fork page itself, [to] (its key). No page the reader hasn't read
+ * ever shows.
  */
 private class Rewind(
     val from: ReaderUiState,
@@ -948,7 +952,7 @@ private fun Panel(
         when (phase) {
             Phase.TEXT -> TextPanel(page, clock, state.textScale, tablet)
             Phase.CHOICE -> ChoicePanel(page, state.textScale, tablet, state.readingChoice, chosen, onPick, reduceMotion, where)
-            Phase.END -> EndPanel(state, onEvent, onHome, onFind, onSparkle, reduceMotion, tablet, where)
+            Phase.END -> EndPanel(state, onHome, onFind, onSparkle, reduceMotion, tablet, where)
         }
     }
 }
@@ -1370,14 +1374,15 @@ private fun Modifier.fadeTopWhenScrolled(
         }
 
 /**
- * An ending's closing, as far as it's come ([Closing]): "The End", the ending's title, every ending's badge (a "?" for
- * the ones not found yet, which wiggle once the narrator says to tap one, and take the book back toward them), then
- * the buttons. A part not come yet keeps its room, so nothing jumps, but can't be seen or touched.
+ * An ending's closing, as far as it's come ([Closing]): "The End", every ending's badge (a "?" for the ones not found
+ * yet, which wiggle once the narrator says to tap one, and take the book back toward them). Only once every ending is
+ * found, when there's no "?" left to tap, a button back to the shelf; until then the "?" badges are the only buttons,
+ * and the reader's home button in the corner is the way out. A part not come yet keeps its room, so nothing jumps,
+ * but can't be seen or touched.
  */
 @Composable
 private fun EndPanel(
     state: ReaderUiState,
-    onEvent: (ReaderEvent) -> Unit,
     onHome: () -> Unit,
     onFind: (String) -> Unit,
     onSparkle: (Rect) -> Unit,
@@ -1385,14 +1390,15 @@ private fun EndPanel(
     tablet: Boolean,
     where: Where,
 ) {
-    val page = state.page ?: return
+    if (state.page == null) return
     val strings = LocalStrings.current
     val closing = state.closing
-    // Beside the picture on a phone in landscape there's little height: everything sits closer, the badges are smaller.
+    // Where there's little height (beside the picture on a phone in landscape, under it on a tablet), everything sits
+    // closer.
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val compact = maxHeight < COMPACT_END_HEIGHT
         EndColumn(compact) {
-            EndContent(state, page, strings, closing, compact, onEvent, onHome, onFind, onSparkle, reduceMotion, tablet, where)
+            EndContent(state, strings, closing, onHome, onFind, onSparkle, reduceMotion, tablet, where)
         }
     }
 }
@@ -1409,15 +1415,11 @@ private fun EndColumn(
     ) { content() }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun EndContent(
     state: ReaderUiState,
-    page: ReaderPage,
     strings: Strings,
     closing: Closing,
-    compact: Boolean,
-    onEvent: (ReaderEvent) -> Unit,
     onHome: () -> Unit,
     onFind: (String) -> Unit,
     onSparkle: (Rect) -> Unit,
@@ -1437,14 +1439,14 @@ private fun EndContent(
             Text(strings.endingsFound(state.endingsFound, state.endingsTotal), style = Tale.type.label)
         }
     }
-    // Side by side when they fit.
-    FlowRow(
-        Modifier.appear(closing >= Closing.DONE, reduceMotion),
-        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        PillButton(strings.tryAnotherPath, onClick = { onEvent(ReaderEvent.TryAnotherPath) }, icon = TaleIcons.Rewind)
-        PillButton(strings.backToShelf, onClick = onHome, icon = TaleIcons.Home, primary = false)
+    if (state.endings.all { it.found }) {
+        PillButton(
+            strings.backToShelf,
+            onClick = onHome,
+            modifier = Modifier.appear(closing >= Closing.DONE, reduceMotion),
+            icon = TaleIcons.Home,
+            large = true,
+        )
     }
 }
 
@@ -1475,9 +1477,10 @@ private fun Modifier.appear(
 }
 
 /**
- * Every ending's badge, in reading order: this one bigger, the ones found with their pictures, the others a "?". Once
- * [shown], this one turns from "?" into its picture if it's new, with a burst of sparkles. Once the narrator says to
- * tap a question mark ([wiggle]), the "?" ones wiggle now and then; a tap takes the book back toward that ending.
+ * Every ending's badge, in reading order, all one size: this one with a glow, the ones found with their pictures, the
+ * others a "?". Once [shown], this one turns from "?" into its picture if it's new, with a burst of sparkles. Once the
+ * narrator says to tap a question mark ([wiggle]), the "?" ones wiggle now and then; a tap takes the book back toward
+ * that ending.
  */
 @Composable
 private fun EndingBadges(
@@ -1490,11 +1493,10 @@ private fun EndingBadges(
     onSparkle: (Rect) -> Unit,
     where: Where,
 ) = BoxWithConstraints(Modifier.fillMaxWidth()) {
-    // As big as one row allows, up to a size, this one a third bigger: only when even the smallest don't fit, two rows.
+    // All one size, as big as one row allows, up to a size: only when even the smallest don't fit, two rows.
     val count = state.endings.size.coerceAtLeast(1)
-    val room = (maxWidth - BADGE_GAP * (count - 1)) / (count - 1 + BIG_BADGE)
-    val small = room.coerceIn(SMALLEST_BADGE, if (tablet) 64.dp else 52.dp)
-    val big = small * BIG_BADGE
+    val room = (maxWidth - BADGE_GAP * (count - 1)) / count
+    val size = room.coerceIn(SMALLEST_BADGE, if (tablet) BADGE_TABLET else BADGE_PHONE)
     val current = state.page?.nodeId
     var mystery = 0
     FlowRow(
@@ -1503,17 +1505,17 @@ private fun EndingBadges(
         verticalArrangement = Arrangement.spacedBy(BADGE_GAP),
     ) {
         for (spot in state.endings) {
-            Box(Modifier.height(big), contentAlignment = Alignment.Center) {
+            Box(Modifier.height(size), contentAlignment = Alignment.Center) {
                 when {
                     spot.id == current -> {
-                        ThisEnding(spot, state.newEnding, shown, big, onSparkle)
+                        ThisEnding(spot, state.newEnding, shown, size, onSparkle)
                     }
 
                     spot.found -> {
                         EndingBadge(
                             spot.image,
                             found = true,
-                            size = small,
+                            size = size,
                             modifier =
                                 Modifier.clearAndSetSemantics {
                                     contentDescription =
@@ -1523,7 +1525,7 @@ private fun EndingBadges(
                     }
 
                     else -> {
-                        MysteryBadge(spot, mystery++, wiggle && !reduceMotion, small, onFind, where)
+                        MysteryBadge(spot, mystery++, wiggle && !reduceMotion, size, onFind, where)
                     }
                 }
             }
@@ -1533,7 +1535,8 @@ private fun EndingBadges(
 
 /**
  * The badge of the ending just read, with a soft gold glow. A [new] one shows a "?" until it's [shown], then turns
- * into its picture with a pop, the "New!" tag and a burst of sparkles ([onSparkle] gets where it is).
+ * into its picture with a pop and a burst of sparkles ([onSparkle] gets where it is). A screen reader still hears
+ * that it's new.
  */
 @Composable
 private fun ThisEnding(
@@ -1569,23 +1572,7 @@ private fun ThisEnding(
             .onGloballyPositioned { bounds = it.boundsInRoot() }
             .clearAndSetSemantics { contentDescription = if (new) "${spot.title}, $newEnding" else spot.title },
     ) {
-        EndingBadge(spot.image, found = turned, size = size)
-        if (new && turned) {
-            // A ribbon across the badge's foot. It doesn't widen the badge's place in the row.
-            Text(
-                newEnding,
-                style = Tale.type.label.copy(fontSize = 13.sp),
-                maxLines = 1,
-                modifier =
-                    Modifier
-                        .align(Alignment.BottomCenter)
-                        .wrapContentSize(unbounded = true)
-                        .offset(y = 8.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(TaleColors.LanternGold)
-                        .padding(horizontal = 8.dp, vertical = 2.dp),
-            )
-        }
+        EndingBadge(spot.image, found = turned, size = size, mystery = true)
     }
 }
 
@@ -1620,6 +1607,7 @@ private fun MysteryBadge(
         imageUri = null,
         found = false,
         size = size,
+        mystery = true,
         modifier =
             Modifier
                 .onGloballyPositioned { where.badges[spot.id] = it.boundsInRoot() }

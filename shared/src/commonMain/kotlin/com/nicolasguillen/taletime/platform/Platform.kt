@@ -29,7 +29,7 @@ class BuildInfo(
  *   the first path that leads there: the ending's text, then its closing, at once.
  * @property autoTurn the reader turns its pages by itself: a plain page from its corner (the tap turn) a moment after
  *   the corner is up, a fork by picking a card (the one that shows the way, else each one in turn), an ending by
- *   tapping its first "?" badge, or "Try another path" once every ending is found. It never stops.
+ *   tapping its first "?" badge, or flipping back to the last fork once every ending is found. It never stops.
  * @property skipGate the parental gate lets the agent through at once, without its question: a locked book opens
  *   RevenueCat's paywall, the grown-ups' button the parents area. The gate's own UI test still answers it.
  */

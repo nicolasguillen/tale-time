@@ -41,7 +41,6 @@ data class Strings(
     val theEnd: String,
     val newEnding: String,
     val endingsFound: (found: Int, total: Int) -> String,
-    val tryAnotherPath: String,
     /** A "?" badge on the ending screen, to a screen reader: it takes the book back toward that ending. */
     val findEnding: String,
     /** The gold arrow on the card that shows the way to the ending a "?" badge asked for, to a screen reader. */
@@ -131,7 +130,6 @@ val EnglishStrings =
         theEnd = "The End",
         newEnding = "New!",
         endingsFound = { found, total -> "$found of $total endings found" },
-        tryAnotherPath = "Try another path",
         findEnding = "Find another ending",
         wayToEnding = "This way to a new ending",
         subscribeToRead = "Subscribe to read",
@@ -216,7 +214,6 @@ val SpanishStrings =
         theEnd = "Fin",
         newEnding = "¡Nuevo!",
         endingsFound = { found, total -> "$found de $total finales encontrados" },
-        tryAnotherPath = "Probar otro camino",
         findEnding = "Buscar otro final",
         wayToEnding = "Por aquí hay un final nuevo",
         subscribeToRead = "Suscribirse para leer",
