@@ -177,9 +177,11 @@ platform :android do
       track: "internal",
       aab: PLAY_AAB,
       release_status: options[:status] || "completed",
-      metadata_path: File.join(ROOT, "fastlane/android/metadata"),
+      # The listing lives in the Play Console, not in the repo: with no metadata folder, supply stops unless it's
+      # told to upload none of it, release notes included.
       skip_upload_apk: true,
       skip_upload_metadata: true,
+      skip_upload_changelogs: true,
       skip_upload_images: true,
       skip_upload_screenshots: true,
     )
