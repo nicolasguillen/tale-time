@@ -1,0 +1,25 @@
+# detekt's default rules (buildUponDefaultConfig), tuned for Compose, plus the project's own (docs/app.md, "Detekt").
+# What each module had before detekt came is in its baseline-<module>.xml, next to this file.
+
+config:
+  # The project's own rule set, which detekt doesn't know while it checks the module that makes it.
+  excludes: ['tale-time.*']
+
+naming:
+  FunctionNaming:
+    # Composables are PascalCase by convention (as in .editorconfig, for ktlint).
+    ignoreAnnotated: ['Composable']
+
+style:
+  MaxLineLength:
+    # ktlint checks the length of a line (140, .editorconfig).
+    active: false
+  MagicNumber:
+    # A composable's sizes and timings read best where they're used; a value with a meaning gets a named constant.
+    ignoreAnnotated: ['Composable']
+
+tale-time:
+  active: true
+  LongFile:
+    active: true
+    allowedLines: 600

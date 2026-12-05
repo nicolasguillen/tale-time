@@ -2,7 +2,7 @@
 
 How the Android and iOS app is built: its stack and packages, how its main pieces work, the conventions for new code, and how to build, run and check it. The reader's page turn is in [page-turn.md](page-turn.md), the subscription in [purchases.md](purchases.md), what the app downloads in [distribution.md](distribution.md).
 
-Same stack and conventions as Nim: Kotlin 2.4, Compose Multiplatform, AGP 9, Gradle 9 (version catalog in `gradle/libs.versions.toml`), Koin, Navigation Compose with `@Serializable` routes, Room 3 (KSP), DataStore, Coil 3 (with SVG for the placeholders), ktlint. Package root `com.nicolasguillen.taletime`; app id / bundle id `com.nicolasguillen.taletime`; display name **Tale Time**; product name `TaleTime`.
+Same stack and conventions as Nim: Kotlin 2.4, Compose Multiplatform, AGP 9, Gradle 9 (version catalog in `gradle/libs.versions.toml`), Koin, Navigation Compose with `@Serializable` routes, Room 3 (KSP), DataStore, Coil 3 (with SVG for the placeholders), ktlint, detekt. Package root `com.nicolasguillen.taletime`; app id / bundle id `com.nicolasguillen.taletime`; display name **Tale Time**; product name `TaleTime`.
 
 ```
 shared/            the one KMP module: every layer of the app and its Compose UI
@@ -41,11 +41,14 @@ navigation/    Routes + TaleNavHost        di/  Koin modules
 - **New screen:** `feature/<name>/` with `<Name>Screen.kt` (stateless `<Name>Screen(state, onEvent, …)` plus a `<Name>Route` that gets the ViewModel with `koinViewModel()`) and `<Name>ViewModel.kt` extending `feature/StateViewModel`. Register it in `di/AppModule.kt` and `navigation/`.
 - **Database change:** edit `data/local/TaleTimeDatabase.kt` and bump `version`. Room exports the schema to `shared/schemas/` (commit it) and needs a migration for existing installs.
 - Visual tokens live only in `designsystem`. Keep the native hosts thin.
+- **File size:** keep a Kotlin file under about 400 lines, and split one over 600 (detekt's `LongFile` fails past 600, counted as `wc -l` does). An agent reads a whole file to change any part of it, so every line of a long file costs every task that touches it. Split along the parts that change on their own, not into pieces every task needs together: `feature/reader/` is the model (`ReaderScreen` with its route and the page-turn choreography, `BookState` the sheets on screen and how the page in front got there, `PageContent` the page and its picture, `PageText` the words and the reading clock, `ChoicePanel` a fork's cards, `EndPanel` the end of a story, `FrameCount` the agents' frame counter). A part used across files becomes `internal`; the rest stays `private`. Two files are over 600 and in the baseline until they're split: `data/HostedStoryLibrary.kt` and `feature/reader/PageTurn.kt`.
+- **Detekt:** `./gradlew detekt` runs detekt's default rules on every module (`check` runs it too), tuned for Compose in `detekt/detekt.yml` (composables are PascalCase and keep their sizes and timings inline; ktlint checks line length), plus the project's own rules, made in `detekt/` (the `:detekt-rules` module: `LongFile`, tested with `./gradlew :detekt-rules:test`). What a module had before detekt came is in `detekt/baseline-<module>.xml`: fix what you touch instead of adding to it, and never run `./gradlew detektBaseline` to hide a new finding. detekt is on 2.0.0-alpha.7, the first built on Kotlin 2.4.
 
 ## Build, run, verify (from the repo root)
 
 ```
 ./gradlew ktlintCheck                                  # lint (ktlintFormat fixes most)
+./gradlew detekt                                       # detekt's rules and the project's own (a file over 600 lines)
 ./gradlew :shared:testAndroidHostTest                  # shared tests on the JVM (fast)
 ./gradlew :shared:allTests                             # JVM + iOS simulator
 ./gradlew :androidApp:assembleDebug                    # Android APK

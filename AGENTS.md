@@ -59,6 +59,7 @@ backend/           Firebase Storage and Firestore rules, the bucket's CORS (docs
 studio/            Tale Time Studio, the family's private website (docs/studio.md)
 web/               the public website on Firebase Hosting: the privacy policy and the support page (docs/firebase.md)
 fastlane/          the App Store and Google Play release lanes (docs/releases.md)
+detekt/            detekt's config and baselines, and the project's own rules (the :detekt-rules module) (docs/app.md)
 docs/              one doc per area (the table above); archive/ holds the first plan
 REQUESTED_ASSETS.md, REQUESTED_AUDIO.md   generated: the indexes of the images and narration still needed
 ```
@@ -67,6 +68,7 @@ REQUESTED_ASSETS.md, REQUESTED_AUDIO.md   generated: the indexes of the images a
 
 ```
 ./gradlew ktlintCheck                      # lint (ktlintFormat fixes most)
+./gradlew detekt                           # detekt, and a Kotlin file over 600 lines (aim under 400: docs/app.md, "File size")
 ./gradlew :shared:testAndroidHostTest      # the app's shared tests on the JVM (fast)
 cd tools && uv run pytest -q               # the pipeline's tests (they also fail if a requests file or the apps' icons are stale)
 cd tools && uv run story check             # the catalog and every story

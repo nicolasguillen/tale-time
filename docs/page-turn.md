@@ -204,7 +204,8 @@ In `shared/src/commonMain/kotlin/com/nicolasguillen/taletime/`:
   riffle), the corner's touch handling and its arrow, and the drawing of §3.
 - `feature/reader/Sparkles.kt` (new): the sparkles of §4 on one `Canvas`, driven by `withFrameMillis`.
 - `feature/reader/ReaderScreen.kt`: the page `AnimatedContent` gives way to the page stack; `PageArrows` goes; forks
-  and endings open by themselves (§5); the choice card's glow and step-back.
+  and endings open by themselves (§5); the choice card's glow and step-back. (Since split by part: the cards are in
+  `ChoicePanel.kt`, the end of a story in `EndPanel.kt`, the stack's state in `BookState.kt`, docs/app.md, "File size".)
 - `feature/reader/ReaderViewModel.kt`: `upcoming`, `landing`, `Landed`; `Previous` and `canGoBack` go (§6, §8).
 - `designsystem/TaleColors.kt`: `PageBack` (`#F9F3E7`), `FoldShadow` (`#281C14`), `Amber` (`#ECA030`),
   `Sparkle` (`#FFFAEB`).

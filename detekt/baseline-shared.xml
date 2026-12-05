@@ -1,0 +1,112 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:ReaderScreen.kt:book.rewind != null || book.magic != null || state.phase != Phase.END || state.landing</ID>
+    <ID>ComplexCondition:ReaderScreen.kt:state.landing &amp;&amp; magic == null &amp;&amp; rewind == null &amp;&amp; coverOpen</ID>
+    <ID>CyclomaticComplexMethod:CoverScreen.kt:@Composable fun CoverScreen</ID>
+    <ID>CyclomaticComplexMethod:HostedStoryLibrary.kt:HostedStoryLibrary$override suspend fun refresh</ID>
+    <ID>CyclomaticComplexMethod:PageText.kt:@Composable private fun RevealingText</ID>
+    <ID>CyclomaticComplexMethod:PageTurn.kt:private suspend fun PointerInputScope.pullCorner</ID>
+    <ID>CyclomaticComplexMethod:ParentsScreen.kt:@Composable fun ParentsScreen</ID>
+    <ID>CyclomaticComplexMethod:ReaderScreen.kt:@Composable fun ReaderScreen</ID>
+    <ID>CyclomaticComplexMethod:ReaderViewModel.kt:ReaderViewModel$override fun onEvent</ID>
+    <ID>CyclomaticComplexMethod:ReaderViewModel.kt:ReaderViewModel$private fun narrate</ID>
+    <ID>CyclomaticComplexMethod:Reading.kt:Reading.Companion$fun resume: Reading?</ID>
+    <ID>CyclomaticComplexMethod:TaleNavHost.kt:@Composable private fun TaleNavGraph</ID>
+    <ID>ExplicitItLambdaMultipleParameters:ReaderViewModel.kt:ReaderViewModel${ i, it -&gt; Choice(it.label[lang], bundle.image(it.image), toward = i == way) }</ID>
+    <ID>LongFile:HostedStoryLibrary.kt:com.nicolasguillen.taletime.data.HostedStoryLibrary.kt</ID>
+    <ID>LongFile:PageTurn.kt:com.nicolasguillen.taletime.feature.reader.PageTurn.kt</ID>
+    <ID>LongMethod:CoverScreen.kt:@Composable fun CoverScreen</ID>
+    <ID>LongMethod:ParentalGate.kt:@Composable fun ParentalGate</ID>
+    <ID>LongMethod:ParentsScreen.kt:@Composable fun ParentsScreen</ID>
+    <ID>LongMethod:ReaderScreen.kt:@Composable fun ReaderScreen</ID>
+    <ID>LongMethod:TaleNavHost.kt:@Composable private fun TaleNavGraph</ID>
+    <ID>LoopWithTooManyJumpStatements:PageTurn.kt:while</ID>
+    <ID>LoopWithTooManyJumpStatements:Reading.kt:Reading$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Sparkles.kt:Sparkles$for</ID>
+    <ID>MagicNumber:ChoicePanel.kt:0.1f</ID>
+    <ID>MagicNumber:ChoicePanel.kt:0.45f</ID>
+    <ID>MagicNumber:ChoicePanel.kt:0.55f</ID>
+    <ID>MagicNumber:Components.kt:ImageKind.COVER$3f</ID>
+    <ID>MagicNumber:Components.kt:ImageKind.COVER$4f</ID>
+    <ID>MagicNumber:Components.kt:ImageKind.PAGE$3f</ID>
+    <ID>MagicNumber:Components.kt:ImageKind.PAGE$4f</ID>
+    <ID>MagicNumber:FrameCount.kt:100_000</ID>
+    <ID>MagicNumber:FrameCount.kt:10f</ID>
+    <ID>MagicNumber:FrameCount.kt:1_000_000</ID>
+    <ID>MagicNumber:FrameCount.kt:3</ID>
+    <ID>MagicNumber:GateQuestion.kt:GateQuestion.Companion$10</ID>
+    <ID>MagicNumber:GateQuestion.kt:GateQuestion.Companion$3</ID>
+    <ID>MagicNumber:IosNarrationPlayer.kt:IosNarrationPlayer$1000</ID>
+    <ID>MagicNumber:Pacing.kt:Pacing$110</ID>
+    <ID>MagicNumber:Pacing.kt:Pacing$120</ID>
+    <ID>MagicNumber:Pacing.kt:Pacing$130</ID>
+    <ID>MagicNumber:Pacing.kt:Pacing$145</ID>
+    <ID>MagicNumber:PageFold.kt:Flick$4</ID>
+    <ID>MagicNumber:PageFold.kt:PageFold$10</ID>
+    <ID>MagicNumber:PageFold.kt:PageFold$12</ID>
+    <ID>MagicNumber:PageFold.kt:PageFold$13</ID>
+    <ID>MagicNumber:PageFold.kt:PageFold$15</ID>
+    <ID>MagicNumber:PageFold.kt:PageFold$16</ID>
+    <ID>MagicNumber:PageFold.kt:PageFold$1e-6f</ID>
+    <ID>MagicNumber:PageFold.kt:PageFold$3</ID>
+    <ID>MagicNumber:PageFold.kt:PageFold$4</ID>
+    <ID>MagicNumber:PageFold.kt:PageFold$5</ID>
+    <ID>MagicNumber:PageTurn.kt:0.005f</ID>
+    <ID>MagicNumber:PageTurn.kt:0.45f</ID>
+    <ID>MagicNumber:PageTurn.kt:0.4f</ID>
+    <ID>MagicNumber:Settings.kt:TextSize.LARGE$1.2f</ID>
+    <ID>MagicNumber:Settings.kt:TextSize.SMALL$0.85f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$0.005f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$0.018f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$0.01f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$0.02f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$0.032f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$0.03f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$0.5f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$1.8f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$15f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$1_500f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$4.2f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$500f</ID>
+    <ID>MagicNumber:Sparkles.kt:Sparkles$7f</ID>
+    <ID>MagicNumber:Strings.kt:10</ID>
+    <ID>MagicNumber:Strings.kt:100</ID>
+    <ID>MagicNumber:Strings.kt:3</ID>
+    <ID>MagicNumber:Strings.kt:5</ID>
+    <ID>MatchingDeclarationName:Components.kt:ImageKind</ID>
+    <ID>ReturnCount:BookState.kt:Book$fun arrive</ID>
+    <ID>ReturnCount:CoverViewModel.kt:CoverViewModel$private fun readTitle</ID>
+    <ID>ReturnCount:HostedStoryLibrary.kt:HostedStoryLibrary$private suspend fun fetchCatalog: List&lt;CatalogEntry&gt;?</ID>
+    <ID>ReturnCount:ReaderViewModel.kt:ReaderViewModel$fun narrationMillis: Long?</ID>
+    <ID>ReturnCount:ReaderViewModel.kt:ReaderViewModel$override fun onEvent</ID>
+    <ID>ReturnCount:ReaderViewModel.kt:ReaderViewModel$private fun narrate</ID>
+    <ID>ReturnCount:Reading.kt:Reading$fun toward: Reading?</ID>
+    <ID>ReturnCount:Reading.kt:Reading.Companion$fun resume: Reading?</ID>
+    <ID>ReturnCount:Reading.kt:Reading.Companion$fun walk: Reading?</ID>
+    <ID>ReturnCount:StoryGraph.kt:StoryGraph$fun problems: List&lt;String&gt;</ID>
+    <ID>ReturnCount:StoryGraph.kt:StoryGraph$fun visit: List&lt;String&gt;?</ID>
+    <ID>StringShouldBeRawString:HostedStoryLibraryTest.kt:HostedStoryLibraryTest$"\"$clip\":\"$name\""</ID>
+    <ID>StringShouldBeRawString:HostedStoryLibraryTest.kt:HostedStoryLibraryTest$"\"$id\":\"$name\""</ID>
+    <ID>StringShouldBeRawString:ReaderViewModelTest.kt:ReaderViewModelTest$"\"next\": \"e2\""</ID>
+    <ID>StringShouldBeRawString:ReaderViewModelTest.kt:ReaderViewModelTest$"\"next\": \"nowhere\""</ID>
+    <ID>StringShouldBeRawString:StoryParserTest.kt:StoryParserTest$"\"language\": \"es\""</ID>
+    <ID>StringShouldBeRawString:StoryParserTest.kt:StoryParserTest$"\"language\": \"fr\""</ID>
+    <ID>StringShouldBeRawString:StoryParserTest.kt:StoryParserTest$"\"next\": \"e1\""</ID>
+    <ID>StringShouldBeRawString:StoryParserTest.kt:StoryParserTest$"\"next\": \"e2\""</ID>
+    <ID>StringShouldBeRawString:StoryParserTest.kt:StoryParserTest$"\"translatedFrom\": \"de\""</ID>
+    <ID>StringShouldBeRawString:StoryParserTest.kt:StoryParserTest$"\"translatedFrom\": \"en\""</ID>
+    <ID>StringShouldBeRawString:StoryParserTest.kt:StoryParserTest$"\"translatedFrom\": \"en\","</ID>
+    <ID>SwallowedException:StoryParser.kt:StoryParser$e: IllegalArgumentException</ID>
+    <ID>SwallowedException:StoryParser.kt:StoryParser$e: StoryFormatException</ID>
+    <ID>ThrowsCount:Fakes.kt:FakeStoryLibrary$override suspend fun load: StoryBundle</ID>
+    <ID>ThrowsCount:HostedStoryLibrary.kt:HostedStoryLibrary$private fun readBundle: StoryBundle</ID>
+    <ID>ThrowsCount:HostedStoryLibrary.kt:HostedStoryLibrary$private suspend fun fetch</ID>
+    <ID>ThrowsCount:HostedStoryLibraryTest.kt:HostedStoryLibraryTest$private fun TestScope.library: HostedStoryLibrary</ID>
+    <ID>ThrowsCount:StoryParser.kt:StoryParser$fun parse: Story</ID>
+    <ID>ThrowsCount:StoryParser.kt:StoryParser$private fun node: Node</ID>
+    <ID>TooGenericExceptionCaught:HostedStoryLibrary.kt:HostedStoryLibrary$e: Exception</ID>
+    <ID>TooManyFunctions:HostedStoryLibrary.kt:HostedStoryLibrary : StoryLibrary</ID>
+  </CurrentIssues>
+</SmellBaseline>

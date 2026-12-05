@@ -1,0 +1,5 @@
+tale-time:
+  active: true
+  LongFile:
+    active: true
+    allowedLines: 600
