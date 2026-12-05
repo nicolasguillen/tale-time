@@ -57,7 +57,7 @@ actual val platformModule =
     }
 
 /**
- * An agent's switches in the app's launch arguments: `-skipReading -autoTurn -openStory <id> -openEnding <id>`.
+ * An agent's switches in the app's launch arguments: `-skipReading -autoTurn -openStory <id> -openEnding <id> -skipGate`.
  */
 private fun agentFlags(arguments: List<String>) =
     AgentFlags(
@@ -65,6 +65,7 @@ private fun agentFlags(arguments: List<String>) =
         openStory = arguments.valueOf("-openStory"),
         autoTurn = "-autoTurn" in arguments,
         openEnding = arguments.valueOf("-openEnding"),
+        skipGate = "-skipGate" in arguments,
     )
 
 /** The argument after [name], if [name] is there. */

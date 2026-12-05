@@ -12,6 +12,7 @@ Every asset is requested in a generated `REQUESTED_ASSETS.md`, with its file nam
 | A character's anchor, sheets and store art (to build, [plan.md](../plan.md) §3) | the same file | `character.json`, `style/style.json` |
 | A story's cover, pages, endings, cards and its own side characters' sheets | `content/stories/<id>/REQUESTED_ASSETS.md` | `bible.json`, `shots.json` |
 | The app icon, Android icon layers, Play feature graphic | the root [REQUESTED_ASSETS.md](../REQUESTED_ASSETS.md) | `content/app/assets.json`, `content/app/style.json` |
+| A character's art outside the stories: the paywall's picture | `content/characters/<id>/art/REQUESTED_ASSETS.md` | `art/art.json` (its look and sheet come word for word from the story bible it names), and the character's style |
 
 The root file is also the index: the status of everything, with a link to each file.
 
@@ -28,6 +29,7 @@ The root file is also the index: the status of everything, with a link to each f
 | Page | 4:3 landscape | 1600×1200 | 2400×1800 | Full bleed, no border. The main action inside the middle 80%: the edges get cropped on some screens |
 | Ending | 4:3 landscape | 1600×1200 | 2400×1800 | Like a page, with the key moment in the very center: a circle cut from the middle becomes the ending's badge |
 | Choice card | 1:1 square | 768×768 | 1024×1024 | One clear subject on a simple background, readable at about 160 pt wide. The two cards of a fork must be easy to tell apart |
+| Paywall picture | 1:1 square | 1024×1024 | 2048×2048 | The top half of RevenueCat's paywall, cropped to the screen: the character in the middle 60%, a calm bottom eighth the paywall fades into its background. Not shipped in the app: uploaded in RevenueCat's paywall editor ([purchases.md](purchases.md), "The paywall") |
 
 Every asset: sRGB, opaque (the Android icon foreground is the one transparent picture), no watermark, and **no text of any kind**: no letters, numbers, signs or labels, not even on a book or a shop in the scene. The app draws every title and name.
 
@@ -92,7 +94,7 @@ Every story of a recurring character has **its own places**, never another story
 ## Delivery
 
 1. **Name** the file after its asset id, as `.png`, `.webp` or `.jpg`.
-2. **Put it** in the folder its entry names: a character's anchor in `content/characters/<id>/style/`, its sheets in `sheets/`, its place plates in `places/`, a story's pictures in `content/stories/<id>/images/`, the app's in `content/app/`.
+2. **Put it** in the folder its entry names: a character's anchor in `content/characters/<id>/style/`, its sheets in `sheets/`, its place plates in `places/`, its art (the paywall's picture) in `art/`, a story's pictures in `content/stories/<id>/images/`, the app's in `content/app/`.
 3. Add an `images` step to the story's (or character's) `provenance.json`: `via` (`chatgpt` or `codex-imagegen`), the model name when provided, the date, the ids, and notes (edits, retries, layers).
 4. Run `cd tools && uv run story assets` (the ⬜ entries turn ✅).
 5. Run `uv run story originals push`: delivered pictures aren't in git, and until then the file exists only on this computer.

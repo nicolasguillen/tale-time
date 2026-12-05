@@ -26,6 +26,16 @@
         "windy-hill"
       ],
       "notes": "Every place plate of places.json, made by a Codex agent with its built-in image tool from the prompts in REQUESTED_ASSETS.md and delivered into places/ at 1600×1200. Kept in Firebase Storage under originals/characters/noelia/places/ (content/originals.json)."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-sol",
+      "date": "2026-12-04",
+      "ids": [
+        "paywall"
+      ],
+      "notes": "The paywall's picture (art/art.json), made by Codex (gpt-6.2-sol, codex exec) with its built-in image tool from the prompt in art/REQUESTED_ASSETS.md, with the style anchor and Noelia's sheet attached. Two candidates from the same prompt; the first kept (night-blue wall, calm floor along the bottom). Delivered unedited at 1254×1254, the size the tool returned. Uploaded by hand in RevenueCat's paywall editor."
     }
   ]
 }

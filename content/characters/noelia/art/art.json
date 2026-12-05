@@ -1,0 +1,26 @@
+[
+  {
+    "id": "paywall",
+    "kind": "paywall",
+    "name": "Noelia reading at bedtime",
+    "cast": [
+      {"story": "noelia-and-coco", "id": "noelia"}
+    ],
+    "palette": {
+      "dusk night blue": "#2E3F66",
+      "lantern gold": "#F6C453",
+      "app paper": "#F3EAD8"
+    },
+    "scene": "Bedtime in Noelia's cozy reading corner. Noelia sits cross-legged on a round, soft rug with a big cushion behind her, a big open picture book on her lap, held in both hands. She looks down into its pages, amazed and delighted, with a small open smile. A warm golden glow rises from the open pages and lights her face and hands, and a few tiny cut-paper stars in lantern gold float up out of the book. Behind her, a round window shows a calm dusk sky in night blue with a few small cream stars. Beside her, a small stack of closed picture books. Seen from the front, a little from above, her whole figure in the middle of the picture. One light idea: the warm glow of the book in a soft, dim evening room.",
+    "mustShow": [
+      "Noelia's face, easy to read, lit by the warm glow of the book",
+      "the open book big and clear in her hands",
+      "a calm, plain floor or rug along the bottom edge"
+    ],
+    "avoid": [
+      "letters, words, lines of writing or squiggles on the pages, the covers or the spines: the book's pages show only simple, colorful pictures",
+      "a lamp, a bed or other furniture crowding the edges",
+      "Coco or anyone else"
+    ]
+  }
+]

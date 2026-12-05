@@ -19,6 +19,7 @@ This file is generated. To change a request, edit the story's `bible.json`, `sho
 **Recurring characters' places:** each place planned for a character's stories is drawn once with nobody in it, as a place plate, and requested in the character's own file:
 
 - [Noelia's places](content/characters/noelia/REQUESTED_ASSETS.md): **19/19** place plates (proposed 2026-12-04, not yet approved)
+- [Noelia's art](content/characters/noelia/art/REQUESTED_ASSETS.md) (the paywall's picture): **1/1**
 
 App images (icon): **4/4**
 

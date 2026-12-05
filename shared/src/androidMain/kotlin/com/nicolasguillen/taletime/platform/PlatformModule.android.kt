@@ -69,7 +69,8 @@ private var launchedWith = AgentFlags()
  * Takes an agent's switches ([AgentFlags]) from the intent that launched the app, before anything reads them. Launch
  * with `-S`, so the app starts afresh with them: `adb shell am start -S -n com.nicolasguillen.taletime/.MainActivity
  * --ez skipReading true --ez autoTurn true --es openStory noelia-and-the-baby-squirrel`, or `--es openStory
- * noelia-and-the-baby-squirrel --es openEnding e1-up-up-up` to try an ending.
+ * noelia-and-the-baby-squirrel --es openEnding e1-up-up-up` to try an ending, `--ez skipGate true` to pass the parental
+ * gate without its question.
  */
 fun takeAgentFlags(intent: Intent) {
     launchedWith =
@@ -78,6 +79,7 @@ fun takeAgentFlags(intent: Intent) {
             openStory = intent.getStringExtra("openStory"),
             autoTurn = intent.getBooleanExtra("autoTurn", false),
             openEnding = intent.getStringExtra("openEnding"),
+            skipGate = intent.getBooleanExtra("skipGate", false),
         )
 }
 

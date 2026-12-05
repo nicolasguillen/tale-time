@@ -19,8 +19,8 @@ class BuildInfo(
  * Switches for an agent testing a debug build, given when it launches the app; a release build, or an app opened from
  * its icon, never has any. Bound in [platformModule]. On iOS they're launch arguments (`-skipReading`, `-openStory
  * <id>`), on Android intent extras (`--ez skipReading true`, `--es openStory <id>`). For trying and measuring the page
- * turn without a UI test, whose accessibility queries cost the app frames (docs/page-turn.md §11), and for trying an
- * ending without reading the whole story.
+ * turn without a UI test, whose accessibility queries cost the app frames (docs/page-turn.md §11), for trying an
+ * ending without reading the whole story, and for reaching the paywall or the parents area without solving the gate.
  *
  * @property skipReading every page shows all its words at once and nothing is read aloud, so a plain page's corner
  *   folds up about a second after the page is shown, and a fork's cards rise right away.
@@ -30,12 +30,15 @@ class BuildInfo(
  * @property autoTurn the reader turns its pages by itself: a plain page from its corner (the tap turn) a moment after
  *   the corner is up, a fork by picking a card (the one that shows the way, else each one in turn), an ending by
  *   tapping its first "?" badge, or "Try another path" once every ending is found. It never stops.
+ * @property skipGate the parental gate lets the agent through at once, without its question: a locked book opens
+ *   RevenueCat's paywall, the grown-ups' button the parents area. The gate's own UI test still answers it.
  */
 class AgentFlags(
     val skipReading: Boolean = false,
     val openStory: String? = null,
     val autoTurn: Boolean = false,
     val openEnding: String? = null,
+    val skipGate: Boolean = false,
 )
 
 /**

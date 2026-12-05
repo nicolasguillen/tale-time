@@ -361,6 +361,10 @@
       "bytes": 2820402,
       "sha256": "53e7955728541e1e1f4e555dd38f8f2d689c88838fec66f9b22e8c46e125eb92"
     },
+    "characters/noelia/art/paywall.png": {
+      "bytes": 3025556,
+      "sha256": "0633637d123a411fe5d3f62719c33d42f3ef7dd97e9a06c0fe7ce3edf5a86b18"
+    },
     "characters/noelia/places/alpine-meadow.png": {
       "bytes": 3419706,
       "sha256": "73a53f8e52d1d8f9b64a18cafc678465e75173a3e5fea9596d2b7b80e7213e6f"

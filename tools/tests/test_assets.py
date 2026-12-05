@@ -166,6 +166,26 @@ def test_a_characters_places_are_requested_in_its_own_file_word_for_word():
     assert f"[Noelia's places]({(noelia.folder / 'REQUESTED_ASSETS.md').relative_to(CHARACTERS.parent.parent)})" in index
 
 
+def test_a_characters_art_borrows_its_look_word_for_word_from_a_bible_and_attaches_its_sheet():
+    from storytool.assets import character_places, render_character_art
+
+    noelia = next(p for p in character_places() if p.folder.name == "noelia")
+    art = noelia.folder / "art"
+    entries = load_json(art / "art.json")
+    assert art / "REQUESTED_ASSETS.md" in outputs()
+    doc = render_character_art(entries, art, noelia.style)
+    bible = load_json(STORIES / "noelia-and-coco" / "bible.json")
+    look = next(c["look"] for c in bible["cast"] if c["id"] == "noelia")
+    assert f"Noelia: {look}" in doc
+    assert f"Style: {noelia.style.doc['prompt']}" in doc
+    assert "1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)" in doc
+    assert "2. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)" in doc
+    assert "Image 2 is the character reference for Noelia" in doc
+    assert "`content/characters/noelia/art/paywall." in doc
+    assert "Format: 1:1 square." in doc
+    assert "[Noelia's art](content/characters/noelia/art/REQUESTED_ASSETS.md)" in render()
+
+
 def _plan(tmp_path, story_id, place_id, look):
     folder = tmp_path / "characters" / "pip"
     folder.mkdir(parents=True, exist_ok=True)

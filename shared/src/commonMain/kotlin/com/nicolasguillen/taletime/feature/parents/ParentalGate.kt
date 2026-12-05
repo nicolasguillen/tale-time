@@ -41,16 +41,22 @@ import com.nicolasguillen.taletime.designsystem.Tale
 import com.nicolasguillen.taletime.designsystem.TaleColors
 import com.nicolasguillen.taletime.designsystem.TaleIcons
 import com.nicolasguillen.taletime.i18n.LocalStrings
+import com.nicolasguillen.taletime.platform.AgentFlags
+import org.koin.compose.koinInject
 
 /**
  * Stands in front of everything a child shouldn't open alone: the parents area and purchases (docs/archive/plan-v1.md §9).
- * A full-screen overlay, not a system dialog.
+ * A full-screen overlay, not a system dialog. An agent testing a debug build may skip it ([AgentFlags.skipGate]).
  */
 @Composable
 fun ParentalGate(
     onPassed: () -> Unit,
     onDismiss: () -> Unit,
 ) {
+    if (koinInject<AgentFlags>().skipGate) {
+        LaunchedEffect(Unit) { onPassed() }
+        return
+    }
     val strings = LocalStrings.current
     var state by remember { mutableStateOf(GateState(GateQuestion.random())) }
     LaunchedEffect(state.passed) { if (state.passed) onPassed() }

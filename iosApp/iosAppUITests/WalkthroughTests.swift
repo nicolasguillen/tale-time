@@ -192,8 +192,8 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(element("Leer").waitForExistence(timeout: 120), "The download didn't finish")
     }
 
-    /// Buys lifetime in RevenueCat's Test Store from Noelia's locked tile: the gate, the paywall's lifetime plan, its
-    /// button, the Test Store's dialog; the book opens and downloads. Lifetime never ends, so this simulator skips this
+    /// Buys lifetime in RevenueCat's Test Store from Noelia's locked tile: the gate, the paywall's lifetime plan, the
+    /// Test Store's dialog; the book opens and downloads. Lifetime never ends, so this simulator skips this
     /// test and testSubscribeInTheTestStore from then on: run it on a simulator kept for that.
     func testBuyLifetimeInTheTestStore() throws {
         guard noelia().label.contains("Bloqueado") else {
@@ -234,6 +234,16 @@ final class WalkthroughTests: XCTestCase {
         paywall.name = "The paywall"
         paywall.lifetime = .keepAlways
         add(paywall)
+        // An iPad turns: the paywall lays the picture beside the benefits in landscape (docs/purchases.md).
+        guard UIDevice.current.userInterfaceIdiom == .pad else { return }
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(4)
+        // The screen's own shot: the app's comes out sideways and half black right after turning.
+        let landscape = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        landscape.name = "The paywall, landscape"
+        landscape.lifetime = .keepAlways
+        add(landscape)
+        XCUIDevice.shared.orientation = .portrait
     }
 
     /// The shelf's title: on screen while the shelf is.
@@ -247,31 +257,33 @@ final class WalkthroughTests: XCTestCase {
         return tile
     }
 
-    /// From the shelf: Noelia's locked tile, the gate, RevenueCat's paywall (Siguiente through its pages about Tale
-    /// Time to the plans), the tile of [plan] ("Mensual" or "De por vida"), its button, then the Test Store's own
-    /// dialog (a debug build pays nothing). The paywall closes by itself once it's bought.
+    /// From the shelf: Noelia's locked tile, the gate, RevenueCat's paywall (Siguiente through any pages before the
+    /// plans), the button of [plan] ("Mensual" or "De por vida"), then the Test Store's own dialog (a debug build pays
+    /// nothing). The paywall closes by itself once it's bought. On the new paywall a plan's button buys it at once; on
+    /// the old one it only picks the plan and "Abre todos los cuentos" buys it (drop that once the old one is gone).
     private func subscribeInTheTestStore(plan: String = "Mensual") {
         noelia().tap()
         passTheGate()
-        let buy = element("Abre todos los cuentos")
+        // Not the renewal terms under the plans, which name both plans too.
+        let tiles = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@ AND NOT (label CONTAINS 'renueva')", plan))
         let next = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Siguiente'"))
-        for _ in 0..<6 where !(buy.exists && buy.isHittable) {
+        for _ in 0..<6 where !tiles.allElementsBoundByIndex.contains(where: \.isHittable) {
             _ = next.firstMatch.waitForExistence(timeout: 10)
             next.allElementsBoundByIndex.first(where: \.isHittable)?.tap()
-            _ = buy.waitForExistence(timeout: 2)
+            _ = tiles.firstMatch.waitForExistence(timeout: 2)
         }
-        XCTAssertTrue(buy.exists && buy.isHittable, "No plans on RevenueCat's paywall")
-        let tiles = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", plan))
         guard let tile = tiles.allElementsBoundByIndex.first(where: \.isHittable) else {
             return XCTFail("No '\(plan)' plan on RevenueCat's paywall")
         }
-        tile.tap()
         let plans = XCTAttachment(screenshot: app.screenshot())
-        plans.name = "The paywall's plans, \(plan) picked"
+        plans.name = "The paywall's plans"
         plans.lifetime = .keepAlways
         add(plans)
-        buy.tap()
+        tile.tap()
         let dialog = app.alerts["Test Store Purchase"]
+        let buy = element("Abre todos los cuentos")
+        if !dialog.waitForExistence(timeout: 5), buy.exists, buy.isHittable { buy.tap() }
         XCTAssertTrue(dialog.waitForExistence(timeout: 20), "No Test Store dialog")
         dialog.buttons["Test valid purchase"].tap()
         XCTAssertTrue(shelf.waitForExistence(timeout: 20), "The paywall didn't close after the purchase")
