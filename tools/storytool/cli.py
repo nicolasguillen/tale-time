@@ -6,11 +6,14 @@ in Claude Code by the /new-story skill, following tools/prompts/. This CLI does 
 import argparse
 import sys
 
-from . import assets, audio, corrections, drafts, graph, icons, notes, originals, package, publish, recorded, studio
+from pathlib import Path
+
+from . import (approvals, assets, audio, corrections, drafts, graph, icons, notes, originals, package, publish, recorded,
+               stages, studio)
 from .check import (ERROR, REQUEST, STAGES, WARNING, Issue, check_app_assets, check_app_narration, check_catalog,
                     check_folder, check_places, check_style, check_voice)
-from .repo import (APP, APP_ASSETS, APP_NARRATION, APP_STYLE, CATALOG, CHARACTERS, ROOT, STORIES, VOICE, characters_dir,
-                   find_image, has_story, load_json, load_story, places_file, story_dir, story_file, story_ids, style_dir,
+from .repo import (APP, APP_ASSETS, APP_NARRATION, APP_STYLE, CATALOG, CHARACTERS, PRODUCTION, ROOT, STORIES, VOICE,
+                   has_story, load_json, load_story, places_file, story_dir, story_file, story_ids, style_dir,
                    translation_file)
 
 
@@ -155,6 +158,8 @@ NEXT_STEP = {
 
 
 def cmd_status(args) -> int:
+    """Each story's files, then its stages and what's left to do (stages.py: the same as the studio's home page)."""
+    on_shelf, is_live, languages = stages.shelf(CATALOG), stages.live(PRODUCTION), stages.target_languages(VOICE)
     for sid in args.ids or story_ids():
         folder = story_dir(sid)
         story = load_story(folder)
@@ -176,39 +181,23 @@ def cmd_status(args) -> int:
                     print(f"    art style: shared from {bible['styleFrom']} (styleFrom)")
                 else:
                     print(f"  {'✓' if own else '·'} style/style.json (this story's own art style)")
-        if (folder / "shots.json").is_file() and story:
-            bible = load_json(folder / "bible.json")
-            images = sorted(set(assets.image_ids(next(iter(story.values())))))
-            sheets = [c["id"] for c in bible.get("cast", []) + bible.get("props", []) if c.get("sheet") and not c.get("from")]
-            done = sum(find_image(folder / "images", i) is not None for i in images)
-            done += sum(find_image(characters_dir(folder), c) is not None for c in sheets)
-            total = len(images) + len(sheets)
-            own_style = style_dir(folder) / "style.json"
-            if not bible.get("styleFrom") and own_style.is_file():
-                total += 1
-                done += find_image(style_dir(folder), load_json(own_style).get("anchor", {}).get("id", "")) is not None
-            print(f"  images delivered: {done} of {total} (see content/stories/{sid}/REQUESTED_ASSETS.md)")
         if story:
             for lang in list(story)[1:]:
                 sheet = translation_file(folder, lang)
                 state = load_json(sheet).get("status", "draft") if sheet.is_file() else None
                 print(f"  {'✓' if state == 'approved' else '·'} story/{lang}.json and translations/{lang}.json "
                       f"({state + ', ' if state else 'no sheet yet, '}step 6, tools/prompts/translate.md)")
-            narration = audio.Story(folder)
-            for lang, doc in story.items():
-                clips = audio.clips(doc)
-                have = sum(narration.delivered(lang, c.id) is not None for c in clips)
-                print(f"  narration delivered ({lang}): {have} of {len(clips)} clips "
-                      f"(see content/stories/{sid}/audio/{lang}/REQUESTED_AUDIO.md)")
         issues = check_folder(folder)
         errors = [i for i in issues if i.level == ERROR]
         if errors:
             print(f"  {len(errors)} errors: run `uv run story check {sid}`")
         if missing:
-            print(f"  next: {NEXT_STEP[missing[0]]}")
-        else:
-            print("  next: your read-through and review gates (review.md), then the images and narration requested in "
-                  f"content/stories/{sid}/REQUESTED_ASSETS.md and audio/<lang>/REQUESTED_AUDIO.md")
+            print(f"  next step: {NEXT_STEP[missing[0]]}")
+        found = stages.of(folder, on_shelf.get(sid), is_live.get(sid), languages)
+        if found.idea:
+            print(f"  from the studio idea {found.idea}")
+        for line in stages.describe(found):
+            print(line)
     return 0
 
 
@@ -280,7 +269,11 @@ def cmd_corrections(args) -> int:
 
 
 def cmd_drafts(args) -> int:
-    return drafts.run(args.action, " ".join(args.draft))
+    return drafts.run(args.action, " ".join(args.draft), file=Path(args.file) if args.file else None)
+
+
+def cmd_approvals(args) -> int:
+    return approvals.run(args.action, args.ids, dry_run=args.dry_run)
 
 
 def cmd_notes(args) -> int:
@@ -308,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("-v", "--verbose", action="store_true", help="also list each asset that isn't delivered yet")
     p.set_defaults(func=cmd_check)
 
-    p = sub.add_parser("status", help="which pipeline steps are done, and what's next")
+    p = sub.add_parser("status", help="which pipeline steps are done, each language's stage and what's left to do")
     p.add_argument("ids", nargs="*", help="story ids (default: all)")
     p.set_defaults(func=cmd_status)
 
@@ -361,12 +354,24 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dry-run", action="store_true", help="show what would change, change nothing")
     p.set_defaults(func=cmd_corrections)
 
-    p = sub.add_parser("drafts", help="the stories drafted on the studio website (+ Nueva historia): list them, or "
-                       "show one as Markdown to start it in the pipeline")
-    p.add_argument("action", nargs="?", choices=("list", "show"), default="list",
-                   help="list (the default) or show (one draft: the idea and every page in reading order)")
-    p.add_argument("draft", nargs="*", help="show: the draft's code (or its first characters) or its title")
+    p = sub.add_parser("drafts", help="the ideas on the studio website (+ Nueva idea): list them, show one as Markdown "
+                       "to start it in the pipeline, or put Claude's proposed trees on it")
+    p.add_argument("action", nargs="?", choices=("list", "show", "propose"), default="list",
+                   help="list (the default: each idea and where it is), show (one idea: what it's about, the proposed "
+                   "trees, the tree picked) or propose (put proposed trees on an idea, checked against its category)")
+    p.add_argument("draft", nargs="*", help="show, propose: the idea's code (or its first characters) or its title")
+    p.add_argument("--file", help="propose: a JSON file, {\"proposals\": [{\"name\", \"summary\", \"start\", "
+                   "\"nodes\"}, …]}")
     p.set_defaults(func=cmd_drafts)
+
+    p = sub.add_parser("approvals", help="what the family approved on the studio website (a story's text, publishing "
+                       "it): list them, record them in the repo, or reject them")
+    p.add_argument("action", nargs="?", choices=("list", "apply", "reject"), default="list",
+                   help="list (the default: the pending ones), apply (record them: the provenance, a translation's "
+                   "status, the shelf) or reject")
+    p.add_argument("ids", nargs="*", help="apply or reject only these (default for apply: every pending one)")
+    p.add_argument("--dry-run", action="store_true", help="show what would change, change nothing")
+    p.set_defaults(func=cmd_approvals)
 
     p = sub.add_parser("notes", help="the notes left on the studio website's pages (anything to change in a picture, a "
                        "choice or the words), per story and page")

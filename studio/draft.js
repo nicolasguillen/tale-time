@@ -1,9 +1,11 @@
-// A story being drafted on Tale Time Studio (docs/studio.md, "Drafts"): a title, the idea, and the tree of its pages,
-// before it enters the pipeline. Its nodes have the story format's shape (docs/story-format.md), so the tree draws them
-// like a story's: a page has `text` and `next`, a choice adds `question` and two `options` ({label, target}), an ending
-// has `ending` ({kind, title}). What a draft can have and a story can't: a page that doesn't go on yet (no `next`), a
-// choice that leads nowhere yet (an empty `target`), and pages no path reaches. These are pure functions on a plain
-// object; app.js keeps it in Firestore (`drafts`).
+// An idea on Tale Time Studio (docs/studio.md, "Ideas"): a title, what it's about, its category and character, then
+// Claude's proposed trees (`proposals`: [{name, summary, start, nodes}], written by `uv run story drafts propose`) and
+// its own tree, once one is picked (`chosen`, its index) or drawn by hand, to change before Claude writes the story.
+// A tree's nodes have the story format's shape (docs/story-format.md), so it's drawn like a story's: a page has `text`
+// (in a proposal, its beat) and `next`, a choice adds `question` and two `options` ({label, target}), an ending has
+// `ending` ({kind, title}). What a tree being changed can have and a story can't: a page that doesn't go on yet (no
+// `next`), a choice that leads nowhere yet (an empty `target`), and pages no path reaches. These are pure functions on
+// a plain object; app.js keeps it in Firestore (`drafts`).
 
 // The launch plan's categories and their budgets (plan.md §4): the same as the pipeline's, tools/storytool/budgets.py.
 // "Pages" counts every page, choice and ending.
@@ -16,11 +18,44 @@ export const CATEGORIES = {
 
 export const ENDING_KINDS = ["happy", "cozy", "silly", "best"];
 
-// What a draft keeps (the rest of its document says who made it and when).
-const CONTENT = ["title", "idea", "category", "character", "lang", "start", "nodes"];
+// What an idea keeps (the rest of its document says who made it and when).
+const CONTENT = ["title", "idea", "category", "character", "lang", "start", "nodes", "proposals", "chosen"];
 
+// A new idea: no tree yet (Claude proposes them).
 export function blank(title) {
-  return { title, idea: "", category: "4-5", character: "", lang: "es", start: "p1", nodes: { p1: { text: "" } } };
+  return { title, idea: "", category: "4-5", character: "", lang: "es" };
+}
+
+// A tree of its own, drawn by hand from a first empty page.
+export function drawOwn(d) {
+  d.start = "p1";
+  d.nodes = { p1: { text: "" } };
+  d.chosen = null;
+}
+
+// Picks one of Claude's proposals: its tree becomes the idea's own, to change.
+export function pick(d, i) {
+  const proposal = d.proposals?.[i];
+  if (!proposal) return false;
+  d.chosen = i;
+  d.start = proposal.start;
+  d.nodes = JSON.parse(JSON.stringify(proposal.nodes || {}));
+  return true;
+}
+
+// The same JSON, whatever order Firestore gives a map's keys in.
+function canonical(value) {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
+  if (value && typeof value === "object") {
+    return `{${Object.keys(value).sort().map((k) => `${JSON.stringify(k)}:${canonical(value[k])}`).join(",")}}`;
+  }
+  return JSON.stringify(value ?? null);
+}
+
+// The idea's tree is still the proposal it picked, as Claude wrote it.
+export function asProposed(d) {
+  const proposal = Number.isInteger(d.chosen) ? d.proposals?.[d.chosen] : null;
+  return Boolean(proposal) && proposal.start === d.start && canonical(proposal.nodes) === canonical(d.nodes);
 }
 
 export function content(data) {
@@ -193,7 +228,7 @@ export function setField(d, id, field, value) {
     d[field] = value;
     return true;
   }
-  const node = d.nodes[id];
+  const node = d.nodes?.[id];
   if (!node) return false;
   if (field === "text") node.text = value;
   else if (field === "question" && node.options) node.question = value;

@@ -31,8 +31,9 @@ Stories are written in **Spanish first** (since 2026-12-01; the two older storie
 
 ## From the studio
 
-The family's website ([studio.md](studio.md)) feeds the writing in three ways, none of which changes a story by itself:
+The family's website ([studio.md](studio.md)) is where a story starts and where it's approved. Its home page shows every story's stages (idea, story, images, audio, publish) and what's left to do, with the request to give Claude for each task. Nothing there changes a story by itself:
 
-- A **draft** (**＋ Nueva historia**) becomes a story only when the user asks Claude to write it, through `/new-story` ("From a studio draft"), starting from `uv run story drafts show <draft>`.
+- An **idea** (**＋ Nueva idea**: a title, a category, a character, what it's about) gets two or three proposed trees when the user asks ("Propón árboles para la idea …", `tools/prompts/trees.md`, put on it by `uv run story drafts propose`). The family picks one there and can change it. It becomes a story only when the user asks Claude to write it ("Escribe la historia de la idea …"), through `/new-story` ("From a studio idea"), starting from `uv run story drafts show <idea>`: the picked tree replaces the seeds and the outline's shape, and the story's `provenance.json` names the idea (`"draft"`).
+- An **approval** (a language's text read and approved; a language approved for production, free or subscription) is recorded in the repo by `uv run story approvals apply`: the text's in the provenance or the translation sheet, publishing's on the shelf.
 - A **note** (**＋ Nota** on a page) is listed by `uv run story notes` for Claude to act on when the user asks.
 - A **correction** reaches the master text only through `uv run story corrections approve` ([firebase.md](firebase.md), "Approve the corrections").

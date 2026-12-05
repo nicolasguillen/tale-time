@@ -117,6 +117,8 @@ import com.nicolasguillen.taletime.designsystem.Tale
 import com.nicolasguillen.taletime.designsystem.TaleColors
 import com.nicolasguillen.taletime.designsystem.TaleIcons
 import com.nicolasguillen.taletime.designsystem.squish
+import com.nicolasguillen.taletime.feature.Opening
+import com.nicolasguillen.taletime.feature.OpeningCover
 import com.nicolasguillen.taletime.i18n.LocalStrings
 import com.nicolasguillen.taletime.i18n.Strings
 import com.nicolasguillen.taletime.platform.AgentFlags
@@ -269,13 +271,19 @@ private const val FRAME_REPORT_MILLIS = 10_000L
 private const val FADE_IN_MILLIS = 450f
 private const val FADE_OUT_MILLIS = 250f
 
+/**
+ * @param opening the book's cover opening over the first page, coming from the cover screen (feature/BookMotion), or
+ *   null: the first page waits for it before its words and narration start.
+ */
 @Composable
 fun ReaderRoute(
     storyId: String,
     restart: Boolean,
     onHome: () -> Unit,
     at: String? = null,
-    viewModel: ReaderViewModel = koinViewModel(key = "$storyId/$restart/$at") { parametersOf(storyId, restart, at) },
+    opening: Opening? = null,
+    viewModel: ReaderViewModel =
+        koinViewModel(key = "$storyId/$restart/$at") { parametersOf(storyId, restart, at, opening != null) },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     // The narration pauses while the app is in the background, and stops when the reader is left.
@@ -285,7 +293,12 @@ fun ReaderRoute(
     }
     val lessMotion = remember { reduceMotion() }
     val agent = koinInject<AgentFlags>()
-    ReaderScreen(state, viewModel::onEvent, onHome, viewModel::narrationMillis, lessMotion, agent.autoTurn)
+    val open by remember(opening) { derivedStateOf { opening?.done() ?: true } }
+    // The open page, shrunk into the book on the cover screen under its cover while the camera closes in.
+    Box(Modifier.fillMaxSize().graphicsLayer { opening?.apply(this) }) {
+        ReaderScreen(state, viewModel::onEvent, onHome, viewModel::narrationMillis, lessMotion, agent.autoTurn, coverOpen = open)
+        if (opening != null && !open) OpeningCover(opening)
+    }
 }
 
 /**
@@ -296,6 +309,7 @@ fun ReaderRoute(
  *   ([ReaderViewModel.narrationMillis]); a page keeps its own clock while it's null.
  * @param reduceMotion the device asks for less motion: pages cross-fade instead of turning, and a choice only glows.
  * @param autoTurn an agent asked the reader to turn its pages by itself ([AgentFlags.autoTurn]).
+ * @param coverOpen false while the book's cover is still opening over the first page, which waits for it.
  */
 @Composable
 fun ReaderScreen(
@@ -305,6 +319,7 @@ fun ReaderScreen(
     narrationMillis: (nodeId: String) -> Long? = { null },
     reduceMotion: Boolean = false,
     autoTurn: Boolean = false,
+    coverOpen: Boolean = true,
 ) {
     Box(Modifier.fillMaxSize().background(TaleColors.Paper)) {
         val page = state.page
@@ -359,9 +374,9 @@ fun ReaderScreen(
             if (theEnd && !reduceMotion) sparkles.drift(Rect(0f, 0f, turn.width, turn.height * LANDING_AREA), THE_END_SPARKLES)
         }
         // Back during a choice's riffle or a rewind (the screen was made again, the device turned), or a rewind with
-        // reduced motion: the new page lands at once.
-        LaunchedEffect(state.landing, magic, rewind) {
-            if (state.landing && magic == null && rewind == null) send(ReaderEvent.Landed)
+        // reduced motion: the new page lands at once. The first page lands once the book's cover has opened.
+        LaunchedEffect(state.landing, magic, rewind, coverOpen) {
+            if (state.landing && magic == null && rewind == null && coverOpen) send(ReaderEvent.Landed)
         }
         // Back from an ending to a fork read on the way: blank leaves come back over the ending from the left, one for
         // each page read in between, then the fork page itself, which is read again.

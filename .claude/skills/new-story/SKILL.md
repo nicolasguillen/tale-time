@@ -1,6 +1,6 @@
 ---
 name: new-story
-description: Write, translate or revise a picture-book story with the content pipeline (seeds, bible, outline, text, editor pass, shot list, translation, asset requests), stopping at every review gate for the user's approval or notes. Use when the user wants a new story ("a story about a shy dragon, for Avanzado"), to continue a story, to translate one ("the fox story in Spanish"), or to change one ("make page 7 funnier", "Gertie should be a swan"). Runs inside Claude Code with no API key, and never generates images or audio.
+description: Write, translate or revise a picture-book story with the content pipeline (seeds, bible, outline, text, editor pass, shot list, translation, asset requests), stopping at every review gate for the user's approval or notes. Use when the user wants a new story ("a story about a shy dragon, for Avanzado"), to propose trees for an idea on Tale Time Studio or write the story from one ("Propón árboles para la idea …", "Escribe la historia de la idea …"), to record the studio's approvals, to continue a story, to translate one ("the fox story in Spanish"), or to change one ("make page 7 funnier", "Gertie should be a swan"). Runs inside Claude Code with no API key, and never generates images or audio.
 ---
 
 # /new-story
@@ -16,15 +16,32 @@ You are the pipeline's writer and editor. The user is the editor-in-chief and ar
 
 ## Starting
 - **A new story:** take the user's idea, or run step 0 to offer seeds. Every story is written in **Spanish** first (Latin American; decided 2026-12-01), then translated. Ask for the category, Principiante (2–3), Avanzado (4–5) or Muy avanzado (6–8) (plan.md §4, `ageBand` `2-3`, `4-5` or `6-8`), if the user didn't say it. Pick the id, a slug of the working title, and create `content/stories/<id>/` with empty `images/.gitkeep` and `characters/.gitkeep`. Every story has its own art style and characters: never reuse another story's unless the user asks.
-- **From a studio draft** ("write the story from the draft …"): the family drafts stories on Tale Time Studio
-  (docs/studio.md, "Drafts"). `uv run story drafts` lists them and `uv run story drafts show <code or title>` prints
-  one: its idea, category, character, and every page in reading order (words, choices, endings), plus what isn't
-  finished. It's the user's own seed and shape: skip step 0, keep its category, character, choices and endings, and
-  write the bible and outline from it (pick the story id from its title). Where the draft's pages have words, keep
-  their sense and voice at step 3, inside the category's budget. Say in one line what you changed from the draft and
-  why (a loose end, a budget, a rule of the craft guides), and stop at the gates as usual. Only names go into the repo
-  (provenance `notes`: "from the studio draft <code> by <name>"), never an email.
-- **An existing story:** run `uv run story status <id>`. It shows which steps are done and what's next.
+- **From a studio idea** (docs/studio.md, "Ideas"; the home page's tasks say what to ask, ready to copy): the family
+  starts an idea on Tale Time Studio (a title, a category, a character, what it's about); you propose trees for it;
+  they pick one there, and can change it; you write the story from it. `uv run story drafts` lists the ideas and where
+  each one is; `uv run story drafts show <code or title>` prints one: the idea, the proposals, and the tree picked or
+  drawn, page by page, with what isn't finished.
+  - **"Propón árboles para la idea …":** follow `tools/prompts/trees.md`: two or three different trees inside the
+    category's budget, put on the idea with `uv run story drafts propose <idea> --file <file>` (a file in the
+    scratchpad, never in the repo). Nothing goes into `content/` yet. Stop: the family picks on the studio.
+  - **"Escribe la historia de la idea …":** only once the idea has a tree (picked, or drawn by the family); if it has
+    none, say so and stop. The tree is the family's seed and shape, so it replaces step 0 and the gates of steps 1 and
+    2: pick the story id from the idea's title, keep its category and character, then write the bible, the outline,
+    the text and the editor pass in one go (steps 1–4). The outline follows the tree page for page: the same forks,
+    choices, merges and endings in the same order, its beats made whole, the ids made slugs (`p3a` → `p03a-boots`).
+    Change the tree only where a rule of `outline.md` or a budget requires it, and say what and why in one line each.
+    Put `"draft": "<the idea's code>"` at the top of `provenance.json` (the studio links the story to its idea by
+    it), and in the steps' `notes` "from the studio idea <code> by <name>": only names go into the repo, never an
+    email. Then run `uv run story studio publish` and stop: present the story as at step 4's gate (the art style and
+    the cast are worth a look too), and say the family reads every path on the studio and approves the text there.
+- **The studio's approvals** ("Registra las aprobaciones del estudio"): on a story's page the family approves a
+  language's text once they've read every path, and later approves it for production (free or subscription, if it
+  isn't on the shelf yet). `uv run story approvals` lists the ones waiting; `uv run story approvals apply` records
+  them in the repo (the text: a provenance step, or a translation sheet's `approved`; publishing: the shelf in
+  `content/catalog.json`) and marks them recorded; `--dry-run` shows first. Show the user `git diff content`, then run
+  `uv run story studio publish` so the website shows it. Recording an approval for production doesn't publish:
+  `story publish production` still waits for the user to ask.
+- **An existing story:** run `uv run story status <id>`. It shows which steps are done, the story's stages in each language (idea, story, images, audio, publish; docs/studio.md, "Stages") and what's left to do, and by whom.
 - **A new language for a story:** step 6, once the story's first language is approved (step 4). Spanish means Latin American Spanish. The app speaks English and Spanish; another language also needs a narrator in `content/style/voice.json`, its closing lines in `content/app/narration.json` ("The End" and the lines after it, recorded once for every story), its wording in `tools/storytool/audio_text.py`, and the app's strings (`shared/.../i18n/`): say so before starting.
 
 ## The steps
@@ -36,11 +53,11 @@ For each step: **read its prompt in full** (`tools/prompts/<step>.md`, which cha
 | 1. Bible | `bible.md` | `bible.json`, `style/style.json` | **gate:** approve the value, shape and arc, the cast, the world, the "never" list and the story's own art style |
 | 2. Outline | `outline.md` | `outline.json` | **gate:** approve the shape (`uv run story paths <id>`) |
 | 3. Text | `text.md` | `story/<lang>.json` in the first language (`story/es.json`) | go straight on to step 4 |
-| 4. Editor pass | `edit.md` | edits `story/<lang>.json`, writes `review.md` | **gate:** the user reads every covering path. Never skipped. |
+| 4. Editor pass | `edit.md` | edits `story/<lang>.json`, writes `review.md`, then `uv run story studio publish` | **gate:** the user reads every covering path, on the studio, and approves the text there (recorded by `uv run story approvals apply`). Never skipped. |
 | 5. Shots | `shots.md` | `shots.json`, then `uv run story assets` | **gate:** approve the image requests |
-| 6. Translation (per language) | `translate.md` | the whole story in the language in its own `story/<lang>.json`, the bible's title, `translations/<lang>.json`, a section of `review.md`, then `uv run story assets` | **gate:** a native speaker reads every covering path in the language (`uv run story paths <id> --lang <lang>`); then the sheet's `status` becomes `approved` |
+| 6. Translation (per language) | `translate.md` | the whole story in the language in its own `story/<lang>.json`, the bible's title, `translations/<lang>.json`, a section of `review.md`, then `uv run story assets` | **gate:** a native speaker reads every covering path in the language (`uv run story paths <id> --lang <lang>`); then the sheet's `status` becomes `approved` (approved on the studio and recorded by `uv run story approvals apply`, or by hand when the user says so) |
 
-`uv run story assets` writes each story's requests into its own folder: `content/stories/<id>/REQUESTED_ASSETS.md` (after step 5; the pictures are the same in every language) and one `audio/<lang>/REQUESTED_AUDIO.md` per language (once the text exists, and for a translation once its sheet exists), written in that language for its narrator: exact scripts, voice direction, the narrator and the spec. The root files are only an index (status, method, narrators, app icon) linking each story's files. Each story has its own art style and characters; it shares them with another story only when the user asks (`styleFrom`, `from` in the bible). The story then waits for its images (which the user generates with an AI image tool outside the repo, from the prompts in its `REQUESTED_ASSETS.md`) and its narration, dropped into the folders those two files name. Nothing here generates them: no image model, no text-to-speech. Record a translation's narration only once its sheet is `approved`. To put the story on the shelf, add it to `content/catalog.json` as `free` or `subscription` once the user says which (an intro story is free; every subscription story opens with the monthly subscription or lifetime, so there's no product id: docs/purchases.md).
+`uv run story assets` writes each story's requests into its own folder: `content/stories/<id>/REQUESTED_ASSETS.md` (after step 5; the pictures are the same in every language) and one `audio/<lang>/REQUESTED_AUDIO.md` per language (once the text exists, and for a translation once its sheet exists), written in that language for its narrator: exact scripts, voice direction, the narrator and the spec. The root files are only an index (status, method, narrators, app icon) linking each story's files. Each story has its own art style and characters; it shares them with another story only when the user asks (`styleFrom`, `from` in the bible). The story then waits for its images (which the user generates with an AI image tool outside the repo, from the prompts in its `REQUESTED_ASSETS.md`) and its narration, dropped into the folders those two files name. Nothing here generates them: no image model, no text-to-speech. Record a translation's narration only once its sheet is `approved`. To put the story on the shelf, add it to `content/catalog.json` as `free` or `subscription` once the user says which (or the family approves it for production on the studio, which records both) (an intro story is free; every subscription story opens with the monthly subscription or lifetime, so there's no product id: docs/purchases.md).
 
 ## Presenting at a gate
 Keep it short:

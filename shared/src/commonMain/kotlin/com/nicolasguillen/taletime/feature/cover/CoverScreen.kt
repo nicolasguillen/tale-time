@@ -34,7 +34,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -42,6 +46,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -60,6 +65,7 @@ import com.nicolasguillen.taletime.domain.Access
 import com.nicolasguillen.taletime.domain.Book
 import com.nicolasguillen.taletime.domain.Download
 import com.nicolasguillen.taletime.domain.Language
+import com.nicolasguillen.taletime.feature.CoverCamera
 import com.nicolasguillen.taletime.feature.parents.ParentalGate
 import com.nicolasguillen.taletime.feature.shelf.BookCover
 import com.nicolasguillen.taletime.i18n.LocalLanguage
@@ -67,11 +73,20 @@ import com.nicolasguillen.taletime.i18n.LocalStrings
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
+/**
+ * @param onRead the book opens, as it is on its cover.
+ * @param preview the book as the shelf had it, shown until the cover's own is read, so it's there from the first frame.
+ * @param camera the camera on its way from the shelf, or into the book (feature/BookMotion).
+ * @param onBookPlaced where the book stands in the window, while nothing moves.
+ */
 @Composable
 fun CoverRoute(
     storyId: String,
-    onRead: (restart: Boolean) -> Unit,
+    onRead: (book: Book, restart: Boolean) -> Unit,
     onBack: () -> Unit,
+    preview: Book? = null,
+    camera: CoverCamera? = null,
+    onBookPlaced: (Rect) -> Unit = {},
     viewModel: CoverViewModel = koinViewModel(key = storyId) { parametersOf(storyId) },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -80,32 +95,47 @@ fun CoverRoute(
         viewModel.onEvent(CoverEvent.Shown)
         onStopOrDispose { viewModel.onEvent(CoverEvent.Hidden) }
     }
+    val shown = if (state.book == null && !state.missing) state.copy(book = preview) else state
     CoverScreen(
-        state,
+        shown,
         viewModel::onEvent,
         onRead = { restart ->
             // The title stops before the first page is read aloud.
             viewModel.onEvent(CoverEvent.OpenBook)
-            onRead(restart)
+            shown.book?.let { onRead(it, restart) }
         },
         onBack,
+        camera,
+        onBookPlaced,
     )
 }
 
+/**
+ * A book's cover: the book as it stands on the shelf, its title and what it is under it, and how to read it. Its
+ * background is the window's, so the shelf shows through while the camera comes from it ([camera]).
+ */
 @Composable
 fun CoverScreen(
     state: CoverUiState,
     onEvent: (CoverEvent) -> Unit,
     onRead: (restart: Boolean) -> Unit,
     onBack: () -> Unit,
+    camera: CoverCamera? = null,
+    onBookPlaced: (Rect) -> Unit = {},
 ) {
     val appLanguage = LocalLanguage.current
     var gate by remember { mutableStateOf(false) }
     var languages by remember { mutableStateOf(false) }
-    Box(Modifier.fillMaxSize().background(TaleColors.Paper)) {
+    val details = Modifier.graphicsLayer { alpha = camera?.details() ?: 1f }
+    Box(Modifier.fillMaxSize()) {
         val book = state.book
         if (book != null) {
-            BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+            BoxWithConstraints(
+                Modifier
+                    .fillMaxSize()
+                    .graphicsLayer { camera?.apply(this) }
+                    .windowInsetsPadding(WindowInsets.safeDrawing),
+            ) {
                 val wide = maxWidth > maxHeight && maxWidth >= 600.dp
                 // The language it's read in first: the app's own, when the story is published in it.
                 val first = book.entry.firstChoice(appLanguage.code)
@@ -119,7 +149,17 @@ fun CoverScreen(
                         else -> download
                     }
                 val actions: @Composable (Modifier) -> Unit = { modifier ->
-                    Actions(book, onRead, onEvent, download, onUnlock = { gate = true }, modifier)
+                    Actions(book, onRead, onEvent, download, onUnlock = { gate = true }, modifier.then(details))
+                }
+                val cover: @Composable (Modifier) -> Unit = { modifier ->
+                    TappableCover(
+                        book,
+                        open,
+                        modifier
+                            .onGloballyPositioned { if (camera?.still() != false) onBookPlaced(it.boundsInRoot()) }
+                            // Until the shelf's book has landed here, it's the one that's seen.
+                            .graphicsLayer { alpha = if (camera?.bookShown() != false) 1f else 0f },
+                    )
                 }
                 if (wide) {
                     // The cover on the left; on the right its caption at the top and the actions at the bottom.
@@ -127,9 +167,9 @@ fun CoverScreen(
                         Modifier.fillMaxSize().padding(horizontal = 96.dp, vertical = 24.dp),
                         horizontalArrangement = Arrangement.spacedBy(48.dp),
                     ) {
-                        TappableCover(book, open, Modifier.fillMaxHeight())
+                        cover(Modifier.fillMaxHeight())
                         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(24.dp)) {
-                            Caption(book, centered = false, Modifier.weight(1f).verticalScroll(rememberScrollState()))
+                            Caption(book, centered = false, Modifier.weight(1f).verticalScroll(rememberScrollState()).then(details))
                             actions(Modifier.widthIn(max = 560.dp).fillMaxWidth())
                         }
                     }
@@ -145,8 +185,8 @@ fun CoverScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(20.dp),
                         ) {
-                            TappableCover(book, open, Modifier.padding(top = 64.dp).widthIn(max = 320.dp).fillMaxWidth(0.72f))
-                            Caption(book, centered = true)
+                            cover(Modifier.padding(top = 64.dp).widthIn(max = 320.dp).fillMaxWidth(0.72f))
+                            Caption(book, centered = true, details)
                         }
                         actions(
                             Modifier
@@ -157,14 +197,14 @@ fun CoverScreen(
                         )
                     }
                 }
-                HomeButton(onClick = onBack, modifier = Modifier.padding(12.dp))
+                HomeButton(onClick = onBack, modifier = details.padding(12.dp))
                 // Once it's downloaded, every language it's published in is on the device: the cog switches between them.
                 if (book.downloaded && book.languages.size > 1) {
                     RoundButton(
                         TaleIcons.Cog,
                         contentDescription = LocalStrings.current.storyLanguage,
                         onClick = { languages = true },
-                        modifier = Modifier.align(Alignment.TopEnd).padding(12.dp),
+                        modifier = Modifier.align(Alignment.TopEnd).then(details).padding(12.dp),
                         size = 60.dp,
                         container = TaleColors.Cream,
                         content = TaleColors.Ink,
@@ -203,7 +243,10 @@ fun CoverScreen(
     }
 }
 
-/** The cover, with its title drawn on it as on the shelf. [onOpen] is null while the book is locked. */
+/**
+ * The book as it stands on the shelf: its picture, with its title on it only while there's no picture yet. [onOpen] is
+ * null while the book is locked.
+ */
 @Composable
 private fun TappableCover(
     book: Book,
@@ -220,12 +263,16 @@ private fun TappableCover(
                 .squish(interaction)
                 .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onOpen)
         },
+        withTitle = book.cover == null,
+        // It takes over from the shelf's, already on the screen.
+        crossfade = false,
     )
 }
 
 /**
- * What the book is, under its cover like a caption, one "key: value" line each: the ages it's for, its languages'
- * flags, and until it's downloaded how many endings it has and its price (free, or with a subscription).
+ * What the book is, under its cover like a caption: its title (unless it's on the cover, which has no picture yet),
+ * then one "key: value" line each: the ages it's for, its languages' flags, and until it's downloaded how many endings
+ * it has and its price (free, or with a subscription).
  */
 @Composable
 private fun Caption(
@@ -239,6 +286,14 @@ private fun Caption(
         horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
+        if (book.cover != null) {
+            Text(
+                book.title(LocalLanguage.current.code),
+                style = Tale.type.heading,
+                textAlign = if (centered) TextAlign.Center else TextAlign.Start,
+                modifier = Modifier.padding(bottom = 8.dp),
+            )
+        }
         if (book.entry.ageBand.isNotEmpty()) CaptionLine(strings.agesKey, strings.ageRange(book.entry.ageBand))
         // Once it's downloaded, the endings found say how many there are.
         val endings = book.endingCount

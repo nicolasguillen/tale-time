@@ -8,6 +8,7 @@ import ssl
 import subprocess
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 
 import certifi
 
@@ -26,6 +27,30 @@ def decode(value: dict):
         if kind in value:
             return value[kind]
     return None
+
+
+def encode(value) -> dict:
+    """Plain Python as a Firestore REST value."""
+    if value is None:
+        return {"nullValue": None}
+    if isinstance(value, bool):
+        return {"booleanValue": value}
+    if isinstance(value, int):
+        return {"integerValue": str(value)}
+    if isinstance(value, float):
+        return {"doubleValue": value}
+    if isinstance(value, str):
+        return {"stringValue": value}
+    if isinstance(value, (list, tuple)):
+        return {"arrayValue": {"values": [encode(v) for v in value]}}
+    if isinstance(value, dict):
+        return {"mapValue": {"fields": {str(k): encode(v) for k, v in value.items()}}}
+    raise TypeError(f"can't store a {type(value).__name__} in Firestore")
+
+
+def now() -> dict:
+    """The current time as a Firestore REST timestamp."""
+    return {"timestampValue": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")}
 
 
 def fields(doc: dict) -> dict:
@@ -65,6 +90,14 @@ class Firestore:
             raise SystemExit(f"Firestore said {e.code}: {e.read().decode(errors='replace')[:300]}") from None
         except urllib.error.URLError as e:
             raise SystemExit(f"Couldn't reach Firestore: {e.reason}") from None
+
+    def patch(self, collection: str, doc_id: str, values: dict) -> None:
+        """Sets these fields of an existing document (plain Python, or REST values for timestamps); a field given as
+        None is deleted."""
+        mask = "&".join(f"updateMask.fieldPaths={name}" for name in values)
+        body = {name: v if isinstance(v, dict) and len(v) == 1 and "timestampValue" in v else encode(v)
+                for name, v in values.items() if v is not None}
+        self._call("PATCH", f"{self.base}/{collection}/{doc_id}?{mask}&currentDocument.exists=true", {"fields": body})
 
     def query(self, collection: str, equals: tuple[str, str] | None = None) -> list[dict]:
         """Every document of a collection (or those whose field equals a string), as REST documents."""

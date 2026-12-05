@@ -81,6 +81,7 @@ val featureModule =
                 player = get(),
                 skipReading = get<AgentFlags>().skipReading,
                 at = params.values.getOrNull(2) as String?,
+                waitForCover = params.values.getOrNull(3) as Boolean? ?: false,
             )
         }
         viewModelOf(::ParentsViewModel)

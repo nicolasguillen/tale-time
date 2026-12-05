@@ -6,7 +6,7 @@ This file holds what every session needs: the rules, the layout and how to check
 
 | Working on | Read |
 |---|---|
-| Writing, translating or revising a story (`/new-story`), the studio's drafts and notes | [docs/writing.md](docs/writing.md) |
+| Writing, translating or revising a story (`/new-story`), the studio's ideas, approvals and notes | [docs/writing.md](docs/writing.md) |
 | The story, catalog and published formats, budgets, `story check` | [docs/story-format.md](docs/story-format.md) |
 | The content folders, the `story` CLI, image and narration requests, delivering files, originals | [docs/pipeline.md](docs/pipeline.md) |
 | Making, reviewing and delivering pictures | [docs/assets.md](docs/assets.md) |
@@ -16,7 +16,7 @@ This file holds what every session needs: the rules, the layout and how to check
 | The subscription, the paywall, RevenueCat, the stores' privacy answers | [docs/purchases.md](docs/purchases.md) |
 | The shelf, what the app downloads, the channels, packaging, publishing | [docs/distribution.md](docs/distribution.md) |
 | Firebase, the website and its privacy policy, deploys, "approve the corrections" | [docs/firebase.md](docs/firebase.md) |
-| Tale Time Studio, the family's private website | [docs/studio.md](docs/studio.md) |
+| Tale Time Studio, the family's private website: the stages, the tasks, ideas and approvals | [docs/studio.md](docs/studio.md) |
 | Store releases (fastlane) | [docs/releases.md](docs/releases.md) |
 
 A rule every session needs goes here; anything else goes in the doc for its area.

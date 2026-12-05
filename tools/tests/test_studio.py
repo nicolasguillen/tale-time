@@ -187,3 +187,18 @@ def test_both_rules_files_let_in_the_same_readers():
 
     assert readers("storage.rules") == readers("firestore.rules")
     assert len(readers("storage.rules")) == 2
+
+
+def test_each_story_comes_with_its_stages_and_what_is_left_to_do(content, tmp_path):
+    stage(content)
+    (content / "style").mkdir()
+    (content / "style" / "voice.json").write_text(json.dumps({"narrators": {"en": {}, "es": {}}}))
+    (content / "stories" / "tiny" / "provenance.json").write_text(json.dumps({"draft": "AbCdEf123", "steps": []}))
+    _, data = build(content, tmp_path)
+    (story,) = data["stories"]
+    assert data["languages"] == ["en", "es"]
+    assert story["idea"] == "AbCdEf123"
+    # Spanish is the first row, though the tiny story was written in English (its Spanish is a draft translation).
+    assert list(story["tracks"]) == ["es", "en"] and story["tracks"]["es"]["first"]
+    assert story["tracks"]["es"]["current"] == "story"
+    assert {"lang": "en", "stage": "story", "who": "claude", "what": "edit"} in story["tasks"]

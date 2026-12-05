@@ -1,14 +1,29 @@
 # Tale Time Studio
 
 The family's private website: **https://tale-time-studio.web.app**. It shows `content/` as it is, to two Google
-accounts only, lets them suggest corrections to the stories' words, and lets them draft new stories as a tree of
-choices. It's never part of what the app downloads, and it changes nothing the app does.
+accounts only: where every story is in the making and what's left to do, the stories themselves, and the ideas for
+new ones. The family suggests corrections there, starts ideas, picks one of the trees Claude proposes for each, and
+approves a story's text and its publishing. It's never part of what the app downloads, and it changes nothing the app
+does.
 
 ## What it shows
 
-- **Historias / Stories:** **＋ Nueva historia** (a new draft, below), the drafts, then every story that has started
-  the pipeline, the shelf's first. Each story has:
+- **Inicio / Home** (the first page): the five **stages** (below) as columns, with a card in the column each idea is
+  at, and each story in each of its languages (its cover, where it is, a bar of the pictures or clips delivered, "ya
+  en la app" when it's live without its narration). Under them, **Pendiente**: every task left, grouped by who does
+  it: **Tú** (the family, here on the website), **Claude** (in Claude Code) and **Codex** (the pictures). Each of
+  Claude's and Codex's tasks has the request to give them, ready to copy ("Propón árboles para la idea “…”"). The
+  approvals given here and the corrections waiting to be applied are Claude's tasks too, and so are the notes.
+  **＋ Nueva idea** starts an idea. **Idioma** above the columns shows one language (Spanish when the page opens), or
+  **Todos**; the counts, the cards and the tasks follow it.
+- **Historias / Stories:** the ideas not written yet (below), then every story that has started the pipeline, the
+  shelf's first, each with its stages in every language, Spanish first: five numbered steps, the one it's at ringed, the done ones
+  green, and a line on where it is. Each story has:
   - its cover, its title in every language, and its pitch;
+  - its **stages** in each language, and the approvals they wait for: **Aprobar el texto en …** once every path has
+    been read in that language, and **Aprobar la publicación en …** once the pictures and the narration are there
+    (with gratis or suscripción, while it isn't on the shelf). An approval waits for Claude to record it (below);
+    whoever gave it can withdraw it until then;
   - a ▶ next to every text that has its clip (the title, each page, each question and each choice), in the language
     being read, to hear it while reading or correcting;
   - the **tree of choices**: every page, top to bottom. Tapping one reads it in a panel, with its picture and its
@@ -36,8 +51,9 @@ The page opens in Spanish; the button at the top switches to English and remembe
 | The pages (plain HTML, CSS and JavaScript modules, no build step; Firebase's SDK from gstatic) | `studio/` |
 | What they show: `data.json` and `media/` (every delivered picture as WebP at the app's sizes, style anchors and sheets too, every delivered clip as AAC, the placeholders) | built by `uv run story studio` into `content/.build/studio/`, uploaded by `uv run story studio publish` to `studio/` in the bucket |
 | Who can read it | `backend/storage.rules` (`studio/`) |
-| The corrections, the notes and the drafts | Firestore, collections `corrections`, `notes` and `drafts`; `backend/firestore.rules` |
-| A draft's tree (pure functions: adding, joining, deleting pages, the measures, the ＋ nodes) | `studio/draft.js`; drawn by `studio/tree.js`, like a story's |
+| The corrections, the notes, the ideas and the approvals | Firestore, collections `corrections`, `notes`, `drafts` (the ideas) and `approvals`; `backend/firestore.rules` |
+| Where each story is, and its tasks | `tools/storytool/stages.py`, from the repo, into `data.json` (each story's `tracks` and `tasks`); `studio/stages.js` adds what only Firestore knows (the ideas, the approvals not recorded yet, the corrections, the notes) |
+| An idea's tree (pure functions: adding, joining, deleting pages, the measures, the ＋ nodes, picking a proposal) | `studio/draft.js`; drawn by `studio/tree.js`, like a story's |
 | The site | Firebase Hosting, site `tale-time-studio` (target `studio` in `.firebaserc`), with its own Content-Security-Policy in `firebase.json` |
 | Sign-in | Firebase Authentication, Google only; the web app "Tale Time Studio" (`studio/config.js`, not secret) |
 | Reading from the bucket in the browser | the bucket's CORS (`backend/cors.json`) |
@@ -85,16 +101,51 @@ the story a count. Both accounts can delete any note (🗑, once it's confirmed)
 never applied by themselves: ask Claude to look at them. `uv run story notes [<story id>…]` lists them, story by story
 and page by page, with names only.
 
-## Drafts
+## Stages
 
-**＋ Nueva historia** on **Historias** starts a draft: a story imagined by hand, before the pipeline. It's only for the
-family: it's never published and never reaches the app. Both accounts can open, change and delete every draft:
-**🗑 Borrar el borrador**, at the top of a draft or on its card, deletes it for good once it's confirmed.
+Every story goes through five stages in Spanish, its first language (since 2026-12-01; a story written in English
+before then still has Spanish as its first row, its Spanish being the translation):
 
-A draft has a title, a category (Intro, Principiante, Avanzado or Muy avanzado, with the plan's budgets: plan.md §4), a
-character (a recurring one, or another), what it's about, and its **tree of choices**, drawn like a story's. Tapping a
-page opens it next to the tree, to write its words (with its word count against the category's budget) and to shape
-the story:
+| # | Stage | Done when | Who |
+|---|---|---|---|
+| 1 | **Idea** | the idea is on the website, Claude proposed trees for it and the family picked one (or drew their own) | the family, then Claude |
+| 2 | **Historia** | Claude wrote it from the tree (bible, outline, text, editor pass), and the family read every path and approved the text here | Claude, then the family |
+| 3 | **Ilustraciones** | the shot list and its requests (`REQUESTED_ASSETS.md`), then every picture made and delivered | Claude, then Codex |
+| 4 | **Narración** | every clip recorded with ElevenLabs and delivered, none saying old words | Claude |
+| 5 | **Publicación** | the family approved it for production here, and Claude published it, with its narration | the family, then Claude |
+
+Once Spanish is live with its text approved, every other language the app reads stories in (a narrator in
+`content/style/voice.json`) goes through **2, 4 and 5** (sooner if it's already written): the translation, read and approved by a native speaker; its
+narration; its publishing. The pictures are the same in every language. A story live without its narration is
+published again once its narration is there.
+
+Everything here comes from the repo (`tools/storytool/stages.py`): the story's files, its `provenance.json` (where the
+approvals are recorded, and the idea it was written from), the shelf (`content/catalog.json`) and what's live
+(`content/production.json`, written by `story publish production`). `uv run story status <id>` prints the same.
+
+## Ideas
+
+**＋ Nueva idea** (on Inicio or Historias) starts an idea: a story imagined before the pipeline. It's only for the
+family: it's never published and never reaches the app. Both accounts can open, change and delete every idea:
+**🗑 Borrar la idea**, at the top of an idea or on its card, deletes it for good once it's confirmed.
+
+An idea has a title, a category (Intro, Principiante, Avanzado or Muy avanzado, with the plan's budgets: plan.md §4), a
+character (a recurring one, or another) and what it's about. Then:
+
+1. **Claude proposes trees.** Ask Claude in Claude Code ("Propón árboles para la idea “…”", ready to copy on the
+   idea): it writes two or three different trees for it (`tools/prompts/trees.md`), inside the category's budget, and
+   puts them on the idea (`uv run story drafts propose`). Each shows as a tab under **Propuestas de Claude**: its
+   name, what sets it apart, its measures, and its tree, a beat per page; tapping a page reads it.
+2. **The family picks one** (**Elegir esta**). It becomes the idea's own tree, under **Tu árbol**, to change at will
+   (below). Picking another later replaces it, after a warning if it was changed. Without the proposals, **O dibuja el
+   árbol tú** starts a tree by hand.
+3. **Claude writes the story from it** ("Escribe la historia de la idea “…”"): the `/new-story` skill takes the idea's
+   category, character and tree as the seed and the shape of the outline, writes the bible, the outline, the text and
+   the editor pass, and puts the story on the website, linked to its idea. The idea's card then leads to the story,
+   and the family reads it there.
+
+**Tu árbol** is drawn like a story's tree. Tapping a page opens it next to the tree, to write its words (with its word
+count against the category's budget) and to shape the story:
 
 - **Página / Decisión / Final:** a page goes on to one page; a choice asks a question and its two cards (A and B) lead
   to two pages; an ending ends a path (happy, cozy, silly or best; its name is optional, the app never shows it).
@@ -110,13 +161,32 @@ Above the tree, the measures: pages, choices, endings, complete paths and their 
 every page in order.
 
 Everything is saved a moment after the typing stops ("Guardado" at the top). Each change is made in a Firestore
-transaction on the draft as it is at that moment, so two people working on different pages don't undo each other's
-work (two people typing on the same page: the last one wins). The page reads the draft again when it comes back to the
+transaction on the idea as it is at that moment, so two people working on different pages don't undo each other's
+work (two people typing on the same page: the last one wins). The page reads the idea again when it comes back to the
 front.
 
-**From a draft to a story.** Ask Claude in Claude Code to write the story from the draft (by its title, or its code at
-the bottom of its page). `uv run story drafts show <draft>` prints it as Markdown, and the `/new-story` skill takes its
-idea, category, character and tree as the seed and the shape of the outline, through the usual steps and gates.
+## Approvals
+
+On a story's page, the stages box asks for the approvals the story waits for, in each language:
+
+- **Aprobar el texto en …**: every path has been read in that language and the words are right. For the story's first
+  language it's recorded as a step of its `provenance.json` (`{"step": "approval", "what": "text", "lang": …}`); for
+  a translation, its sheet's `status` becomes `approved` (`translations/<lang>.json`).
+- **Aprobar la publicación en …**: the pictures and the narration are there, and it can go to production. The story
+  goes on the shelf (`content/catalog.json`), gratis or suscripción as picked, if it isn't there yet, and the language
+  joins its `approved` list. Publishing it is still `story publish production`, when the user asks.
+
+An approval waits in Firestore, pending, until Claude records it in the repo ("Registra las aprobaciones del
+estudio"), like a correction:
+
+```
+uv run story approvals                  the pending ones
+uv run story approvals apply [<id>…]    record them in the repo and mark them recorded (--dry-run: show only)
+uv run story approvals reject <id>…     mark them rejected
+```
+
+Then look at `git diff content`, and `uv run story studio publish` so the website shows it. Only names go into the
+repo, never an email.
 
 ## Commands
 
@@ -127,8 +197,10 @@ uv run story studio                  build what the website shows (content/.buil
 uv run story studio publish          build it and upload it (studio/ in the bucket), deleting what it no longer uses
 uv run story corrections …           the corrections (above): list, approve, reject
 uv run story notes [<story id>…]     the notes (above), per story and page
-uv run story drafts                  the drafts, the last changed first
-uv run story drafts show <draft>     one draft as Markdown (its code, the start of it, or its title)
+uv run story approvals …             the approvals (above): list, apply, reject
+uv run story drafts                  the ideas, the last changed first, with where each one is
+uv run story drafts show <idea>      one idea as Markdown (its code, the start of it, or its title): its proposals and its tree
+uv run story drafts propose <idea> --file <file>   check proposed trees and put them on the idea (tools/prompts/trees.md)
 ```
 
 From the repo root, only when asked:
@@ -149,7 +221,10 @@ cd studio && python3 -m http.server 5056 --bind 127.0.0.1
 ```
 
 Upload `content/.build/studio/` into the Storage emulator (`POST http://127.0.0.1:9199/v0/b/tale-time-b537d.firebasestorage.app/o?name=studio%2F<path>`
-with `Authorization: Bearer owner`), then open http://127.0.0.1:5056/?emulators. The emulator's Google window takes any
+with `Authorization: Bearer owner`; send `data.json` as `application/octet-stream`, since the emulator refuses JSON
+bodies over 100 KB, and the placeholder SVGs with a multipart upload that names `image/svg+xml`, or they don't show),
+then open http://127.0.0.1:5056/?emulators. The emulator's Google window takes any
 email ("Add new account"); `studioTest.signInAs('<email>')` in the console does the same (the rules still let in only
-the two accounts). The corrections and drafts commands talk to the emulator with
+the two accounts: to try it, start the emulators from a copy of `firebase.json` and the rules with a test email's
+hash added). The corrections, drafts and approvals commands talk to the emulator with
 `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080`, and to a copy of the repo with `STORY_ROOT=<copy>`.

@@ -475,6 +475,7 @@ details.archive[open] > summary { margin-bottom: 0.4rem; }
 .del:focus-visible { outline: 3px solid var(--night); outline-offset: 2px; }
 .draft-head .eyebrow .del { margin-left: auto; }
 .draft-card h3 { margin: 0; font-size: 1.25rem; }
+.draft-card .eyebrow { padding-right: 2.4rem; }
 .draft-card p { margin: 0; }
 .draft-card .pitch { -webkit-line-clamp: 2; }
 
@@ -546,3 +547,97 @@ details.archive[open] > summary { margin-bottom: 0.4rem; }
 .danger-zone { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0; padding-top: 0.6rem; border-top: 1px dashed var(--line); }
 .next-card { max-width: 50rem; }
 @media (max-width: 960px) { .tree-wrap.draft-wrap { grid-template-columns: 1fr; } }
+
+/* Stages: the home page's board, each story's steps and the task list ------------------------------------------------ */
+
+.home-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: -0.4rem 0 1rem; }
+.home-langs .segs { margin-left: 0; }
+.home-langs .seg { font-size: 0.9rem; padding: 0.3rem 0.85rem; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
+@media (max-width: 1100px) { .board { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .board { grid-template-columns: minmax(0, 1fr); } }
+.col { background: var(--page); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.75rem; min-width: 0; }
+.col header { display: flex; align-items: center; gap: 0.5rem; }
+.col h2 { margin: 0; font-size: 1.05rem; }
+.col .num { flex: none; display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--night); color: var(--cream); font-weight: 700; font-size: 0.85rem; }
+.col .count { margin-left: auto; font-size: 0.8rem; color: var(--ink-soft); }
+.col-hint { margin: 0.35rem 0 0.7rem; font-size: 0.78rem; line-height: 1.4; color: var(--ink-soft); }
+.scards { display: grid; gap: 0.5rem; }
+.col .empty { margin: 0; font-size: 0.85rem; color: var(--ink-soft); font-style: italic; }
+.board-note { margin-top: 0.6rem; }
+.scard { display: flex; gap: 0.6rem; align-items: flex-start; background: var(--cream); border: 1px solid var(--line); border-radius: 12px; padding: 0.5rem; text-decoration: none; color: var(--ink); box-shadow: 0 1px 2px rgba(58, 44, 36, 0.06); transition: transform 0.15s, border-color 0.15s; }
+.scard:hover { transform: translateY(-1px); border-color: var(--brown); }
+.scard.idea { background: #fffdf6; border-style: dashed; }
+.scard.done { opacity: 0.8; }
+.scard.done .scard-status::before { content: "✓ "; color: var(--green); font-weight: 700; }
+.scard.approved { border-color: var(--green); }
+.scard-cover { flex: none; width: 2.6rem; aspect-ratio: 3 / 4; border-radius: 6px; overflow: hidden; background: var(--mat); }
+.scard-cover img { height: 100%; object-fit: cover; }
+.scard-body { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; flex: 1; }
+.scard-title { font-weight: 700; font-size: 0.9rem; line-height: 1.25; overflow-wrap: anywhere; }
+.scard-title .flag { font-size: 0.95rem; }
+.scard-meta { font-size: 0.75rem; color: var(--ink-soft); }
+.scard-status { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.3; }
+.scard progress { width: 100%; height: 0.4rem; }
+progress { appearance: none; border: 0; border-radius: 999px; background: var(--mat); overflow: hidden; }
+progress::-webkit-progress-bar { background: var(--mat); border-radius: 999px; }
+progress::-webkit-progress-value { background: var(--green); border-radius: 999px; }
+progress::-moz-progress-bar { background: var(--green); border-radius: 999px; }
+.chip.live { background: #dbe4f3; white-space: normal; }
+.scard-body .chip { align-self: flex-start; }
+.chip.small { font-size: 0.7rem; }
+
+/* One language of a story: its stages as numbered steps, the one it's at ringed. */
+.tracks { display: grid; gap: 0.35rem; margin-top: auto; padding-top: 0.5rem; border-top: 1px dashed var(--line); }
+.track { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.55rem; font-size: 0.82rem; }
+.track .where { color: var(--ink-soft); }
+.track.finished .where::before { content: "✓ "; color: var(--green); font-weight: 700; }
+.stepper { display: inline-flex; gap: 0.2rem; list-style: none; margin: 0; padding: 0; }
+.stepper li { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; font-size: 0.68rem; font-weight: 700; background: var(--page); border: 1.5px solid var(--line); color: var(--ink-soft); }
+.stepper li.done { background: var(--green); border-color: var(--green); color: #fff; }
+.stepper li.doing { background: #fff1cc; border-color: var(--amber); color: var(--ink); }
+.stepper li.now { box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--night); }
+
+/* On a story's page: its stages per language, and the approvals they wait for. */
+.stages-box { display: grid; gap: 0.6rem; margin-top: 1.1rem; padding: 0.75rem 0.9rem; background: var(--page); border: 1px solid var(--line); border-radius: 12px; }
+.stages-box .track { font-size: 0.9rem; }
+.approve, .approved { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin: -0.1rem 0 0.2rem 1.6rem; }
+.approve .btn { background: var(--green); }
+.approve .btn:hover { background: #5f8a3e; }
+.approve .btn:disabled { opacity: 0.6; cursor: progress; }
+.approved { font-size: 0.88rem; color: #4f7232; }
+.shelf-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; font-size: 0.9rem; }
+.shelf-pick label { display: inline-flex; align-items: center; gap: 0.25rem; cursor: pointer; }
+
+/* What's left to do, by who does it. */
+.todo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1rem; align-items: start; }
+.todo-col { background: var(--cream); border: 1px solid var(--line); border-top: 5px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; box-shadow: var(--shadow); }
+.todo-col.who-you { border-top-color: var(--gold); }
+.todo-col.who-claude { border-top-color: var(--amber); }
+.todo-col.who-codex { border-top-color: var(--lilac); }
+.todo-col h3 { display: flex; align-items: baseline; gap: 0.5rem; }
+.todo-col h3 .count { margin-left: auto; font-size: 0.85rem; background: var(--mat); border-radius: 999px; padding: 0 0.55rem; }
+.todo { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.task { display: grid; gap: 0.3rem; padding-bottom: 0.6rem; border-bottom: 1px dotted var(--line); }
+.task:last-child { border-bottom: 0; padding-bottom: 0; }
+.task-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 0.6rem; }
+.task-head a { color: var(--ink); font-weight: 700; text-decoration: none; }
+.task-head a:hover { text-decoration: underline; }
+.task-meta { display: inline-flex; align-items: center; gap: 0.35rem; }
+.ask { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; margin: 0; }
+.ask code { white-space: normal; overflow-wrap: anywhere; font-size: 0.8rem; background: #fff; border: 1px solid var(--line); padding: 0.15rem 0.45rem; }
+.tag.st-idea { background: #f1ebf7; }
+.tag.st-story { background: #fde7b0; }
+.tag.st-images { background: #fbe9e5; }
+.tag.st-audio { background: #dbe4f3; }
+.tag.st-publish { background: #dfe9cf; }
+
+/* An idea's page: where it is, Claude's proposals, then its own tree. */
+.idea-stage { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; color: var(--ink-soft); }
+.written { margin: 0; font-weight: 700; }
+.proposal-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+.proposal-tabs b { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--amber); color: #fff; font-size: 0.72rem; }
+.proposal-card { margin-bottom: 0.9rem; max-width: 62rem; }
+.proposal-card p { margin: 0 0 0.6rem; }
+.pick-row { margin: 0.75rem 0 0 !important; }
+.next-card .ask { margin: 0.25rem 0 0.75rem; }

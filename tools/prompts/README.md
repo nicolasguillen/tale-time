@@ -5,6 +5,7 @@ The instructions for each writing step of the pipeline. They're run **in Claude 
 | Step | Prompt | Writes | Format | Review gate |
 |---|---|---|---|---|
 | 0 | [seeds.md](seeds.md) | nothing (a list in the chat) | | the user picks or mixes one |
+| 0 (from the studio) | [trees.md](trees.md) | 2–3 proposed trees, put on the studio idea by `story drafts propose` | the studio's tree | the family picks one on the studio (and can change it) |
 | 1 | [bible.md](bible.md) | `bible.json` | `schema/bible.schema.json` | the user approves |
 | 2 | [outline.md](outline.md) | `outline.json` | `schema/outline.schema.json` | the user approves the map (`story paths`) |
 | 3 | [text.md](text.md) | `story/<lang>.json` in the first language | `schema/story.schema.json` | (straight on to step 4) |
@@ -20,8 +21,8 @@ Reference guides the step prompts point to. They hold the storytelling knowledge
 
 | Guide | What it holds | Read by |
 |---|---|---|
-| [craft/values.md](craft/values.md) | The values (the ids of `craft.value`), showing without preaching, fork pairs that fit each value, the values for each band, pitfalls, representation | seeds, bible, outline, text, edit, translate |
-| [craft/structures.md](craft/structures.md) | The arc on every path, pacing, page turns, the shapes (`craft.structure`) and arcs (`craft.arc`) and how each one branches, endings, hooks, mistakes | seeds, bible, outline, text, edit, translate |
+| [craft/values.md](craft/values.md) | The values (the ids of `craft.value`), showing without preaching, fork pairs that fit each value, the values for each band, pitfalls, representation | seeds, trees, bible, outline, text, edit, translate |
+| [craft/structures.md](craft/structures.md) | The arc on every path, pacing, page turns, the shapes (`craft.structure`) and arcs (`craft.arc`) and how each one branches, endings, hooks, mistakes | seeds, trees, bible, outline, text, edit, translate |
 | [craft/ages.md](craft/ages.md) | What each band can follow and feel: words, sentence length, feelings, dialogue, themes, what to avoid | every step |
 
 ## Rules for editing prompts

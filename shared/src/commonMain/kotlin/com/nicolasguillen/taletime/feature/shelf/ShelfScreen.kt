@@ -34,8 +34,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -52,20 +56,26 @@ import com.nicolasguillen.taletime.designsystem.TaleIcons
 import com.nicolasguillen.taletime.designsystem.squish
 import com.nicolasguillen.taletime.domain.Book
 import com.nicolasguillen.taletime.domain.Download
+import com.nicolasguillen.taletime.feature.ShelfCamera
 import com.nicolasguillen.taletime.feature.parents.ParentalGate
 import com.nicolasguillen.taletime.i18n.LocalLanguage
 import com.nicolasguillen.taletime.i18n.LocalStrings
 import org.koin.compose.viewmodel.koinViewModel
 import kotlin.math.roundToInt
 
+/**
+ * @param onOpenBook an open book was tapped, standing where it is in the window (null if that isn't known).
+ * @param camera the camera on its way to a book's cover, or back (feature/BookMotion), or null.
+ */
 @Composable
 fun ShelfRoute(
-    onOpenBook: (String) -> Unit,
+    onOpenBook: (Book, Rect?) -> Unit,
     onOpenParents: () -> Unit,
+    camera: ShelfCamera?,
     viewModel: ShelfViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    ShelfScreen(state, viewModel::onEvent, onOpenBook, onOpenParents)
+    ShelfScreen(state, viewModel::onEvent, onOpenBook, onOpenParents, camera)
 }
 
 /** What the parental gate stands in front of. */
@@ -82,16 +92,28 @@ private sealed interface Gate {
 fun ShelfScreen(
     state: ShelfUiState,
     onEvent: (ShelfEvent) -> Unit,
-    onOpenBook: (String) -> Unit,
+    onOpenBook: (Book, Rect?) -> Unit,
     onOpenParents: () -> Unit,
+    camera: ShelfCamera? = null,
 ) {
     val strings = LocalStrings.current
     val language = LocalLanguage.current
     var gate by remember { mutableStateOf<Gate?>(null) }
+    // Where each book stands, while the shelf is still.
+    val places = remember { mutableMapOf<String, Rect>() }
+    val rest = { camera?.rest() ?: 1f }
     Box(Modifier.fillMaxSize().background(TaleColors.Paper)) {
-        Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .graphicsLayer { camera?.apply(this) }
+                .windowInsetsPadding(WindowInsets.safeDrawing),
+        ) {
             Row(
-                Modifier.fillMaxWidth().padding(start = 24.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
+                Modifier
+                    .fillMaxWidth()
+                    .graphicsLayer { alpha = rest() }
+                    .padding(start = 24.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text("Tale Time", style = Tale.type.title, modifier = Modifier.weight(1f))
@@ -107,7 +129,10 @@ fun ShelfScreen(
             Bookshelf(
                 books = state.books,
                 // An open book opens its cover; a locked one asks for a grown-up, then RevenueCat's paywall.
-                onTap = { book -> if (book.open) onOpenBook(book.id) else gate = Gate.Unlock(book.id) },
+                onTap = { book -> if (book.open) onOpenBook(book, places[book.id]) else gate = Gate.Unlock(book.id) },
+                onPlaced = { id, at -> if (rest() == 1f) places[id] = at },
+                flying = camera?.book,
+                rest = rest,
                 modifier = Modifier.weight(1f).fillMaxWidth(),
             )
         }
@@ -144,12 +169,18 @@ private val BelowBooks = PlankTop + PlankFront + PlankShadow - BookSink
 
 /**
  * Wooden shelves with the books standing on them, as many to a shelf as fit. Whole shelves fill the screen, down to
- * its bottom, empty ones too; more books than that scroll.
+ * its bottom, empty ones too; more books than that scroll. While the camera goes to the [flying] book's cover, the
+ * rest of the shelf fades: [rest] is how much of it is still there.
+ *
+ * @param onPlaced where each book stands in the window.
  */
 @Composable
 private fun Bookshelf(
     books: List<Book>,
     onTap: (Book) -> Unit,
+    onPlaced: (String, Rect) -> Unit,
+    flying: String?,
+    rest: () -> Float,
     modifier: Modifier = Modifier,
 ) {
     BoxWithConstraints(modifier) {
@@ -168,12 +199,19 @@ private fun Bookshelf(
         val shelves = maxOf(rows.size, onScreen)
         LazyColumn(Modifier.fillMaxSize()) {
             items(shelves) { index ->
-                Shelf(Modifier.fillMaxWidth().height(shelfHeight)) {
+                Shelf(Modifier.fillMaxWidth().height(shelfHeight), rest) {
                     val row = rows.getOrNull(index)
                     if (row != null) {
                         Row(horizontalArrangement = Arrangement.spacedBy(BookGap)) {
                             for (book in row) {
-                                BookOnShelf(book, onClick = { onTap(book) }, Modifier.width(bookWidth))
+                                BookOnShelf(
+                                    book,
+                                    onClick = { onTap(book) },
+                                    Modifier
+                                        .width(bookWidth)
+                                        .onGloballyPositioned { onPlaced(book.id, it.boundsInRoot()) }
+                                        .graphicsLayer { if (book.id != flying) alpha = rest() },
+                                )
                             }
                         }
                     }
@@ -183,14 +221,21 @@ private fun Bookshelf(
     }
 }
 
-/** One shelf: a wooden plank across the screen with [books] standing on it. */
+/** One shelf: a wooden plank across the screen with [books] standing on it. The plank is there as much as [rest]. */
 @Composable
 private fun Shelf(
     modifier: Modifier,
+    rest: () -> Float,
     books: @Composable () -> Unit,
 ) {
     Box(modifier) {
-        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = ShelfSide - 10.dp)) {
+        Column(
+            Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .graphicsLayer { alpha = rest() }
+                .padding(horizontal = ShelfSide - 10.dp),
+        ) {
             val wood = RoundedCornerShape(4.dp)
             Column(Modifier.fillMaxWidth().clip(wood)) {
                 Box(Modifier.fillMaxWidth().height(PlankTop).background(TaleColors.ShelfTop))
@@ -227,30 +272,36 @@ private fun BookOnShelf(
         modifier
             .squish(interaction)
             .clickable(interactionSource = interaction, indication = null, role = Role.Button, onClick = onClick),
+        // The picture says which book it is: a title over a cover this small hides half of it. A book with no
+        // picture yet keeps its title, or every placeholder would look the same.
+        withTitle = book.cover == null,
     )
 }
 
 /** A book's spine, beside its cover, as a share of the cover's width. */
-private const val SPINE = 0.07f
+internal const val SPINE = 0.07f
 
 /** A book's width to its height: its cover and its spine. */
 val BOOK_ASPECT = ImageKind.COVER.aspect * (1 + SPINE)
 
 /**
- * A book: a hardcover with its spine on the left, beside the cover so the cover's picture stays whole, and its title
- * drawn over the calm bottom quarter of the cover (covers have no text in them). A badge in its corner shows a lock
- * while the book needs a subscription the family doesn't have, and a ring that fills while it downloads. The title grows with the cover, so it
- * reads as the book's title on the big cover too.
+ * A book: a hardcover with its spine on the left, beside the cover so the cover's picture stays whole, and, [withTitle],
+ * its title drawn over the calm bottom quarter of the cover (covers have no text in them). Without it the title is only
+ * the book's label for a screen reader. A badge in its corner shows a lock while the book needs a subscription the
+ * family doesn't have, and a ring that fills while it downloads. The title grows with the cover, so it reads as the
+ * book's title on the big cover. Without [crossfade] its picture shows at once (StoryImage).
  */
 @Composable
 fun BookCover(
     book: Book,
     modifier: Modifier = Modifier,
+    withTitle: Boolean = true,
+    crossfade: Boolean = true,
 ) {
     val shape = RoundedCornerShape(topStart = 4.dp, bottomStart = 4.dp, topEnd = 10.dp, bottomEnd = 10.dp)
     Row(modifier.aspectRatio(BOOK_ASPECT).shadow(6.dp, shape).clip(shape)) {
         Spine(Modifier.weight(SPINE).fillMaxHeight())
-        Cover(book, Modifier.weight(1f).fillMaxHeight())
+        Cover(book, withTitle, crossfade, Modifier.weight(1f).fillMaxHeight())
     }
 }
 
@@ -293,26 +344,31 @@ private fun Spine(modifier: Modifier) {
 @Composable
 private fun Cover(
     book: Book,
+    withTitle: Boolean,
+    crossfade: Boolean,
     modifier: Modifier,
 ) {
     val strings = LocalStrings.current
-    BoxWithConstraints(modifier) {
+    val title = book.title(LocalLanguage.current.code)
+    BoxWithConstraints(if (withTitle) modifier else modifier.semantics { contentDescription = title }) {
         val titleSize = (maxWidth.value * 0.075f).coerceIn(19f, 34f).sp
         val badge = (maxWidth.value * 0.2f).coerceIn(44f, 64f).dp
-        StoryImage(book.cover, ImageKind.COVER, contentDescription = null, modifier = Modifier.fillMaxSize())
-        Box(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .background(TaleColors.Cream.copy(alpha = 0.92f))
-                .padding(horizontal = 12.dp, vertical = 10.dp),
-        ) {
-            Text(
-                book.title(LocalLanguage.current.code),
-                style = Tale.type.label.copy(fontSize = titleSize),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
+        StoryImage(book.cover, ImageKind.COVER, contentDescription = null, modifier = Modifier.fillMaxSize(), crossfade = crossfade)
+        if (withTitle) {
+            Box(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .background(TaleColors.Cream.copy(alpha = 0.92f))
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+            ) {
+                Text(
+                    title,
+                    style = Tale.type.label.copy(fontSize = titleSize),
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
         val download = book.download
         val corner =

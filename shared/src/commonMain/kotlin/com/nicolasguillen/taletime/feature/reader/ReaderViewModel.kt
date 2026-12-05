@@ -198,6 +198,8 @@ private enum class Voice { WAITING, READING, DONE }
  *   try an ending without reading the whole story.
  * @param skipReading an agent testing the page turn asked for it (platform/AgentFlags): every page has all its words
  *   at once and nothing is read aloud.
+ * @param waitForCover the book's cover opens over the first page (feature/BookMotion): the page waits, like a page a
+ *   card picked, until it has [ReaderEvent.Landed].
  */
 class ReaderViewModel(
     private val storyId: String,
@@ -208,6 +210,7 @@ class ReaderViewModel(
     private val player: NarrationPlayer,
     private val skipReading: Boolean = false,
     private val at: String? = null,
+    private val waitForCover: Boolean = false,
 ) : StateViewModel<ReaderUiState, ReaderEvent>(ReaderUiState()) {
     private var bundle: StoryBundle? = null
     private var reading: Reading? = null
@@ -240,7 +243,7 @@ class ReaderViewModel(
                     ?.let { Reading.resume(loaded.story, it) }
                     ?.takeUnless { it.atEnding }
             val asked = at?.let { Reading.to(loaded.story, it) }
-            show(asked ?: resumed ?: Reading.start(loaded.story), Phase.TEXT)
+            show(asked ?: resumed ?: Reading.start(loaded.story), Phase.TEXT, landing = waitForCover)
         }
     }
 

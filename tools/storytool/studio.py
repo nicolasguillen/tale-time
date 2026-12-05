@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import graph
+from . import graph, stages
 from .budgets import INTRO_BAND
 from .check import audio_clips, image_ids, word_count
 from .package import BUILD, CARD_BOX, COVER_BOX, Encoder, HASH_CHARS, PAGE_BOX, _json, _write, cached, sha256
@@ -77,10 +77,13 @@ class Studio:
                         for name in PLACEHOLDERS if (path := self.content / "placeholders" / f"{name}.svg").is_file()}
         folders = self._folders()
         shelf = self._shelf()
+        self._live = stages.live(self.content / "production.json")
+        self._languages = stages.target_languages(self.content / "style" / "voice.json")
         stories = [self._story(folder, shelf.get(folder.name)) for folder in folders]
         characters = self._characters(folders)
         doc = {"format": FORMAT, "built": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-               "commit": _commit(), "placeholders": placeholders, "stories": stories, "characters": characters}
+               "commit": _commit(), "languages": self._languages, "placeholders": placeholders, "stories": stories,
+               "characters": characters}
         _write(self.root / DATA, _json(doc, pretty=False))
         media = sum(1 for _ in (self.root / MEDIA).iterdir())
         return Result(self.root, [s["id"] for s in stories], len(characters), media)
@@ -122,6 +125,11 @@ class Studio:
                            for step in (_load(folder / "provenance.json") or {}).get("steps", [])],
             "text": story,
         }
+        # Where it is in the making, per language, and what's left to do (stages.py; the home page).
+        found = stages.of(folder, entry, self._live.get(sid), self._languages)
+        if found.idea:
+            doc["idea"] = found.idea
+        doc.update(found.as_json())
         if not first:
             return doc
         images = folder / "images"

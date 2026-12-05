@@ -43,6 +43,9 @@ object TaleColors {
     val FoldShadow = Color(0xFF281C14)
     val FoldLight = Color(0xFFFFFCF5)
 
+    /** A book's cover opening (feature/BookMotion): the shadow it casts on the first page, and its own as it turns. */
+    val CoverShade = Color(0x66281C14)
+
     /** The sparkles of a choice: amber, its glow, and warm white, with [LanternGold]. */
     val Amber = Color(0xFFECA030)
     val Sparkle = Color(0xFFFFFAEB)

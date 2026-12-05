@@ -1,7 +1,10 @@
+import json
+
 import pytest
 
 from storytool import drafts
-from storytool.drafts import Draft, find, from_document, loose_ends, markdown, paths, reading_order, unreached
+from storytool.drafts import (Draft, find, forks, from_document, loose_ends, markdown, paths, problems, propose,
+                              reading_order, unreached, where)
 
 
 def tree() -> Draft:
@@ -85,9 +88,13 @@ def test_a_draft_is_found_by_its_code_its_start_or_its_title():
 class FakeStore:
     def __init__(self, found):
         self.found = found
+        self.proposed = []
 
     def drafts(self):
         return self.found
+
+    def propose(self, draft_id, proposals):
+        self.proposed.append((draft_id, proposals))
 
 
 def test_the_command_lists_and_shows(capsys):
@@ -99,4 +106,71 @@ def test_the_command_lists_and_shows(capsys):
     assert drafts.run("show", "paraguas", store=FakeStore([tree()])) == 0
     assert capsys.readouterr().out == markdown(tree())
     drafts.run("list", store=FakeStore([]))
-    assert "No drafts" in capsys.readouterr().out
+    assert "No ideas" in capsys.readouterr().out
+
+
+def principiante() -> dict:
+    """A Principiante tree: 8 pages (two forks with a page between them, two endings, every path 6 pages), and p6,
+    which no path reaches."""
+    page = lambda text, nxt: {"text": text, "next": nxt}  # noqa: E731
+    fork = lambda text, a, b: {"text": text, "question": "¿Cuál?",  # noqa: E731
+                               "options": [{"label": "Esta", "target": a}, {"label": "Esa", "target": b}]}
+    return {"name": "La campanita", "summary": "Noelia deja una galleta.", "start": "p1", "nodes": {
+        "p1": page("Nochebuena.", "p2"), "p2": fork("¿Qué le dejamos?", "p3a", "p3b"), "p3a": page("Zanahoria.", "p4"),
+        "p3b": page("Manzana.", "p4"), "p4": page("A dormir.", "p5"), "p5": fork("¿Dónde miramos?", "e1", "e2"),
+        "e1": {"text": "Huellas.", "ending": {"kind": "happy", "title": ""}},
+        "e2": {"text": "La campanita.", "ending": {"kind": "best", "title": ""}},
+        "p6": page("Suelta.", "p1")}}
+
+
+def idea(**kw) -> Draft:
+    return Draft(id="IdEa12345", title="Una galleta", idea="Noelia y Papá Noel.", category="2-3", **kw)
+
+
+def test_a_proposal_must_be_a_whole_tree_inside_its_category():
+    from storytool.drafts import as_draft
+    tree = as_draft(principiante(), idea())
+    assert problems(tree) == ["p6 isn't reached from the first page."]
+    del tree.nodes["p6"]
+    assert problems(tree) == [] and paths(tree) == (4, 6, 6) and forks(tree) == (2, 2)
+    tree.nodes["p3a"]["next"] = ""
+    tree.nodes["e2"]["ending"]["kind"] = "sad"
+    assert problems(tree) == ["p3a doesn't go on yet.", "e2: an ending is happy, cozy, silly, best."]
+    big = as_draft(principiante(), Draft(id="x", category="6-8"))
+    del big.nodes["p6"]
+    assert "pages on a path: 6, the category's budget is 8–14." in problems(big)
+
+
+def test_proposals_are_checked_then_put_on_the_idea(tmp_path, capsys):
+    good = principiante()
+    del good["nodes"]["p6"]
+    bad = {"name": "", "summary": "", "start": "p1", "nodes": {"p1": {"text": "Sola."}}}
+    store = FakeStore([idea()])
+    file = tmp_path / "proposals.json"
+    file.write_text(json.dumps({"proposals": [good, bad]}))
+    assert drafts.run("propose", "galleta", store=store, file=file) == 1
+    out = capsys.readouterr().out
+    assert "proposal B: it has no name." in out and "proposal B: p1 doesn't go on yet." in out
+    assert store.proposed == []
+    file.write_text(json.dumps({"proposals": [good]}))
+    assert drafts.run("propose", "galleta", store=store, file=file) == 0
+    assert store.proposed == [("IdEa12345", [good])]
+    assert propose(idea(), [good] * 5)[0] == "propose 1 to 4 trees, not 5."
+
+
+def test_an_idea_shows_where_it_is_and_its_proposals():
+    good = principiante()
+    del good["nodes"]["p6"]
+    assert where(idea(), {}) == "an idea: Claude proposes trees for it"
+    proposed = idea(proposals=[good, good])
+    assert where(proposed, {}) == "2 proposed trees: the family picks one on the studio"
+    out = markdown(proposed)
+    assert "## Proposal A: La campanita\n\nNoelia deja una galleta.\n\n8 pages (2 choices, 2 endings)" in out
+    assert "#### p2 · choice" in out and "## The tree" not in out
+    picked = idea(proposals=[good], chosen=0, start="p1", nodes=json.loads(json.dumps(good["nodes"])))
+    assert where(picked, {}).startswith("tree A picked")
+    assert "## The tree (proposal A, as proposed)" in markdown(picked) and "#### p2" not in markdown(picked)
+    picked.nodes["p1"]["text"] = "Es Nochebuena."
+    assert "## The tree (proposal A, changed on the studio since)" in markdown(picked)
+    assert where(picked, {"IdEa12345": "noelia-leaves-a-cookie-for-santa"}) == \
+        "written: content/stories/noelia-leaves-a-cookie-for-santa/"

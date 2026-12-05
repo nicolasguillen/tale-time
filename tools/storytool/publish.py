@@ -14,15 +14,19 @@ write through the API). This uploads with the owner's own gcloud login, which th
 4. the catalog last, marked never cached, so the app never sees a manifest or a file before it's there.
 
 Production never deletes anything: an app that's halfway through an update still finds the files of the version it
-started with. Draft then deletes the files on the host that no story on it uses any more, so old drafts don't pile up
+started with. Once it's up, content/production.json records what's live (each story's languages, with or without
+their narration, and its manifest), for `story status` and the studio's stages (stages.py). Draft then deletes the files on the host that no story on it uses any more, so old drafts don't pile up
 in the bucket; a debug build caught halfway through an update tries again at its next launch.
 """
+import json
 import shutil
 import subprocess
+from datetime import date
+from pathlib import Path
 
 from .package import APP_FOLDER, CATALOG_FILE, Result, describe, host_folder, package
 from .recorded import out_of_date
-from .repo import CATALOG, STORIES, load_json
+from .repo import CATALOG, PRODUCTION, STORIES, load_json
 
 BUCKET = "tale-time-b537d.firebasestorage.app"
 FOREVER = "public, max-age=31536000, immutable"
@@ -115,6 +119,16 @@ def old_words(stories=STORIES, catalog=CATALOG) -> list[str]:
     return found
 
 
+def record(catalog: dict, path: Path = PRODUCTION, day: str | None = None) -> None:
+    """What's live on production, from the catalog just published: each story's languages (with or without their
+    narration) and its manifest."""
+    stories = {s["id"]: {"languages": {lang: {"narration": bool(meta.get("narration"))}
+                                       for lang, meta in s["languages"].items()},
+                         "manifest": s["manifest"]["sha256"]} for s in catalog["stories"]}
+    doc = {"published": day or date.today().isoformat(), "stories": stories}
+    path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def publish(channel: str, dry_run: bool = False) -> int:
     if not dry_run and not shutil.which("gcloud"):
         raise SystemExit("`gcloud` isn't installed or isn't on the PATH (and needs `gcloud auth login`).")
@@ -131,6 +145,9 @@ def publish(channel: str, dry_run: bool = False) -> int:
                                         else "no story has its text yet."))
         return 1
     upload(result, dry_run=dry_run)
+    if channel == "production" and not dry_run:
+        record(load_json(result.catalog))
+        print(f"Recorded what's live in {PRODUCTION.relative_to(PRODUCTION.parents[1]).as_posix()}: commit it.")
     if channel == "draft":
         deleted = prune(result, dry_run=dry_run)
         if deleted:

@@ -181,14 +181,16 @@ export function treeHtml(doc, lay, t) {
     `<path d="M0 0 L10 5 L0 10 z" class="arrowhead on"/></marker></defs>${edges}</svg>${labels}${nodes}</div>`;
 }
 
+// Every tree in `root` (an idea's page has its own tree and a proposal's).
 export function position(root) {
-  const tree = root.querySelector(".tree");
-  if (!tree) return;
-  tree.style.width = `${tree.dataset.w}px`;
-  tree.style.height = `${tree.dataset.h}px`;
-  for (const el of tree.querySelectorAll("[data-x]")) {
-    el.style.left = `${el.dataset.x}px`;
-    el.style.top = `${el.dataset.y}px`;
+  const trees = root.classList?.contains("tree") ? [root] : root.querySelectorAll(".tree");
+  for (const tree of trees) {
+    tree.style.width = `${tree.dataset.w}px`;
+    tree.style.height = `${tree.dataset.h}px`;
+    for (const el of tree.querySelectorAll("[data-x]")) {
+      el.style.left = `${el.dataset.x}px`;
+      el.style.top = `${el.dataset.y}px`;
+    }
   }
 }
 

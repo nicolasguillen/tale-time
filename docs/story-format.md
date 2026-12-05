@@ -9,6 +9,8 @@ Source content, in git:
 ```
 content/
   catalog.json                       the shelf: which stories, in what order, free or subscription (below)
+  production.json                    written by `story publish production`: what's live, per story and language, and
+                                     whether with its narration (below)
   style/voice.json                   the narrators, one per language, each written in its language (rendered into that
                                      language's REQUESTED_AUDIO.md files)
   app/assets.json, app/style.json    the app icon request and the app's own look; the delivered icon files go next to them
@@ -29,7 +31,7 @@ content/
     translations/<lang>.json         step 6: one per language after the first: names, refrains, moods in that language
     REQUESTED_ASSETS.md              generated: every image the story still needs, with its prompt (the same in every
                                      language)
-    provenance.json                  which prompt version and model made each step, and when
+    provenance.json                  which prompt version and model made each step, and when; the approvals (below)
     images/<image-id>.png|webp|jpg   delivered images (missing ones use a placeholder)
     audio/<lang>/REQUESTED_AUDIO.md  generated: every clip still needed in that language, with its script, written in
                                      that language for its narrator
@@ -147,7 +149,25 @@ The bible's `title` holds every language too. A reader downloads a story once, i
 | `access` | `free` (open to everyone: every character's intro story), or `subscription`: open while the store account has the monthly subscription or lifetime, either of which, bought behind the parental gate, opens every `subscription` story; no story has a product of its own ([purchases.md](purchases.md)). |
 | `approved` | The languages approved for the production channel (release builds), e.g. `["es"]`: the story is published there in these and no other, the first language included only if it's listed. A translation listed must also be approved by a native speaker (`"status": "approved"` in `translations/<lang>.json`). Without it the story isn't published to production. The app reads a story in the app's language when it's there, else in the first one published. The draft channel has every language. |
 
+**The studio writes it too:** an approval for production given on Tale Time Studio and recorded by `uv run story approvals apply` adds the language to `approved`, and puts a story that isn't on the shelf there, free or subscription as the family picked it, with one line per story as above ([studio.md](studio.md), "Approvals").
+
 `story check` checks that every entry is a written story, ids are unique (and no id is `app`), each approved language is one the story is written in (and a translation a native speaker approved), and warns if the shelf doesn't open with a free story. `story package` turns this file into the published catalog (below). The app's build keeps a copy of the titles (`files/shelf.json`) for a first launch offline, and puts inside the app the free stories of the intro band (`2-5`), as they're published in the channel the build reads (production for a release build, draft for a debug one: AGENTS.md, "Distribution").
+
+## `production.json`
+
+`content/production.json` says what's live on the production channel. `story publish production` writes it after every upload (commit it), and the stages read it ([studio.md](studio.md), "Stages"): a language that's live is done, or live without its narration, to publish again once its narration is there.
+
+```json
+{ "published": "2026-12-05",
+  "stories": { "noelia-and-coco": { "languages": { "es": { "narration": false } }, "manifest": "<its sha256>" } } }
+```
+
+## `provenance.json`
+
+Each story's record of how it was made: `{"steps": [...]}`, one entry per step and revision, appended by the `/new-story` skill (`.claude/skills/new-story/SKILL.md`, "Provenance": the step, the prompt's version, the craft guides, the model, the date, a note). Two more things live there:
+
+- `"draft": "<code>"`, at the top: the Tale Time Studio idea the story was written from. The studio links the idea to the story by it.
+- **Approvals**, as steps: `{"step": "approval", "what": "text", "lang": "es", "by": "<a name>", "via": "studio", "date": …, "notes": …}` once the family read every path in the first language and approved it (for a translation, its sheet's `"status": "approved"` is the approval, and gets a step too), and `"what": "publish"` once a language was approved for production. `uv run story approvals apply` writes them; only names, never an email.
 
 ## Published stories
 

@@ -1,9 +1,11 @@
 // Tale Time Studio: the family's private window into content/ (docs/studio.md). Sign in with Google; the data is in
 // Firebase Storage (studio/, built by `uv run story studio publish`), readable only by the accounts the storage rules
-// allow. A reader can suggest corrections to a page's words: they wait in Firestore (`corrections`) until
-// `uv run story corrections approve` writes them into the master text. "+ Nueva historia" starts a draft: a story's tree
-// of pages built by hand, kept in Firestore (`drafts`, draft.js) and never published; `uv run story drafts` reads it.
-// The site itself keeps only the language picked.
+// allow. The home page shows where every story is in the making (its stages, per language) and what's left to do
+// (stages.js). A reader can suggest corrections to a page's words: they wait in Firestore (`corrections`) until
+// `uv run story corrections approve` writes them into the master text. "+ Nueva idea" starts an idea, kept in Firestore
+// (`drafts`, draft.js) and never published: Claude proposes trees for it, the family picks one and can change it, and
+// `uv run story drafts` reads it. The family approves a story's text and its publishing here (`approvals`), and
+// `uv run story approvals apply` records it in the repo. The site itself keeps only the language picked.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
 import {
   GoogleAuthProvider, connectAuthEmulator, getAuth, onAuthStateChanged, signInWithCredential, signInWithPopup, signOut,
@@ -15,10 +17,11 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore-lite.js";
 import { DATA_FOLDER, firebaseConfig } from "./config.js";
 import {
-  CATEGORIES, ENDING_KINDS, addPage, blank, canLink, content, drawn, link, measure, nodeKind, onlyThrough, parents, reachable,
-  remove, setField, setKind, target, unlink, words,
+  CATEGORIES, ENDING_KINDS, addPage, asProposed, blank, canLink, content, drawOwn, drawn, link, measure, nodeKind,
+  onlyThrough, parents, pick as pickTree, reachable, remove, setField, setKind, target, unlink, words,
 } from "./draft.js";
 import { esc, markdown } from "./markdown.js";
+import { STAGES, board, ideaStage, pendingFor as approvalsFor, tasks as allTasks, writtenFrom } from "./stages.js";
 import { excerpt, highlight, kind, layout, position, treeHtml } from "./tree.js";
 
 // Words --------------------------------------------------------------------------------------------------------------
@@ -42,6 +45,7 @@ const STRINGS = {
     popupBlocked: "El navegador bloqueó la ventana para entrar. Permite las ventanas emergentes de este sitio y vuelve a intentarlo.",
     signInFailed: "No se pudo entrar.",
     summary: (s, c, date) => `${s} historias · ${c} ${c === 1 ? "personaje" : "personajes"} · datos del ${date}`,
+    storiesLead: "Cada historia, con la etapa en que está en cada idioma.",
     free: "Gratis", subscription: "Suscripción", offShelf: "Fuera del estante",
     ages: (band) => `${band} años`,
     endingsN: (n) => `${n} ${n === 1 ? "final" : "finales"}`,
@@ -99,8 +103,7 @@ const STRINGS = {
     noteEmpty: "Escribe algo primero.", noteFailed: "No se pudo guardar la nota.",
     deleteNote: "Borrar la nota", deleteNoteConfirm: "¿Borrar esta nota? No se puede deshacer.",
     deleteNoteFailed: "No se pudo borrar la nota.",
-    drafts: "Borradores", books: "Libros", newStory: "Nueva historia", creating: "Creando…", untitled: "Historia sin título",
-    draft: "Borrador",
+    books: "Libros", creating: "Creando…", untitled: "Historia sin título",
     editedBy: (who, when) => `Editado${who ? ` por ${who}` : ""}${when ? ` el ${when}` : ""}`,
     titlePlaceholder: "Título de la historia", category: "Categoría", character: "Personaje", noCharacter: "Sin elegir",
     otherCharacter: "Otro personaje", introAges: "gratis, viene en la app", idea: "De qué se trata",
@@ -126,14 +129,96 @@ const STRINGS = {
     deleteWith: (n) => `Borrar esta y ${n === 1 ? "la página que solo sigue de aquí" : `las ${n} páginas que solo siguen de aquí`}`,
     deleteConfirm: (id, lost) => `¿Borrar ${id}?` + (lost.length ? ` ${lost.join(", ")} ${lost.length === 1 ? "queda suelta" : "quedan sueltas"}: no se llega desde el inicio.` : ""),
     leavesLoose: (ids) => `Así ${ids.join(", ")} ${ids.length === 1 ? "queda suelta" : "quedan sueltas"}: no se llega desde el inicio. ¿Seguir?`,
-    editInTree: "Editar en el árbol", draftGone: "Este borrador ya no existe.",
+    editInTree: "Editar en el árbol", draftGone: "Esta idea ya no existe.",
     nextTitle: "Y después",
-    nextBody: "Un borrador es solo para nosotros: no se publica y no llega a la app. Cuando esté listo, pídele a Claude en Claude Code que escriba la historia a partir de él: sigue los pasos de siempre (biblia, esquema, texto y revisión) y en cada uno pide tu visto bueno.",
-    askClaude: (title) => `Por ejemplo: «Escribe la historia del borrador “${title}”».`,
-    madeBy: (who, when) => `Empezado${who ? ` por ${who}` : ""}${when ? ` el ${when}` : ""}`,
-    draftCode: "Código del borrador",
-    deleteDraft: "Borrar el borrador", deleteDraftConfirm: (title) => `¿Borrar el borrador «${title}»? No se puede deshacer.`,
-    deleteFailed: "No se pudo borrar el borrador",
+    nextBody: "Una idea es solo para nosotros: no se publica y no llega a la app. Cuando el árbol esté como lo quieres, pídele a Claude en Claude Code que escriba la historia a partir de él: la biblia, el esquema, el texto y la revisión. Te avisa para que la leas aquí.",
+    madeBy: (who, when) => `Empezada${who ? ` por ${who}` : ""}${when ? ` el ${when}` : ""}`,
+    draftCode: "Código de la idea",
+    deleteDraft: "Borrar la idea", deleteDraftConfirm: (title) => `¿Borrar la idea «${title}»? No se puede deshacer.`,
+    deleteFailed: "No se pudo borrar la idea",
+    home: "Inicio",
+    homeLead: (ideas, making, live) => `${ideas} ${ideas === 1 ? "idea" : "ideas"} · ${making} en marcha · ${live} ${live === 1 ? "publicada" : "publicadas"}`,
+    newIdea: "Nueva idea", ideas: "Ideas", ideaEyebrow: "Idea", homeLangs: "Idioma", allLangs: "Todos",
+    stageNames: { idea: "Idea", story: "Historia", images: "Ilustraciones", audio: "Narración", publish: "Publicación" },
+    stageHints: {
+      idea: "El título, la edad y de qué se trata.",
+      story: "Claude propone árboles y eliges uno. Claude la escribe, tú la lees y la apruebas.",
+      images: "Claude las pide, Codex las hace.",
+      audio: "Claude la graba con ElevenLabs.",
+      publish: "La apruebas y Claude la publica en la app.",
+    },
+    translationHint: "Otro idioma, después de publicar: la traducción, su narración y su publicación.",
+    emptyColumn: "Nada por ahora",
+    card: {
+      propose: "Esperando las propuestas de Claude",
+      pick: (n) => `${n} ${n === 1 ? "propuesta" : "propuestas"}: elige una`,
+      write: (x) => `Árbol ${x} elegido: Claude la escribe`,
+      drawn: "Árbol dibujado: Claude la escribe",
+      writing: "Claude la está escribiendo", editing: "Claude la está revisando", read: "Esperando tu lectura",
+      translate: "Por traducir", approvedWaiting: "Aprobada: Claude la registra",
+      images: (a, n) => `${a} de ${n} ilustraciones`, noShots: "Por pedir las ilustraciones",
+      audio: (a, n) => `${a} de ${n} clips`, oldWords: "algunos por grabar de nuevo",
+      approve: "Por aprobar", publish: "Lista para publicar", republish: "Por publicar de nuevo, con narración",
+      live: "Ya en la app, sin narración", done: "Publicada",
+    },
+    todo: "Pendiente",
+    todoHint: "Lo que falta, y quién lo hace. Lo tuyo se hace aquí; lo de Claude y Codex se les pide allá: copia el pedido.",
+    nothingTodo: "Nada pendiente.",
+    who: { you: "Tú", claude: "Claude", codex: "Codex" },
+    whoHint: { you: "aquí, en el estudio", claude: "en Claude Code", codex: "las ilustraciones" },
+    task: {
+      propose: (t) => `Proponer árboles para la idea «${t}»`,
+      pick: (t, l, n) => `Elegir uno de los ${n} árboles de «${t}»`,
+      "write-idea": (t) => `Escribir la historia de la idea «${t}»`,
+      write: (t) => `Seguir escribiendo «${t}»`,
+      edit: (t) => `Revisar «${t}»`,
+      read: (t, l) => `Leer «${t}» en ${l} y aprobar el texto`,
+      shots: (t) => `Pedir las ilustraciones de «${t}»`,
+      images: (t, l, n) => `Hacer ${n} ${n === 1 ? "ilustración" : "ilustraciones"} de «${t}»`,
+      translate: (t, l) => `Traducir «${t}» al ${l}`,
+      record: (t, l, n) => `Grabar ${n} ${n === 1 ? "clip" : "clips"} de «${t}» en ${l}`,
+      "approve-publish": (t, l) => `Aprobar la publicación de «${t}» en ${l}`,
+      publish: (t, l) => `Publicar «${t}» en ${l}`,
+      republish: (t, l) => `Publicar de nuevo «${t}» en ${l}, ahora con su narración`,
+      approvals: (t, l, n) => `Registrar ${n === 1 ? "una aprobación" : `${n} aprobaciones`} del estudio`,
+      corrections: (t, l, n) => `Pasar ${n === 1 ? "una corrección" : `${n} correcciones`} al texto`,
+      notes: (t, l, n) => `Mirar ${n === 1 ? "la nota" : `las ${n} notas`} de «${t}»`,
+    },
+    ask: {
+      propose: (t) => `Propón árboles para la idea “${t}”`,
+      "write-idea": (t) => `Escribe la historia de la idea “${t}”`,
+      write: (t) => `Sigue escribiendo “${t}”`,
+      edit: (t) => `Sigue escribiendo “${t}”`,
+      shots: (t) => `Pide las ilustraciones de “${t}”`,
+      images: (t, l, n, id) => `Haz las ilustraciones que pide content/stories/${id}/REQUESTED_ASSETS.md`,
+      translate: (t, l) => `Traduce “${t}” al ${l}`,
+      record: (t, l) => `Graba la narración de “${t}” en ${l}`,
+      publish: (t) => `Publica “${t}” en producción`,
+      republish: (t) => `Publica “${t}” en producción`,
+      approvals: () => "Registra las aprobaciones del estudio",
+      corrections: () => "Aprueba las correcciones",
+      notes: (t) => `Mira las notas de “${t}”`,
+    },
+    copy: "Copiar", copied: "Copiado",
+    langIn: { es: "español", en: "inglés", de: "alemán" },
+    original: "original",
+    approveText: (l) => `Aprobar el texto en ${l}`,
+    approveTextHint: (l) => `Cuando hayas leído cada camino en ${l} y esté bien.`,
+    approvePublish: (l) => `Aprobar la publicación en ${l}`,
+    approvePublishHint: "Tiene todas sus ilustraciones y su narración. Claude la publica en la app cuando se lo pidas.",
+    shelfPick: "En el estante:",
+    approvedBy: (who, when) => `Aprobado${who ? ` por ${who}` : ""}${when ? ` el ${when}` : ""}. Claude lo registra cuando se lo pidas.`,
+    approveFailed: "No se pudo guardar la aprobación.",
+    proposals: "Propuestas de Claude",
+    proposalsHint: "Cada una es un árbol posible: una línea por página, las decisiones y los finales. Toca una página para leerla entera. Elige una; después puedes cambiarla.",
+    proposal: (x) => `Propuesta ${x}`,
+    pickThis: "Elegir esta", picked: "Elegida",
+    pickReplace: "¿Elegir esta propuesta? Tu árbol pasa a ser este, y los cambios que le hiciste se pierden.",
+    yourTree: "Tu árbol",
+    yourTreeHint: (x, same) => x ? `La propuesta ${x}${same ? ", tal como se propuso" : ", con tus cambios"}. Toca una página para cambiarla; cada ＋ es un camino que todavía no sigue.` : "Dibujado a mano. Toca una página para escribirla; cada ＋ es un camino que todavía no sigue.",
+    noTreeBody: "Pídele a Claude en Claude Code que proponga árboles para esta idea: aparecen aquí, para que elijas uno.",
+    drawOwn: "O dibuja el árbol tú",
+    writtenAs: "Ya es una historia:",
   },
   en: {
     stories: "Stories", characters: "Characters",
@@ -147,6 +232,7 @@ const STRINGS = {
     popupBlocked: "The browser blocked the sign-in window. Allow pop-ups for this site and try again.",
     signInFailed: "Couldn't sign in.",
     summary: (s, c, date) => `${s} stories · ${c} ${c === 1 ? "character" : "characters"} · data from ${date}`,
+    storiesLead: "Every story, with the stage it's at in each language.",
     free: "Free", subscription: "Subscription", offShelf: "Not on the shelf",
     ages: (band) => `ages ${band}`,
     endingsN: (n) => `${n} ${n === 1 ? "ending" : "endings"}`,
@@ -204,8 +290,7 @@ const STRINGS = {
     noteEmpty: "Write something first.", noteFailed: "The note couldn't be saved.",
     deleteNote: "Delete the note", deleteNoteConfirm: "Delete this note? It can't be undone.",
     deleteNoteFailed: "The note couldn't be deleted.",
-    drafts: "Drafts", books: "Books", newStory: "New story", creating: "Creating…", untitled: "Untitled story",
-    draft: "Draft",
+    books: "Books", creating: "Creating…", untitled: "Untitled story",
     editedBy: (who, when) => `Edited${who ? ` by ${who}` : ""}${when ? ` on ${when}` : ""}`,
     titlePlaceholder: "The story's title", category: "Category", character: "Character", noCharacter: "Not chosen yet",
     otherCharacter: "Another character", introAges: "free, comes with the app", idea: "What it's about",
@@ -231,14 +316,96 @@ const STRINGS = {
     deleteWith: (n) => `Delete it and the ${n === 1 ? "page" : `${n} pages`} only it leads to`,
     deleteConfirm: (id, lost) => `Delete ${id}?` + (lost.length ? ` ${lost.join(", ")} won't be reached from the start any more.` : ""),
     leavesLoose: (ids) => `${ids.join(", ")} won't be reached from the start any more. Go ahead?`,
-    editInTree: "Edit in the tree", draftGone: "This draft doesn't exist any more.",
+    editInTree: "Edit in the tree", draftGone: "This idea doesn't exist any more.",
     nextTitle: "What next",
-    nextBody: "A draft is only for us: it isn't published and never reaches the app. When it's ready, ask Claude in Claude Code to write the story from it: it follows the usual steps (bible, outline, text and review) and asks for your OK at each one.",
-    askClaude: (title) => `For example: "Write the story from the draft ‘${title}’".`,
+    nextBody: "An idea is only for us: it isn't published and never reaches the app. When the tree is the way you want it, ask Claude in Claude Code to write the story from it: the bible, the outline, the text and the review. It tells you when it's here to read.",
     madeBy: (who, when) => `Started${who ? ` by ${who}` : ""}${when ? ` on ${when}` : ""}`,
-    draftCode: "Draft code",
-    deleteDraft: "Delete the draft", deleteDraftConfirm: (title) => `Delete the draft "${title}"? It can't be undone.`,
-    deleteFailed: "The draft couldn't be deleted",
+    draftCode: "Idea code",
+    deleteDraft: "Delete the idea", deleteDraftConfirm: (title) => `Delete the idea "${title}"? It can't be undone.`,
+    deleteFailed: "The idea couldn't be deleted",
+    home: "Home",
+    homeLead: (ideas, making, live) => `${ideas} ${ideas === 1 ? "idea" : "ideas"} · ${making} in the making · ${live} published`,
+    newIdea: "New idea", ideas: "Ideas", ideaEyebrow: "Idea", homeLangs: "Language", allLangs: "All",
+    stageNames: { idea: "Idea", story: "Story", images: "Pictures", audio: "Narration", publish: "Publishing" },
+    stageHints: {
+      idea: "The title, the ages and what it's about.",
+      story: "Claude proposes trees and you pick one. Claude writes it, you read and approve it.",
+      images: "Claude asks for them, Codex makes them.",
+      audio: "Claude records it with ElevenLabs.",
+      publish: "You approve it and Claude publishes it in the app.",
+    },
+    translationHint: "Another language, after publishing: the translation, its narration and publishing it.",
+    emptyColumn: "Nothing here now",
+    card: {
+      propose: "Waiting for Claude's proposals",
+      pick: (n) => `${n} ${n === 1 ? "proposal" : "proposals"}: pick one`,
+      write: (x) => `Tree ${x} picked: Claude writes it`,
+      drawn: "Tree drawn: Claude writes it",
+      writing: "Claude is writing it", editing: "Claude is reviewing it", read: "Waiting for your read-through",
+      translate: "To translate", approvedWaiting: "Approved: Claude records it",
+      images: (a, n) => `${a} of ${n} pictures`, noShots: "Pictures to ask for",
+      audio: (a, n) => `${a} of ${n} clips`, oldWords: "some to record again",
+      approve: "To approve", publish: "Ready to publish", republish: "To publish again, with narration",
+      live: "In the app already, without narration", done: "Published",
+    },
+    todo: "To do",
+    todoHint: "What's left, and who does it. Yours is done here; ask Claude and Codex for theirs over there: copy the request.",
+    nothingTodo: "Nothing to do.",
+    who: { you: "You", claude: "Claude", codex: "Codex" },
+    whoHint: { you: "here, in the studio", claude: "in Claude Code", codex: "the pictures" },
+    task: {
+      propose: (t) => `Propose trees for the idea “${t}”`,
+      pick: (t, l, n) => `Pick one of the ${n} trees for “${t}”`,
+      "write-idea": (t) => `Write the story from the idea “${t}”`,
+      write: (t) => `Carry on writing “${t}”`,
+      edit: (t) => `Review “${t}”`,
+      read: (t, l) => `Read “${t}” in ${l} and approve the text`,
+      shots: (t) => `Ask for the pictures of “${t}”`,
+      images: (t, l, n) => `Make ${n} ${n === 1 ? "picture" : "pictures"} for “${t}”`,
+      translate: (t, l) => `Translate “${t}” into ${l}`,
+      record: (t, l, n) => `Record ${n} ${n === 1 ? "clip" : "clips"} of “${t}” in ${l}`,
+      "approve-publish": (t, l) => `Approve publishing “${t}” in ${l}`,
+      publish: (t, l) => `Publish “${t}” in ${l}`,
+      republish: (t, l) => `Publish “${t}” in ${l} again, now with its narration`,
+      approvals: (t, l, n) => `Record ${n === 1 ? "an approval" : `${n} approvals`} from the studio`,
+      corrections: (t, l, n) => `Put ${n === 1 ? "a correction" : `${n} corrections`} into the text`,
+      notes: (t, l, n) => `Look at ${n === 1 ? "the note" : `the ${n} notes`} on “${t}”`,
+    },
+    ask: {
+      propose: (t) => `Propose trees for the idea “${t}”`,
+      "write-idea": (t) => `Write the story from the idea “${t}”`,
+      write: (t) => `Carry on writing “${t}”`,
+      edit: (t) => `Carry on writing “${t}”`,
+      shots: (t) => `Ask for the pictures of “${t}”`,
+      images: (t, l, n, id) => `Make the pictures content/stories/${id}/REQUESTED_ASSETS.md asks for`,
+      translate: (t, l) => `Translate “${t}” into ${l}`,
+      record: (t, l) => `Record the narration of “${t}” in ${l}`,
+      publish: (t) => `Publish “${t}” to production`,
+      republish: (t) => `Publish “${t}” to production`,
+      approvals: () => "Record the studio's approvals",
+      corrections: () => "Approve the corrections",
+      notes: (t) => `Look at the notes on “${t}”`,
+    },
+    copy: "Copy", copied: "Copied",
+    langIn: { es: "Spanish", en: "English", de: "German" },
+    original: "original",
+    approveText: (l) => `Approve the text in ${l}`,
+    approveTextHint: (l) => `Once you've read every path in ${l} and it's right.`,
+    approvePublish: (l) => `Approve publishing in ${l}`,
+    approvePublishHint: "It has all its pictures and its narration. Claude publishes it in the app when you ask.",
+    shelfPick: "On the shelf:",
+    approvedBy: (who, when) => `Approved${who ? ` by ${who}` : ""}${when ? ` on ${when}` : ""}. Claude records it when you ask.`,
+    approveFailed: "The approval couldn't be saved.",
+    proposals: "Claude's proposals",
+    proposalsHint: "Each one is a possible tree: a line per page, the choices and the endings. Tap a page to read it whole. Pick one; you can change it afterwards.",
+    proposal: (x) => `Proposal ${x}`,
+    pickThis: "Pick this one", picked: "Picked",
+    pickReplace: "Pick this proposal? Your tree becomes this one, and the changes you made to it are lost.",
+    yourTree: "Your tree",
+    yourTreeHint: (x, same) => x ? `Proposal ${x}${same ? ", as proposed" : ", with your changes"}. Tap a page to change it; each ＋ is a path that doesn't go on yet.` : "Drawn by hand. Tap a page to write it; each ＋ is a path that doesn't go on yet.",
+    noTreeBody: "Ask Claude in Claude Code to propose trees for this idea: they show up here, for you to pick one.",
+    drawOwn: "Or draw the tree yourself",
+    writtenAs: "It's a story now:",
   },
 };
 
@@ -271,14 +438,20 @@ const state = {
   editing: null, // { story, node, lang } while a page is being corrected
   notes: {}, // story id -> the notes on its pages
   noting: null, // { story, node } while a note is being written
-  drafts: null, // the drafts (Firestore `drafts`), newest first, once loaded
-  draft: null, // the draft on screen: { id, ...its document }, or { id, missing } / { id, failed }
+  drafts: null, // the ideas (Firestore `drafts`), newest first, once loaded
+  draft: null, // the idea on screen: { id, ...its document }, or { id, missing } / { id, failed }
+  approvals: null, // every approval given here and not recorded yet (Firestore `approvals`), once loaded
+  waiting: null, // for the home page: { corrections, notes }, every pending correction and every note, once loaded
+  proposalTab: {}, // idea id -> the proposal shown
+  homeLang: "es", // the language the home page shows ("" for every language): Spanish when it opens
+  approving: null, // "<story>:<what>:<lang>" while an approval is being saved
   draftLoading: null, draftSel: {}, // draft id -> the page selected
   linking: null, // { id, slot } while picking the page a page or a choice leads to
   saveState: "saved", focusTitle: false,
 };
 let current = null; // the story on screen: { story, doc, lay }
-let currentDraft = null; // the draft's drawing on screen: { doc, lay }
+let currentDraft = null; // the idea's own tree on screen: { doc, lay }
+let currentProposal = null; // the proposal's tree on screen: { doc, lay }
 
 function storedLang() {
   try {
@@ -578,14 +751,16 @@ async function signIn() {
   }
 }
 
-// Routes: #/ (stories), #/story/<id>[/<node>], #/draft/<id>[/<node>], #/characters[/<story>], #/character/<story>/<id>.
+// Routes: #/ (home), #/stories, #/story/<id>[/<node>], #/draft/<id>[/<node>] (an idea), #/characters[/<story>],
+// #/character/<story>/<id>.
 function route() {
   const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+  if (parts[0] === "stories") return { view: "stories" };
   if (parts[0] === "story" && parts[1]) return { view: "story", id: parts[1], node: parts[2] };
   if (parts[0] === "draft" && parts[1]) return { view: "draft", id: parts[1], node: parts[2] };
   if (parts[0] === "characters") return { view: "characters", story: parts[1] };
   if (parts[0] === "character" && parts[1]) return { view: "character", key: parts.slice(1).join("/") };
-  return { view: "stories" };
+  return { view: "home" };
 }
 
 window.addEventListener("hashchange", () => {
@@ -602,6 +777,7 @@ function render() {
   const el = main();
   current = null;
   currentDraft = null;
+  currentProposal = null;
   if (!state.ready) { el.innerHTML = `<p class="loading">${t().loading}</p>`; return; }
   if (!state.user) { el.innerHTML = signInView(); return; }
   if (state.denied) { el.innerHTML = deniedView(); return; }
@@ -614,10 +790,12 @@ function render() {
     if (state.draft?.id === r.id && !state.focusTitle) state.draft = null; // read it again
     if (r.node) state.draftSel[r.id] = r.node; // a link to one of its pages
   }
-  if (arriving && r.view === "stories") loadDrafts();
-  const box = el.querySelector(".tree-scroll");
+  if (arriving && (r.view === "stories" || r.view === "home")) loadDrafts();
+  if (arriving && (r.view === "home" || r.view === "story" || r.view === "stories")) loadApprovals();
+  if (arriving && r.view === "home") loadWaiting();
+  const box = el.querySelector(".tree-scroll:not(.proposal-scroll)");
   const scrolled = !arriving && box ? [box.scrollLeft, box.scrollTop] : null;
-  const views = { stories: storiesView, story: storyView, draft: draftView, characters: charactersView, character: characterView };
+  const views = { home: homeView, stories: storiesView, story: storyView, draft: draftView, characters: charactersView, character: characterView };
   nearby?.disconnect(); // the pictures being waited for are about to go
   const forms = keepForms(el);
   el.innerHTML = views[r.view](r);
@@ -625,7 +803,7 @@ function render() {
   restoreForms(el, forms);
   if (r.view === "story") mountStory(r);
   if (r.view === "draft") mountDraft(r);
-  const newBox = scrolled && el.querySelector(".tree-scroll");
+  const newBox = scrolled && el.querySelector(".tree-scroll:not(.proposal-scroll)");
   if (newBox) [newBox.scrollLeft, newBox.scrollTop] = scrolled;
   if (arriving) {
     state.shownRoute = key;
@@ -633,7 +811,7 @@ function render() {
   }
   markPlaying();
   const title = r.view === "draft" ? state.draft?.title : el.querySelector("h1")?.textContent;
-  document.title = title && r.view !== "stories" ? `${title} · Tale Time Studio` : "Tale Time Studio";
+  document.title = title && !["stories", "home"].includes(r.view) ? `${title} · Tale Time Studio` : "Tale Time Studio";
 }
 
 // What's typed in an open correction or note (a form[data-keep]), and the cursor in it, survive the page being drawn
@@ -667,7 +845,8 @@ function renderTop() {
   const r = route();
   tabs.hidden = !state.data;
   tabs.innerHTML = state.data
-    ? `<a href="#/" class="${r.view.startsWith("stor") || r.view === "draft" ? "on" : ""}">${t().stories}</a>` +
+    ? `<a href="#/" class="${r.view === "home" || r.view === "draft" ? "on" : ""}">${t().home}</a>` +
+      `<a href="#/stories" class="${r.view.startsWith("stor") ? "on" : ""}">${t().stories}</a>` +
       `<a href="#/characters" class="${r.view.startsWith("char") ? "on" : ""}">${t().characters}</a>`
     : "";
   const other = state.lang === "es" ? "en" : "es";
@@ -759,22 +938,275 @@ function storiesView() {
         <h2>${esc(storyTitle(s))}</h2>
         <p class="pitch">${esc(pick(s.pitch, state.lang, s.languages[0]))}</p>
         <div class="chips">${s.ageBand ? chip(t().ages(s.ageBand)) : ""}${shelfChip(s)}${stats ? chip(t().endingsN(stats.endings)) : ""}${stats?.paths ? chip(t().pathsN(stats.paths)) : ""}</div>
-        <div class="flags">${flags(s)}</div>
+        ${tracksHtml(s)}
       </div>
     </a>`;
   }).join("");
-  const drafts = state.drafts || [];
+  const written = writtenFrom(d.stories);
+  const ideas = (state.drafts || []).filter((dr) => !written.has(dr.id));
   return `<section class="intro with-action"><div><h1>${t().stories}</h1>
-      <p class="lead">${esc(t().summary(d.stories.length, d.characters.filter((c) => c.recurring).length, fmtDate(d.built)))}</p></div>
-      <button type="button" class="btn" data-action="new-draft">＋ ${t().newStory}</button></section>
-    ${drafts.length ? `<h2 class="group">${t().drafts}</h2><div class="draft-cards">${drafts.map(draftCard).join("")}</div>
+      <p class="lead">${esc(t().summary(d.stories.length, d.characters.filter((c) => c.recurring).length, fmtDate(d.built)))}</p>
+      <p class="lead small">${esc(t().storiesLead)}</p></div>
+      <button type="button" class="btn" data-action="new-draft">＋ ${t().newIdea}</button></section>
+    ${ideas.length ? `<h2 class="group">${t().ideas}</h2><div class="draft-cards">${ideas.map(draftCard).join("")}</div>
       <h2 class="group">${t().books}</h2>` : ""}
     <div class="books">${cards}</div>`;
 }
 
+// Stages -----------------------------------------------------------------------------------------------------------------
+// Where a story is in the making, per language (data.json's tracks, stages.py), and what's left to do (stages.js).
+
+const letter = (i) => "ABCD"[i] ?? String(i + 1);
+const langFlag = (lang) => `<span class="flag" title="${esc(LANGS[lang]?.name || lang)}">${LANGS[lang]?.flag || esc(lang)}</span>`;
+
+// What a stage of a track is doing now, in a few words.
+function stepText(story, lang, stage, step) {
+  const C = t().card;
+  if (!step) return "";
+  if (stage === "publish" && step.state === "done") return C.done;
+  if (stage === "story") {
+    if (step.note === "read" && approvalsFor(state.approvals, story.id, "text", lang).length) return C.approvedWaiting;
+    return typeof C[step.note] === "string" ? C[step.note] : "";
+  }
+  if (stage === "images") {
+    if (step.total == null) return "";
+    return step.note === "requested" || step.state === "done" || step.done ? C.images(step.done, step.total) : C.noShots;
+  }
+  if (stage === "audio") {
+    if (step.total == null) return "";
+    return C.audio(step.done, step.total) + (step.note === "old-words" ? ` · ${C.oldWords}` : "");
+  }
+  if (stage === "publish") {
+    if (step.note === "approve" && approvalsFor(state.approvals, story.id, "publish", lang).length) return C.approvedWaiting;
+    return typeof C[step.note] === "string" ? C[step.note] : "";
+  }
+  return "";
+}
+
+// One language of a story: its stages as steps (the first language's five, another's three), the one it's at marked.
+function trackHtml(story, lang, track) {
+  const T = t();
+  const names = STAGES.filter((name) => name in track.steps);
+  const steps = names.map((name) => {
+    const step = track.steps[name];
+    const count = step.total != null ? ` · ${step.done}/${step.total}` : "";
+    const label = `${STAGES.indexOf(name) + 1} ${T.stageNames[name]}${count}`;
+    return `<li class="${esc(step.state)}${name === track.current ? " now" : ""}" title="${esc(label)}"><span>${STAGES.indexOf(name) + 1}</span></li>`;
+  }).join("");
+  const where = track.current === "done" ? T.card.done
+    : `${T.stageNames[track.current]}${stepText(story, lang, track.current, track.steps[track.current]) ? ` · ${stepText(story, lang, track.current, track.steps[track.current])}` : ""}`;
+  const live = track.current !== "done" && track.steps.publish?.note === "live" ? `<span class="chip live small">${esc(T.card.live)}</span>` : "";
+  return `<div class="track${track.current === "done" ? " finished" : ""}">${langFlag(lang)}<ol class="stepper">${steps}</ol>
+    <span class="where">${esc(where)}</span>${live}</div>`;
+}
+
+function tracksHtml(story) {
+  const tracks = Object.entries(story.tracks || {});
+  return tracks.length ? `<div class="tracks">${tracks.map(([lang, tr]) => trackHtml(story, lang, tr)).join("")}</div>` : "";
+}
+
+// On a story's page: its stages in each language, and the approvals they wait for.
+function stagesBox(story) {
+  const tracks = Object.entries(story.tracks || {});
+  if (!tracks.length) return "";
+  return `<div class="stages-box">${tracks.map(([lang, tr]) => trackHtml(story, lang, tr) + approvalHtml(story, lang, tr)).join("")}</div>`;
+}
+
+function approvalHtml(story, lang, track) {
+  const T = t();
+  const name = T.langIn[lang] || lang;
+  const waiting = (what) => approvalsFor(state.approvals, story.id, what, lang)[0];
+  const busy = (what) => state.approving === `${story.id}:${what}:${lang}` ? " disabled" : "";
+  const out = [];
+  if (track.steps.story?.note === "read") {
+    const a = waiting("text");
+    out.push(a ? approvedHtml(a) : `<div class="approve"><button type="button" class="btn small" data-approve="text" data-lang="${esc(lang)}"${busy("text")}>✓ ${esc(T.approveText(name))}</button>
+      <span class="small muted">${esc(T.approveTextHint(name))}</span></div>`);
+  }
+  if (track.steps.publish?.note === "approve") {
+    const a = waiting("publish");
+    if (a) out.push(approvedHtml(a));
+    else {
+      const free = story.ageBand === "2-5";
+      const shelf = story.shelf ? "" : `<span class="shelf-pick">${T.shelfPick}
+        <label><input type="radio" name="access-${esc(lang)}" value="free"${free ? " checked" : ""}> ${T.free}</label>
+        <label><input type="radio" name="access-${esc(lang)}" value="subscription"${free ? "" : " checked"}> ${T.subscription}</label></span>`;
+      out.push(`<div class="approve">${shelf}<button type="button" class="btn small" data-approve="publish" data-lang="${esc(lang)}"${busy("publish")}>✓ ${esc(T.approvePublish(name))}</button>
+        <span class="small muted">${esc(T.approvePublishHint)}</span></div>`);
+    }
+  }
+  return out.join("");
+}
+
+function approvedHtml(a) {
+  const mine = a.author === state.user?.email;
+  const shelf = a.access ? ` · ${a.access === "free" ? t().free : t().subscription}` : "";
+  return `<div class="approved">✓ ${esc(t().approvedBy(a.authorName || "", when(a.created)))}${esc(shelf)}
+    ${mine ? `<button type="button" class="link small" data-withdraw-approval="${esc(a.id)}">${t().withdraw}</button>` : ""}</div>`;
+}
+
+async function loadApprovals() {
+  let found;
+  try {
+    const docs = await getDocs(query(collection(db, "approvals"), where("status", "==", "pending")));
+    found = docs.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.created?.seconds ?? 0) - (b.created?.seconds ?? 0));
+  } catch (e) {
+    console.warn("Couldn't load the approvals:", e?.code || e);
+    return;
+  }
+  const same = state.approvals && JSON.stringify(state.approvals.map((a) => a.id)) === JSON.stringify(found.map((a) => a.id));
+  state.approvals = found;
+  if (!same && ["home", "story", "stories"].includes(route().view)) render();
+}
+
+async function giveApproval(button) {
+  const story = current?.story;
+  if (!story) return;
+  const { approve: what, lang } = button.dataset;
+  const access = what === "publish" && !story.shelf
+    ? document.querySelector(`input[name="access-${CSS.escape(lang)}"]:checked`)?.value : null;
+  const { email, name } = me();
+  state.approving = `${story.id}:${what}:${lang}`;
+  button.disabled = true;
+  try {
+    await addDoc(collection(db, "approvals"), {
+      story: story.id, what, lang, ...(access ? { access } : {}), author: email, ...(name ? { authorName: name } : {}),
+      created: serverTimestamp(), status: "pending",
+    });
+  } catch (e) {
+    window.alert(`${t().approveFailed} (${e?.code || e})`);
+    return;
+  } finally {
+    state.approving = null;
+  }
+  await loadApprovals();
+  render();
+}
+
+async function withdrawApproval(id) {
+  try {
+    await deleteDoc(docRef(db, "approvals", id));
+  } catch (e) {
+    console.warn("Couldn't withdraw the approval:", e?.code || e);
+  }
+  await loadApprovals();
+  render();
+}
+
+// For the home page's list: every pending correction and every note (they're Claude's to deal with, when asked).
+async function loadWaiting() {
+  try {
+    const [fixes, notes] = await Promise.all([
+      getDocs(query(collection(db, "corrections"), where("status", "==", "pending"))),
+      getDocs(collection(db, "notes")),
+    ]);
+    state.waiting = {
+      corrections: fixes.docs.map((d) => ({ id: d.id, ...d.data() })),
+      notes: notes.docs.map((d) => ({ id: d.id, ...d.data() })),
+    };
+  } catch (e) {
+    console.warn("Couldn't load the corrections and notes:", e?.code || e);
+    return;
+  }
+  if (route().view === "home") render();
+}
+
+// Home -------------------------------------------------------------------------------------------------------------------
+
+function homeView() {
+  const T = t();
+  const d = state.data;
+  const only = state.homeLang;
+  const ideas = (state.drafts || []).filter((i) => !only || (i.lang || "es") === only);
+  const columns = board(d.stories, ideas, state.approvals, only);
+  const written = writtenFrom(d.stories);
+  const tracks = (s) => Object.entries(s.tracks || {}).filter(([l]) => !only || l === only).map(([, tr]) => tr);
+  const isLive = (tr) => tr.steps.publish?.state === "done" || ["live", "republish"].includes(tr.steps.publish?.note);
+  const counts = [ideas.filter((i) => !written.has(i.id)).length, d.stories.filter((s) => tracks(s).some((tr) => tr.current !== "done")).length,
+    d.stories.filter((s) => tracks(s).some(isLive)).length];
+  const cols = STAGES.map((stage, i) => `<section class="col s-${stage}">
+      <header><span class="num">${i + 1}</span><h2>${T.stageNames[stage]}</h2><span class="count">${columns[stage].length || ""}</span></header>
+      <p class="col-hint">${esc(T.stageHints[stage])}</p>
+      <div class="scards">${columns[stage].map(boardCard).join("") || `<p class="empty">${T.emptyColumn}</p>`}</div>
+    </section>`).join("");
+  const list = allTasks(d.stories, ideas, state.approvals, state.waiting?.corrections, state.waiting?.notes, only);
+  return `<section class="intro with-action"><div><h1>${T.home}</h1><p class="lead">${esc(T.homeLead(...counts))}</p></div>
+      <button type="button" class="btn" data-action="new-draft">＋ ${T.newIdea}</button></section>
+    ${homeLangPick()}
+    <div class="board">${cols}</div>
+    <p class="hint small board-note">${esc(T.translationHint)}</p>
+    <section class="block" id="todo"><h2>${T.todo}</h2><p class="hint">${esc(T.todoHint)}</p>${todoHtml(list)}</section>`;
+}
+
+// Which language the home page shows: Spanish (when it opens), another one the app reads stories in, or all of them.
+function homeLangPick() {
+  const T = t();
+  const langs = [...new Set(["es", ...(state.data.languages || []),
+    ...state.data.stories.flatMap((s) => Object.keys(s.tracks || {}))])];
+  const button = (lang, label) => `<button type="button" class="seg${state.homeLang === lang ? " on" : ""}" data-home-lang="${lang}"
+      aria-pressed="${state.homeLang === lang}">${label}</button>`;
+  return `<div class="home-langs"><span class="flabel">${T.homeLangs}</span>
+      <div class="segs" role="group" aria-label="${esc(T.homeLangs)}">${langs.map((l) => button(l, `${LANGS[l]?.flag || ""} ${esc(LANGS[l]?.name || l)}`)).join("")}${button("", esc(T.allLangs))}</div></div>`;
+}
+
+function boardCard(c) {
+  const T = t();
+  const C = T.card;
+  if (c.kind === "idea") {
+    const dr = c.idea;
+    const status = { propose: C.propose, pick: C.pick(c.count), write: C.write(letter(c.chosen)), drawn: C.drawn }[c.note];
+    return `<a class="scard idea" href="#/draft/${encodeURIComponent(dr.id)}">
+      <span class="scard-body"><span class="scard-title">💡 ${esc(dr.title || T.untitled)}</span>
+        ${CATEGORIES[dr.category] ? `<span class="scard-meta">${esc(catLabel(dr.category))}</span>` : ""}
+        <span class="scard-status">${esc(status)}</span></span></a>`;
+  }
+  const { story, lang, step } = c;
+  const progress = step.total ? `<progress value="${step.done}" max="${step.total}"></progress>` : "";
+  return `<a class="scard${c.done ? " done" : ""}${c.approved ? " approved" : ""}" href="#/story/${encodeURIComponent(story.id)}">
+      <span class="scard-cover">${img(story.cover, "cover")}</span>
+      <span class="scard-body"><span class="scard-title">${langFlag(lang)} ${esc(storyTitle(story))}</span>
+        <span class="scard-status">${esc(c.done ? C.done : stepText(story, lang, c.stage, step))}</span>${progress}
+        ${c.live ? `<span class="chip live small">${esc(C.live)}</span>` : ""}</span></a>`;
+}
+
+function todoHtml(list) {
+  const T = t();
+  if (!list.length) return `<p class="muted">${T.nothingTodo}</p>`;
+  const groups = ["you", "claude", "codex"].map((who) => {
+    const mine = list.filter((x) => x.who === who);
+    if (!mine.length) return "";
+    return `<div class="todo-col who-${who}"><h3>${T.who[who]} <small>${T.whoHint[who]}</small><span class="count">${mine.length}</span></h3>
+      <ul class="todo">${mine.map(taskHtml).join("")}</ul></div>`;
+  }).join("");
+  return `<div class="todo-grid">${groups}</div>`;
+}
+
+function taskHtml(task) {
+  const T = t();
+  const title = task.story ? storyTitle(task.story) : task.idea ? task.idea.title || T.untitled : "";
+  const lang = task.lang ? T.langIn[task.lang] || task.lang : "";
+  const words = T.task[task.what]?.(title, lang, task.count ?? 0) ?? task.what;
+  const href = task.story ? `#/story/${encodeURIComponent(task.story.id)}` : task.idea ? `#/draft/${encodeURIComponent(task.idea.id)}` : "";
+  const ask = task.who !== "you" && T.ask[task.what] ? T.ask[task.what](title, lang, task.count ?? 0, task.story?.id || "") : "";
+  return `<li class="task">
+      <span class="task-head">${href ? `<a href="${href}">${esc(words)}</a>` : `<span>${esc(words)}</span>`}
+        <span class="task-meta"><span class="tag st-${esc(task.stage)}">${STAGES.indexOf(task.stage) + 1} · ${esc(T.stageNames[task.stage])}</span>${task.lang ? langFlag(task.lang) : ""}</span></span>
+      ${ask ? `<span class="ask"><code>${esc(ask)}</code><button type="button" class="link small" data-copy="${esc(ask)}">${T.copy}</button></span>` : ""}</li>`;
+}
+
+async function copyAsk(button) {
+  try {
+    await navigator.clipboard.writeText(button.dataset.copy);
+  } catch {
+    return; // no clipboard here: the words are on the page to select
+  }
+  button.textContent = t().copied;
+  setTimeout(() => { button.textContent = t().copy; }, 1600);
+}
+
 function storyView(r) {
   const story = state.data.stories.find((s) => s.id === r.id);
-  if (!story) return `<div class="notice"><p>?</p><a href="#/">${t().stories}</a></div>`;
+  if (!story) return `<div class="notice"><p>?</p><a href="#/stories">${t().stories}</a></div>`;
   const lang = textLang(story);
   const doc = story.text?.[lang];
   const first = story.languages[0];
@@ -783,7 +1215,7 @@ function storyView(r) {
   const langPick = story.languages.map((l) => `<button type="button" class="pill${l === lang ? " on" : ""}" data-textlang="${esc(l)}">
       ${LANGS[l]?.flag || ""} ${esc(LANGS[l]?.name || l)} <small>${esc(t().status[langStatus(story, l)])}</small></button>`).join("");
   const s = story.stats;
-  const hero = `<nav class="crumbs"><a href="#/">← ${t().stories}</a></nav>
+  const hero = `<nav class="crumbs"><a href="#/stories">← ${t().stories}</a></nav>
     <section class="hero">
       <div class="cover">${img(story.cover, "cover", storyTitle(story))}</div>
       <div class="hero-text">
@@ -792,6 +1224,7 @@ function storyView(r) {
         <p class="pitch">${esc(pick(story.pitch, state.lang, first))}</p>
         <div class="chips">${story.ageBand ? chip(t().ages(story.ageBand)) : ""}${shelfChip(story)}${s ? chip(t().endingsN(s.endings)) + (s.paths ? chip(t().pathsN(s.paths)) : "") : ""}${(state.corrections[story.id] || []).length ? chip(`✎ ${t().pendingN(state.corrections[story.id].length)}`, "fixes") : ""}${(state.notes[story.id] || []).length ? chip(`📝 ${t().notesN(state.notes[story.id].length)}`, "noted") : ""}</div>
         ${story.languages.length ? `<div class="langpick"><span>${t().readIn}</span>${langPick}</div>` : ""}
+        ${stagesBox(story)}
         <nav class="jump">${doc ? `<button type="button" data-jump="tree">${t().tree}</button><button type="button" data-jump="text">${t().fullText}</button>` : ""}${story.pictures?.length ? `<button type="button" data-jump="pictures">${t().pictures}</button>` : ""}<button type="button" data-jump="meta">${t().metadata}</button></nav>
       </div>
     </section>`;
@@ -1137,10 +1570,10 @@ function metaSection(story) {
     </section>`;
 }
 
-// Drafts -------------------------------------------------------------------------------------------------------------------
-// A story being drafted (draft.js), in Firestore (`drafts`), written by both accounts. Every change is made in a
-// transaction on the draft as Firestore has it at that moment, so two people working on different pages don't undo each
-// other's work. What's typed is saved a moment after the typing stops.
+// Ideas ---------------------------------------------------------------------------------------------------------------------
+// An idea (draft.js), in Firestore (`drafts`), written by both accounts, with Claude's proposed trees and its own tree.
+// Every change is made in a transaction on the idea as Firestore has it at that moment, so two people working on
+// different pages don't undo each other's work. What's typed is saved a moment after the typing stops.
 
 const draftDoc = (id) => docRef(db, "drafts", id);
 const typed = new Map(); // "<page>:<field>" (no page for the draft's own fields) -> typed, not saved yet
@@ -1181,7 +1614,7 @@ async function loadDrafts() {
     console.warn("Couldn't load the drafts:", e?.code || e);
     return;
   }
-  if (route().view === "stories") render();
+  if (["stories", "home"].includes(route().view)) render();
 }
 
 async function openDraft(id) {
@@ -1212,7 +1645,7 @@ async function newDraft(button) {
     location.hash = `#/draft/${encodeURIComponent(made.id)}`;
   } catch (e) {
     button.disabled = false;
-    button.textContent = `＋ ${t().newStory}`;
+    button.textContent = `＋ ${t().newIdea}`;
     window.alert(`${t().saveError} (${e?.code || e})`);
   }
 }
@@ -1257,7 +1690,7 @@ function showSave(status, detail = "") {
 // What's typed shows at once, and is saved once the typing stops.
 function type(node, field, value) {
   const d = state.draft;
-  if (!d?.nodes || !setField(d, node, field, value)) return;
+  if (!d || d.missing || d.failed || !setField(d, node, field, value)) return;
   typed.set(`${node}:${field}`, value);
   showSave("typing");
   clearTimeout(typingTimer);
@@ -1289,7 +1722,8 @@ async function commit(id, edits, change) {
       const d = content(snap.data());
       for (const [key, value] of edits) setField(d, ...splitKey(key), value);
       const result = change ? change(d) : undefined;
-      tx.update(draftDoc(id), { ...d, updatedBy: email, ...(name ? { updatedByName: name } : {}), updated: serverTimestamp() });
+      // The name always goes with the email: one left over would say someone else (Claude, after its proposals) changed it.
+      tx.update(draftDoc(id), { ...d, updatedBy: email, updatedByName: name || "", updated: serverTimestamp() });
       return { result, d };
     });
   } catch (e) {
@@ -1301,7 +1735,7 @@ async function commit(id, edits, change) {
   const draft = state.draft;
   if (draft?.id === id) {
     // What Firestore has now (someone else's changes too), and what was typed meanwhile.
-    Object.assign(draft, outcome.d, { updatedBy: email, updatedByName: name });
+    Object.assign(draft, outcome.d, { updatedBy: email, updatedByName: name || "" });
     for (const [key, value] of typed) setField(draft, ...splitKey(key), value);
     showSave(typed.size ? "typing" : "saved");
     if (!change) refreshDrawing();
@@ -1332,7 +1766,7 @@ async function reshape(change, pick, { ask = true, focus = false } = {}) {
 // Someone else may have changed it while this page was in the background.
 async function refetchDraft() {
   const id = state.draft?.id;
-  if (!id || !state.draft.nodes || typed.size) return;
+  if (!id || state.draft.missing || state.draft.failed || typed.size) return;
   await saving;
   try {
     const snap = await getDoc(draftDoc(id));
@@ -1375,8 +1809,11 @@ function draftCard(dr) {
   const m = dr.nodes ? measure(dr) : null;
   const who = dr.updatedByName || dr.authorName || "";
   const character = charLabel(dr.character);
+  const at = ideaStage(dr, new Map());
+  const C = t().card;
+  const status = { propose: C.propose, pick: C.pick(at.count), write: C.write(letter(at.chosen)), drawn: C.drawn }[at.note];
   return `<div class="draft-card"><a href="#/draft/${encodeURIComponent(dr.id)}">
-      <p class="eyebrow">✎ ${t().draft}</p>
+      <p class="eyebrow">💡 ${STAGES.indexOf(at.stage) + 1} · ${esc(t().stageNames[at.stage])} · ${esc(status)}</p>
       <h3>${esc(dr.title || t().untitled)}</h3>
       ${dr.idea ? `<p class="pitch">${esc(dr.idea)}</p>` : ""}
       <div class="chips">${CATEGORIES[dr.category] ? chip(catLabel(dr.category)) : ""}${character ? chip(character) : ""}${m ? chip(t().pagesN(m.pages)) + (m.endings ? chip(t().endingsN(m.endings)) : "") : ""}</div>
@@ -1406,7 +1843,7 @@ function measuresHtml(d) {
 }
 
 function draftView(r) {
-  const back = `<nav class="crumbs"><a href="#/">← ${t().stories}</a></nav>`;
+  const back = `<nav class="crumbs"><a href="#/">← ${t().home}</a></nav>`;
   const d = state.draft;
   if (!d || d.id !== r.id) {
     if (state.draftLoading !== r.id) openDraft(r.id);
@@ -1415,29 +1852,50 @@ function draftView(r) {
   if (d.missing || d.failed) return back + `<div class="notice"><p>${esc(d.missing ? t().draftGone : `${t().loadFailed} (${d.failed})`)}</p></div>`;
   const T = t();
   const cat = CATEGORIES[d.category];
+  const story = writtenFrom(state.data.stories).get(d.id);
+  const at = ideaStage(d, new Map());
+  const C = T.card;
+  const status = { propose: C.propose, pick: C.pick(at.count), write: C.write(letter(at.chosen)), drawn: C.drawn }[at.note];
   const characters = [["", T.noCharacter], ...state.data.characters.filter((c) => c.recurring).map((c) => [c.id, charName(c)]),
     ["other", T.otherCharacter]];
   const option = ([value, label], chosen) => `<option value="${esc(value)}"${value === chosen ? " selected" : ""}>${esc(label)}</option>`;
   const head = `<section class="draft-head">
-      <p class="eyebrow">✎ ${T.draft} <span id="save-state" class="save ${state.saveState}">${esc(saveText())}</span>${deleteButton(d.id)}</p>
+      <p class="eyebrow">💡 ${T.ideaEyebrow} <span id="save-state" class="save ${state.saveState}">${esc(saveText())}</span>${deleteButton(d.id)}</p>
       <input class="title-input" data-n="" data-f="title" value="${esc(d.title || "")}" placeholder="${esc(T.titlePlaceholder)}" maxlength="200" aria-label="${esc(T.titlePlaceholder)}">
       <div class="draft-meta">
         <label>${T.category}<select data-n="" data-f="category">${Object.keys(CATEGORIES).map((k) => option([k, catLabel(k)], d.category)).join("")}</select></label>
         <label>${T.character}<select data-n="" data-f="character">${characters.map((c) => option(c, d.character || "")).join("")}</select></label>
         <span class="chip">${LANGS[d.lang]?.flag || ""} ${esc(LANGS[d.lang]?.name || d.lang)}</span>
       </div>
-      <label class="field idea"><span>${T.idea}</span><textarea data-n="" data-f="idea" rows="2" maxlength="5000" placeholder="${esc(T.ideaPlaceholder)}">${esc(d.idea || "")}</textarea></label>
-      <div class="chips measures" id="measures">${measuresHtml(d)}</div>
+      <label class="field idea"><span>${T.idea}</span><textarea data-n="" data-f="idea" rows="3" maxlength="5000" placeholder="${esc(T.ideaPlaceholder)}">${esc(d.idea || "")}</textarea></label>
+      ${story ? `<p class="written">${T.writtenAs} <a href="#/story/${encodeURIComponent(story.id)}">${esc(storyTitle(story))} →</a></p>`
+        : `<p class="idea-stage"><span class="tag st-${at.stage}">${STAGES.indexOf(at.stage) + 1} · ${esc(T.stageNames[at.stage])}</span> ${esc(status)}</p>`}
       ${cat ? `<p class="budget small muted">${esc(T.budget(catLabel(d.category), cat))}</p>` : ""}
     </section>`;
+  const meta = `<p class="small muted">${esc(T.madeBy(d.authorName || "", when(d.created)))} · ${esc(T.editedBy(d.updatedByName || "", when(d.updated)))}
+      · ${T.draftCode} <code>${esc(d.id)}</code></p>`;
+  const askCard = (body, what, extra = "") => {
+    const words = T.ask[what](d.title || T.untitled);
+    return `<section class="block" id="next"><h2>${T.nextTitle}</h2><div class="card next-card">
+      <p>${esc(body)}</p><p class="ask"><code>${esc(words)}</code><button type="button" class="link small" data-copy="${esc(words)}">${T.copy}</button></p>
+      ${extra}${meta}</div></section>`;
+  };
+  const proposals = proposalsHtml(d);
+  if (!d.nodes) {
+    const foot = d.proposals?.length ? `<section class="block"><div class="card next-card">${meta}</div></section>`
+      : askCard(T.noTreeBody, "propose", `<p><button type="button" class="pill" data-action="draw-own">✎ ${T.drawOwn}</button></p>`);
+    return back + head + proposals + foot;
+  }
   const doc = drawn(d);
   const lay = layout(doc);
   currentDraft = { doc, lay };
   const legend = ["page", "fork", "ending"].map((k) => `<span class="lg k-${k}"><i></i>${T.kinds[k]}</span>`).join("") +
     Object.entries(T.endingKinds).map(([k, name]) => `<span class="lg e-${k}"><i></i>${esc(name)}</span>`).join("") +
     `<span class="lg k-ghost"><i></i>${T.looseLegend}</span>`;
-  const tree = `<section class="block" id="tree"><h2>${T.tree}</h2>
-      <p class="hint">${T.draftTreeHint}</p>
+  const picked = Number.isInteger(d.chosen) && d.proposals?.[d.chosen] ? letter(d.chosen) : "";
+  const tree = `<section class="block" id="tree"><h2>${T.yourTree}</h2>
+      <p class="hint">${esc(T.yourTreeHint(picked, asProposed(d)))}</p>
+      <div class="chips measures" id="measures">${measuresHtml(d)}</div>
       <div class="legend">${legend}</div>
       <div class="tree-wrap draft-wrap">
         <div class="tree-scroll">${treeHtml(doc, lay, T)}</div>
@@ -1447,14 +1905,80 @@ function draftView(r) {
     .filter((id) => !doc.nodes[id].ghost);
   const text = `<section class="block" id="text"><h2>${T.fullText}</h2>
       <div class="fulltext">${reading.map((id) => draftArticle(d, id)).join("")}</div></section>`;
-  const foot = `<section class="block" id="next"><h2>${T.nextTitle}</h2>
-      <div class="card next-card">
-        <p>${esc(T.nextBody)}</p>
-        <p>${esc(T.askClaude(d.title || T.untitled))}</p>
-        <p class="small muted">${esc(T.madeBy(d.authorName || "", when(d.created)))} · ${esc(T.editedBy(d.updatedByName || "", when(d.updated)))}
-          · ${T.draftCode} <code>${esc(d.id)}</code></p>
+  const foot = story ? `<section class="block"><div class="card next-card">${meta}</div></section>` : askCard(T.nextBody, "write-idea");
+  return back + head + proposals + tree + text + foot;
+}
+
+// Claude's proposals for an idea, one at a time: its name, what happens, its measures and its tree, to read and pick.
+function proposalsHtml(d) {
+  const list = d.proposals || [];
+  if (!list.length) return "";
+  const T = t();
+  const i = Math.min(state.proposalTab[d.id] ?? (Number.isInteger(d.chosen) ? d.chosen : 0), list.length - 1);
+  const p = list[i];
+  const doc = { start: p.start, nodes: p.nodes || {} };
+  const lay = layout(doc);
+  currentProposal = { doc, lay };
+  const tabs = list.map((x, k) => `<button type="button" class="pill${k === i ? " on" : ""}" data-proposal="${k}">
+      <b>${letter(k)}</b> ${esc(x.name || "")}${d.chosen === k ? " ✓" : ""}</button>`).join("");
+  const chosen = d.chosen === i;
+  return `<section class="block" id="proposals"><h2>${T.proposals}</h2>
+      <p class="hint">${esc(T.proposalsHint)}</p>
+      <div class="proposal-tabs">${tabs}</div>
+      <div class="card proposal-card">
+        <h3>${esc(T.proposal(letter(i)))}: ${esc(p.name || "")}</h3>
+        ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}
+        <div class="chips measures">${measuresHtml({ ...doc, category: d.category })}</div>
+        <p class="pick-row">${chosen ? `<span class="chip ok">✓ ${T.picked}</span>` : `<button type="button" class="btn small" data-pick="${i}">${T.pickThis}</button>`}</p>
+      </div>
+      <div class="tree-wrap proposal">
+        <div class="tree-scroll proposal-scroll">${treeHtml(doc, lay, T)}</div>
+        <aside class="reader" id="proposal-reader" aria-live="polite"></aside>
       </div></section>`;
-  return back + head + tree + text + foot;
+}
+
+// A page of the proposal on screen, read in the panel next to its tree.
+function selectProposal(id, { scroll = true } = {}) {
+  if (!currentProposal || !currentProposal.doc.nodes[id]) return;
+  const { doc, lay } = currentProposal;
+  const box = $("#proposals", main());
+  if (!box) return;
+  highlight(box, doc, lay, id);
+  const node = doc.nodes[id];
+  let after = "";
+  if (node.options) {
+    after = `<p class="question">${esc(node.question || "")}</p><div class="choices">${node.options.map((o, k) =>
+      `<button type="button" class="choice" data-pnode="${esc(o.target)}"><b>${"AB"[k]}</b><span>${esc(o.label || "")}</span><small>${t().goesTo} ${esc(o.target)}</small></button>`).join("")}</div>`;
+  } else if (node.ending) {
+    after = `<p class="ending-title">★ ${esc(t().endingKinds[node.ending.kind] || node.ending.kind)}${node.ending.title ? ` · ${esc(node.ending.title)}` : ""}</p>
+      <button type="button" class="btn small" data-pnode="${esc(doc.start)}">↺ ${t().backToStart}</button>`;
+  } else if (node.next in doc.nodes) {
+    after = `<button type="button" class="btn small" data-pnode="${esc(node.next)}">${t().next} ${esc(node.next)} →</button>`;
+  }
+  $("#proposal-reader", box).innerHTML = `<div class="rhead"><code>${esc(id)}</code>${kindTag(doc, id)}</div>
+    <p class="story-text">${esc(node.text || "")}</p>${after}`;
+  if (scroll) scrollTreeTo(box, id);
+}
+
+// Picks a proposal: its tree becomes the idea's own (asking first if that tree had words the proposal doesn't).
+async function chooseProposal(i) {
+  const d = state.draft;
+  if (!d?.proposals?.[i]) return;
+  const changed = d.nodes && !asProposed(d) && Object.values(d.nodes).some((n) => (n.text || "").trim());
+  if (changed && !window.confirm(t().pickReplace)) return;
+  const done = await save((x) => pickTree(x, i));
+  if (done.ok && state.draft?.id === d.id) {
+    state.draftSel[d.id] = state.draft.start;
+    state.proposalTab[d.id] = i;
+    render();
+  }
+}
+
+async function drawOwnTree() {
+  const d = state.draft;
+  if (!d || d.nodes) return;
+  const done = await save((x) => drawOwn(x));
+  if (done.ok) render();
 }
 
 function draftArticle(d, id) {
@@ -1544,11 +2068,13 @@ function linkingHtml() {
 
 function mountDraft(r) {
   const d = state.draft;
-  if (!currentDraft || !d?.nodes) return;
   const root = main();
   position(root);
-  const saved = state.draftSel[d.id];
-  selectDraft(saved && d.nodes[saved] ? saved : d.start, { scroll: false });
+  if (currentProposal) selectProposal(currentProposal.doc.start, { scroll: false });
+  if (currentDraft && d?.nodes) {
+    const saved = state.draftSel[d.id];
+    selectDraft(saved && d.nodes[saved] ? saved : d.start, { scroll: false });
+  }
   if (state.focusTitle) {
     state.focusTitle = false;
     const title = $(".title-input", root);
@@ -1561,7 +2087,7 @@ function mountDraft(r) {
 // the pages it can lead to.
 function markTree(root) {
   const d = state.draft;
-  const tree = root.querySelector(".tree");
+  const tree = root?.querySelector(".tree");
   if (!tree || !d?.nodes) return;
   const reached = reachable(d);
   const L = state.linking;
@@ -1579,7 +2105,8 @@ function selectDraft(id, { scroll = true } = {}) {
   if (!currentDraft || !d?.nodes?.[id]) return;
   if (state.linking && state.linking.id !== id) state.linking = null;
   state.draftSel[d.id] = id;
-  const root = main();
+  const root = $("#tree", main());
+  if (!root) return;
   highlight(root, currentDraft.doc, currentDraft.lay, id);
   markTree(root);
   $("#panel", root).innerHTML = panelHtml(id);
@@ -1589,8 +2116,8 @@ function selectDraft(id, { scroll = true } = {}) {
 
 // The tree and the measures drawn again (after a save), leaving the panel and what's being typed in it alone.
 function refreshDrawing() {
-  const root = main();
-  const box = $(".tree-scroll", root);
+  const root = $("#tree", main());
+  const box = root && $(".tree-scroll", root);
   const d = state.draft;
   if (!box || !d?.nodes || route().view !== "draft") return;
   const keep = [box.scrollLeft, box.scrollTop];
@@ -1686,6 +2213,10 @@ document.addEventListener("visibilitychange", () => {
     if (typed.size) save();
   } else if (route().view === "draft") {
     refetchDraft();
+  } else if (route().view === "home" && state.data) {
+    loadDrafts();
+    loadApprovals();
+    loadWaiting();
   }
 });
 
@@ -1778,8 +2309,42 @@ function characterView(r) {
 // Events -----------------------------------------------------------------------------------------------------------------
 
 document.addEventListener("click", (ev) => {
-  const el = ev.target.closest("[data-action],[data-select],[data-node],[data-ghost],[data-d],[data-goto],[data-textlang],[data-jump],[data-edit],[data-cancel-edit],[data-withdraw],[data-add-note],[data-cancel-note],[data-delete-note],[data-clip],[data-zoom]");
+  const el = ev.target.closest("[data-action],[data-select],[data-node],[data-ghost],[data-d],[data-goto],[data-textlang],[data-jump],[data-edit],[data-cancel-edit],[data-withdraw],[data-add-note],[data-cancel-note],[data-delete-note],[data-clip],[data-zoom],[data-copy],[data-approve],[data-withdraw-approval],[data-proposal],[data-pick],[data-pnode],[data-home-lang]");
   if (!el) return;
+  if (el.dataset.homeLang !== undefined) {
+    state.homeLang = el.dataset.homeLang;
+    render();
+    return;
+  }
+  if (el.dataset.copy) {
+    copyAsk(el);
+    return;
+  }
+  if (el.dataset.approve) {
+    giveApproval(el);
+    return;
+  }
+  if (el.dataset.withdrawApproval) {
+    withdrawApproval(el.dataset.withdrawApproval);
+    return;
+  }
+  if (el.dataset.proposal && state.draft) {
+    state.proposalTab[state.draft.id] = Number(el.dataset.proposal);
+    render();
+    return;
+  }
+  if (el.dataset.pick) {
+    chooseProposal(Number(el.dataset.pick));
+    return;
+  }
+  if (el.dataset.pnode) {
+    selectProposal(el.dataset.pnode);
+    return;
+  }
+  if (el.dataset.node && el.closest("#proposals")) {
+    selectProposal(el.dataset.node, { scroll: false });
+    return;
+  }
   if (el.dataset.zoom) {
     openViewer(el.dataset.zoom, el.querySelector("img")?.alt || "");
     return;
@@ -1789,6 +2354,7 @@ document.addEventListener("click", (ev) => {
     return;
   }
   if (el.dataset.action === "new-draft") newDraft(el);
+  else if (el.dataset.action === "draw-own") drawOwnTree();
   else if (el.dataset.action === "delete-draft") deleteDraft(el.dataset.id);
   else if (el.dataset.ghost) reshape((x) => addPage(x, el.dataset.ghost, slotOf(el.dataset.slot)), (fresh) => fresh, { focus: true });
   else if (el.dataset.d) draftAction(el);

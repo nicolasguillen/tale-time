@@ -16,6 +16,7 @@ CHARACTERS = CONTENT / "characters"
 VOICE = CONTENT / "style" / "voice.json"
 PLACEHOLDERS = CONTENT / "placeholders"
 CATALOG = CONTENT / "catalog.json"
+PRODUCTION = CONTENT / "production.json"  # what's live on production, written by `story publish production`
 APP = CONTENT / "app"
 APP_ASSETS = APP / "assets.json"
 APP_STYLE = APP / "style.json"  # the app's own look (the icon), not any story's

@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from storytool import publish
@@ -59,3 +61,13 @@ def test_the_app_narration_goes_into_app_before_the_catalog_and_is_never_pruned(
     kept = [DRAFT + "app/" + m["file"] for m in catalog["narration"]["es"].values()]
     old = [DRAFT + "app/es-the-end-0123456789.m4a"]
     assert publish.stale(kept + old, result) == old
+
+
+def test_what_is_live_on_production_is_recorded(tmp_path):
+    from storytool.publish import record
+    catalog = {"stories": [{"id": "tiny", "languages": {"en": {"bytes": 3, "narration": True}, "es": {"bytes": 2}},
+                            "manifest": {"file": "manifest-abc.json", "bytes": 9, "sha256": "abc"}}]}
+    path = tmp_path / "production.json"
+    record(catalog, path, day="2026-12-05")
+    assert json.loads(path.read_text()) == {"published": "2026-12-05", "stories": {"tiny": {
+        "languages": {"en": {"narration": True}, "es": {"narration": False}}, "manifest": "abc"}}}

@@ -1,0 +1,29 @@
+{
+  "published": "2026-12-05",
+  "stories": {
+    "noelia-and-coco": {
+      "languages": {
+        "es": {
+          "narration": false
+        }
+      },
+      "manifest": "058fc6e46a4fdb5fd0386d0a23b2608d035cfad78e037174409e699361ab92f6"
+    },
+    "noelia-and-the-baby-squirrel": {
+      "languages": {
+        "es": {
+          "narration": true
+        }
+      },
+      "manifest": "1f940274242300775764100e6e258f3efc3f88f4517921630050d8d9fcd16975"
+    },
+    "noelia-in-the-mountains": {
+      "languages": {
+        "es": {
+          "narration": false
+        }
+      },
+      "manifest": "1b3192ce252426bb71405663379cfc62ec85d84a0abcd2cc4bdd9eed3434d9fb"
+    }
+  }
+}

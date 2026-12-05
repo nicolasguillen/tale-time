@@ -20,12 +20,15 @@ content/characters/<id>/  a recurring character: notes (<id>.md), places.json (t
                        places/ (the delivered place plates, `<place id>.png`; kept in the bucket under
                        originals/characters/<id>/places/, listed by story in the notes; Noelia's 19 are delivered),
                        provenance.json (who made the plates), REQUESTED_ASSETS.md (generated: the plates still needed)
+content/production.json  written by `story publish production`: what's live (each story's languages, with or without their
+                       narration, and its manifest's hash), for the stages (docs/studio.md, "Stages")
 content/originals.json  written by `story originals push`: every delivered picture and clip under content/ (not in git) with its
                        size and SHA-256; the files are in Firebase Storage, originals/ (private)
 content/stories/<id>/  bible.json, style/ (style.json: the story's own art style, proposed until approved; the delivered style anchor),
                        characters/ (the story's delivered reference sheets), outline.json, story/<lang>.json (the whole story
                        in one language, one file per language), review.md, shots.json, translations/<lang>.json (one per
-                       language after the first), provenance.json, images/,
+                       language after the first), provenance.json (every step, the approvals, and the studio idea it came
+                       from), images/,
                        REQUESTED_ASSETS.md (generated: this story's images still needed), audio/<lang>/ (delivered clips, and
                        REQUESTED_AUDIO.md, generated: the clips still needed in that language, written in it)
 content/archive/<id>/  stories we won't publish any more, laid out the same, with no generated requests (archive/README.md):
@@ -43,7 +46,8 @@ REQUESTED_AUDIO.md     generated: the index of narration requests (status per st
 
 ```
 uv run story check [<id>…] [--strict] [-v]   validate the catalog, the app images and every stage of the stories (--strict = publishing)
-uv run story status [<id>…]                  which steps are done, what's next, images and narration delivered
+uv run story status [<id>…]                  which steps are done, what's next, and the stages in each language with
+                                             what's left to do and by whom (docs/studio.md, "Stages")
 uv run story paths <id> [--all] [--lang es]  print play-throughs as Markdown (from the outline until story/ exists)
 uv run story assets [--check]                regenerate every REQUESTED_ASSETS.md and REQUESTED_AUDIO.md (root, per story, per language)
 uv run story icons [--check]                 put the delivered app icon into both apps (Android launcher layers as WebP per density, iOS AppIcon)
@@ -59,8 +63,13 @@ uv run story corrections [list|approve|reject] [<id>…]  the text corrections s
                                              record again with their credits; look at git diff, then studio publish
 uv run story notes [<id>…]                   the notes left on the website's pages (anything to change in a picture, a
                                              choice or the words), per story and page: Claude acts on them when asked
-uv run story drafts [show <draft>]           the stories drafted on the website (+ Nueva historia): list them, or print
-                                             one as Markdown (by its code or title) to start it with /new-story
+uv run story drafts [show <idea>]            the ideas started on the website (+ Nueva idea): list them, or print one as
+                                             Markdown (by its code or title): its proposals and its tree, for /new-story
+uv run story drafts propose <idea> --file <f>  check two or three proposed trees (tools/prompts/trees.md) and put them on
+                                             the idea, for the family to pick one
+uv run story approvals [list|apply|reject] [<id>…] [--dry-run]  the approvals given on the website (a text, publishing):
+                                             apply records them (provenance, translation sheet, the shelf); look at git
+                                             diff, then studio publish
 uv run pytest -q                             tests (they also fail if either requests file or the apps' icons are stale, or an original isn't here)
 ```
 

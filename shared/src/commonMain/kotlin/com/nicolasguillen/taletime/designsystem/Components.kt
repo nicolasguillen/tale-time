@@ -44,6 +44,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
+import coil3.compose.LocalPlatformContext
+import coil3.request.ImageRequest
+import coil3.request.crossfade
 import com.nicolasguillen.taletime.i18n.LocalStrings
 import com.nicolasguillen.taletime.resources.Res
 
@@ -60,7 +63,8 @@ enum class ImageKind(
 /**
  * A story picture. [uri] null means not delivered yet: the static placeholder for [kind] (content/placeholders/)
  * shows instead, and also if the file can't be read. [onLoaded] is called once there's something to show (the
- * picture or its placeholder).
+ * picture or its placeholder). Without [crossfade] it shows at once, as soon as it's read: for a picture that takes
+ * over from the same picture on the screen before.
  */
 @Composable
 fun StoryImage(
@@ -69,10 +73,24 @@ fun StoryImage(
     contentDescription: String?,
     modifier: Modifier = Modifier,
     contentScale: ContentScale = ContentScale.Crop,
+    crossfade: Boolean = true,
     onLoaded: () -> Unit = {},
 ) {
     var failed by remember(uri) { mutableStateOf(false) }
-    val model = if (uri == null || failed) Res.getUri(kind.placeholder) else uri
+    val data = if (uri == null || failed) Res.getUri(kind.placeholder) else uri
+    val context = LocalPlatformContext.current
+    val model =
+        if (crossfade) {
+            data
+        } else {
+            remember(data, context) {
+                ImageRequest
+                    .Builder(context)
+                    .data(data)
+                    .crossfade(false)
+                    .build()
+            }
+        }
     AsyncImage(
         model = model,
         contentDescription = contentDescription,

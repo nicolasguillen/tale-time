@@ -25,7 +25,7 @@ The root file is also the index: the status of everything, with a link to each f
 | Reference sheet | 3:2 landscape | 2400×1600 | 3000×2000 | Front, side and back views plus expressions, on a plain, light background with flat, even light, all at the same scale, none overlapping. No labels |
 | Store portrait (new) | 1:1 square | 1024×1024 | 2048×2048 | The character alone, friendly and facing us, on a simple background in their palette. Reads at the size of a thumbnail. Proposed: final once the Store mockup is picked |
 | Store banner (new) | 2:1 landscape | 2400×1200 | 3000×1500 | The character in their world, in the middle third; calm sides, so it crops on narrow phones. Proposed: final once the Store mockup is picked |
-| Cover | 3:4 portrait | 1200×1600 | 1500×2000 | The app draws the title over the bottom quarter: keep it calm (grass, water, sky). The character in the upper two thirds |
+| Cover | 3:4 portrait | 1200×1600 | 1500×2000 | The cover screen draws the title over the bottom quarter (the shelf shows the picture alone): keep it calm (grass, water, sky). The character in the upper two thirds |
 | Page | 4:3 landscape | 1600×1200 | 2400×1800 | Full bleed, no border. The main action inside the middle 80%: the edges get cropped on some screens |
 | Ending | 4:3 landscape | 1600×1200 | 2400×1800 | Like a page, with the key moment in the very center: a circle cut from the middle becomes the ending's badge |
 | Choice card | 1:1 square | 768×768 | 1024×1024 | One clear subject on a simple background, readable at about 160 pt wide. The two cards of a fork must be easy to tell apart |
