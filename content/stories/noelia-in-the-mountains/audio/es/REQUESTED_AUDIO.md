@@ -15,7 +15,7 @@ Noelia climbs her first real mountain, with Papá, Coco on his leash, and Lucía
 - **Carpeta:** `content/stories/noelia-in-the-mountains/audio/es/`
 - **Ritmo:** unas 130 palabras por minuto (de 4 a 5 años).
 - **Tono:** playful, curious.
-- **Guion:** 21 clips, 494 palabras, 2832 caracteres, unos 4 min en total.
+- **Guion:** 21 clips, 525 palabras, 3039 caracteres, unos 4 min en total.
 
 ## Voz: Voz cálida de cuentacuentos (propuesta, aún sin aprobar)
 
@@ -83,19 +83,19 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p01-castle.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: excited, funny, setting off.
-- **Duración:** 40 palabras, unos 19 s.
+- **Duración:** 43 palabras, unos 21 s.
 - **Guion:**
 
-> ¡Hoy Noelia sube su primera montaña, con Papá, Coco y Lucía, la guardaparques! Mira la cima: "¿Habrá un castillo? ¿Qué será? ¡Vamos a ver!" Papá se pone su mochila enorme: "¡Ya casi llegamos!" Lucía se ríe: "¡Si todavía no empezamos!"
+> ¡Hoy Noelia sube su primera montaña, con Papá, Coco y Lucía, la guardaparques! Noelia mira la cima: "¿Habrá un castillo? ¿Qué será? ¡Vamos a ver!" Papá se pone su mochila enorme y dice: "¡Ya casi llegamos!" Lucía se ríe: "¡Si todavía no empezamos!"
 
 ### ⬜ `p02-sounds`: Página (antes de elegir)
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p02-sounds.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: hushed, curious, listening.
-- **Duración:** 35 palabras, unos 17 s.
+- **Duración:** 40 palabras, unos 19 s.
 - **Guion:**
 
-> En el prado de flores, Lucía se detiene. "¡Ojos abiertos, oídos atentos!" Noelia, Papá y Coco escuchan. De un lado: tolón, tolón… Del otro, entre las piedras: ¡fiiiu! "¿Qué será?", dice Noelia. "¡Vamos a ver!"
+> En el camino, atraviesan un prado de flores. Lucía se detiene. "¡Ojos abiertos, oídos atentos!" Noelia, Papá y Coco escuchan. De un lado: tolón, tolón… Del otro, entre las piedras: ¡fiiiu! "¿Qué será?", pregunta Noelia. "¡Vamos a ver!", dice Lucía.
 
 ### ⬜ `p02-sounds-q`: Pregunta
 
@@ -155,10 +155,10 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p05-top.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: proud, amazed.
-- **Duración:** 39 palabras, unos 19 s.
+- **Duración:** 42 palabras, unos 20 s.
 - **Guion:**
 
-> Noelia, Papá, Coco y Lucía llegan a la cima, ¡sobre las nubes! Ahí hay una torrecita de piedras. "¿Ese es el castillo?" Lucía sonríe: cada persona que sube pone una piedra. Noelia pone la suya: ¡un castillo de todos!
+> Noelia, Papá, Coco y Lucía llegan a la cima, ¡sobre las nubes! Ahí hay una torre pequeña de piedras. "¿Ese es el castillo?", pregunta Noelia. Lucía sonríe: cada persona que sube pone una piedra. Noelia pone la suya: ¡un castillo de todos!
 
 ### ⬜ `p05-top-q`: Pregunta
 
@@ -236,25 +236,25 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/e1-watermelon.wav` (o `.flac` / `.m4a`)
 - **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: silly, surprised, celebrating.
-- **Duración:** 40 palabras, unos 19 s.
+- **Duración:** 48 palabras, unos 23 s.
 - **Guion:**
 
-> Papá abre su mochila enorme y saca… ¡una sandía entera! "¡Por eso resoplabas!", se ríe Noelia. Sandía para todos y una galleta para Coco. ¿Y las cáscaras? "¡A la mochila!" Coco vuelve a casa con una semilla en la oreja.
+> Papá abre su mochila enorme y saca… ¡una sandía entera! "¡Por eso resoplabas!", se ríe Noelia. Sandía para todos y una galleta para Coco. ¿Y las cáscaras? "¡A la mochila! No hay que dejar basura en la naturaleza." Coco vuelve a casa con una semilla en la oreja.
 
 ### ⬜ `e2-clouds`: Página (un final)
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/e2-clouds.wav` (o `.flac` / `.m4a`)
 - **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: cozy, peaceful, proud.
-- **Duración:** 40 palabras, unos 19 s.
+- **Duración:** 43 palabras, unos 21 s.
 - **Guion:**
 
-> Noelia y Coco se sientan junto a la torrecita. Abajo, las nubes son un mar de algodón dorado. Una pelusita blanca se posa en la cabeza de Coco. Papá se sienta, muy orgulloso: "¿Ves? ¡Te dije que ya casi llegábamos!"
+> Papá, Noelia y Coco se sientan sobre el suave pasto verde. Abajo, las nubes son un mar de algodón dorado. Una pelusita blanca se posa en la cabeza de Coco. Papá dice, muy orgulloso: "¿Ves? ¡Te dije que ya casi llegábamos! ¡Lo logramos!"
 
 ### ⬜ `e3-binoculars`: Página (un final)
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/e3-binoculars.wav` (o `.flac` / `.m4a`)
 - **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: wonder, full circle, looking ahead.
-- **Duración:** 37 palabras, unos 18 s.
+- **Duración:** 46 palabras, unos 22 s.
 - **Guion:**
 
-> "¡Ojos abiertos!", dice Lucía, y le presta sus binoculares. Allá abajo, Noelia ve el lago y el prado, ¡y hasta las vacas! "¡Ahí empezamos!" A lo lejos hay otra montaña… "¿Qué será? ¡Vamos a ver… otro día!"
+> "¡Ojos abiertos!", dice Lucía, y le presta sus binoculares. Allá abajo, Noelia ve el lago y el prado, ¡y hasta las vacas! "¡Ahí empezamos!" A lo lejos hay otra montaña… "¿Vamos?", pregunta Noelia. "¡Como te ha gustado tanto, seguro iremos otro día!", le responde feliz Papá.

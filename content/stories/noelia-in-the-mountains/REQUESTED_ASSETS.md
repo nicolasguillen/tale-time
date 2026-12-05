@@ -246,7 +246,7 @@ Keep everything else exactly the same.
 
 - **Story moment** (the page text, for you, not part of the prompt):
 
-> ¡Hoy Noelia sube su primera montaña, con Papá, Coco y Lucía, la guardaparques! Mira la cima: "¿Habrá un castillo? ¿Qué será? ¡Vamos a ver!" Papá se pone su mochila enorme: "¡Ya casi llegamos!" Lucía se ríe: "¡Si todavía no empezamos!"
+> ¡Hoy Noelia sube su primera montaña, con Papá, Coco y Lucía, la guardaparques! Noelia mira la cima: "¿Habrá un castillo? ¿Qué será? ¡Vamos a ver!" Papá se pone su mochila enorme y dice: "¡Ya casi llegamos!" Lucía se ríe: "¡Si todavía no empezamos!"
 
 ### ✅ `p02-sounds`: Page illustration
 
@@ -398,7 +398,7 @@ Keep everything else exactly the same.
 
 - **Story moment** (the page text, for you, not part of the prompt):
 
-> En el prado de flores, Lucía se detiene. "¡Ojos abiertos, oídos atentos!" Noelia, Papá y Coco escuchan. De un lado: tolón, tolón… Del otro, entre las piedras: ¡fiiiu! "¿Qué será?", dice Noelia. "¡Vamos a ver!"
+> En el camino, atraviesan un prado de flores. Lucía se detiene. "¡Ojos abiertos, oídos atentos!" Noelia, Papá y Coco escuchan. De un lado: tolón, tolón… Del otro, entre las piedras: ¡fiiiu! "¿Qué será?", pregunta Noelia. "¡Vamos a ver!", dice Lucía.
 >
 > *¿Qué sonido sigue Noelia: el tolón de las campanas, o el silbido entre las piedras?*
 
@@ -1044,7 +1044,7 @@ Keep everything else exactly the same.
 
 - **Story moment** (the page text, for you, not part of the prompt):
 
-> Noelia, Papá, Coco y Lucía llegan a la cima, ¡sobre las nubes! Ahí hay una torrecita de piedras. "¿Ese es el castillo?" Lucía sonríe: cada persona que sube pone una piedra. Noelia pone la suya: ¡un castillo de todos!
+> Noelia, Papá, Coco y Lucía llegan a la cima, ¡sobre las nubes! Ahí hay una torre pequeña de piedras. "¿Ese es el castillo?", pregunta Noelia. Lucía sonríe: cada persona que sube pone una piedra. Noelia pone la suya: ¡un castillo de todos!
 >
 > *¿Qué hace Noelia ahora: explorar la cima con su lupa, o merendar con Papá?*
 
@@ -1613,7 +1613,7 @@ Keep everything else exactly the same.
 - **Ending:** "La sandía de la cima" (silly)
 - **Story moment** (the page text, for you, not part of the prompt):
 
-> Papá abre su mochila enorme y saca… ¡una sandía entera! "¡Por eso resoplabas!", se ríe Noelia. Sandía para todos y una galleta para Coco. ¿Y las cáscaras? "¡A la mochila!" Coco vuelve a casa con una semilla en la oreja.
+> Papá abre su mochila enorme y saca… ¡una sandía entera! "¡Por eso resoplabas!", se ríe Noelia. Sandía para todos y una galleta para Coco. ¿Y las cáscaras? "¡A la mochila! No hay que dejar basura en la naturaleza." Coco vuelve a casa con una semilla en la oreja.
 
 ### ✅ `e2-clouds`: Ending illustration
 
@@ -1759,7 +1759,7 @@ Keep everything else exactly the same.
 - **Ending:** "Un mar de nubes" (cozy)
 - **Story moment** (the page text, for you, not part of the prompt):
 
-> Noelia y Coco se sientan junto a la torrecita. Abajo, las nubes son un mar de algodón dorado. Una pelusita blanca se posa en la cabeza de Coco. Papá se sienta, muy orgulloso: "¿Ves? ¡Te dije que ya casi llegábamos!"
+> Papá, Noelia y Coco se sientan sobre el suave pasto verde. Abajo, las nubes son un mar de algodón dorado. Una pelusita blanca se posa en la cabeza de Coco. Papá dice, muy orgulloso: "¿Ves? ¡Te dije que ya casi llegábamos! ¡Lo logramos!"
 
 ### ✅ `e3-binoculars`: Ending illustration
 
@@ -1909,7 +1909,7 @@ Keep everything else exactly the same.
 - **Ending:** "Desde arriba" (best)
 - **Story moment** (the page text, for you, not part of the prompt):
 
-> "¡Ojos abiertos!", dice Lucía, y le presta sus binoculares. Allá abajo, Noelia ve el lago y el prado, ¡y hasta las vacas! "¡Ahí empezamos!" A lo lejos hay otra montaña… "¿Qué será? ¡Vamos a ver… otro día!"
+> "¡Ojos abiertos!", dice Lucía, y le presta sus binoculares. Allá abajo, Noelia ve el lago y el prado, ¡y hasta las vacas! "¡Ahí empezamos!" A lo lejos hay otra montaña… "¿Vamos?", pregunta Noelia. "¡Como te ha gustado tanto, seguro iremos otro día!", le responde feliz Papá.
 
 ### ✅ `cover`: Cover
 

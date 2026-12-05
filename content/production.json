@@ -1,5 +1,5 @@
 {
-  "published": "2026-12-05",
+  "published": "2026-12-06",
   "stories": {
     "noelia-and-coco": {
       "languages": {
@@ -23,7 +23,7 @@
           "narration": false
         }
       },
-      "manifest": "1b3192ce252426bb71405663379cfc62ec85d84a0abcd2cc4bdd9eed3434d9fb"
+      "manifest": "09d3afe3c39e28e2b149d8027bb3e2964490ec2820298e2af9fb62e4bdd610c5"
     }
   }
 }

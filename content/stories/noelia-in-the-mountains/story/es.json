@@ -8,12 +8,12 @@
   "start": "p01-castle",
   "nodes": {
     "p01-castle": {
-      "text": "¡Hoy Noelia sube su primera montaña, con Papá, Coco y Lucía, la guardaparques! Mira la cima: \"¿Habrá un castillo? ¿Qué será? ¡Vamos a ver!\" Papá se pone su mochila enorme: \"¡Ya casi llegamos!\" Lucía se ríe: \"¡Si todavía no empezamos!\"",
+      "text": "¡Hoy Noelia sube su primera montaña, con Papá, Coco y Lucía, la guardaparques! Noelia mira la cima: \"¿Habrá un castillo? ¿Qué será? ¡Vamos a ver!\" Papá se pone su mochila enorme y dice: \"¡Ya casi llegamos!\" Lucía se ríe: \"¡Si todavía no empezamos!\"",
       "image": "p01-castle",
       "next": "p02-sounds"
     },
     "p02-sounds": {
-      "text": "En el prado de flores, Lucía se detiene. \"¡Ojos abiertos, oídos atentos!\" Noelia, Papá y Coco escuchan. De un lado: tolón, tolón… Del otro, entre las piedras: ¡fiiiu! \"¿Qué será?\", dice Noelia. \"¡Vamos a ver!\"",
+      "text": "En el camino, atraviesan un prado de flores. Lucía se detiene. \"¡Ojos abiertos, oídos atentos!\" Noelia, Papá y Coco escuchan. De un lado: tolón, tolón… Del otro, entre las piedras: ¡fiiiu! \"¿Qué será?\", pregunta Noelia. \"¡Vamos a ver!\", dice Lucía.",
       "image": "p02-sounds",
       "question": "¿Qué sonido sigue Noelia: el tolón de las campanas, o el silbido entre las piedras?",
       "options": [
@@ -45,7 +45,7 @@
       "next": "p05-top"
     },
     "p05-top": {
-      "text": "Noelia, Papá, Coco y Lucía llegan a la cima, ¡sobre las nubes! Ahí hay una torrecita de piedras. \"¿Ese es el castillo?\" Lucía sonríe: cada persona que sube pone una piedra. Noelia pone la suya: ¡un castillo de todos!",
+      "text": "Noelia, Papá, Coco y Lucía llegan a la cima, ¡sobre las nubes! Ahí hay una torre pequeña de piedras. \"¿Ese es el castillo?\", pregunta Noelia. Lucía sonríe: cada persona que sube pone una piedra. Noelia pone la suya: ¡un castillo de todos!",
       "image": "p05-top",
       "question": "¿Qué hace Noelia ahora: explorar la cima con su lupa, o merendar con Papá?",
       "options": [
@@ -84,7 +84,7 @@
       ]
     },
     "e1-watermelon": {
-      "text": "Papá abre su mochila enorme y saca… ¡una sandía entera! \"¡Por eso resoplabas!\", se ríe Noelia. Sandía para todos y una galleta para Coco. ¿Y las cáscaras? \"¡A la mochila!\" Coco vuelve a casa con una semilla en la oreja.",
+      "text": "Papá abre su mochila enorme y saca… ¡una sandía entera! \"¡Por eso resoplabas!\", se ríe Noelia. Sandía para todos y una galleta para Coco. ¿Y las cáscaras? \"¡A la mochila! No hay que dejar basura en la naturaleza.\" Coco vuelve a casa con una semilla en la oreja.",
       "image": "e1-watermelon",
       "ending": {
         "kind": "silly",
@@ -92,7 +92,7 @@
       }
     },
     "e2-clouds": {
-      "text": "Noelia y Coco se sientan junto a la torrecita. Abajo, las nubes son un mar de algodón dorado. Una pelusita blanca se posa en la cabeza de Coco. Papá se sienta, muy orgulloso: \"¿Ves? ¡Te dije que ya casi llegábamos!\"",
+      "text": "Papá, Noelia y Coco se sientan sobre el suave pasto verde. Abajo, las nubes son un mar de algodón dorado. Una pelusita blanca se posa en la cabeza de Coco. Papá dice, muy orgulloso: \"¿Ves? ¡Te dije que ya casi llegábamos! ¡Lo logramos!\"",
       "image": "e2-clouds",
       "ending": {
         "kind": "cozy",
@@ -100,7 +100,7 @@
       }
     },
     "e3-binoculars": {
-      "text": "\"¡Ojos abiertos!\", dice Lucía, y le presta sus binoculares. Allá abajo, Noelia ve el lago y el prado, ¡y hasta las vacas! \"¡Ahí empezamos!\" A lo lejos hay otra montaña… \"¿Qué será? ¡Vamos a ver… otro día!\"",
+      "text": "\"¡Ojos abiertos!\", dice Lucía, y le presta sus binoculares. Allá abajo, Noelia ve el lago y el prado, ¡y hasta las vacas! \"¡Ahí empezamos!\" A lo lejos hay otra montaña… \"¿Vamos?\", pregunta Noelia. \"¡Como te ha gustado tanto, seguro iremos otro día!\", le responde feliz Papá.",
       "image": "e3-binoculars",
       "ending": {
         "kind": "best",
