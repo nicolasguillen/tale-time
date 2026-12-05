@@ -15,8 +15,7 @@ This file is generated. To change a request, edit the story's `bible.json`, `sho
 | [Noelia y Coco](content/stories/noelia-and-coco/REQUESTED_ASSETS.md) | shared from `noelia-and-the-baby-squirrel` | shared | 2/2 | 1/1 | 7/7 | 2/2 | 2/2 | **14/14** |
 | [Noelia and the Baby Squirrel](content/stories/noelia-and-the-baby-squirrel/REQUESTED_ASSETS.md) | Cut-paper collage (proposed, not yet approved) | 1/1 | 4/4 | 1/1 | 16/16 | 4/4 | 10/10 | **36/36** |
 | [En la montaña con Noelia](content/stories/noelia-in-the-mountains/REQUESTED_ASSETS.md) | shared from `noelia-and-the-baby-squirrel` | shared | 2/2 | 1/1 | 8/8 | 3/3 | 6/6 | **20/20** |
-
-Not requested yet, waiting for a shot list and an art style: *Una galleta para Papá Noel*.
+| [Una galleta para Papá Noel](content/stories/noelia-leaves-a-cookie-for-santa/REQUESTED_ASSETS.md) | shared from `noelia-and-the-baby-squirrel` | shared | 0/0 | 0/1 | 0/7 | 0/2 | 0/4 | **0/14** |
 
 **Recurring characters' places:** each place planned for a character's stories is drawn once with nobody in it, as a place plate, and requested in the character's own file:
 

@@ -16,8 +16,7 @@ This file is generated. To change a request, edit the narrators in `content/styl
 | [Noelia and the Baby Squirrel](content/stories/noelia-and-the-baby-squirrel/audio/en/REQUESTED_AUDIO.md) | en | first | 1/1 | 16/20 | 5/5 | 8/10 | **30/36** |
 | [Noelia y la ardillita](content/stories/noelia-and-the-baby-squirrel/audio/es/REQUESTED_AUDIO.md) | es | translation | 1/1 | 20/20 | 5/5 | 10/10 | **36/36** |
 | [En la montaña con Noelia](content/stories/noelia-in-the-mountains/audio/es/REQUESTED_AUDIO.md) | es | first | 0/1 | 0/11 | 0/3 | 0/6 | **0/21** |
-
-Not requested yet, waiting for the text (step 3): *Una galleta para Papá Noel*.
+| [Una galleta para Papá Noel](content/stories/noelia-leaves-a-cookie-for-santa/audio/es/REQUESTED_AUDIO.md) | es | first | 0/1 | 0/9 | 0/2 | 0/4 | **0/16** |
 
 ## The end of every story
 

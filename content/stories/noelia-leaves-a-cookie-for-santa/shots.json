@@ -1,0 +1,471 @@
+{
+  "story": "noelia-leaves-a-cookie-for-santa",
+  "lightArc": "One Christmas Eve and the next morning, all in the Christmas corner. Christmas Eve evening for the cover and p01–p03b: the warm glow of the tree's little lights and a lamp inside, deep-blue dusk and pale snow in the window, the dusk a little deeper on p03a and p03b. Christmas night on p04: the room lit only by the tree's lights, a round moon and stars over the snowy garden, soft and cozy, never dark or scary. Christmas morning from p05 to the endings: bright, soft winter daylight through the big window, the snow outside sparkling white, the tree's little lights still glowing. The warm accents are Noelia's raspberry hoodie, the tree's red and gold, and the golden star cookie; at the end, the golden bell.",
+  "firstBatch": [
+    "cover",
+    "p01-cookie",
+    "p02-reindeer",
+    "p02-reindeer-a",
+    "p02-reindeer-b"
+  ],
+  "images": [
+    {
+      "id": "cover",
+      "place": "christmas-corner",
+      "framing": "medium-close, portrait",
+      "light": "Christmas Eve evening: the warm golden glow of the tree's little lights on their faces",
+      "mood": "warm, magical, a little secret",
+      "scene": "Noelia holds the big star cookie up in both hands in front of her, smiling at it with shining eyes, and Coco sits up at her feet, looking up at the cookie with his nose in the air. Behind them, the glowing Christmas tree, its golden star high above Noelia's head. The cookie is the one bright shape everyone looks at.",
+      "setting": "in front of the Christmas tree, close, at Noelia's height: the tree's warm lights and red and gold balls fill the background, soft",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "standing, holding the cookie up in both hands in front of her chest, smiling at it with shining eyes"
+        },
+        {
+          "id": "coco",
+          "state": "sitting up at her feet, nose up toward the cookie, tail wagging, snow-white, his head about at Noelia's knee"
+        },
+        {
+          "id": "cookie",
+          "state": "held up in Noelia's two hands, big and bright"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "Noelia, Coco and the star cookie large and clear in the upper two thirds",
+        "the glowing tree behind them",
+        "calm cream rug in the bottom quarter for the title"
+      ],
+      "avoid": [
+        "any title or lettering",
+        "Santa, reindeer or a sleigh, or any silhouette of them",
+        "presents",
+        "the bell or hoof prints"
+      ]
+    },
+    {
+      "id": "p01-cookie",
+      "place": "christmas-corner",
+      "framing": "medium",
+      "light": "Christmas Eve evening: the warm glow of the tree's little lights and a lamp inside, deep-blue dusk and pale snow in the window",
+      "mood": "cozy, tempting, funny",
+      "scene": "Noelia stands on the cream rug holding the big star cookie in both hands, looking at it with longing and licking her lips. Coco sits up at her feet, nose stretched up toward the cookie, tail wagging. On the low table beside them, Santa's little plate waits, empty.",
+      "setting": "the middle of the rug, looking toward the big window: the four panes full of deep-blue dusk and the snowy front garden behind Noelia, the green sofa under the window, the warm glow of the tree at the left edge of the picture; the low table at the near edge, its top at Noelia's waist",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "standing on the rug, holding the cookie in both hands, gazing at it with longing, licking her lips"
+        },
+        {
+          "id": "coco",
+          "state": "sitting up at her feet, nose stretched up toward the cookie, tail wagging, snow-white"
+        },
+        {
+          "id": "cookie",
+          "state": "in Noelia's two hands"
+        },
+        {
+          "id": "plate",
+          "state": "empty, on the low table beside them"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "the big star cookie in Noelia's hands",
+        "Coco wanting it, nose up",
+        "the blue dusk and snow in the big window"
+      ],
+      "avoid": [
+        "Santa, reindeer or a sleigh, or any silhouette of them",
+        "presents",
+        "tracks in the snow"
+      ]
+    },
+    {
+      "id": "p02-reindeer",
+      "place": "christmas-corner",
+      "framing": "medium-close",
+      "light": "Christmas Eve evening: the tree's little lights warm and close, a lamp's soft glow",
+      "mood": "thoughtful, gentle",
+      "scene": "The cookie now sits on Santa's little plate on the low table, big in the front of the picture. Noelia kneels behind the table, one finger on her chin, thinking hard about the reindeer. Coco sits beside the table with his head tilted and one ear lifted, his nose just below the tabletop.",
+      "setting": "close at the low table, at the height of the kneeling Noelia, looking toward the tree: the tree's lowest branches, its red and gold balls, felt hearts and warm little lights soft and close behind her, and the checked tree skirt",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "kneeling behind the low table, the tabletop at her chest, one finger on her chin, eyes up, thinking"
+        },
+        {
+          "id": "coco",
+          "state": "sitting beside the table, head tilted, one ear lifted, snow-white, his nose just below the tabletop"
+        },
+        {
+          "id": "plate",
+          "state": "on the low table, big in the front of the picture"
+        },
+        {
+          "id": "cookie",
+          "state": "on the plate, alone"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "the star cookie on the plate, big and clear",
+        "Noelia thinking, finger on her chin",
+        "only the cookie on the plate"
+      ],
+      "avoid": [
+        "a carrot or an apple anywhere",
+        "reindeer, Santa or a sleigh",
+        "presents"
+      ]
+    },
+    {
+      "id": "p02-reindeer-a",
+      "subject": "One long, bright-orange carrot with a bushy green top, lying across the card from corner to corner.",
+      "background": "plain, soft deep-blue, like the evening sky, with a faint warm glow",
+      "cast": [
+        {
+          "id": "carrot",
+          "state": "alone, filling the card"
+        }
+      ],
+      "mustShow": [
+        "the orange carrot as the one clear shape"
+      ],
+      "avoid": [
+        "a hand or anyone holding it",
+        "reindeer"
+      ]
+    },
+    {
+      "id": "p02-reindeer-b",
+      "subject": "One round, shiny red apple with a short brown stem and a green leaf, big in the middle of the card.",
+      "background": "plain, soft warm cream, with a gentle golden glow",
+      "cast": [
+        {
+          "id": "apple",
+          "state": "alone, filling the card"
+        }
+      ],
+      "mustShow": [
+        "the round red apple as the one clear shape"
+      ],
+      "avoid": [
+        "a hand or anyone holding it",
+        "reindeer"
+      ]
+    },
+    {
+      "id": "p03a-carrot",
+      "place": "christmas-corner",
+      "framing": "medium-close",
+      "light": "Christmas Eve evening, a little later: the dusk deeper blue in the window, the tree's warm glow on the table",
+      "mood": "playful, gentle, funny",
+      "scene": "The carrot lies on the little plate next to the cookie. Coco stretches his nose toward the carrot, sniffing with great interest, and Noelia, kneeling at the table, wags a finger at him with a big smile: it's for the reindeer.",
+      "setting": "at the low table, seen from the tree's side and looking across the room: the green sofa and the big window behind them, its panes full of deep-blue dusk over the snowy garden",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "kneeling at the low table, wagging one finger at Coco with a big, warm smile"
+        },
+        {
+          "id": "coco",
+          "state": "beside the table, nose stretched toward the carrot, sniffing, tail up, snow-white; he doesn't touch it"
+        },
+        {
+          "id": "plate",
+          "state": "on the low table"
+        },
+        {
+          "id": "cookie",
+          "state": "on the plate"
+        },
+        {
+          "id": "carrot",
+          "state": "on the plate, next to the cookie, its green top hanging over the rim"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "the carrot and the cookie together on the plate",
+        "Coco's nose stretched toward the carrot",
+        "Noelia's wagging finger and smile"
+      ],
+      "avoid": [
+        "Coco eating, licking or biting anything",
+        "an apple",
+        "reindeer, Santa or a sleigh",
+        "presents"
+      ]
+    },
+    {
+      "id": "p03b-apple",
+      "place": "christmas-corner",
+      "framing": "medium-close",
+      "light": "Christmas Eve evening, a little later: the tree's warm glow and a lamp, deeper dusk",
+      "mood": "silly, proud, giggly",
+      "scene": "The red apple has rolled off the little table and across the rug, and Coco stops it with the tip of his nose, very proud of himself. Noelia, on her knees, laughs with both hands out to catch it.",
+      "setting": "down on the floor at the edge of the cream rug, low, at Coco's height: the front of the green sofa behind them, its red-and-white checked blanket hanging down to the floor and the mustard and red cushions; the low table with the plate and the cookie small at one side, where the apple came from",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "on her knees on the rug, laughing, both hands out toward the apple"
+        },
+        {
+          "id": "coco",
+          "state": "on the rug, the tip of his nose against the stopped apple, chest out, very proud, snow-white"
+        },
+        {
+          "id": "apple",
+          "state": "on the rug in front of the sofa, stopped by Coco's nose"
+        },
+        {
+          "id": "plate",
+          "state": "on the low table at one side, small"
+        },
+        {
+          "id": "cookie",
+          "state": "on the plate"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "the red apple stopped by Coco's nose",
+        "Noelia laughing, hands out",
+        "the sofa's front behind them"
+      ],
+      "avoid": [
+        "Coco eating, licking or biting the apple",
+        "a carrot",
+        "reindeer, Santa or a sleigh",
+        "presents"
+      ]
+    },
+    {
+      "id": "p04-asleep",
+      "place": "christmas-corner",
+      "framing": "medium",
+      "light": "Christmas night: the room lit only by the tree's little warm-golden lights, a round silver moon and a few stars over the snowy garden in the window, soft and cozy, never dark or scary",
+      "mood": "sleepy, cozy, hushed",
+      "scene": "Noelia has fallen asleep on the green sofa under the checked blanket, curled up and smiling. Above her, in the big window, a round moon shines over the snowy garden. In the near corner, under the lowest branches of the tree, Coco sleeps curled into a fluffy ball on the checked tree skirt.",
+      "setting": "from beside the tree, low, looking across the rug to the sofa under the window: Coco and the lowest lit branches in the near corner, Noelia on the sofa the main subject, the window with the moon above her",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "fast asleep on the green sofa, curled up under the checked blanket, smiling"
+        },
+        {
+          "id": "coco",
+          "state": "fast asleep, curled into a fluffy ball on the checked tree skirt under the lowest branches, snow-white, no tinsel"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "Noelia asleep and smiling on the sofa",
+        "the round moon in the window",
+        "Coco asleep under the tree"
+      ],
+      "avoid": [
+        "the low table, the plate or anything on it (a cookie, a carrot or an apple)",
+        "Santa, a sleigh or reindeer, or any silhouette or shadow of them, in the window or anywhere",
+        "tinsel on Coco",
+        "tracks in the snow",
+        "dark, scary shadows",
+        "presents"
+      ]
+    },
+    {
+      "id": "p05-crumbs",
+      "place": "christmas-corner",
+      "framing": "close",
+      "light": "Christmas morning: bright, soft winter daylight from the window at the right, the tree's little lights still glowing",
+      "mood": "surprised, curious, bright",
+      "scene": "Noelia kneels at the low table and peers through her magnifying glass at Santa's plate: there's nothing on it but a scatter of big golden crumbs. One of her eyes is huge and round behind the lens. Coco sniffs at the edge of the table, with a strand of gold tinsel on one ear.",
+      "setting": "close on the low table from the side, at the height of the kneeling Noelia: the plate and its crumbs big in the front, the tree's lower branches and their red and gold balls soft behind them, morning light falling in from the right",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "kneeling at the low table, the tabletop at her chest, peering at the plate through her magnifying glass, one eye huge behind the lens, eyebrows up"
+        },
+        {
+          "id": "coco",
+          "state": "beside her, front paws on the floor, nose at the table's edge, sniffing, a strand of shiny gold tinsel draped over one ear"
+        },
+        {
+          "id": "plate",
+          "state": "on the low table, empty but for a scatter of big golden cookie crumbs and a few sprinkles"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "in Noelia's hand, held over the plate, her eye huge behind it"
+        }
+      ],
+      "mustShow": [
+        "the empty plate with big, clear crumbs",
+        "Noelia's eye huge behind the magnifying glass",
+        "the gold tinsel on Coco's ear"
+      ],
+      "avoid": [
+        "the cookie, a carrot or an apple",
+        "presents",
+        "Santa, reindeer or a sleigh",
+        "the bell"
+      ]
+    },
+    {
+      "id": "p06-look",
+      "place": "christmas-corner",
+      "framing": "medium",
+      "light": "Christmas morning: bright, soft winter daylight, the tree's little lights still glowing",
+      "mood": "funny, curious, wondering",
+      "scene": "Noelia stands on the rug, finger on her chin, eyes up, grinning at her own big idea about who ate the cookie. Coco stands beside her with his nose high, sniffing the air, the gold tinsel on one ear. Behind them, the tree on one side and the big window on the other: the two places to look.",
+      "setting": "from low on the rug, close to them, looking up a little: the glowing tree at the left edge and the big white window full of morning snow at the right edge, the empty plate on the low table at one side",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "standing on the rug, finger on her chin, eyes up, grinning at her own big idea, the magnifying glass in her other hand"
+        },
+        {
+          "id": "coco",
+          "state": "standing beside her, nose high, sniffing the air, tail up, a strand of gold tinsel on one ear"
+        },
+        {
+          "id": "plate",
+          "state": "on the low table at one side, empty but for crumbs"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "in Noelia's lowered hand"
+        }
+      ],
+      "mustShow": [
+        "Noelia's big thinking grin, finger on her chin",
+        "the tree on one side and the window on the other"
+      ],
+      "avoid": [
+        "a rabbit, or any animal but Coco (the rabbit is only Noelia's guess)",
+        "a thought bubble",
+        "hoof prints or tracks in the snow",
+        "the bell",
+        "presents"
+      ]
+    },
+    {
+      "id": "p06-look-a",
+      "subject": "The big white wooden window of four large panes, full of bright morning snow: a smooth white garden with a round snowy bush and a little snowy fir tree.",
+      "background": "the warm cream wall around the window, plain",
+      "mustShow": [
+        "the white four-paned window and the white snow as the one clear shape"
+      ],
+      "avoid": [
+        "tracks or prints in the snow",
+        "anyone at the window",
+        "the poinsettia's red as a second subject"
+      ]
+    },
+    {
+      "id": "p06-look-b",
+      "subject": "The lowest branches of the green Christmas fir, with shiny red and gold balls and tiny warm lights, spreading over the round red-and-white checked tree skirt.",
+      "background": "soft, warm, glowing shadow under the branches, plain",
+      "mustShow": [
+        "the green branches over the red-and-white checked skirt as the one clear shape"
+      ],
+      "avoid": [
+        "the bell or anything lying on the skirt",
+        "presents"
+      ]
+    },
+    {
+      "id": "e1-hoofprints",
+      "place": "christmas-corner",
+      "framing": "medium-wide",
+      "light": "Christmas morning: bright winter daylight, the snow sparkling, the room's warm glow behind the glass",
+      "mood": "joyful, amazed, magical",
+      "scene": "Seen from the snowy garden: Noelia's beaming face and both hands pressed to the window glass, Coco's nose on the glass beside her, his tail wagging, the gold tinsel on his ear. In the fresh snow right under the window, a clear trail of big hoof prints, in pairs, sweeps across the garden and away. The window and their faces are in the center.",
+      "setting": "outside, in the front garden, looking back at the big window from a little way off: the trail of hoof prints big and clear in the snow in front, the round snowy bush and the little snowy fir to one side, the warm room and the glow of the tree behind the glass",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "kneeling on the sofa inside, both hands and her nose on the window glass, beaming, eyes wide with joy"
+        },
+        {
+          "id": "coco",
+          "state": "up on the sofa beside her, nose on the glass, tail wagging, a strand of gold tinsel on one ear"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "the trail of big hoof prints in the fresh snow, big and clear",
+        "Noelia's and Coco's happy faces at the window, in the center",
+        "the window closed"
+      ],
+      "avoid": [
+        "Santa, a sleigh or reindeer, or any silhouette of them",
+        "boot prints or a person's footprints",
+        "the bell",
+        "presents",
+        "an open window"
+      ]
+    },
+    {
+      "id": "e2-bell",
+      "place": "christmas-corner",
+      "framing": "close",
+      "light": "Christmas morning: soft daylight, the tree's little lights still glowing warm on Noelia's face and on the golden bell",
+      "mood": "joyful, magical, warm",
+      "scene": "Under the tree, Noelia kneels on the checked tree skirt and holds up the little golden sleigh bell by its red ribbon, eyes squeezed shut with joy. Coco sits up beside her, ears lifted at the jingle, the gold tinsel on one ear. The bell is in the very center.",
+      "setting": "from under the lowest branches, looking out at them: green branches, red and gold balls and warm little lights framing the top of the picture, the bright morning room soft behind them",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "kneeling on the tree skirt, holding the bell up by its red ribbon, eyes squeezed shut with joy, a huge smile"
+        },
+        {
+          "id": "coco",
+          "state": "sitting up beside her, ears lifted at the jingle, tail wagging, a strand of gold tinsel on one ear"
+        },
+        {
+          "id": "bell",
+          "state": "held up by its red ribbon in Noelia's hand, in the center of the picture, shining"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening"
+        }
+      ],
+      "mustShow": [
+        "the golden bell on its red ribbon, big and in the center",
+        "Noelia's joy, eyes squeezed shut",
+        "the tree's branches and lights around them"
+      ],
+      "avoid": [
+        "a box, wrapping paper or presents",
+        "Santa, a sleigh or reindeer",
+        "hoof prints",
+        "musical notes or sound lines"
+      ]
+    }
+  ]
+}

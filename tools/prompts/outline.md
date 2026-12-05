@@ -1,6 +1,6 @@
 # Step 2: Outline
 
-version: 6
+version: 7
 
 Write `content/stories/<id>/outline.json`: the whole graph, with a one-line beat per page, every fork's question and options, every ending, and the visual state of every page. The structure of the story's text (`story/<lang>.json`, in every language) will have to match it exactly.
 
@@ -22,7 +22,7 @@ Write `content/stories/<id>/outline.json`: the whole graph, with a one-line beat
 - The first fork comes by page 3 or 4.
 - **Never two forks in a row.** On every path, at least one plain page comes between two forks, so the child sees what one choice did before making the next. With exactly three endings this usually means the first ending fork comes right after the low point, and the other option leads to a page and then the last fork. (The user, 2026-12-04, on *En la montaña con Noelia*.)
 - Keep each play-through inside the budget (pages and forks, counting the ending as a page). Endings: one `best`, the others `happy`, `cozy` or `silly`.
-- **Stories are stateless.** A merge page can't know which way the child came. So the choices that lead to the best ending **must come after the last merge**, or they do nothing. The best ending takes two "right" choices (kind, brave, curious), for example asking for help and then leading.
+- **Stories are stateless.** A merge page can't know which way the child came. So the choices that lead to the best ending **must come after the last merge**, or they do nothing. The best ending takes two "right" choices (kind, brave, curious), for example asking for help and then leading. In Principiante (one or two forks, two endings) there's room for only one choice after the last merge: then the best ending is the one whose sign or gesture pays off something the trunk set up (in *Una galleta para Papá Noel*, the little bell answers the night's "tilín, tilín"), and both endings stay happy or cozy.
 - **Follow the bible's shape** (`craft.structure`). Its branching notes in `craft/structures.md` say what goes on the trunk, what goes on the branches, and where they merge.
 - **The whole arc on every path:** the problem by page 2, the **low point on a trunk page** (usually the last merge), and the climax after the last merge. For a growth arc, the hero learns on the trunk, so they change on every path.
 - **The hero solves the problem**, with help from friends. Nobody rescues them from nowhere.
@@ -41,6 +41,7 @@ Write `content/stories/<id>/outline.json`: the whole graph, with a one-line beat
 ## Merges and visual state
 - `visual.time`: time of day and light. Plan a **light arc** across the story (sunset → twilight → night, or morning → noon → golden afternoon), so the pictures progress. **The light at an ending must let everyone get home safely:** a sunset on a mountaintop, or anywhere far from home, means walking back in the dark, so end those stories in the afternoon. (*En la montaña con Noelia*, 2026-12-04: a pink sunset at the top was moved to golden afternoon.)
 - `visual.present`: every character, extra and prop in the picture, by bible id, with their state in brackets: `"mia (dry boots)"`.
+- **Only what the picture can show.** A guess, a wish or a memory is never in `present`: say how the character looks while thinking it (finger on her chin, grinning), and if the story needs it kept out, put it in `mustNot`. No thought bubbles. (In *Una galleta para Papá Noel*, p06 asked for Noelia "imagining a big friendly rabbit" and, in `mustNot`, no rabbit.)
 - **Branch characters leave before the merge.** A character met on one branch exits on that branch's last page, in its beat ("flutters off to bed").
 - **On every merge page**, write `visual.mustNot`: what can't be shown because some path doesn't have it (a side character, wet clothes, a prop picked up on one branch, the moon before it rises).
 - One beat per page. Every beat moves the story.

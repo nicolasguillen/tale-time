@@ -1,0 +1,86 @@
+{
+  "id": "noelia-leaves-a-cookie-for-santa",
+  "version": 1,
+  "ageBand": "2-3",
+  "language": "es",
+  "title": "Una galleta para Papá Noel",
+  "cover": "cover",
+  "start": "p01-cookie",
+  "nodes": {
+    "p01-cookie": {
+      "text": "¡Es Nochebuena! Noelia tiene una galleta. ¡Mmm, qué rica! Coco la quiere. Noelia también… pero es para Papá Noel.",
+      "image": "p01-cookie",
+      "next": "p02-reindeer"
+    },
+    "p02-reindeer": {
+      "text": "Noelia pone la galleta para Papá Noel en un platito. ¿Y para los renos? ¿Zanahoria o manzana?",
+      "image": "p02-reindeer",
+      "question": "¿Qué les deja Noelia a los renos: una zanahoria, o una manzana?",
+      "options": [
+        {
+          "label": "Una zanahoria",
+          "image": "p02-reindeer-a",
+          "target": "p03a-carrot"
+        },
+        {
+          "label": "Una manzana",
+          "image": "p02-reindeer-b",
+          "target": "p03b-apple"
+        }
+      ]
+    },
+    "p03a-carrot": {
+      "text": "Una zanahoria, junto a la galleta. Coco la huele: snif, snif. \"¡No, Coco! Es para los renos.\" ¡Guau!",
+      "image": "p03a-carrot",
+      "next": "p04-asleep"
+    },
+    "p03b-apple": {
+      "text": "Una manzana, junto a la galleta. ¡Uy, rueda! Coco la para con la nariz. ¡Al plato otra vez!",
+      "image": "p03b-apple",
+      "next": "p04-asleep"
+    },
+    "p04-asleep": {
+      "text": "Noelia espera a Papá Noel en el sofá. Espera… espera… Tilín, tilín. \"¿Qué será…?\" Y se duerme.",
+      "image": "p04-asleep",
+      "next": "p05-crumbs"
+    },
+    "p05-crumbs": {
+      "text": "¡Buenos días! Noelia corre al plato. ¡Solo hay migas! Mira con su lupa. \"¿Qué será? ¡Vamos a ver!\"",
+      "image": "p05-crumbs",
+      "next": "p06-look"
+    },
+    "p06-look": {
+      "text": "\"¿Un conejo gigante se comió la galleta?\", piensa Noelia. Coco olfatea: snif, snif. ¿Hacia la ventana? ¿Hacia el árbol?",
+      "image": "p06-look",
+      "question": "¿Dónde busca Noelia: por la ventana, o debajo del árbol?",
+      "options": [
+        {
+          "label": "Por la ventana",
+          "image": "p06-look-a",
+          "target": "e1-hoofprints"
+        },
+        {
+          "label": "Debajo del árbol",
+          "image": "p06-look-b",
+          "target": "e2-bell"
+        }
+      ]
+    },
+    "e1-hoofprints": {
+      "text": "¡Huellas en la nieve! ¿De conejo? ¡De reno! ¡Papá Noel vino por su galleta! \"¡Feliz Navidad, Coco!\"",
+      "image": "e1-hoofprints",
+      "ending": {
+        "kind": "happy",
+        "title": "Huellas en la nieve"
+      }
+    },
+    "e2-bell": {
+      "text": "¡Una campanita bajo el árbol! Tilín, tilín: ¡es de Papá Noel! ¡Vino por su galleta! \"¡Feliz Navidad, Coco!\"",
+      "image": "e2-bell",
+      "ending": {
+        "kind": "best",
+        "title": "La campanita"
+      }
+    }
+  }
+}

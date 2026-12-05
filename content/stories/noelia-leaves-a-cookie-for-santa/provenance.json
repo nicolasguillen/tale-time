@@ -12,6 +12,67 @@
       "via": "claude-code",
       "date": "2026-12-05",
       "notes": "From the user's pick among Christmas seeds for Noelia, ages 2-3: 'Una galleta para Papá Noel'. Noelia and Coco from noelia-and-coco, everyone else none; one new place planned in content/characters/noelia/places.json (christmas-corner); style from noelia-and-the-baby-squirrel, like Noelia's other stories."
+    },
+    {
+      "step": "outline",
+      "prompt": "outline@6",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-05",
+      "notes": "The user approved the bible and said to go on and draft the whole story. A short circle in 9 pages: the reindeer's treat (carrot or apple), the merge at night on the sofa, the crumbs in the morning, then the window (hoof prints, happy) or under the tree (the bell, best). Christmas Eve evening, night, Christmas morning."
+    },
+    {
+      "step": "text",
+      "prompt": "text@8",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-05",
+      "notes": "The whole story in Latin American Spanish (story/es.json): 9 pages of 17–19 words, 164 in all, 77 different words; Noelia's refrain on p04 and p05, Coco's snif, snif and the tilín, tilín of the night found again in the best ending."
+    },
+    {
+      "step": "edit",
+      "prompt": "edit@6",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-05",
+      "notes": "Editor pass and review.md: no change to the text. The outline's p06 asked for Noelia imagining a rabbit while keeping the rabbit out; she now just grins at her idea. Eight judgment calls listed. Two rules added to outline.md (version 7): only what a picture can show goes in visual.present, and Principiante's best ending with one choice after the last merge."
+    },
+    {
+      "step": "shots",
+      "prompt": "shots@3",
+      "craft": [],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-05",
+      "notes": "The user asked for the image requests now, learning from the mountains: every page its own spot and view in the one Christmas corner (the window at dusk, the table close with the tree behind, the table toward the window, the floor at the sofa, across the rug at night, close on the crumbs, the rug between tree and window, the garden looking in at the window, under the branches), and the heights fixed (Coco knee-high, the low table at Noelia's waist, the star high above her). 14 images; first batch: the cover, p01, p02 and its cards. Not made yet: they wait for the read-through."
+    },
+    {
+      "step": "text",
+      "prompt": "text@9",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-05",
+      "notes": "Revision: the user found the endings' last line, \"Noelia ya no tiene galleta… ¡y está feliz!\", weird. Both endings now say Papá Noel came for his cookie (\"vino por su galleta\") and end on Noelia's \"¡Feliz Navidad, Coco!\". Outline beats and note updated, structure unchanged; the rule added to text.md (version 9)."
     }
   ]
 }
