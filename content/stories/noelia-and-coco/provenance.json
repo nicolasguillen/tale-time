@@ -207,6 +207,15 @@
         "e2-bubble-bath"
       ],
       "notes": "The user asked for the Spanish narration after the text was approved on the studio, and chose to record without a [slowly] tag. Each script sent exactly as in REQUESTED_AUDIO.md (story/es.json), with a [warmly] tag (plus [curious] on the question); Noelia and Coco left as written. One take per clip, 1,596 credits; no retakes. Checked before delivery: pages 111-143 wpm (about 126 on average; the question 156), no cut-off endings, no gap over 0.65 s, noise floor -62 dBFS or lower. Delivered as WAV mono 24-bit 44.1 kHz from the 128 kbps MP3: a 10 ms fade on each take's last 10 ms, after the voice has died away (the MP3 of e2 and p05a ended on a small step that would tick against the padding), silence padded to about 0.3 s before and 0.5 s after, gain to about -16 LUFS with a fast peak limiter (true peak -1.5 dBTP). ElevenLabs flow 98CxYsqAz9SqpZU5296x. Commercial use allowed by the account's Creator plan; its terms still to be filed with the clips."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "date": "2026-12-06",
+      "ids": [
+        "cover"
+      ],
+      "notes": "The cover made again: the first one put Noelia's head almost at the top edge with the bottom third an empty lawn, top-heavy on the shelf. The shot was rewritten first (medium-wide, headroom of sky and leaves above her head and the ball, the pair in the middle, calm lawn only in the bottom quarter). Codex made two takes from the request with its four references; Claude reviewed both against the shot and the sheets and took the first (Coco looking up at the ball; in both Noelia looks at the ball rather than down at Coco). Scaled proportionally from 1086×1448 to 1200×1600 with sips. No edits or crops."
     }
   ]
 }

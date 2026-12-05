@@ -6,18 +6,18 @@
     {
       "id": "cover",
       "place": "garden",
-      "framing": "medium, portrait",
+      "framing": "medium-wide, portrait, seen from a child's eye level: the whole of Noelia and Coco in the middle of the picture, with open sky and the tree's autumn leaves above her head",
       "light": "bright early-afternoon sun, crisp small shadows",
       "mood": "playful, warm, a game about to begin",
       "scene": "Noelia stands on the lawn holding the orange ball up high in one hand, grinning down at Coco, who sits up on his back legs at her feet, front paws up, eyes on the ball, tail wagging. Coco's yellow doghouse stands small in the background.",
-      "setting": "the middle of the lawn, the doghouse and the flowerbeds behind",
+      "setting": "the middle of the lawn, seen from a few steps back: the leafy tree's autumn crown and blue sky across the top of the picture, the white picket fence, the flowerbeds and the house behind, the doghouse small beside the house",
       "cast": [
         { "id": "noelia", "state": "standing, one arm raised high holding the ball, grinning down at Coco, hair lifting in the breeze" },
         { "id": "coco", "state": "sitting up on his back legs at her feet, front paws up, eyes on the ball, tail wagging, snow-white" },
         { "id": "ball", "state": "held up high in Noelia's hand" }
       ],
-      "mustShow": ["Noelia and Coco large and clear in the upper two thirds", "the orange ball up high", "calm green lawn in the bottom quarter for the title"],
-      "avoid": ["any title or lettering", "mud on Coco", "any grown-up"]
+      "mustShow": ["Noelia and Coco together in the middle of the picture, big and clear enough to read at thumbnail size", "headroom: sky and leaves above Noelia's head and above the raised ball, the top of her head about a fifth of the way down from the top edge", "Noelia's sneakers and Coco about two thirds of the way down", "calm green lawn in the bottom quarter for the title, and no more empty lawn than that"],
+      "avoid": ["any title or lettering", "mud on Coco", "any grown-up", "Noelia's head or the ball near the top edge", "a wide empty lawn filling the bottom third"]
     },
     {
       "id": "p01-coco",

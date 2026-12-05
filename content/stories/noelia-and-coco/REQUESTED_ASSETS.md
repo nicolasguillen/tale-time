@@ -589,14 +589,14 @@ Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures,
 Format: 3:4 portrait. No title and no text of any kind: the app draws the title over the bottom quarter, so keep that area calm (grass, water, sky). Main characters in the upper two thirds.
 
 Place: The back garden of Noelia's house: a square of soft green lawn with small yellow flowers in the grass, flowerbeds of red and orange flowers along a low white picket fence, one leafy tree in early autumn colors, and, by a dripping garden tap on the house wall, a small patch of soft, wet brown mud. Near the house, which is small and white with a red-tiled roof, stands Coco's little wooden doghouse, painted sunflower yellow with a red roof and a round doorway, on four short legs over a low, shadowy gap: tall enough for a ball to roll under, too low for Coco.
-Where exactly, and the view: the middle of the lawn, the doghouse and the flowerbeds behind.
+Where exactly, and the view: the middle of the lawn, seen from a few steps back: the leafy tree's autumn crown and blue sky across the top of the picture, the white picket fence, the flowerbeds and the house behind, the doghouse small beside the house.
 Scene: Noelia stands on the lawn holding the orange ball up high in one hand, grinning down at Coco, who sits up on his back legs at her feet, front paws up, eyes on the ball, tail wagging. Coco's yellow doghouse stands small in the background.
 - Noelia: standing, one arm raised high holding the ball, grinning down at Coco, hair lifting in the breeze
 - Coco: sitting up on his back legs at her feet, front paws up, eyes on the ball, tail wagging, snow-white
 - Coco's ball: held up high in Noelia's hand
-Framing: medium, portrait. Light: bright early-afternoon sun, crisp small shadows. Mood: playful, warm, a game about to begin.
-Must show: Noelia and Coco large and clear in the upper two thirds; the orange ball up high; calm green lawn in the bottom quarter for the title.
-Avoid here: any title or lettering; mud on Coco; any grown-up.
+Framing: medium-wide, portrait, seen from a child's eye level: the whole of Noelia and Coco in the middle of the picture, with open sky and the tree's autumn leaves above her head. Light: bright early-afternoon sun, crisp small shadows. Mood: playful, warm, a game about to begin.
+Must show: Noelia and Coco together in the middle of the picture, big and clear enough to read at thumbnail size; headroom: sky and leaves above Noelia's head and above the raised ball, the top of her head about a fifth of the way down from the top edge; Noelia's sneakers and Coco about two thirds of the way down; calm green lawn in the bottom quarter for the title, and no more empty lawn than that.
+Avoid here: any title or lettering; mud on Coco; any grown-up; Noelia's head or the ball near the top edge; a wide empty lawn filling the bottom third.
 ```
 
 - **Story** (for you, not part of the prompt): *Noelia y Coco*. Noelia, a curious girl with bright brown eyes and long hair that's always flying, shows off what her little white dog Coco can do in the garden: he sits, he lies down, and now for his best trick, fetching the ball. But Noelia's throw sends the ball somewhere it shouldn't go: rolling across the grass and under Coco's doghouse, where he can't reach it and Noelia sweeps it out with a broom, or flying high and, splosh, into the mud, where Coco dives in after it and comes out a brown dog, so Noelia gives him a bubble bath. Woops!
