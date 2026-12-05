@@ -17,6 +17,8 @@ This file is generated. To change a request, edit the narrators in `content/styl
 | [Noelia y la ardillita](content/stories/noelia-and-the-baby-squirrel/audio/es/REQUESTED_AUDIO.md) | es | translation | 1/1 | 20/20 | 5/5 | 10/10 | **36/36** |
 | [En la montaña con Noelia](content/stories/noelia-in-the-mountains/audio/es/REQUESTED_AUDIO.md) | es | first | 0/1 | 0/11 | 0/3 | 0/6 | **0/21** |
 
+Not requested yet, waiting for the text (step 3): *Una galleta para Papá Noel*.
+
 ## The end of every story
 
 The lines the narrator says at the end of every story. They're the same for every story, so they're recorded once per language, not per story: `the-end` as "The End" rises on the ending screen, then `more-endings` while the story has endings left to find, or `all-endings` once every one is found. Their scripts and directions, in every language, are in `content/app/narration.json`. **Each language has one file, inside the folder its clips go into** (`content/app/audio/<lang>/REQUESTED_AUDIO.md`, linked below), written in that language for its narrator.
@@ -35,4 +37,4 @@ One narrator per language, the same for every story in it. Each is described in 
 | English (`en`) | Warm storyteller | proposed, not yet approved |
 | Latin American Spanish (`es`) | Voz cálida de cuentacuentos | proposed, not yet approved |
 
-Every narrator keeps the same pace, in words per minute: ages 2–5: about 120, ages 3–5: about 115, ages 4–7: about 140, ages 7–10: about 155. The app paces a story without narration at the same speed.
+Every narrator keeps the same pace, in words per minute: ages 2–5: about 120, ages 2–3: about 110, ages 4–5: about 130, ages 6–8: about 145. The app paces a story without narration at the same speed.

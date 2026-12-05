@@ -18,7 +18,8 @@ This file is generated. To change a place, edit `content/characters/noelia/place
 | *Viajando al espacio con Noelia* (`noelia-goes-to-space`) | Inside the rocket, On the Moon, Among the planets | 3/3 |
 | *Noelia y los animales del mar* (`noelia-and-the-sea-animals`) | The little harbor, Out at sea, The window in the floor | 3/3 |
 | *Noelia descubre animales que vuelan* (`noelia-and-the-flying-animals`) | The sunflower field, The pond, The windy hill | 3/3 |
-| **Total** | | **19/19** |
+| *Una galleta para Papá Noel* (`noelia-leaves-a-cookie-for-santa`) | The Christmas corner of the living room | 0/1 |
+| **Total** | | **19/20** |
 
 ## Rules
 
@@ -506,4 +507,33 @@ Place: The top of a smooth, round green hill with short grass rippling in the wi
 Light: sunset, warm and golden, the sky peach and pink, long shadows across the fields. Mood: wide, breezy and calm: the day's last flight home.
 Must show: the big open sky, most of the picture; the lone tree and its bench on the hilltop; the patchwork fields below.
 Avoid here: birds or any other animals: they're added in each picture; people; kites.
+```
+
+## Una galleta para Papá Noel
+
+Story `noelia-leaves-a-cookie-for-santa`. One Christmas Eve evening and the next morning, all in one cozy corner of Noelia's living room: the Christmas tree with a low table for Santa's plate, the green sofa, and the big window looking out on the snowy front garden. Snow only outside, seen through the glass. A Principiante story: one place, simple and uncluttered.
+
+**Palette accents:** christmas red `#C8343A`, fir green `#2E6B4A`, tinsel gold `#E8B83A`, cookie gold `#E3B05C`, snow white `#F7FAFC`, night blue `#2F3E73`.
+
+### ⬜ `christmas-corner`: Place plate, The Christmas corner of the living room
+
+- **File:** `content/characters/noelia/places/christmas-corner.png` (or `.webp` / `.jpg`)
+- **Size:** 4:3 landscape, at least 1600×1200 px, ideally 2400×1800 px
+- **Attach, in this order:**
+  1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
+
+```text
+Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
+
+Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
+Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: christmas red #C8343A, fir green #2E6B4A, tinsel gold #E8B83A, cookie gold #E3B05C, snow white #F7FAFC, night blue #2F3E73.
+
+Keep the brush texture, paper grain, edges and palette of the style reference.
+Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
+Format: 4:3 landscape. Full bleed, no border or vignette. Only the place and its light: no people, animals or characters. It's the location reference for every picture set here: show the whole place clearly, with its landmarks inside the middle 80% and open ground in the middle where characters will stand.
+
+Place: A cozy corner of a living room with warm cream walls and a honey-colored wooden floor. On the left, a full, round Christmas fir tree, a little taller than a grown-up, on a round red-and-white checked tree skirt, decorated with shiny red and gold balls, small red felt hearts, a string of tiny warm-golden lights and a big golden star on top; in front of it, a low, round wooden side table, just the right height for a small child, on a soft round cream rug. On the right, a big window with a white wooden frame of four large panes and a deep, wide windowsill with a small potted red poinsettia; through the glass, a small front garden under a smooth blanket of fresh white snow, with a round snowy bush and a little snowy fir tree. Under the window, a small, squashy deep-green sofa with a red-and-white checked blanket and two round cushions, one mustard yellow and one red.
+Light: Christmas Eve evening: the warm glow of the tree's little lights and a lamp inside, deep-blue dusk and pale snow outside the window. Mood: cozy, warm and a little magical.
+Must show: the decorated tree with its golden star; the low round side table in front of it; the big four-paned window with the snowy garden outside; the green sofa under the window.
+Avoid here: a fireplace, candles or open flames; presents; footprints or tracks in the snow; letters, numbers or words anywhere; people or animals.
 ```

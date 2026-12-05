@@ -50,7 +50,7 @@ Each language of a story is its own file, and each file is the **whole story in 
 |---|---|
 | `id` | Slug (`a-z`, `0-9`, `-`), the same as the folder name. The same in every language. |
 | `version` | Integer, the same in every language. Bump it when the story's structure changes. The app doesn't need it to see an update: any changed file changes the story's manifest (below). |
-| `ageBand` | `2-5` (the intro stories, plan.md §5), `3-5`, `4-7` or `7-10`. Sets the budgets below. |
+| `ageBand` | The category, by its ages (plan.md §4): `2-3` (Principiante), `4-5` (Avanzado) or `6-8` (Muy avanzado); or `2-5` for the intro stories (plan.md §5). Sets the budgets below. The first plan's bands (`3-5`, `4-7`, `7-10`) were retired on 2026-12-05. |
 | `language` | The language of this file, the same as its file name. |
 | `translatedFrom` | Only in a translation: the story's first language, the one it was written in. Exactly one file, the first language's, has none. |
 | `title` | The title. |
@@ -178,16 +178,16 @@ Every file is named after its contents (the first 10 hex characters of its SHA-2
 | `draft` | Every story on the shelf as it is: every language (drafts too), the pictures and clips delivered so far. A missing picture shows the placeholder; a page without its clip reads without narration. The lines at the end of every story delivered so far, in every language. | Debug builds, from `stories/draft/`, after `uv run story publish draft` (only when the user asks). |
 | `production` | Only stories that pass `story check --strict` (every picture delivered), in their first language and each translation whose sheet is `approved`. A language's narration ships once all its clips are delivered; until then that language reads without narration. The lines at the end of every story ship per language once all three are delivered. | Release builds, from `stories/production/`, after `uv run story publish production` (only when the user asks). |
 
-## Budgets per age band
+## Budgets per category
 
 "Pages" counts every node. A play-through runs from the start to an ending.
 
-| Band | Words per page | Pages per play-through | Forks per play-through | Pages in total | Endings | Images at most |
+| Category | Words per page | Pages per play-through | Forks per play-through | Pages in total | Endings | Images at most |
 |---|---|---|---|---|---|---|
 | 2–5 (intro) | 10–30 | 4–7 | 1 | 5–9 | 2 | 12 |
-| 3–5 | 15–40 | 6–8 | 2–3 | 10–16 | 3 | 30 |
-| 4–7 | 40–80 | 8–12 | 3–5 | 18–28 | 4–6 | 50 |
-| 7–10 | 80–150 | 12–18 | 5–7 | 30–45 | 6–8 | 80 |
+| 2–3 (Principiante) | 5–20 | 5–7 | 1–2 | 8–12 | 2 | 20 |
+| 4–5 (Avanzado) | 20–50 | 6–10 | 2–3 | 10–20 | 3–4 | 35 |
+| 6–8 (Muy avanzado) | 50–100 | 8–14 | 3–5 | 18–28 | 4–6 | 50 |
 
 These live in `tools/storytool/budgets.py`. They hold in every language: a translation tightens its wording rather than going over.
 

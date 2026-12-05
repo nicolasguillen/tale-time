@@ -1,6 +1,6 @@
 # Story structures
 
-version: 1
+version: 2
 
 The shape of a story: how the problem rises and is resolved, and where the branches go. Used by the seeds, bible, outline, text and editor steps. The bible names the shape in `craft.structure` and the hero's arc in `craft.arc`.
 
@@ -26,7 +26,7 @@ Every play-through, from the first page to any ending, is a whole story:
 
 A 32-page picture book, scaled to one play-through (counting the ending as a page):
 
-| Part | Share of the play-through | In a 10-page 4–7 path |
+| Part | Share of the play-through | In a 10-page Muy avanzado path |
 |---|---|---|
 | Opening and inciting incident | the first 15–20% | pages 1–2 |
 | Rising action: tries, obstacles, the first merges | up to about 65% | pages 3–6 |
@@ -36,17 +36,18 @@ A 32-page picture book, scaled to one play-through (counting the ending as a pag
 
 **Don't rush the resolution.** Solve the problem by the page before the ending, or early on the ending page, so the ending still has room for the new normal and a warm last line. In the app that last line is the last thing the story says ("The End." follows it, and no title): it must sound like an ending on its own. If an ending needs three beats, give it a page before it.
 
-For 3–5, the low point is a wobble, not a fall: "Uh-oh!"
+For Avanzado, the low point is a wobble, not a fall: "Uh-oh!" For Principiante, barely that: a small surprise.
 
 ### Page turns
 
 The page turn is a surprise machine. End a page on an unfinished moment and reveal it on the next one: "She opened the little door, and inside was…" → "a sleepy baby star!" A fork is the biggest page turn of all, because the child makes it happen.
 
-## Shapes by age band
+## Shapes by category
 
-- **3–5: want → try → get.** Simple cause and effect, repetition, a quick happy resolution, no complicated feelings. One try per page.
-- **4–7: problem and growth.** The hero has a personality trait, and the problem challenges it. Two or three tries, the hero grows a little, and the growth solves the problem. A simple inner conflict (shyness) next to an outer one (making a friend).
-- **7–10: layered.** An outer obstacle shows an inner flaw. Failures raise the stakes, and the hero has to change to succeed. The resolution answers both the outer and the inner problem. A small subplot can live on one branch, but it ends before the merge, and its side characters leave there.
+- **Principiante (2–3): want → get.** One small want or surprise, lots of repetition, a cozy resolution, one feeling. One beat per page.
+- **Avanzado (4–5): want → try → get.** Simple cause and effect, repetition, a quick happy resolution, no complicated feelings. One try per page; the hero can grow a little.
+- **Muy avanzado (6–8): problem and growth, layered at the top.** The hero has a personality trait, and the problem challenges it. Two or three tries, the hero grows a little, and the growth solves the problem. A simple inner conflict (shyness) next to an outer one (making a friend).
+  At the top of the category it gets layered: an outer obstacle shows an inner flaw. Failures raise the stakes, and the hero has to change to succeed. The resolution answers both the outer and the inner problem. A small subplot can live on one branch, but it ends before the merge, and its side characters leave there.
 
 ## The shapes
 
@@ -54,14 +55,14 @@ These are the ids `craft.structure` takes.
 
 | Shape | Best for | In one line |
 |---|---|---|
-| `want-try-get` | 3–5 | Wants something, looks for it two or three times, gets it. |
-| `rule-of-three` | 3–5, 4–7, 7–10 with growth | Try, try, succeed. |
-| `quest` | 3–5, 4–7 | A journey with obstacles. The journey is the treasure. |
-| `circle` | 3–5, 4–7 | Starts and ends in the same place, changed. |
-| `cumulative` | 3–5 | A chain that grows page by page, then breaks. |
-| `day-in-the-life` | 4–7, 7–10 | A small problem that grows from morning to bedtime. |
-| `problem-solver` | 4–7, 7–10 | Creative solutions with funnier and funnier results. |
-| `surprise-twist` | the top of 4–7, 7–10 | An expectation, clues, and a reveal that changes everything. |
+| `want-try-get` | Principiante, Avanzado | Wants something, looks for it two or three times, gets it. |
+| `rule-of-three` | every category (short in Principiante, with growth in Muy avanzado) | Try, try, succeed. |
+| `quest` | Avanzado, Muy avanzado | A journey with obstacles. The journey is the treasure. |
+| `circle` | every category | Starts and ends in the same place, changed. |
+| `cumulative` | Principiante, Avanzado | A chain that grows page by page, then breaks. |
+| `day-in-the-life` | Muy avanzado | A small problem that grows from morning to bedtime. |
+| `problem-solver` | Avanzado, Muy avanzado | Creative solutions with funnier and funnier results. |
+| `surprise-twist` | Muy avanzado | An expectation, clues, and a reveal that changes everything. |
 
 ### `want-try-get`
 - **Pattern:** the hero wants something → looks or tries two or three times, with the same sentence pattern each time → gets it, or learns it's fine without it.

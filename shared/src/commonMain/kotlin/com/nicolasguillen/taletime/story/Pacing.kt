@@ -53,9 +53,9 @@ object Pacing {
     fun wordsPerMinute(ageBand: String): Int =
         when (ageBand) {
             "2-5" -> 120
-            "3-5" -> 115
-            "7-10" -> 155
-            else -> 140
+            "2-3" -> 110
+            "6-8" -> 145
+            else -> 130 // "4-5"
         }
 
     /** The words of [text], one every beat at [wordsPerMinute], with a pause after each sentence and clause. */

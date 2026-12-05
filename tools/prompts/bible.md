@@ -1,6 +1,6 @@
 # Step 1: Story bible
 
-version: 6
+version: 7
 
 Write `content/stories/<id>/bible.json`: about one page that every later step reads. It's what keeps 20+ pages and 35+ images consistent. Also write the story's own art style, `content/stories/<id>/style/style.json` (below).
 
@@ -9,6 +9,7 @@ Write `content/stories/<id>/bible.json`: about one page that every later step re
 - The craft guides, in full: `craft/values.md`, `craft/structures.md`, `craft/ages.md`.
 - The other stories' `style/style.json`: this story's style must be clearly its own, not theirs.
 - A recurring character from another story **only if the user asks for it**: then copy its look word for word and set `from` (below).
+- A story of a recurring character (`content/characters/<id>/`): the character and their recurring friend (for Noelia, Coco) come with `from`. Everyone else, grown-ups included, is this story's own, and the bible never refers to another story's characters, places, objects or events: every story is unique (2026-12-05).
 - Example: `content/archive/fox-and-the-lantern/bible.json`.
 
 ## Output

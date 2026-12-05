@@ -1,0 +1,129 @@
+{
+  "id": "noelia-leaves-a-cookie-for-santa",
+  "title": {
+    "es": "Una galleta para Papá Noel"
+  },
+  "pitch": "On Christmas Eve, Noelia has one big, yummy star cookie, and Coco would love it too, but it's for Santa. She leaves it on a little plate by the tree, with a treat for his reindeer, tries to wait up on the sofa and falls asleep while something goes tilín, tilín on the roof. In the morning there are only crumbs: a giant rabbit? Hoof prints in the snow, or a little sleigh bell under the tree, say what every child already knows: he came.",
+  "ageBand": "2-3",
+  "theme": "A yummy cookie is even better when you give it away.",
+  "craft": {
+    "value": "sharing",
+    "alsoValues": [
+      "kindness"
+    ],
+    "structure": "circle",
+    "arc": "impact",
+    "payoff": "Warm and glowing: Noelia gave Santa her yummy cookie, and the empty plate, the hoof prints or the little bell say he came and loved it."
+  },
+  "tone": [
+    "gentle",
+    "magical"
+  ],
+  "styleFrom": "noelia-and-the-baby-squirrel",
+  "cast": [
+    {
+      "id": "noelia",
+      "from": "noelia-and-coco",
+      "name": "Noelia",
+      "role": "hero",
+      "age": "6",
+      "personality": "Cheerful, kind and curious about everything. Her fun flaw: her imagination runs ahead of her, so she's sure of a big answer before she's looked properly (a giant rabbit ate it!), and the real answer is smaller and more wonderful. Tonight she wants her cookie too, a little, but it's for Santa, and she can hardly wait for him.",
+      "refrain": "¿Qué será? ¡Vamos a ver!",
+      "look": "A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.",
+      "sheet": true,
+      "expressions": [
+        "peering through her magnifying glass, one eye huge behind the lens",
+        "fast asleep, curled up and smiling",
+        "amazed, hands on her cheeks and a small \"o\" mouth",
+        "beaming, eyes squeezed shut with joy"
+      ]
+    },
+    {
+      "id": "coco",
+      "from": "noelia-and-coco",
+      "name": "Coco",
+      "role": "friend: Noelia's dog",
+      "personality": "Noelia's little white dog, a boy, always at her heels: Noelia looks, Coco sniffs. He doesn't talk: he says everything with a \"¡Guau!\", a \"snif, snif\", his ears and his tail. He sniffs the cookie and the reindeer's treat with great interest, and eats neither. He starts the evening snow white and wakes up with a strand of gold tinsel on one ear.",
+      "refrain": "¡Guau!",
+      "look": "Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.",
+      "sheet": true,
+      "expressions": [
+        "sniffing, nose up and tail wagging",
+        "fast asleep, curled into a fluffy ball",
+        "puzzled, head tilted with one ear lifted"
+      ]
+    }
+  ],
+  "props": [
+    {
+      "id": "magnifying-glass",
+      "from": "noelia-and-coco",
+      "name": "Noelia's magnifying glass",
+      "look": "A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand."
+    },
+    {
+      "id": "cookie",
+      "name": "The cookie for Santa",
+      "look": "A big star-shaped cookie, as wide as Noelia's hand, golden-brown, covered in smooth white icing with tiny red and green sprinkles."
+    },
+    {
+      "id": "plate",
+      "name": "Santa's plate",
+      "look": "A small round white plate with a red rim and a sprig of green holly with red berries painted at one edge."
+    },
+    {
+      "id": "carrot",
+      "name": "The carrot for the reindeer",
+      "look": "A long, bright-orange carrot with a bushy green top."
+    },
+    {
+      "id": "apple",
+      "name": "The apple for the reindeer",
+      "look": "A round, shiny red apple with a short brown stem and one green leaf."
+    },
+    {
+      "id": "bell",
+      "name": "The sleigh bell",
+      "look": "A little round golden sleigh bell, about as big as a walnut, with a slit across its bottom, on a short loop of red velvet ribbon tied in a bow."
+    }
+  ],
+  "places": [
+    {
+      "id": "christmas-corner",
+      "character": "noelia",
+      "look": "A cozy corner of a living room with warm cream walls and a honey-colored wooden floor. On the left, a full, round Christmas fir tree, a little taller than a grown-up, on a round red-and-white checked tree skirt, decorated with shiny red and gold balls, small red felt hearts, a string of tiny warm-golden lights and a big golden star on top; in front of it, a low, round wooden side table, just the right height for a small child, on a soft round cream rug. On the right, a big window with a white wooden frame of four large panes and a deep, wide windowsill with a small potted red poinsettia; through the glass, a small front garden under a smooth blanket of fresh white snow, with a round snowy bush and a little snowy fir tree. Under the window, a small, squashy deep-green sofa with a red-and-white checked blanket and two round cushions, one mustard yellow and one red."
+    }
+  ],
+  "worldRules": [
+    "One Christmas Eve evening and the next morning, all in one corner of Noelia's living room: the Christmas tree with the low side table for Santa's plate, the big window, and the green sofa under it. Nobody goes outside: the snow is only outside, seen through the glass.",
+    "Santa and his reindeer are real in this story, and never seen. Only what they leave shows they came: the plate empty but for crumbs, a soft jingle on the roof in the night (\"tilín, tilín\"), hoof prints in the fresh snow under the window, and a little golden sleigh bell under the tree.",
+    "Santa's plate: the cookie for Santa and the treat for his reindeer go on the same little plate, on the low table by the tree, and Santa takes the treat to his reindeer. In the morning the plate is empty but for crumbs, whatever was on it.",
+    "Noelia wants to stay awake for Santa. She waits on the sofa under the checked blanket and falls asleep, smiling, and wakes up there in the morning. Coco curls up on the tree skirt and wakes with a strand of gold tinsel on one ear.",
+    "Noelia's refrain, \"¿Qué será? ¡Vamos a ver!\", comes when she finds the crumbs. She looks with her magnifying glass, and her guess runs ahead of her (a giant rabbit!), while the child already knows the answer.",
+    "Coco doesn't talk: \"¡Guau!\", \"snif, snif\", his ears and his tail.",
+    "A grown-up is in the house, off the page, and nothing that happens needs one."
+  ],
+  "never": [
+    "Santa and his reindeer are never seen: no figure, silhouette, shadow, hand, boot, hat, sleigh or reindeer in any picture, and no scene of them in the text, only their signs. Nothing suggests Santa isn't real, and nobody explains him.",
+    "No grown-ups in the text or the pictures. Noelia never goes outside and never opens the window or the door: she looks through the glass.",
+    "Coco never eats or licks the cookie, the carrot or the apple, and nobody thinks he did: he only sniffs. No people food for Coco.",
+    "Nobody eats the cookie but Santa: Noelia doesn't nibble it. The treat for the reindeer is left for Santa to take to them: Noelia never sees, touches or feeds an animal.",
+    "No fireplace, chimney, candles or open flames. Nobody touches the tree's lights or their plug, and nobody climbs the tree, the sofa's back or the windowsill.",
+    "The night is cozy, never scary: the tree's lights glow, Noelia and Coco sleep smiling, and the jingle on the roof is soft and happy.",
+    "No scary guesses: the giant rabbit is friendly and funny.",
+    "No presents in the text or the pictures: the story is about the cookie Noelia gives.",
+    "Nothing the story needs is a small detail: the crumbs, the hoof prints and the bell are big and clear in the picture.",
+    "No sales pitch: the story never mentions other books or how to use the app.",
+    "No text, letters, numbers or labels anywhere in the pictures."
+  ],
+  "palette": {
+    "hoodie raspberry": "#D64571",
+    "headband turquoise": "#2EB2A5",
+    "magnifying glass sunflower": "#F4C542",
+    "coco's shading blue-gray": "#DCE4EA",
+    "christmas red": "#C8343A",
+    "fir green": "#2E6B4A",
+    "cookie gold": "#E3B05C",
+    "night blue": "#2F3E73"
+  }
+}

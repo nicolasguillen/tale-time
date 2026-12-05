@@ -26,7 +26,7 @@ class CatalogTest {
             CatalogParser
                 .parse(
                     """{ "format": 1, "stories": [ {
-                        "id": "fox", "access": "free", "ageBand": "4-7", "endings": 5,
+                        "id": "fox", "access": "free", "ageBand": "6-8", "endings": 5,
                         "title": { "en": "The Fox", "es": "El zorro" },
                         "languages": { "en": { "bytes": 1200000, "narration": true }, "es": { "bytes": 900000, "narration": false } },
                         "cover": { "file": "cover-0123456789.webp", "bytes": 81234, "sha256": "${"a".repeat(64)}" },

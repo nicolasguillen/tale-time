@@ -13,9 +13,9 @@ Este archivo se genera solo. Para cambiar un pedido, edita el `story/es.json` de
 Noelia climbs her first real mountain, with Papá, Coco on his leash, and Lucía, the park ranger who leads the walk and whose rule is "¡Ojos abiertos, oídos atentos!". Noelia is sure there's a castle at the top, and all the way up she guesses big while the mountain shows her what's true: why the cows wear bells, or why the marmots whistle (and what happens when Papá whistles back), why the trail zigzags, and why everything they carry up goes back down. Papá says "¡Ya casi llegamos!" all day long and puffs the most on the steep bits; at the top, above the clouds, the castle turns out to be a little tower of stones that every walker who reaches the top builds a little higher, and Noelia adds her own.
 
 - **Carpeta:** `content/stories/noelia-in-the-mountains/audio/es/`
-- **Ritmo:** unas 115 palabras por minuto (de 3 a 5 años).
+- **Ritmo:** unas 130 palabras por minuto (de 4 a 5 años).
 - **Tono:** playful, curious.
-- **Guion:** 21 clips, 494 palabras, 2832 caracteres, unos 5 min en total.
+- **Guion:** 21 clips, 494 palabras, 2832 caracteres, unos 4 min en total.
 
 ## Voz: Voz cálida de cuentacuentos (propuesta, aún sin aprobar)
 
@@ -27,7 +27,7 @@ Una sola voz para todos los cuentos en español de la app: una persona adulta, c
 - **Personajes:** Una sola voz de narrador para todos. Dale un toque ligero a las frases de cada personaje según la personalidad que se indica (un poco más rápida y orgullosa para un presumido, más suave para alguien tímido), pero sin voces chistosas: es difícil mantenerlas iguales en 50 clips. El estribillo de un personaje suena igual cada vez que vuelve.
 - **Onomatopeyas:** Lee las onomatopeyas del texto (cris, cras, splash, mmm-mmm) con juego, como parte de la lectura. Sin efectos de sonido, música ni fondo: eso lo agrega la app.
 - **Pausas:** Una pausa breve en cada punto y antes de cada personaje que habla. En una pregunta con dos opciones, una pequeña pausa antes de la "o", para que las dos opciones suenen igual de divertidas.
-- **Ritmo** (palabras por minuto; mejor más lento que más rápido): de 2 a 5 años: 120, de 3 a 5 años: 115, de 4 a 7 años: 140, de 7 a 10 años: 155.
+- **Ritmo** (palabras por minuto; mejor más lento que más rápido): de 2 a 5 años: 120, de 2 a 3 años: 110, de 4 a 5 años: 130, de 6 a 8 años: 145.
 
 **Nunca, en ningún clip:**
 
@@ -83,7 +83,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p01-castle.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: excited, funny, setting off.
-- **Duración:** 40 palabras, unos 22 s.
+- **Duración:** 40 palabras, unos 19 s.
 - **Guion:**
 
 > ¡Hoy Noelia sube su primera montaña, con Papá, Coco y Lucía, la guardaparques! Mira la cima: "¿Habrá un castillo? ¿Qué será? ¡Vamos a ver!" Papá se pone su mochila enorme: "¡Ya casi llegamos!" Lucía se ríe: "¡Si todavía no empezamos!"
@@ -92,7 +92,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p02-sounds.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: hushed, curious, listening.
-- **Duración:** 35 palabras, unos 19 s.
+- **Duración:** 35 palabras, unos 17 s.
 - **Guion:**
 
 > En el prado de flores, Lucía se detiene. "¡Ojos abiertos, oídos atentos!" Noelia, Papá y Coco escuchan. De un lado: tolón, tolón… Del otro, entre las piedras: ¡fiiiu! "¿Qué será?", dice Noelia. "¡Vamos a ver!"
@@ -101,7 +101,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p02-sounds-q.wav` (o `.flac` / `.m4a`)
 - **Indicación:** Una pregunta de verdad, abierta, para el niño o la niña: cálida y curiosa. No te inclines por ninguna de las dos opciones. Las dos opciones: "Seguir el tolón" o "Buscar el silbido".
-- **Duración:** 15 palabras, unos 9 s.
+- **Duración:** 15 palabras, unos 8 s.
 - **Guion:**
 
 > ¿Qué sonido sigue Noelia: el tolón de las campanas, o el silbido entre las piedras?
@@ -128,7 +128,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p03a-bells.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: curious, aha.
-- **Duración:** 38 palabras, unos 21 s.
+- **Duración:** 38 palabras, unos 18 s.
 - **Guion:**
 
 > Siguen el tolón hasta una cerca. ¡Vacas! Cada una lleva una campana. "¿Son para bailar?", pregunta Noelia. Lucía señala: vacas aquí, vacas allá, vacas lejísimos. Y Noelia entiende: "¡Con la campana, el granjero oye dónde está cada vaca!"
@@ -137,7 +137,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p03b-whistle.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: giggly, oops, hushed.
-- **Duración:** 40 palabras, unos 22 s.
+- **Duración:** 40 palabras, unos 19 s.
 - **Guion:**
 
 > Siguen el silbido. Una marmota los ve: ¡fiiiu! ¡Pop, pop, pop! Las demás se esconden. Papá saluda: ¡FIIIU! ¡Pop!, se esconde la última. "¡Uy! Perdón", susurra Papá. Noelia entiende: "¡El silbido quiere decir cuidado!" Esperan quietitos… y las marmotas vuelven.
@@ -146,7 +146,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p04-zigzag.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: tired but determined, funny.
-- **Duración:** 40 palabras, unos 22 s.
+- **Duración:** 40 palabras, unos 19 s.
 - **Guion:**
 
 > Más arriba, junto a un lago, el sendero sube en zigzag, porque la cuesta es empinada. "Ya no puedo…", suspira Noelia. "Pasitos cortos y un sorbito de agua", dice Lucía. Papá resopla: "¡Ya… casi… llegamos!" Noelia se ríe y sigue.
@@ -155,7 +155,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p05-top.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: proud, amazed.
-- **Duración:** 39 palabras, unos 21 s.
+- **Duración:** 39 palabras, unos 19 s.
 - **Guion:**
 
 > Noelia, Papá, Coco y Lucía llegan a la cima, ¡sobre las nubes! Ahí hay una torrecita de piedras. "¿Ese es el castillo?" Lucía sonríe: cada persona que sube pone una piedra. Noelia pone la suya: ¡un castillo de todos!
@@ -164,7 +164,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p05-top-q.wav` (o `.flac` / `.m4a`)
 - **Indicación:** Una pregunta de verdad, abierta, para el niño o la niña: cálida y curiosa. No te inclines por ninguna de las dos opciones. Las dos opciones: "Explorar con la lupa" o "Merendar con Papá".
-- **Duración:** 14 palabras, unos 8 s.
+- **Duración:** 14 palabras, unos 7 s.
 - **Guion:**
 
 > ¿Qué hace Noelia ahora: explorar la cima con su lupa, o merendar con Papá?
@@ -191,7 +191,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p06-flowers.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: curious, wonder, aha.
-- **Duración:** 34 palabras, unos 19 s.
+- **Duración:** 34 palabras, unos 16 s.
 - **Guion:**
 
 > Noelia saca su lupa. Entre las piedras hay flores rosadas chiquititas, pegaditas al suelo. Sopla un viento fresco… Y Noelia entiende: "¡Crecen bajitas para esconderse del viento!" Lucía asiente: "Y así no pasan frío."
@@ -200,7 +200,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p07-little-while.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: happy, one more minute.
-- **Duración:** 40 palabras, unos 22 s.
+- **Duración:** 40 palabras, unos 19 s.
 - **Guion:**
 
 > En la cima, el sol ya está más bajito. "Pronto bajamos, para llegar a casa con luz", dice Lucía. "¡Un ratito más!", pide Noelia. Lucía se ríe y le muestra sus binoculares. Papá y Coco miran las nubes, muy quietos.
@@ -209,7 +209,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/p07-little-while-q.wav` (o `.flac` / `.m4a`)
 - **Indicación:** Una pregunta de verdad, abierta, para el niño o la niña: cálida y curiosa. No te inclines por ninguna de las dos opciones. Las dos opciones: "Usar los binoculares" o "Mirar las nubes".
-- **Duración:** 18 palabras, unos 10 s.
+- **Duración:** 18 palabras, unos 9 s.
 - **Guion:**
 
 > ¿Qué hace Noelia en su ratito: mirar por los binoculares de Lucía, o mirar las nubes con Coco?
@@ -236,7 +236,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/e1-watermelon.wav` (o `.flac` / `.m4a`)
 - **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: silly, surprised, celebrating.
-- **Duración:** 40 palabras, unos 22 s.
+- **Duración:** 40 palabras, unos 19 s.
 - **Guion:**
 
 > Papá abre su mochila enorme y saca… ¡una sandía entera! "¡Por eso resoplabas!", se ríe Noelia. Sandía para todos y una galleta para Coco. ¿Y las cáscaras? "¡A la mochila!" Coco vuelve a casa con una semilla en la oreja.
@@ -245,7 +245,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/e2-clouds.wav` (o `.flac` / `.m4a`)
 - **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: cozy, peaceful, proud.
-- **Duración:** 40 palabras, unos 22 s.
+- **Duración:** 40 palabras, unos 19 s.
 - **Guion:**
 
 > Noelia y Coco se sientan junto a la torrecita. Abajo, las nubes son un mar de algodón dorado. Una pelusita blanca se posa en la cabeza de Coco. Papá se sienta, muy orgulloso: "¿Ves? ¡Te dije que ya casi llegábamos!"
@@ -254,7 +254,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-in-the-mountains/audio/es/e3-binoculars.wav` (o `.flac` / `.m4a`)
 - **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: wonder, full circle, looking ahead.
-- **Duración:** 37 palabras, unos 20 s.
+- **Duración:** 37 palabras, unos 18 s.
 - **Guion:**
 
 > "¡Ojos abiertos!", dice Lucía, y le presta sus binoculares. Allá abajo, Noelia ve el lago y el prado, ¡y hasta las vacas! "¡Ahí empezamos!" A lo lejos hay otra montaña… "¿Qué será? ¡Vamos a ver… otro día!"

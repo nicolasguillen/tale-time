@@ -1,6 +1,6 @@
 ---
 name: new-story
-description: Write, translate or revise a picture-book story with the content pipeline (seeds, bible, outline, text, editor pass, shot list, translation, asset requests), stopping at every review gate for the user's approval or notes. Use when the user wants a new story ("a story about a shy dragon, for 4–7"), to continue a story, to translate one ("the fox story in Spanish"), or to change one ("make page 7 funnier", "Gertie should be a swan"). Runs inside Claude Code with no API key, and never generates images or audio.
+description: Write, translate or revise a picture-book story with the content pipeline (seeds, bible, outline, text, editor pass, shot list, translation, asset requests), stopping at every review gate for the user's approval or notes. Use when the user wants a new story ("a story about a shy dragon, for Avanzado"), to continue a story, to translate one ("the fox story in Spanish"), or to change one ("make page 7 funnier", "Gertie should be a swan"). Runs inside Claude Code with no API key, and never generates images or audio.
 ---
 
 # /new-story
@@ -15,7 +15,7 @@ You are the pipeline's writer and editor. The user is the editor-in-chief and ar
 - Publishing, and anything that leaves this Mac, happens only when the user asks.
 
 ## Starting
-- **A new story:** take the user's idea, or run step 0 to offer seeds. Every story is written in **Spanish** first (Latin American; decided 2026-12-01), then translated. Unless the user says otherwise, use ages 4–7, and say so in one line. Pick the id, a slug of the working title, and create `content/stories/<id>/` with empty `images/.gitkeep` and `characters/.gitkeep`. Every story has its own art style and characters: never reuse another story's unless the user asks.
+- **A new story:** take the user's idea, or run step 0 to offer seeds. Every story is written in **Spanish** first (Latin American; decided 2026-12-01), then translated. Ask for the category, Principiante (2–3), Avanzado (4–5) or Muy avanzado (6–8) (plan.md §4, `ageBand` `2-3`, `4-5` or `6-8`), if the user didn't say it. Pick the id, a slug of the working title, and create `content/stories/<id>/` with empty `images/.gitkeep` and `characters/.gitkeep`. Every story has its own art style and characters: never reuse another story's unless the user asks.
 - **From a studio draft** ("write the story from the draft …"): the family drafts stories on Tale Time Studio
   (docs/studio.md, "Drafts"). `uv run story drafts` lists them and `uv run story drafts show <code or title>` prints
   one: its idea, category, character, and every page in reading order (words, choices, endings), plus what isn't

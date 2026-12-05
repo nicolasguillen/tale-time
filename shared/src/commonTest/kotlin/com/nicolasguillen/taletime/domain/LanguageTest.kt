@@ -34,7 +34,7 @@ class LanguageTest {
         assertEquals(EnglishStrings, stringsFor(Language.ENGLISH))
         assertEquals(SpanishStrings, stringsFor(Language.SPANISH))
         assertNotEquals(EnglishStrings.read, SpanishStrings.read)
-        assertEquals("de 4 a 7 años", SpanishStrings.ageRange("4-7"))
-        assertEquals("4–7", EnglishStrings.ageRange("4-7"))
+        assertEquals("de 4 a 5 años", SpanishStrings.ageRange("4-5"))
+        assertEquals("4–5", EnglishStrings.ageRange("4-5"))
     }
 }

@@ -5,13 +5,13 @@
 // choice that leads nowhere yet (an empty `target`), and pages no path reaches. These are pure functions on a plain
 // object; app.js keeps it in Firestore (`drafts`).
 
-// The launch plan's categories and their budgets (plan.md §4, a proposal until the pipeline has them). "Pages" counts
-// every page, choice and ending.
+// The launch plan's categories and their budgets (plan.md §4): the same as the pipeline's, tools/storytool/budgets.py.
+// "Pages" counts every page, choice and ending.
 export const CATEGORIES = {
   intro: { name: { es: "Intro", en: "Intro" }, ages: null, words: [10, 30], perPath: [4, 7], forksPerPath: [1, 1], pages: [5, 9], endings: [2, 2] },
   "2-3": { name: { es: "Principiante", en: "Beginner" }, ages: "2–3", words: [5, 20], perPath: [5, 7], forksPerPath: [1, 2], pages: [8, 12], endings: [2, 2] },
-  "4-5": { name: { es: "Avanzado", en: "Advanced" }, ages: "4–5", words: [20, 50], perPath: [7, 10], forksPerPath: [2, 3], pages: [12, 20], endings: [3, 4] },
-  "6-8": { name: { es: "Muy avanzado", en: "Very advanced" }, ages: "6–8", words: [50, 100], perPath: [10, 14], forksPerPath: [3, 5], pages: [18, 28], endings: [4, 6] },
+  "4-5": { name: { es: "Avanzado", en: "Advanced" }, ages: "4–5", words: [20, 50], perPath: [6, 10], forksPerPath: [2, 3], pages: [10, 20], endings: [3, 4] },
+  "6-8": { name: { es: "Muy avanzado", en: "Very advanced" }, ages: "6–8", words: [50, 100], perPath: [8, 14], forksPerPath: [3, 5], pages: [18, 28], endings: [4, 6] },
 };
 
 export const ENDING_KINDS = ["happy", "cozy", "silly", "best"];

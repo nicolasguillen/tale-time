@@ -87,14 +87,14 @@ Each story is written for one category, named in its bible and shown on its cove
 - **Children don't read the names**, so each category gets a simple icon (one, two or three stars, say: plain UI chrome, drawn in code), the same on the shelf, the covers and the badges.
 - The ages are shown small next to the name, as a guide for grown-ups (proposed, §12).
 
-**Budgets.** A **proposal**: confirm or adjust them while writing the first story of each category. They replace the old bands' budgets in `tools/storytool/budgets.py`. "Pages" counts every node (pages, forks, endings).
+**Budgets.** In the pipeline since 2026-12-05 (`tools/storytool/budgets.py`), replacing the old bands' budgets; adjust them while writing the first stories of each category. Two minimums were lowered then so the stories already written fit: Avanzado's (6 pages per play-through, 10 in all) for *En la montaña con Noelia*, and Muy avanzado's (8 pages per play-through) for the archived fox. "Pages" counts every node (pages, forks, endings).
 
 | Category | Words per page | Pages per play-through | Forks per play-through | Pages in total | Endings | Images at most | Narrator's pace |
 |---|---|---|---|---|---|---|---|
 | Intro | 10–30 | 4–7 | 1 | 5–9 | 2 | 12 | 120 wpm |
 | Principiante | 5–20 | 5–7 | 1–2 | 8–12 | 2 | 20 | 110 wpm |
-| Avanzado | 20–50 | 7–10 | 2–3 | 12–20 | 3–4 | 35 | 130 wpm |
-| Muy avanzado | 50–100 | 10–14 | 3–5 | 18–28 | 4–6 | 50 | 145 wpm |
+| Avanzado | 20–50 | 6–10 | 2–3 | 10–20 | 3–4 | 35 | 130 wpm |
+| Muy avanzado | 50–100 | 8–14 | 3–5 | 18–28 | 4–6 | 50 | 145 wpm |
 
 What each category can follow (the craft guide `tools/prompts/craft/ages.md` gets a section for each):
 
@@ -102,7 +102,7 @@ What each category can follow (the craft guide `tools/prompts/craft/ages.md` get
 - **Avanzado:** a small problem to solve with a friend, mild surprises, choices about character (help or explore, ask or try), silly endings that are funny mishaps, never failures.
 - **Muy avanzado:** a real adventure with a little mystery or mild peril, longer sentences, more forks, and a best ending to aim for.
 
-The old bands (3–5, 4–7, 7–10) stay valid for the two existing stories until they leave the shelf (§9).
+The old bands (3–5, 4–7, 7–10) were retired on 2026-12-05: *En la montaña con Noelia* (3–5) became Avanzado, and *Noelia and the Baby Squirrel* (4–7) and the archived *The Fox and the Lantern* (4–7) Muy avanzado, the categories their sizes fit.
 
 ## 5. The intro stories
 
@@ -224,7 +224,7 @@ Everything built in the app carries over: the reader, narration, the page turn, 
 - [x] This plan, [docs/audio.md](docs/audio.md) and [docs/assets.md](docs/assets.md); the first plan archived (2026-11-29)
 - [ ] Answer the open questions that block the work (§12: 1, 2, 5)
 - [ ] **Pipeline: characters.** `content/characters/<id>/`, `schema/character.schema.json`, `"character"` in the bible, `story check` rules, `story assets` writing each character's `REQUESTED_ASSETS.md` and the root index, a character step in `/new-story` (seeds, bible, style, gate)
-- [ ] **Pipeline: categories.** `2-3`, `4-5`, `6-8` and the intro's budget in `story.schema.json`, `budgets.py` and docs/story-format.md, the old bands kept for the old stories; a section per category in `craft/ages.md`; each category's pace in `voice.json`
+- [x] **Pipeline: categories.** `2-3`, `4-5`, `6-8` and the intro's budget in the schemas, `budgets.py` and docs/story-format.md; a section per category in `craft/ages.md`; each category's pace in `voice.json` and the app (2026-12-05: the old bands retired, the existing stories moved into the categories)
 - [ ] **Pipeline: Spanish first.** `/new-story` defaults to Spanish and asks for the category; `text.md` and `edit.md` write and edit in Spanish; `pronounce` hints in Spanish for the narrator
 - [ ] **Pipeline: translations from Spanish.** `translate.md` translates from Spanish into American English and German (Swiss spelling, *du*), each with its own section of rules; `story check` warns about *ß* in German; `audio_text.py` gets German wording; German in `voice.json` and `content/app/narration.json`
 - [ ] **App: German.** `Language.GERMAN`, a complete German `Strings` (Swiss spelling), `CFBundleLocalizations`, the start language from the device (§8); check the reader and covers with long German words

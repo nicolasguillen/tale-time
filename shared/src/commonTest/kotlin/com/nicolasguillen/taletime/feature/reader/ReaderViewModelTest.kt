@@ -89,8 +89,8 @@ class ReaderViewModelTest {
     fun eachPageComesWordByWordAtTheNarratorsPace() {
         val page = reader().page
         assertEquals(listOf("Pip", "woke", "up."), page.words.map { page.text.substring(it.start, it.end) })
-        // The tiny story is for 3–5: 115 words a minute.
-        assertEquals(listOf(0L, 521, 1_042), page.words.map { it.atMillis })
+        // The tiny story is for 4–5: 130 words a minute.
+        assertEquals(listOf(0L, 461, 922), page.words.map { it.atMillis })
     }
 
     @Test
@@ -326,7 +326,7 @@ class ReaderViewModelTest {
     @Test
     fun withoutItsTimingsANarratedPageComesAtTheNarratorsPaceAfterTheClipsLead() {
         val page = narrated(timings = false).page
-        val paced = Pacing.paced(page.text, Pacing.wordsPerMinute("3-5"))
+        val paced = Pacing.paced(page.text, Pacing.wordsPerMinute("4-5"))
         assertEquals(paced.map { it.atMillis + Pacing.CLIP_LEAD_MILLIS }, page.words.map { it.atMillis })
         assertNull(page.spokenUntilMillis)
     }

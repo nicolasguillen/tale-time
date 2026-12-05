@@ -48,7 +48,7 @@ class HostedStoryLibraryTest {
     private val dropOnce = mutableSetOf<String>()
 
     private val shelfInsideTheApp =
-        """{ "format": 1, "stories": [ { "id": "tiny", "access": "free", "ageBand": "3-5", "title": { "en": "Tiny" } } ] }"""
+        """{ "format": 1, "stories": [ { "id": "tiny", "access": "free", "ageBand": "4-5", "title": { "en": "Tiny" } } ] }"""
 
     /** The app's `files/` folder: the shelf, and the intro stories once [putInsideTheApp] puts them there. */
     private val insideTheApp = mutableMapOf("shelf.json" to shelfInsideTheApp.encodeToByteArray())
@@ -140,7 +140,7 @@ class HostedStoryLibraryTest {
         val manifestName = put("manifest", "json", manifest)
         host["stories/catalog.json"] =
             """{ "format": 1, "stories": [ {
-                "id": "tiny", "access": "$access", "ageBand": "3-5",
+                "id": "tiny", "access": "$access", "ageBand": "4-5",
                 "title": { "en": "Tiny", "es": "Chiquito" },
                 "languages": { "en": { "bytes": 100, "narration": false }, "es": { "bytes": 200, "narration": true } },
                 "cover": { "file": "${images.getValue("cover")}", ${info(images.getValue("cover")).removeSurrounding("{", "}")} },

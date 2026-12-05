@@ -1,4 +1,5 @@
-"""Size budgets per age band (docs/archive/plan-v1.md §4.2). Ranges are inclusive. "Pages" counts every node: pages, forks, endings."""
+"""Size budgets per category (plan.md §4), keyed by its ages: Principiante 2-3, Avanzado 4-5, Muy avanzado 6-8, plus
+the intro stories' own band. The first plan's bands (3-5, 4-7, 7-10) were retired on 2026-12-05. Ranges are inclusive. "Pages" counts every node: pages, forks, endings."""
 from dataclasses import dataclass
 
 
@@ -16,7 +17,7 @@ INTRO_BAND = "2-5"  # the intro stories: one per recurring character, free and i
 
 BANDS: dict[str, Budget] = {
     INTRO_BAND: Budget((10, 30), (4, 7), (1, 1), (5, 9), (2, 2), 12),
-    "3-5": Budget((15, 40), (6, 8), (2, 3), (10, 16), (3, 3), 30),
-    "4-7": Budget((40, 80), (8, 12), (3, 5), (18, 28), (4, 6), 50),
-    "7-10": Budget((80, 150), (12, 18), (5, 7), (30, 45), (6, 8), 80),
+    "2-3": Budget((5, 20), (5, 7), (1, 2), (8, 12), (2, 2), 20),  # Principiante
+    "4-5": Budget((20, 50), (6, 10), (2, 3), (10, 20), (3, 4), 35),  # Avanzado
+    "6-8": Budget((50, 100), (8, 14), (3, 5), (18, 28), (4, 6), 50),  # Muy avanzado
 }

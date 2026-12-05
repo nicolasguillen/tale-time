@@ -1,0 +1,17 @@
+{
+  "steps": [
+    {
+      "step": "bible",
+      "prompt": "bible@7",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-05",
+      "notes": "From the user's pick among Christmas seeds for Noelia, ages 2-3: 'Una galleta para Papá Noel'. Noelia and Coco from noelia-and-coco, everyone else none; one new place planned in content/characters/noelia/places.json (christmas-corner); style from noelia-and-the-baby-squirrel, like Noelia's other stories."
+    }
+  ]
+}

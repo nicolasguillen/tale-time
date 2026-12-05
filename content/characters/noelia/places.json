@@ -284,6 +284,32 @@
           "avoid": ["birds or any other animals: they're added in each picture", "people", "kites"]
         }
       ]
+    },
+    {
+      "id": "noelia-leaves-a-cookie-for-santa",
+      "title": {
+        "es": "Una galleta para Papá Noel"
+      },
+      "setting": "One Christmas Eve evening and the next morning, all in one cozy corner of Noelia's living room: the Christmas tree with a low table for Santa's plate, the green sofa, and the big window looking out on the snowy front garden. Snow only outside, seen through the glass. A Principiante story: one place, simple and uncluttered.",
+      "palette": {
+        "christmas red": "#C8343A",
+        "fir green": "#2E6B4A",
+        "tinsel gold": "#E8B83A",
+        "cookie gold": "#E3B05C",
+        "snow white": "#F7FAFC",
+        "night blue": "#2F3E73"
+      },
+      "places": [
+        {
+          "id": "christmas-corner",
+          "name": "The Christmas corner of the living room",
+          "look": "A cozy corner of a living room with warm cream walls and a honey-colored wooden floor. On the left, a full, round Christmas fir tree, a little taller than a grown-up, on a round red-and-white checked tree skirt, decorated with shiny red and gold balls, small red felt hearts, a string of tiny warm-golden lights and a big golden star on top; in front of it, a low, round wooden side table, just the right height for a small child, on a soft round cream rug. On the right, a big window with a white wooden frame of four large panes and a deep, wide windowsill with a small potted red poinsettia; through the glass, a small front garden under a smooth blanket of fresh white snow, with a round snowy bush and a little snowy fir tree. Under the window, a small, squashy deep-green sofa with a red-and-white checked blanket and two round cushions, one mustard yellow and one red.",
+          "light": "Christmas Eve evening: the warm glow of the tree's little lights and a lamp inside, deep-blue dusk and pale snow outside the window",
+          "mood": "cozy, warm and a little magical",
+          "mustShow": ["the decorated tree with its golden star", "the low round side table in front of it", "the big four-paned window with the snowy garden outside", "the green sofa under the window"],
+          "avoid": ["a fireplace, candles or open flames", "presents", "footprints or tracks in the snow", "letters, numbers or words anywhere", "people or animals"]
+        }
+      ]
     }
   ]
 }

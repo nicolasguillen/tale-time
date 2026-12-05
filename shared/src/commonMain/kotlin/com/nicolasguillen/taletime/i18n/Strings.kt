@@ -16,7 +16,7 @@ data class Strings(
     val locked: String,
     /** A book's price on its cover: open with a subscription. */
     val withSubscription: String,
-    // A book's caption on its cover: "Ages: 4–7", "Endings: 5", "Languages: …", "Price: Free"
+    // A book's caption on its cover: "Ages: 4–5", "Endings: 5", "Languages: …", "Price: Free"
     val agesKey: String,
     val ageRange: (band: String) -> String,
     val endingsKey: String,

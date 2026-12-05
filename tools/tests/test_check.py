@@ -126,7 +126,7 @@ def test_every_text_in_every_language_has_words():
 
 
 def test_budgets_of_the_age_band():
-    found = codes(tiny(), budget=BANDS["4-7"])
+    found = codes(tiny(), budget=BANDS["6-8"])
     assert {"pages-total", "endings", "words", "pages-per-playthrough-low", "forks-per-playthrough-low"} <= found
 
 
@@ -231,7 +231,7 @@ FOX = ROOT / "content" / "archive" / "fox-and-the-lantern"
 
 def test_bible_and_outline_of_the_spike_pass():
     assert check_bible(load_json(FOX / "bible.json")) == []
-    assert check_outline(load_json(FOX / "outline.json"), "4-7") == []
+    assert check_outline(load_json(FOX / "outline.json"), "6-8") == []
 
 
 def test_bible_needs_a_never_list():
@@ -270,7 +270,7 @@ def test_craft_ids_match_the_craft_guides():
 def test_outline_graph_rules():
     outline = load_json(FOX / "outline.json")
     outline["nodes"]["p08b-goose"]["next"] = "p07b-bridge"  # a loop back to the bridge
-    assert "cycle" in {i.code for i in check_outline(outline, "4-7")}
+    assert "cycle" in {i.code for i in check_outline(outline, "6-8")}
 
 
 def test_story_must_match_the_outline():

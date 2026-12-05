@@ -13,7 +13,7 @@ This file is generated. To change a request, edit this story's `story/en.json` (
 Noelia does everything fast. On a walk in Pinecone Wood with her slow, smiling Abuelo, she finds Pipa, a baby squirrel who climbed down to chase an acorn and now only knows that home is "up, up, up!" Noelia zooms from tree to tree to find it, but every time she rushes, the wood goes quiet, until she sits still long enough to hear Pipa's mama calling.
 
 - **Folder:** `content/stories/noelia-and-the-baby-squirrel/audio/en/`
-- **Pace:** about 140 words per minute (ages 4–7).
+- **Pace:** about 145 words per minute (ages 6–8).
 - **Tone:** playful, cozy.
 - **Script:** 36 clips, 1,464 words, 8,344 characters, about 11 min in all.
 
@@ -26,7 +26,7 @@ One narrator for every English story in the app: a warm, unhurried grown-up read
 - **Characters:** One narrator voice for everyone. Color each character's lines lightly with the personality given for them (a little quicker and prouder for a show-off, softer for a shy one), but no funny voices: they are hard to keep the same across 50 clips. A character's refrain sounds the same every time it comes back.
 - **Sound words:** Read the sound words in the text (rustle, splash, hmm-mmm) playfully, as part of the reading. No sound effects, music or background: the app adds those.
 - **Pauses:** A short breath of silence at each full stop and before each new speaker. In a question with two choices, a small pause before the "or", so both choices sound equally fun.
-- **Pace** (words per minute; slower is better than faster): ages 2–5: 120, ages 3–5: 115, ages 4–7: 140, ages 7–10: 155.
+- **Pace** (words per minute; slower is better than faster): ages 2–5: 120, ages 2–3: 110, ages 4–5: 130, ages 6–8: 145.
 
 **Never, in any clip:**
 
@@ -83,7 +83,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p01-gate.wav`
 - **Direction:** The page text, exactly as written. Mood: bouncy, playful.
-- **Length:** 66 words, about 29 s.
+- **Length:** 66 words, about 28 s.
 - **Script:**
 
 > Noelia did everything fast. She ate her toast fast. She brushed her teeth fast. She even sneezed fast! One sunny afternoon, she stood at the little green gate at the bottom of Abuelo's garden. "Ready, set, ZOOM!" Off she zoomed, down the path into Pinecone Wood. Behind her, Abuelo stopped. He bent down, very slowly. "Mira, mira! Look at that!" It was a shiny green beetle.
@@ -92,7 +92,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p02-pipa.wav`
 - **Direction:** The page text, exactly as written. Mood: surprise, gentle.
-- **Length:** 78 words, about 34 s.
+- **Length:** 78 words, about 33 s.
 - **Script:**
 
 > Squeak! Noelia skidded to a stop by a mossy log. On top sat a baby squirrel, as small as Noelia's hand. Noelia reached out. The squirrel jumped back, tail fluffed up. "Oops, sorry!" said Noelia, and she tucked her hands behind her back. "Abuelo! Come and see!" "I'm Pipa," squeaked the squirrel. "Mama?" Pipa had chased an acorn down her tree. Now every tree looked the same from the bottom. "Home is up!" said Pipa. "Up, up, up!"
@@ -101,7 +101,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p03-clues.wav`
 - **Direction:** The page text, exactly as written. The question that follows it is its own clip, so end this one as a statement and stop. Mood: curious, lots to choose from.
-- **Length:** 60 words, about 27 s.
+- **Length:** 60 words, about 26 s.
 - **Script:**
 
 > Noelia looked up. Pinecone Wood was full of trees. Tall trees, thin trees, old trees, young trees. Which one was Pipa's? "Don't worry, Pipa," said Noelia. "I'll find your home. Fast!" Abuelo came slowly along the path, smiling. Tap-tap-tap! Up the hill, a woodpecker was busy on the old oak. And at Noelia's feet lay a trail of little nutshells.
@@ -137,7 +137,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p04a-oak.wav`
 - **Direction:** The page text, exactly as written. Mood: breathless, funny.
-- **Length:** 61 words, about 27 s.
+- **Length:** 61 words, about 26 s.
 - **Script:**
 
 > "Ready, set, ZOOM!" Noelia zoomed up the path to the old oak, with Pipa scampering behind. "Hello-I'm-Noelia-this-is-Pipa-where-do-squirrels-live?" she asked, all in one breath. The woodpecker stopped tapping. "Tap-tap! I'm Tock. Squirrels? Well, they live up high, in a round..." "ROUND! UP HIGH!" cried Noelia. Up the trunk was a little round hole. Pipa scampered up to peek inside. And inside was...
@@ -146,7 +146,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p05a-tock-home.wav`
 - **Direction:** The page text, exactly as written. Mood: funny, a little deflated.
-- **Length:** 68 words, about 30 s.
+- **Length:** 68 words, about 29 s.
 - **Script:**
 
 > ...wood chips. Just a heap of wood chips! "Tap-tap! That's MY house!" squawked Tock. "I made it myself." Pipa scampered back down. "Not home," she squeaked. "Next tree!" cried Noelia, and off she zoomed. "Wait!" called Tock. "Squirrels live in a round..." But Noelia was already halfway down the hill, with Pipa hopping behind. Tock shook his head and laughed. Then he went back to his tapping. Tap-tap-tap!
@@ -155,7 +155,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p04b-nutshells.wav`
 - **Direction:** The page text, exactly as written. Mood: busy, curious.
-- **Length:** 73 words, about 32 s.
+- **Length:** 73 words, about 31 s.
 - **Script:**
 
 > "Clues!" said Noelia. "Ready, set, ZOOM!" She zoomed along the path after the nutshells, nose to the ground. She went so fast, she never looked up. The trail went past the ferns and stopped at a big twisty tree root. Under the root was a little round hole. "Round!" said Noelia. "Is this it, Pipa?" Pipa shook her head. "Home is UP!" Then, from inside the hole, came a sound. Crunch. Crunch, crunch...
@@ -164,7 +164,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p05b-nibs.wav`
 - **Direction:** The page text, exactly as written. Mood: surprised, giggly.
-- **Length:** 67 words, about 30 s.
+- **Length:** 67 words, about 29 s.
 - **Script:**
 
 > Out popped a little mouse with very big ears and very full cheeks. "Mmf! I'm Nibs," he said, and gulped. "These are MY crumbs. Oh dear, what a mess!" He swept the nutshells into a tidy pile with his tail. "Squirrels? They live up there somewhere. I'm a down-low mouse. I never look up!" Noelia giggled. Then Nibs popped back into his hole to finish his lunch.
@@ -173,7 +173,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p06-path.wav`
 - **Direction:** The page text, exactly as written. The question that follows it is its own clip, so end this one as a statement and stop. Mood: bouncy, impatient, sweet.
-- **Length:** 65 words, about 29 s.
+- **Length:** 65 words, about 28 s.
 - **Script:**
 
 > That round hole wasn't Pipa's home. Her tail drooped. Along came Abuelo, smiling. He stopped and bent down, very slowly. "Mira, mira! Look at that!" A tiny ladybug was walking up a leaf. "No time, Abuelo!" said Noelia, bouncing on her toes. "We need a new idea!" Maybe she could look up high for a round home. Or maybe she could call for Pipa's mama!
@@ -209,7 +209,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p07a-birches.wav`
 - **Direction:** The page text, exactly as written. Mood: excited, loud.
-- **Length:** 69 words, about 30 s.
+- **Length:** 69 words, about 29 s.
 - **Script:**
 
 > "Ready, set, ZOOM!" Noelia zoomed along the path into the birch trees, white and thin, with twinkly yellow leaves. Head back, she looked up, up, up. And then she saw it: high in a birch, a round ball of a nest! "THERE!" she shouted, hopping up and down. "Round! Up high! Pipa, it's your home!" Pipa squinted up. The nest wibble-wobbled. And out of its little round door came...
@@ -218,7 +218,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p08a-fluffballs.wav`
 - **Direction:** The page text, exactly as written. Mood: surprised, funny.
-- **Length:** 54 words, about 24 s.
+- **Length:** 54 words, about 23 s.
 - **Script:**
 
 > ...one, two, three, four, five fluffball birds! They looked like cotton balls with long, thin tails. "Tsee-tsee-tsee!" They did not like the shouting one bit. Whirr! Off they flew to a quieter tree. Noelia's mouth made a big round O. "Not home," said Pipa in a very small voice. Down the path, Abuelo waved.
@@ -227,7 +227,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p07b-call.wav`
 - **Direction:** The page text, exactly as written. Mood: loud, funny.
-- **Length:** 64 words, about 28 s.
+- **Length:** 64 words, about 27 s.
 - **Script:**
 
 > Noelia cupped her hands around her mouth. She took the biggest breath in the whole world. "MAMA SQUIRREL!" she called. "WHERE ARE YOU?" Her voice bounced through the trees: you... you... you... It was so loud that Pipa covered her ears with her paws. It was so loud that Abuelo's yellow cap nearly hopped off his head. Then, from every bush and every branch...
@@ -236,7 +236,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p08b-not-us.wav`
 - **Direction:** The page text, exactly as written. Mood: flustered, then hushed.
-- **Length:** 59 words, about 26 s.
+- **Length:** 59 words, about 25 s.
 - **Script:**
 
 > ...up popped the wood birds! "Not us!" chirped the brown ones. "Not us!" chirped the red ones. "Not us, not us!" chirped the blue-gray ones. Flutter, flutter, whirr! Away they flew. And then a hush fell over the wood. Not a rustle. Not a tail. Not a whisker. Not one squirrel answered. Pipa's ears went flat. "Mama?" she whispered.
@@ -245,7 +245,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p09-clearing.wav`
 - **Direction:** The page text, exactly as written. Mood: tired, quiet, still.
-- **Length:** 69 words, about 30 s.
+- **Length:** 69 words, about 29 s.
 - **Script:**
 
 > That didn't work either. In a sunny clearing, Noelia flopped down in the grass. She had zoomed and zoomed and zoomed. "I can't find it," she sighed. Pipa curled up beside her, tired. Abuelo came along at last. He sat on a big flat stump and gave Noelia an orange slice. Nobody said anything. For the first time all day, Noelia was still. And in the hush, she heard...
@@ -254,7 +254,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p10-chitter.wav`
 - **Direction:** The page text, exactly as written. The question that follows it is its own clip, so end this one as a statement and stop. Mood: hushed, alert.
-- **Length:** 69 words, about 30 s.
+- **Length:** 69 words, about 29 s.
 - **Script:**
 
 > ...chitter-chitter. Soft and far, from somewhere up high. Chitter-chitter. Pipa's ears shot up. "Mama!" she squeaked. Noelia jumped up. "Ready, set, ZO..." Then she stopped. Zooming feet were loud, and the chitter was so soft. Slowly, she sat back down. "Shh," she whispered, a finger on her lips. She could tiptoe toward the sound, slow as a snail. Or she could stay as still as a stone, and listen.
@@ -263,7 +263,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p10-chitter-q.wav`
 - **Direction:** A real, open question to the child, warm and curious. Don't lean toward either choice. The two choices: "Tiptoe to the sound" or "Still as a stone".
-- **Length:** 16 words, about 8 s.
+- **Length:** 16 words, about 7 s.
 - **Script:**
 
 > Should Noelia tiptoe slowly toward the sound, or stay as still as a stone and listen?
@@ -272,7 +272,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p10-chitter-a.wav`
 - **Direction:** A choice card's label, like reading a button aloud: short and bright. Read the two labels of a fork the same way. Choice A for *Should Noelia tiptoe slowly toward the sound, or stay as still as a stone and listen?* The other label: "Still as a stone".
-- **Length:** 4 words, about 3 s.
+- **Length:** 4 words, about 2 s.
 - **Script:**
 
 > Tiptoe to the sound
@@ -281,7 +281,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p10-chitter-b.wav`
 - **Direction:** A choice card's label, like reading a button aloud: short and bright. Read the two labels of a fork the same way. Choice B for *Should Noelia tiptoe slowly toward the sound, or stay as still as a stone and listen?* The other label: "Tiptoe to the sound".
-- **Length:** 4 words, about 3 s.
+- **Length:** 4 words, about 2 s.
 - **Script:**
 
 > Still as a stone
@@ -290,7 +290,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p11a-tiptoe.wav`
 - **Direction:** The page text, exactly as written. The question that follows it is its own clip, so end this one as a statement and stop. Mood: hushed wonder.
-- **Length:** 75 words, about 33 s.
+- **Length:** 75 words, about 32 s.
 - **Script:**
 
 > "Ready, set... tiptoe," whispered Noelia. Slow feet, soft feet, all the way to the tallest pine. Around its roots lay nibbled pinecone bits. Squirrel crumbs! Noelia looked up, up, up. High on the trunk was a round ball of twigs and leaves, a squirrel nest called a drey. Peeking over its edge was a face with two tall ear tufts. "Mama!" whispered Pipa. Noelia wanted to say hello. With a whisper? Or the squirrel way?
@@ -326,7 +326,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/p11b-still.wav`
 - **Direction:** The page text, exactly as written. The question that follows it is its own clip, so end this one as a statement and stop. Mood: hushed, joyful.
-- **Length:** 74 words, about 33 s.
+- **Length:** 74 words, about 31 s.
 - **Script:**
 
 > Noelia sat as still as a stone. So did Pipa. So did Abuelo, and he was very good at it. Chitter-chitter. Closer now. Down the tallest pine came a squirrel. Stop. Go. Stop. Go. Then hop by hop across the grass. It was Mama Squirrel! Pipa bounded to her. Nose to nose. Tails wrapped together. Noelia's heart felt as big as the sky. She could keep still and watch. Or she could whisper goodbye.
@@ -362,7 +362,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/e1-up-up-up.wav` (or `.flac` / `.m4a`)
 - **Direction:** The last page of a path, and the last words of the story: the app plays "The End." right after it, and no title follows. Read it like the last page of a bedtime book: settle into it, slow down for its last sentence, and land it on a low, warm, final note, never a lift or a question. Mood: happy, tender, goodbye.
-- **Length:** 73 words, about 32 s.
+- **Length:** 73 words, about 31 s.
 - **Script:**
 
 > "Hello, Mama Squirrel," whispered Noelia. "We found Pipa." Mama Squirrel chittered softly and came halfway down the trunk. "Home is up!" squeaked Pipa. Up, up, up she went, all the way to the drey. Mama wrapped Pipa in her big, fluffy tail. Then Pipa waved her little tail, just for Noelia. "Bye, Pipa," Noelia whispered. She walked home with Abuelo, hand in hand, slowly. And tomorrow? Tomorrow she would come back. On tiptoe.
@@ -371,7 +371,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/e2-chitter-chatter.wav` (or `.flac` / `.m4a`)
 - **Direction:** The last page of a path, and the last words of the story: the app plays "The End." right after it, and no title follows. Read it like the last page of a bedtime book: settle into it, slow down for its last sentence, and land it on a low, warm, final note, never a lift or a question. Mood: silly, joyful.
-- **Length:** 61 words, about 27 s.
+- **Length:** 61 words, about 26 s.
 - **Script:**
 
 > "Chitter-chitter?" said Noelia. Mama Squirrel tilted her head. "Chitter-chitter!" she said back. Out of the drey popped Pipa's brother and sister. "Chitter-chitter-chitter!" Pipa scampered up, up, up to join them. Soon everyone was chittering, even Abuelo, his white mustache wiggling. All the way home, Noelia and Abuelo chittered. And at supper, when Noelia asked for more soup, it came out... "Chitter-chitter!"
@@ -380,7 +380,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/e3-whole-wood.wav` (or `.flac` / `.m4a`)
 - **Direction:** The last page of a path, and the last words of the story: the app plays "The End." right after it, and no title follows. Read it like the last page of a bedtime book: settle into it, slow down for its last sentence, and land it on a low, warm, final note, never a lift or a question. Mood: wonder, peace, the best day.
-- **Length:** 78 words, about 34 s.
+- **Length:** 78 words, about 33 s.
 - **Script:**
 
 > Noelia kept as still as a stone. Mama and Pipa scampered up, up, up the tallest pine. Little by little, the whole wood came close. Pipa's brother and sister peeked out of their drey, a round, leafy nest high in the pine. The wood birds hopped closer. "Mira, Abuelo," Noelia whispered. "Look at that!" After that, whenever she and Abuelo tiptoed into Pinecone Wood, Pipa came scampering down to say hello. Noelia did everything fast. Well... almost everything.
@@ -389,7 +389,7 @@ In reading order. A fork's question and its two choice labels follow its page.
 
 - **File:** `content/stories/noelia-and-the-baby-squirrel/audio/en/e4-window.wav` (or `.flac` / `.m4a`)
 - **Direction:** The last page of a path, and the last words of the story: the app plays "The End." right after it, and no title follows. Read it like the last page of a bedtime book: settle into it, slow down for its last sentence, and land it on a low, warm, final note, never a lift or a question. Mood: cozy, calm, content.
-- **Length:** 69 words, about 30 s.
+- **Length:** 69 words, about 29 s.
 - **Script:**
 
 > "Goodbye, Pipa," Noelia whispered. "Home is up!" squeaked Pipa, and up, up, up she went with Mama. Noelia and Abuelo walked back through the golden wood, slowly. That evening, Noelia knelt on a chair at Abuelo's window. Abuelo brought two cups of warm milk. She kept very still. And far and soft, from Pinecone Wood, came a sound. Chitter-chitter. Noelia smiled, all the way down to her lightning-bolt sneakers.

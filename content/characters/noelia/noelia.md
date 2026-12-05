@@ -4,6 +4,8 @@
 >
 > **Redefined on 2026-11-30 (proposed, to approve after the new sheets are sketched):** she's no longer the girl who does everything fast. She's **curious**, and she has a dog, **Coco**. The sections below describe the new Noelia; what the first story says about the fast one is kept under "Her first story". The last section lists what's still missing before she can be a recurring character under the launch plan (plan.md §3).
 >
+> **Every story is unique (decided 2026-12-05):** only Noelia and Coco come back. Every other character, grown-ups included (Abuelo, Papá, Mamá…), every place and every mystery belongs to one story, and no story refers to another one. Abuelo, Pipa and Pinecone Wood belong to *Noelia and the Baby Squirrel* only.
+>
 > Sources: the first story's `bible.json` (cast, places, world rules, "never" list, palette), `style/style.json` (art style), `characters/noelia.png` (reference sheet), `translations/es.json` (Spanish names and refrains), `story/en.json` (the text), `review.md` (the editor pass) and `content/catalog.json`.
 
 ## At a glance
@@ -18,19 +20,19 @@
 | Flaw | Her imagination runs ahead of her: she's sure she knows what it is before she's looked properly |
 | Refrain | "¿Qué será? ¡Vamos a ver!" / "What could it be? Let's find out!" |
 | Signature items | Turquoise headband, raspberry-pink hoodie, a magnifying glass with a sunflower-yellow frame, and Coco at her heels |
-| Closest friends | Coco, her dog, and Abuelo, her grandfather |
-| Home world | Abuelo's garden and Pinecone Wood (el Bosque de los Pinos) |
+| Closest friend | Coco, her dog, the only other character in every story |
+| Home world | None: every story has its own places ([places.json](places.json)) |
 | Art style | Cut-paper collage of hand-painted papers |
 
 ## Personality
 
 > Curious about everything, cheerful and kind, with a laugh you can hear across the garden. She looks closely, she asks "¿Por qué?", and she can't wait to find out. Her fun flaw: her imagination runs ahead of her. Before she's looked properly she's sure the mystery is something huge (a dinosaur egg! a giant's button!), and the real answer always turns out smaller and more wonderful.
 
-**How a story with her works:** something small is a mystery: a noise, a track, a thing that's gone, a door that's never open. Noelia guesses big, then finds out the way she always does: she looks through her magnifying glass, Coco sniffs, and she asks Abuelo, who answers with a question. The answer is real, and better than her guess. Guessing big isn't a lesson she learns once, so it comes back in every story, and children love being one step ahead of her ("It's a snail!"). It fits every category: in Principiante the noise under the bed is Coco's squeaky toy; in Muy avanzado it's a whole afternoon of clues.
+**How a story with her works:** something small is a mystery: a noise, a track, a thing that's gone, a door that's never open. Noelia guesses big, then finds out the way she always does: she looks through her magnifying glass and Coco sniffs. The answer is real, and better than her guess. Guessing big isn't a lesson she learns once, so it comes back in every story, and children love being one step ahead of her ("It's a snail!"). It fits every category: in Principiante the noise under the bed is Coco's squeaky toy; in Muy avanzado it's a whole afternoon of clues.
 
 - **She's kind, not careless.** She looks with her eyes and her magnifying glass, not her hands. She never touches, picks up, carries, feeds or takes home a wild animal, and never tastes anything she finds.
 - **She finds out herself.** Nobody tells her the answer or explains the lesson.
-- **She calls her grown-up over.** She never searches alone and never leaves the path. Whatever she finds, she calls Abuelo to it.
+- **She stays safe.** She never leaves the path or wanders off, and Coco is always with her. When a story has a grown-up (its own one), she calls them over to whatever she finds.
 - **Nobody laughs at her guesses** or tells her to stop asking. Her questions are part of her charm.
 
 ## Her refrain
@@ -60,7 +62,7 @@ Use the [approved Noelia reference sheet](../../stories/noelia-and-coco/characte
 
 > A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 
-**What changed from the first story:** the lightning bolts are gone (they meant speed). The magnifying glass is new, in Abuelo's sunflower yellow (it was his). The front pocket and the Velcro straps from the delivered sheet are now written down. The hoodie's drawstrings are left out: one detail less to drift, and safety rules keep them off small children's hoodies.
+**What changed from the first story:** the lightning bolts are gone (they meant speed). The magnifying glass is new, with a sunflower-yellow frame. The front pocket and the Velcro straps from the delivered sheet are now written down. The hoodie's drawstrings are left out: one detail less to drift, and safety rules keep them off small children's hoodies.
 
 **Her colors:**
 
@@ -68,7 +70,7 @@ Use the [approved Noelia reference sheet](../../stories/noelia-and-coco/characte
 |---|---|
 | Hoodie raspberry | `#D64571` |
 | Headband turquoise | `#2EB2A5` |
-| Magnifying glass sunflower yellow | `#F4C542` (Abuelo's cap) |
+| Magnifying glass sunflower yellow | `#F4C542` |
 
 **Expressions for her new sheet:** peering through her magnifying glass, one eye huge behind the lens; wondering, one finger on her chin; amazed, with a small "o" mouth; laughing.
 
@@ -87,7 +89,9 @@ Cut-paper collage, from the story's `style/style.json`:
 
 Style palette: paper white `#FBF6EC`, sky blue `#9CCBE4`, leaf green `#6FA34A`, forest green `#2F6B45`, bark brown `#8B5A3B`, sand `#E8D3A6`, autumn yellow `#F2C94C`, leaf orange `#E2853A`.
 
-## Her people
+## Her friend
+
+Coco is her one recurring friend: the only character besides Noelia who comes back from story to story (decided 2026-12-05). Every other character, grown-ups included, is written for one story.
 
 ### Coco, her dog (new, proposed 2026-11-30)
 
@@ -105,16 +109,17 @@ Noelia's little white dog, a boy, always at her heels, and the nose of the team:
 - **Colors:** coat snow white `#FFFFFF`, shaded with pale blue-gray `#DCE4EA`; bandana turquoise `#2EB2A5`, like Noelia's headband. A white dog can vanish on the style's warm white paper: his shading and his bandana keep him readable, and his sheet goes on a pale sky-blue background.
 - **Expressions for his sheet:** sniffing, nose to the ground and tail up; puzzled, head tilted with one ear lifted; happy, a small pink tongue out and tail wagging; a leaf stuck in his fur, very pleased with himself.
 
-### Abuelo, her grandfather
+## The first story's characters
 
-The grown-up always in reach, and the obvious recurring friend.
+These belong to *Noelia and the Baby Squirrel* only. They don't come back, and no other story refers to them.
+
+### Abuelo, her grandfather
 
 - **Personality:** slow, calm and smiling. Never in a hurry, never worried, never cross. He stops for every small thing on the path: a beetle, a feather, a very interesting leaf (the running joke). He never solves the problem for Noelia. He's simply there, always in sight.
 - **Refrain:** "Mira, mira! Look at that!" / "¡Mira, mira! ¡Mira nada más!"
 - **Pronunciation:** ah-BWEH-loh ("Abuelo" means grandpa; his "mira" is MEE-rah, "look"). The user respelled it the Spanish way by hand, on 2026-11-24.
 - **In Spanish** the narration calls him "el abuelo", and Noelia calls him "Abuelo".
 - **Never:** his slowness is never a joke about being old. It's how he sees everything.
-- **With the curious Noelia (proposed):** his calm was the contrast to her speed. Now he's where her curiosity comes from: the magnifying glass was his, and he answers her questions with a question, "¿Y tú qué crees?" ("What do you think?"), so she always finds out herself.
 - **Look:**
 
 > Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
@@ -123,7 +128,7 @@ The grown-up always in reach, and the obvious recurring friend.
 
 ### Pipa, the baby squirrel
 
-The one who needed help in the first story, and a possible second friend.
+The one who needed help.
 
 - **Personality:** curious and wriggly. Talks like a toddler, one or two words at a time. Her tail shows how she feels: fluffed up when startled, drooping when tired, curled high when happy.
 - **Refrain:** "Home is up! Up, up, up!" / "¡Mi casa está arriba! ¡Arriba, arriba, arriba!"
@@ -135,7 +140,7 @@ The one who needed help in the first story, and a possible second friend.
 - Color: squirrel orange-red `#C65A2E`. Sheet delivered (`characters/pipa.png`).
 - At the end of every path she's home with her mama, and after the best ending she comes down to say hello whenever Noelia and Abuelo tiptoe into the wood. She's never a pet.
 
-### Characters from the first story only
+### The others
 
 - **Mama Squirrel** (Mamá Ardilla): gentle and patient, calls Pipa with a soft chitter-chitter (chiqui-chiqui) from high in the tallest pine. Never frantic. Sheet delivered.
 - **Pipa's brother and sister:** two baby squirrels like Pipa, but with both ear tufts up.
@@ -160,6 +165,7 @@ The one who needed help in the first story, and a possible second friend.
 | `noelia-goes-to-space` | `rocket-cabin`, `moon`, `planets` |
 | `noelia-and-the-sea-animals` | `harbor`, `open-sea`, `glass-floor` |
 | `noelia-and-the-flying-animals` | `sunflower-field`, `pond`, `windy-hill` |
+| `noelia-leaves-a-cookie-for-santa` | `christmas-corner` (planned 2026-12-05, not delivered yet) |
 
 When one of these stories is written, every page set in a place attaches its plate as the location reference (the story's REQUESTED_ASSETS.md lists it).
 
@@ -187,13 +193,13 @@ When one of these stories is written, every page set in a place attaches its pla
 **"Never" list** (the parts about Noelia and her world):
 
 - Noelia never touches, picks up, carries, feeds or takes home a wild animal, and nobody else does either.
-- She never leaves the path, never loses sight of Abuelo and never searches alone. Every ending comes home with him.
+- She never leaves the path or wanders off. When a story has a grown-up, she never loses sight of them. Every ending comes home safe.
 - Nobody climbs a tree except the squirrels and the birds.
 - No hunters (owls, hawks, foxes, cats, dogs). Nothing chases anyone, nobody falls, nobody gets hurt.
 - **Coco is the one dog, and never a hunter** (proposed): he never chases, catches, bites or barks at another animal. When a wild animal is near, he sits still at Noelia's feet. He never runs off, never gets lost and is never in danger.
-- Nobody eats anything found in the wood. The only snack is the one Abuelo brought from home.
+- Nobody eats anything they find. The only snacks are the ones brought from home.
 - Nobody scolds Noelia or laughs at her guesses, and nobody tells her the lesson.
-- Abuelo is never worried or cross.
+- No grown-up is ever worried or cross.
 - No dark, no deep water, no bees or wasps, no sharp teeth or claws on show, no scary faces.
 
 ## How she sounds
@@ -206,17 +212,16 @@ When one of these stories is written, every page set in a place attaches its pla
 
 | Story | Band | Status |
 |---|---|---|
-| *Noelia and the Baby Squirrel* | 4–7 (first plan) | 20 pages, 4 endings, 16 play-throughs. Every picture delivered. Spanish approved and fully narrated. English written first, not approved for production. Needs the subscription in `content/catalog.json` (since 2026-12-04; before, a one-time product that existed only in RevenueCat's Test Store). The launch plan proposes taking it off the shelf (plan.md §9). |
+| *Noelia and the Baby Squirrel* | Muy avanzado, 6–8 (written for 4–7 under the first plan) | 20 pages, 4 endings, 16 play-throughs. Every picture delivered. Spanish approved and fully narrated. English written first, not approved for production. Needs the subscription in `content/catalog.json` (since 2026-12-04; before, a one-time product that existed only in RevenueCat's Test Store). The launch plan proposes taking it off the shelf (plan.md §9). |
 
 ## Still to decide before she's a recurring character
 
 What plan.md §3 asks of a series character that isn't settled yet:
 
-- **The redefinition (2026-11-30).** Approve the curious Noelia (her want, flaw and refrain), Coco and Abuelo's new role, once the new sheets are sketched.
+- **The redefinition (2026-11-30).** Approve the curious Noelia (her want, flaw and refrain), and Coco, once the new sheets are sketched.
 - **Ages 2 to 8.** She's 6, and the categories start at 2–3. A mystery as small as a noise under the bed should work for a toddler's two-page story; Coco helps there too.
-- **German:** her name's pronunciation, her refrain (proposed above, to check) and Abuelo's, in Swiss spelling. Also a pronunciation hint for the Spanish narrator.
-- **A home world big enough for about a dozen stories.** Today it's one wood on one autumn afternoon. Where does she live, with Coco? Does she have parents? What else is there besides Abuelo's garden and the wood?
-- **Recurring friends.** Coco and Abuelo. Pipa as a third?
+- **German:** her name's pronunciation, her refrain (proposed above, to check), in Swiss spelling. Also a pronunciation hint for the Spanish narrator.
+- **Recurring friends and home world (decided 2026-12-05).** Coco is her one recurring friend, and she has no home world: every story is unique, with its own places, its own grown-ups and side characters, and no references to another story.
 - **The first story.** Its fast Noelia no longer matches her. Keep it as it is, off the shelf (plan.md §9), or rewrite it later.
 - **Her look.** Her reference sheet and the look described above were approved on 2026-12-04.
 - **Her art style.** Approve the cut-paper collage as her style for every story and category.

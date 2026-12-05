@@ -7,7 +7,7 @@ Write `content/stories/<id>/outline.json`: the whole graph, with a one-line beat
 ## Input
 - `bible.json` (approved), especially its `craft` block.
 - `craft/structures.md`: the arc on every path, pacing, the branching notes of the bible's shape and arc, and the endings. `craft/values.md`: the fork pairs for the bible's value. `craft/ages.md`: the band.
-- The age band's budget, in `docs/story-format.md` ("Budgets per age band").
+- The category's budget, in `docs/story-format.md` ("Budgets per category").
 - Example: `content/archive/fox-and-the-lantern/outline.json`.
 
 ## Output

@@ -16,9 +16,11 @@ This file is generated. To change a request, edit the story's `bible.json`, `sho
 | [Noelia and the Baby Squirrel](content/stories/noelia-and-the-baby-squirrel/REQUESTED_ASSETS.md) | Cut-paper collage (proposed, not yet approved) | 1/1 | 4/4 | 1/1 | 16/16 | 4/4 | 10/10 | **36/36** |
 | [En la montaña con Noelia](content/stories/noelia-in-the-mountains/REQUESTED_ASSETS.md) | shared from `noelia-and-the-baby-squirrel` | shared | 2/2 | 1/1 | 8/8 | 3/3 | 6/6 | **20/20** |
 
+Not requested yet, waiting for a shot list and an art style: *Una galleta para Papá Noel*.
+
 **Recurring characters' places:** each place planned for a character's stories is drawn once with nobody in it, as a place plate, and requested in the character's own file:
 
-- [Noelia's places](content/characters/noelia/REQUESTED_ASSETS.md): **19/19** place plates (proposed 2026-12-04, not yet approved)
+- [Noelia's places](content/characters/noelia/REQUESTED_ASSETS.md): **19/20** place plates (proposed 2026-12-04, not yet approved)
 - [Noelia's art](content/characters/noelia/art/REQUESTED_ASSETS.md) (the paywall's picture): **1/1**
 
 App images (icon): **4/4**

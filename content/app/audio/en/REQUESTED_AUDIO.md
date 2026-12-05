@@ -11,8 +11,8 @@ This file is generated. To change a request, edit `content/app/narration.json` (
 | 0/1 | 0/1 | 0/1 | **0/3** |
 
 - **Folder:** `content/app/audio/en/`
-- **Pace:** about 115 words per minute, the slowest pace (ages 3–5): these lines close every story, for every age.
-- **Script:** 3 clips, 39 words, 194 characters, about 23 s in all.
+- **Pace:** about 110 words per minute, the slowest pace (ages 2–3): these lines close every story, for every age.
+- **Script:** 3 clips, 39 words, 194 characters, about 24 s in all.
 
 ## Narrator: Warm storyteller (proposed, not yet approved)
 
@@ -23,7 +23,7 @@ One narrator for every English story in the app: a warm, unhurried grown-up read
 - **Characters:** One narrator voice for everyone. Color each character's lines lightly with the personality given for them (a little quicker and prouder for a show-off, softer for a shy one), but no funny voices: they are hard to keep the same across 50 clips. A character's refrain sounds the same every time it comes back.
 - **Sound words:** Read the sound words in the text (rustle, splash, hmm-mmm) playfully, as part of the reading. No sound effects, music or background: the app adds those.
 - **Pauses:** A short breath of silence at each full stop and before each new speaker. In a question with two choices, a small pause before the "or", so both choices sound equally fun.
-- **Pace** (words per minute; slower is better than faster): ages 2–5: 120, ages 3–5: 115, ages 4–7: 140, ages 7–10: 155.
+- **Pace** (words per minute; slower is better than faster): ages 2–5: 120, ages 2–3: 110, ages 4–5: 130, ages 6–8: 145.
 
 **Never, in any clip:**
 

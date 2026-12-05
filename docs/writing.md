@@ -4,11 +4,11 @@ The writing steps (seeds, bible, outline, text, editor pass, shots, translation)
 
 ## The rules
 
-- **The launch plan** ([plan.md](../plan.md), 2026-11-29) moves new stories to recurring characters, the categories Principiante, Avanzado and Muy avanzado (ids `2-3`, `4-5`, `6-8`, plus a short intro story per character), and Spanish as the first language, translated into American English and German (Swiss spelling: ss, never ß). Until the pipeline supports them (plan.md §10, Phase A), the rules below describe what the tools do today.
+- **The launch plan** ([plan.md](../plan.md), 2026-11-29) moves new stories to recurring characters, the categories Principiante, Avanzado and Muy avanzado (ids `2-3`, `4-5`, `6-8`, plus a short intro story per character), and Spanish as the first language, translated into American English and German (Swiss spelling: ss, never ß). The categories are in the pipeline since 2026-12-05 (`ageBand` `2-3`, `4-5`, `6-8`; the intro stories keep `2-5`); for the rest of plan.md §10, Phase A, the rules below describe what the tools do today.
 - Use `/new-story` and its prompts in `tools/prompts/`. They hold the craft and safety rules.
 - The craft guides in `tools/prompts/craft/` hold the storytelling knowledge: **values** (one per story, shown and never told), **structures** (the shape, the hero's arc, and how each shape branches) and **ages** (what each band can follow and feel). Every bible names its value, shape and arc in `craft`. No rhyming books.
 - Follow the bible: the cast's looks, the world rules and the **"never" list**. Invented names get a `pronounce` hint for the narrator.
-- Budgets per age band are in `tools/storytool/budgets.py` and [story-format.md](story-format.md).
+- Budgets per category are in `tools/storytool/budgets.py` and [story-format.md](story-format.md).
 - Merge pages must make sense from every path into them, in the text and in the picture. Side characters met on a branch leave before the merge.
 - Choices are about character, not luck. Both options sound fun, and consequences show up within a page or two.
 - **Endings have no name in the app** (2026-11-27): an ending page's last sentence is the story's last line, then the narrator says "The End." (shared by every story). `ending.title` stays in the format, only for screen readers and the read-through, and has no clip. **A fork page is read again after an ending** (a "?" badge goes back to it), so it must stand on its own. Narration per story: title, pages, questions, labels; nothing per ending.
@@ -24,6 +24,8 @@ Stories are written in **Spanish first** (since 2026-12-01; the two older storie
 **Every story has its own art style and its own characters.** Its style (`style/style.json`, with its style anchor) and its reference sheets (`characters/`) live in its folder. Two stories share a style or a character **only when the user asks for it**, declared in the bible: `styleFrom: "<story-id>"` reuses that story's style and anchor, and `from: "<story-id>"` on a cast member or prop reuses that story's character, with the same look word for word and its sheet. Never share by default, and never reuse another story's style or cast because it's convenient.
 
 **The launch plan changes this for its recurring characters** (plan.md §3): every story of a character shares that character's style, sheets and friends, from a `content/characters/<id>/` folder still to be built. Characters never share a style.
+
+**Every story is unique** (2026-12-05): only the character and their recurring friend come back (for Noelia, Coco; `content/characters/<id>/<id>.md`). Every other character, grown-ups included (a grandfather, a parent), is written for one story, even when another story has someone in the same role, and no story refers to another story's characters, places, objects or events.
 
 **Every story has its own places, though** (2026-12-04): a character's stories are planned in `content/characters/<id>/places.json`, each with places no other story uses; each place is drawn once with nobody in it (a place plate, requested in `content/characters/<id>/REQUESTED_ASSETS.md`), and the story's bible copies its places word for word with `"character": "<id>"`. More in [assets.md](assets.md), "A character's places, one set per story".
 

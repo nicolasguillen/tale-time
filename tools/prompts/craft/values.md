@@ -1,6 +1,6 @@
 # Values and themes
 
-version: 1
+version: 2
 
 What a story is *about*, and how to show it without saying it. Used by the seeds, bible, outline, text and editor steps. The bible names the story's value in `craft.value`.
 
@@ -117,13 +117,13 @@ These are the ids `craft.value` takes. For each one: what it shows, its shape on
 
 The last four (`curiosity`, `patience`, `asking-for-help`, `caring-for-nature`) are this project's additions. The skill lists only the last of them, as a theme with no detail.
 
-## Which values for which band
+## Which values for which category
 
-| Band | Values that fit best | How deep it goes |
+| Category | Values that fit best | How deep it goes |
 |---|---|---|
-| 3–5 | sharing, kindness, friendship, small courage, patience, curiosity, gratitude, caring-for-nature | Concrete, immediate, positive, simple cause and effect. The value is one clear act. Basic feelings, no inner conflict. |
-| 4–7 | all of them | Mild conflict, resolved within a page or two. Simple moral choices. The hero grows a little. |
-| 7–10 | all of them, especially honesty, inclusion, perseverance, self-acceptance, friendship and responsibility | Inner conflict, two points of view, small dilemmas where both sides have a point, a longer arc. Still kind, still safe. |
+| Principiante (2–3) | sharing, kindness, friendship, curiosity, gratitude, caring-for-nature | Concrete and immediate. The value is one clear act, with one feeling and nothing the hero has to change. |
+| Avanzado (4–5) | sharing, kindness, friendship, small courage, patience, curiosity, gratitude, caring-for-nature, asking-for-help, responsibility | Concrete, positive, simple cause and effect. A small problem solved with a friend; mild conflict resolved within a page or two. The hero grows a little, without inner conflict. |
+| Muy avanzado (6–8) | all of them, especially honesty, inclusion, perseverance, self-acceptance, friendship and responsibility | Simple moral choices and small dilemmas where both sides have a point, a little inner conflict, a longer arc. Still kind, still safe. |
 
 A story can carry a second value or two (`alsoValues`). Self-acceptance often brings respect and kindness with it.
 

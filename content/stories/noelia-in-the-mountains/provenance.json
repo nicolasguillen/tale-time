@@ -242,6 +242,19 @@
         "p07-little-while"
       ],
       "notes": "corrections after Claude's review: enlarged Papá on the zigzag trail, gave the clouds warm white daylight and the trees summer greens, enlarged the summit cairn to six flat stones, and restored Noelia's yellow magnifying glass in her pocket."
+    },
+    {
+      "step": "bible",
+      "prompt": "bible@7",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-05",
+      "notes": "Revision: the user retired the first plan's age bands for the three categories: ageBand 3-5 became 4-5 (Avanzado), the category its size fits; Avanzado's minimums were lowered to 6 pages per play-through and 10 in all so it fits as written. No text changed."
     }
   ]
 }

@@ -35,7 +35,7 @@ class PacingTest {
 
     @Test
     fun youngerBandsReadSlower() {
-        assertEquals(listOf(120, 115, 140, 155), listOf("2-5", "3-5", "4-7", "7-10").map(Pacing::wordsPerMinute))
+        assertEquals(listOf(120, 110, 130, 145), listOf("2-5", "2-3", "4-5", "6-8").map(Pacing::wordsPerMinute))
     }
 
     @Test

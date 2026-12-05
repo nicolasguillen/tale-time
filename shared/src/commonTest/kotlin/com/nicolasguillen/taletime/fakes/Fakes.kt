@@ -39,7 +39,7 @@ fun tinyEntry(access: String = "free"): CatalogEntry =
     CatalogEntry(
         id = "tiny",
         access = if (access == "subscription") Access.SUBSCRIPTION else Access.FREE,
-        ageBand = "3-5",
+        ageBand = "4-5",
         endings = 2,
         title = mapOf("en" to "Tiny", "es" to "Chiquito"),
         languages = mapOf("en" to LanguageOffer(1_200_000), "es" to LanguageOffer(2_400_000, narration = true)),
