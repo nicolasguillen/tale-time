@@ -8,15 +8,19 @@ import com.nicolasguillen.taletime.domain.SettingsRepository
 import com.nicolasguillen.taletime.domain.StoryLibrary
 import com.nicolasguillen.taletime.domain.Subscription
 import com.nicolasguillen.taletime.domain.TextSize
+import com.nicolasguillen.taletime.domain.languagesOffered
 import com.nicolasguillen.taletime.domain.readIn
 import com.nicolasguillen.taletime.feature.StateViewModel
 import com.nicolasguillen.taletime.platform.BuildInfo
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 data class ParentsUiState(
     val language: Language = Language.DEFAULT,
+    /** The languages a book can be read in, and the one picked ([languagesOffered]). */
+    val languages: List<Language> = listOf(language),
     val textSize: TextSize = TextSize.MEDIUM,
     val version: String = "",
     val confirmingReset: Boolean = false,
@@ -85,6 +89,11 @@ class ParentsViewModel(
     init {
         viewModelScope.launch {
             settings.settings.collect { s -> setState { copy(language = s.language, textSize = s.textSize) } }
+        }
+        viewModelScope.launch {
+            combine(settings.settings, library.state) { s, library -> library.languagesOffered(purchases.selling, s.language) }
+                .distinctUntilChanged()
+                .collect { setState { copy(languages = it) } }
         }
         viewModelScope.launch {
             purchases.subscription.collect { setState { copy(subscription = it) } }

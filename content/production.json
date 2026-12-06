@@ -8,9 +8,12 @@
         },
         "de": {
           "narration": true
+        },
+        "en": {
+          "narration": true
         }
       },
-      "manifest": "fa06ebb52b056a776e143f492a00af08d8dc9f6d2ff82671e9956632cf5b5106"
+      "manifest": "e4c98d13f32ebcf24cc5fc883cadc4af20819e90d39f7b360bbac673e10ce675"
     },
     "noelia-and-the-baby-squirrel": {
       "languages": {

@@ -89,6 +89,7 @@ val GermanStrings =
         aboutPrivacy =
             "Tale Time sammelt nichts über dein Kind: keine Konten, keine Werbung, keine Analysen, kein Tracking. " +
                 "Fortschritt und Einstellungen verlassen dieses Gerät nie.",
+        privacyPolicy = "Datenschutzerklärung",
         aboutPurchases =
             "Käufe und die Abo-Seiten, die ein Erwachsener über ein gesperrtes Buch öffnet, laufen über RevenueCat mit " +
                 "einer zufälligen ID.",

@@ -2,18 +2,26 @@ package com.nicolasguillen.taletime.feature.welcome
 
 import androidx.lifecycle.viewModelScope
 import com.nicolasguillen.taletime.domain.Language
+import com.nicolasguillen.taletime.domain.Purchases
 import com.nicolasguillen.taletime.domain.SettingsRepository
 import com.nicolasguillen.taletime.domain.StoryLibrary
+import com.nicolasguillen.taletime.domain.languagesOffered
 import com.nicolasguillen.taletime.domain.readIn
 import com.nicolasguillen.taletime.feature.StateViewModel
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 /**
  * @property asksIn the language the question is asked in: the device's when Tale Time speaks it, else English.
+ * @property offered the languages a book can be read in ([languagesOffered]), once the shelf on the device is read:
+ *   none before, for the moment that takes.
  * @property picked the language just picked, shown as picked while the shelf comes in.
  */
 data class WelcomeUiState(
     val asksIn: Language = Language.ENGLISH,
+    val offered: List<Language> = emptyList(),
     val picked: Language? = null,
 )
 
@@ -33,8 +41,19 @@ sealed interface WelcomeEvent {
 class WelcomeViewModel(
     private val settings: SettingsRepository,
     private val library: StoryLibrary,
+    purchases: Purchases,
     device: List<String>,
 ) : StateViewModel<WelcomeUiState, WelcomeEvent>(WelcomeUiState(asksIn = Language.ofDevice(device))) {
+    init {
+        viewModelScope.launch {
+            library.state
+                .filter { it.ready }
+                .map { it.languagesOffered(purchases.selling) }
+                .distinctUntilChanged()
+                .collect { setState { copy(offered = it) } }
+        }
+    }
+
     override fun onEvent(event: WelcomeEvent) {
         when (event) {
             is WelcomeEvent.Pick -> {

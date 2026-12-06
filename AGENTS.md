@@ -57,8 +57,8 @@ tools/             the `story` CLI (Python, uv): storytool/, tests/, prompts/ (o
 .claude/skills/new-story/  the skill that runs the writing steps, with review gates
 backend/           Firebase Storage and Firestore rules, the bucket's CORS (docs/firebase.md)
 studio/            Tale Time Studio, the family's private website (docs/studio.md)
-web/               the public website on Firebase Hosting: the privacy policy and the support page (docs/firebase.md)
-fastlane/          the App Store and Google Play release lanes (docs/releases.md)
+web/               the public website on Firebase Hosting: the privacy policy and the support page, in en, es/ and de/ (docs/firebase.md)
+fastlane/          the App Store and Google Play release lanes, and the Play listing in metadata/android/ (docs/releases.md)
 detekt/            detekt's config and baselines, and the project's own rules (the :detekt-rules module) (docs/app.md)
 docs/              one doc per area (the table above); archive/ holds the first plan
 REQUESTED_ASSETS.md, REQUESTED_AUDIO.md   generated: the indexes of the images and narration still needed

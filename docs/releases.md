@@ -6,7 +6,7 @@ In short:
 
 ```
 fastlane ios build | beta | distribute groups:Friends | submit_review [build:N] [auto_release:true]
-fastlane android build [version_code:N] | beta [status:draft] | promote [from:internal] [to:production] [rollout:0.2]
+fastlane android build [version_code:N] | beta [status:draft] | promote [from:internal] [to:production] [rollout:0.2] | listing
 ```
 
 - Every lane but `build` changes what a store holds: run them only when the user asks for a release.
@@ -37,6 +37,7 @@ fastlane android build [version_code:N]                 # signed .aab in android
 fastlane android beta [status:draft]                    # build + upload to the internal testing track
 fastlane android promote [from:internal] [to:alpha] [status:draft] [rollout:0.2]
 fastlane android promote to:production [rollout:0.2]    # production, all at once or a staged rollout
+fastlane android listing                                # the store listing in every language (text, icon, feature graphic, screenshots)
 ```
 
 - Release builds are signed with the **upload key** from `~/.googleplay/taletime-upload.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`; override with `TALETIME_UPLOAD_KEY_PROPERTIES`). Without it, `./gradlew :androidApp:bundleRelease` builds an unsigned bundle and `fastlane android build` stops. Never commit the key or print its passwords. Google re-signs the bundles for players (Play App Signing).
@@ -63,13 +64,35 @@ fastlane android promote to:production [rollout:0.2]    # production, all at onc
 3. **Create the app** in the Play Console (`com.nicolasguillen.taletime`, free, an app).
 4. **First upload by hand**: the API needs a bundle on Play already. `fastlane android build version_code:1`, upload the `.aab` to Internal testing in the Console and accept Play App Signing.
 
+## The Play listing
+
+Since 2026-12-06 the listing is in the repo, in fastlane's layout: `fastlane/metadata/android/<language>/` with `title.txt` (30 characters at most), `short_description.txt` (80) and `full_description.txt` (4,000). **Spanish (`es-419`) is the default language**, then German (`de-DE`) and English (`en-US`). `fastlane android listing` uploads all of it, with no build: the text, the icon and the feature graphic (copied from `content/app/`, so `story originals pull` first on a new computer) and the screenshots. It replaces what Play has in those languages. supply uploads a listing only alongside a release it finds on a track, so the lane points it at the newest internal build and leaves that release as it is (it fails until a build is on internal testing). Play's default language isn't set by it: it was switched to `es-419` through the API (`edits.details`, `defaultLanguage`) on 2026-12-06, when the listing first went up.
+
+- **The words must stay true to production**, not to the draft channel: which stories there are in each language, which are narrated (*En la montaña con Noelia* has no narration yet, so no "every story is read aloud"), that nothing is sold. A story or a language that reaches production, or the subscription, changes the three descriptions. English has one story in production, *Noelia and Coco* (2026-12-06), and the English listing says so: one story in English for now, Noelia's others in Spanish. Its screenshots are the Spanish ones until English ones are taken (English has one book, so no shelf shot, like German).
+- **Play's rules for the words**: no "free", "best", "#1", prices or calls to action in the title; no testimonials. The AI paragraph stays (how the stories, pictures and voices are made).
+- **Screenshots** (`images/phoneScreenshots/`, `images/tenInchScreenshots/`, numbered in store order) aren't in git: Play keeps them (`fastlane run download_from_play_store` gets them back), and they're made again for a new version. Play wants PNG without alpha, phones 9:16 (1080×1920) and tablets 16:9 (2560×1440), at least 4 each, no device frames, no captions on tablets. How they were made (2026-12-06), on the Pixel with the debug build and the agent switches ([app.md](app.md)): Android's demo mode for a clean status bar (`am broadcast -a com.android.systemui.demo -e command enter`, then `clock -e hhmm 0930`, `battery`, `network`, `notifications -e visible false`); `wm size 1080x1920` and `wm density 380` for the phone (at 420 the cover's caption scrolls under the endings); `wm size 1440x2560`, `wm density 288` and landscape (`settings put system accelerometer_rotation 0`, `user_rotation 1`) for a 10-inch tablet (1422×800 dp); `adb exec-out screencap -p`; a page caught mid-turn with `input motionevent DOWN/MOVE` on its folded corner (start above the bottom gesture area, or the taskbar comes up). Then `wm size reset`, `wm density reset`, rotation and demo mode back. The draft channel's Spanish and German shelves were the production ones; a cover's flags aren't (the draft has English too), so the covers shown are *Noelia y Coco*'s.
+
 ## What still needs the stores' consoles
 
 - **Families / Kids:** Play's target audience (children: the app falls under the Families policy and the Teacher Approved program is optional) and App Store's Kids category with its age band. Both forbid third-party analytics and ads, which the app doesn't have.
 - **Privacy:** nothing is collected (App Store "Data Not Collected", Play Data safety: no data collected or shared), content rating questionnaires. That's v1, which sells nothing ([purchases.md](purchases.md), "Off in v1"). It changes with the subscription: the answers for RevenueCat are in purchases.md, "Privacy and the stores". Privacy policy URL: https://tale-time-b537d.web.app/privacy; Support URL (App Store): https://tale-time-b537d.web.app/support (the site is `web/`, see [firebase.md](firebase.md)).
 - **Listing:** text, screenshots (phone and tablet), icon, Play's feature graphic.
 - **The subscription:** not in v1, which sells nothing: don't add the plans to the App Store version's submission, deactivate them on Play, and declare the Kids category ([purchases.md](purchases.md), "Off in v1"). From the version that turns it on, the app sells every story two ways through RevenueCat: a monthly subscription or lifetime, a non-consumable paid once (built 2026-12-04, instead of a one-time purchase per story). The steps on both stores are in [purchases.md](purchases.md), "The plans on the stores". The first subscription and in-app purchase go to App Review with an app version, App Store Connect needs the Terms of Use (EULA) in the description or its EULA field, and Play lets you create subscriptions and one-time products only after a build with RevenueCat is on a track.
-- **Production access on Play:** a personal developer account created after November 2023 needs a closed test with at least 12 testers opted in for 14 days in a row before it can apply for production.
+- **Production access on Play:** a personal developer account created after November 2023 needs a closed test with at least 12 testers opted in for 14 days in a row before it can apply for production. Granted for Tale Time (2026-12-06).
+
+### Google Play Console's answers for v1
+
+What the app does in v1 (nothing sold, nothing collected), so the answers below; the subscription's are in [purchases.md](purchases.md), "Google Play Console".
+
+- **App access**: all functionality is available without special access (the parental gate is a multiplication written in words, not a login).
+- **Ads**: no ads. **Advertising ID**: not used (`AD_ID` is removed from the manifest).
+- **Content rating** (IARC questionnaire): not a game; no violence, fear, sexuality, bad language, drugs, crude humor or gambling; no user interaction or chat, nothing shared, no location, no purchases, no web browsing inside the app (the privacy policy opens in the browser, behind the gate). Expected: PEGI 3, USK 0, ESRB Everyone.
+- **Target audience and content**: ages **5 and under** and **6–8** only (the stories are for 2 to 8), so the Families policy applies: no ads, no AAID or other device identifiers sent, no location permission, COPPA and GDPR. Teacher Approved is optional.
+- **Data safety**: no user data collected or shared (the downloads carry no identifier; the IP address that any request shows isn't collected by the app). No account creation.
+- **Government, financial, health, news**: none.
+- **Privacy policy**: https://tale-time-b537d.web.app/privacy (in English, with links to the Spanish and German versions). The app links it in its parents area, in the app's language, as Play's User Data policy asks.
+- **Store settings**: category Books & Reference; contact email tale-time-admin@proton.me, website https://tale-time-b537d.web.app/support.
+- **In-app products**: the subscription's base plan `monthly` and `stories.lifetime` stay inactive (checked 2026-12-06).
 
 ## Gotchas
 

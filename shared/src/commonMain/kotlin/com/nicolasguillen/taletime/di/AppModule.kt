@@ -92,7 +92,7 @@ val featureModule =
             )
         }
         viewModelOf(::ParentsViewModel)
-        viewModel { WelcomeViewModel(settings = get(), library = get(), device = deviceLanguages()) }
+        viewModel { WelcomeViewModel(settings = get(), library = get(), purchases = get(), device = deviceLanguages()) }
     }
 
 /** All Koin modules, in the order they're loaded. */

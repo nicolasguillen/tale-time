@@ -62,6 +62,26 @@ class ParentsViewModelTest {
             "tiny has no German: it stays as it is",
         )
         assertEquals(listOf("tiny" to "es"), library.downloaded, "a switch on the device, nothing else")
+        assertEquals(Language.entries, vm.state.value.languages, "German stays on offer while it's the one picked")
+    }
+
+    @Test
+    fun itOffersTheLanguagesABookCanBeReadIn() {
+        // FakeSettings starts on Language.DEFAULT, Spanish; the tiny story is in English and Spanish.
+        assertEquals(listOf(Language.ENGLISH, Language.SPANISH), parents(NoPurchases()).state.value.languages)
+    }
+
+    @Test
+    fun thePrivacyPolicyOpensInTheAppsLanguage() {
+        assertEquals(
+            Language.entries.size,
+            Language.entries
+                .map(::privacyPolicyUrl)
+                .toSet()
+                .size,
+            "one page per language",
+        )
+        assertEquals("https://tale-time-b537d.web.app/es/privacy", privacyPolicyUrl(Language.SPANISH))
     }
 
     @Test

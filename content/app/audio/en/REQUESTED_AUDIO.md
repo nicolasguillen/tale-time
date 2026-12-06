@@ -8,7 +8,7 @@ This file is generated. To change a request, edit `content/app/narration.json` (
 
 | "The End" | More endings to find | Every ending found | Total |
 |---|---|---|---|
-| 0/1 | 0/1 | 0/1 | **0/3** |
+| 1/1 | 1/1 | 1/1 | **3/3** |
 
 - **Folder:** `content/app/audio/en/`
 - **Pace:** about 110 words per minute, the slowest pace (ages 2–3): these lines close every story, for every age.
@@ -55,9 +55,9 @@ One narrator for every English story in the app: a warm, unhurried grown-up read
 
 In the order the app plays them at the end of a story: `the-end` first, then `more-endings` or `all-endings`, never both.
 
-### ⬜ `the-end`: "The End"
+### ✅ `the-end`: "The End"
 
-- **File:** `content/app/audio/en/the-end.wav` (or `.flac` / `.m4a`)
+- **File:** `content/app/audio/en/the-end.wav`
 - **When:** As "The End" rises on the ending screen, right after a story's last page.
 - **Direction:** Joyful, like celebrating the end of a good story: bright and warm, with a smile in the voice, never loud or drawn out, and a little pause after.
 - **Length:** 2 words, about 2 s.
@@ -65,9 +65,9 @@ In the order the app plays them at the end of a story: `the-end` first, then `mo
 
 > The End.
 
-### ⬜ `more-endings`: More endings to find
+### ✅ `more-endings`: More endings to find
 
-- **File:** `content/app/audio/en/more-endings.wav` (or `.flac` / `.m4a`)
+- **File:** `content/app/audio/en/more-endings.wav`
 - **When:** After "The End", once the ending badges are out, while the story still has endings the child hasn't found: the "?" badges are those endings.
 - **Direction:** An inviting, playful nudge to go and look, never a sales pitch: curious and bright on the question mark, a small pause before "And", then warm about the shelf.
 - **Length:** 25 words, about 14 s.
@@ -75,9 +75,9 @@ In the order the app plays them at the end of a story: `the-end` first, then `mo
 
 > This story has more endings to find. Tap a question mark to look for one! And there are more stories to discover on the shelf.
 
-### ⬜ `all-endings`: Every ending found
+### ✅ `all-endings`: Every ending found
 
-- **File:** `content/app/audio/en/all-endings.wav` (or `.flac` / `.m4a`)
+- **File:** `content/app/audio/en/all-endings.wav`
 - **When:** After "The End", instead of `more-endings`, once the child has found every ending of the story.
 - **Direction:** Proud and warm, a real well done for finding them all, then tender and sincere, like someone who has just shared their favorite stories.
 - **Length:** 12 words, about 7 s.

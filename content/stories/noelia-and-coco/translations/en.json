@@ -1,0 +1,76 @@
+{
+  "language": "en",
+  "from": "es",
+  "status": "approved",
+  "pitch": "Noelia, a curious girl with big brown eyes and long hair that's always flying, shows off what her little white dog Coco can do in the garden: he sits, he lies down, and now for his best trick, fetching the ball. But Noelia's throw sends the ball somewhere it shouldn't go: rolling across the grass and under Coco's doghouse, where he can't reach it and Noelia sweeps it out with a broom, or way up high and, splat, into the mud, where Coco jumps in after it and comes out a brown dog, so Noelia gives him a bubble bath. Uh-oh!",
+  "tone": [
+    "playful",
+    "cozy"
+  ],
+  "cast": {
+    "noelia": {
+      "name": "Noelia",
+      "pronounce": "noh-EH-lyah: three syllables, the Spanish way, stressed on EH; never noh-eh-LEE-ah",
+      "personality": "Imaginative, friendly and curious about everything. She looks closely at whatever is going on around her, most of all animals. She loves climbing (so her long hair is always flying), helping Mamá cook, being beside Papá when he does something special with his tools, walks with Abuelo, and lovely stories, a different one every night. Her fun flaw: her imagination runs ahead of her, so she's sure a mystery is something huge before she's looked properly, and the real answer always turns out smaller and more wonderful. She finds out for herself, with her eyes and her magnifying glass.",
+      "refrain": "What will he do? Come on, Coco! ... Where could it be? Let's find out!"
+    },
+    "coco": {
+      "name": "Coco",
+      "pronounce": "KOH-koh, the Spanish way: two short, round o's, stressed on the first",
+      "personality": "Noelia's little white dog, a boy, always at her heels and always up to some mischief. He doesn't talk: he says everything with a \"Woof!\", his ears and his tail. He knows tricks (\"Sit!\", \"Lie down!\" and fetching the ball) and does them proudly for a treat. He also hides whatever he likes in his secret spots: under the living-room sofa, and under his doghouse in the garden. He's never naughty on purpose and never in trouble: his mischief makes everyone laugh.",
+      "refrain": "Woof, woof!"
+    },
+    "ball": {
+      "name": "the ball"
+    },
+    "dog-biscuits": {
+      "name": "the treats"
+    },
+    "magnifying-glass": {
+      "name": "Noelia's magnifying glass"
+    },
+    "broom": {
+      "name": "the broom"
+    },
+    "slipper": {
+      "name": "the slipper"
+    },
+    "washtub": {
+      "name": "the tub"
+    }
+  },
+  "glossary": {
+    "el jardín": "the garden",
+    "el pasto": "the grass",
+    "la casita de Coco": "Coco's doghouse, then: the doghouse",
+    "el barro": "the mud",
+    "truco": "trick (First trick, Second trick, Coco's best trick)",
+    "¡Coco, sentado!": "Coco, sit!",
+    "¡Coco, acostado!": "Coco, lie down!",
+    "traer la pelota": "fetching the ball; Coco fetches the ball",
+    "¡Muy bien, Coco!": "Good boy, Coco!",
+    "una galleta": "a treat",
+    "¡Ñam, ñam!": "Yum, yum!",
+    "¡Guau, guau!": "Woof, woof!",
+    "barrer": "sweep",
+    "la pantufla": "a slipper",
+    "el tesoro secreto de Coco": "Coco's secret treasure",
+    "¡plaf!": "Splat!",
+    "¡Uy!": "Uh-oh!",
+    "un perrito de chocolate": "a little chocolate dog",
+    "un baño de burbujas": "a bubble bath",
+    "Frota, frota, splash, splash": "Scrub, scrub, splish, splash",
+    "¡Blanquito otra vez!": "All white again!"
+  },
+  "moods": {
+    "p01-coco": "bouncy, happy, hello",
+    "p02-sit": "proud, sweet",
+    "p03-lie-down": "silly, giggly",
+    "p04-fetch": "excited, ready, what happens next?",
+    "p05a-doghouse": "curious, funny",
+    "e1-broom": "proud, cozy, happy",
+    "p05b-mud": "playful anticipation",
+    "p06b-muddy": "surprised, funny, uh-oh!",
+    "e2-bubble-bath": "silly, giggly, happy"
+  }
+}

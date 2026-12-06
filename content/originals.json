@@ -25,6 +25,18 @@
       "bytes": 215616,
       "sha256": "357caa7c29a6dfdc34bd6e6139066017523282a68305a8753fc00567652a4f0d"
     },
+    "app/audio/en/all-endings.wav": {
+      "bytes": 713860,
+      "sha256": "aed92c30cdfe40eace1d4d9347ec8a3547ff72a06883c054cdf1e5ea02cf2a14"
+    },
+    "app/audio/en/more-endings.wav": {
+      "bytes": 1110232,
+      "sha256": "ee1b6c778918bf75491d8fd5c34a0900b902e76a80e177343d82891dfcfd2a4c"
+    },
+    "app/audio/en/the-end.wav": {
+      "bytes": 280578,
+      "sha256": "e0f520b64ac3b3b4d596fbf9f92a48a0bb6fdd5ae496e2e354bcfd894147b352"
+    },
     "app/audio/es/all-endings.wav": {
       "bytes": 795226,
       "sha256": "d3b9bf6a8a5a82d3002d475f4032ab47b5149b8e2a7b08342ac3f95cad2e9ea7"
@@ -584,6 +596,58 @@
     "stories/noelia-and-coco/audio/de/title.wav": {
       "bytes": 359958,
       "sha256": "83a95bee6774aafe71472d44904a9e3b0752cd2a4ff39bd927f71ef2b6ea0d87"
+    },
+    "stories/noelia-and-coco/audio/en/e1-broom.wav": {
+      "bytes": 1899004,
+      "sha256": "9d839ba1826f0976feeeccd900f58b76d6dc85291e6c80f5d9ee895eb18e4fb2"
+    },
+    "stories/noelia-and-coco/audio/en/e2-bubble-bath.wav": {
+      "bytes": 1994392,
+      "sha256": "ab73f83c828bb8c6241f930d5b28f475255f56ad4d275b25db8a1793c510e089"
+    },
+    "stories/noelia-and-coco/audio/en/p01-coco.wav": {
+      "bytes": 2071258,
+      "sha256": "2b1ecd9186fb4601e4cc4b8ae9cf473e46fba10d931540559b137f7636876aba"
+    },
+    "stories/noelia-and-coco/audio/en/p02-sit.wav": {
+      "bytes": 1870824,
+      "sha256": "77553f40a87d719dc6610c16f907e1a97da942431ba221590c260700a4fb7bd7"
+    },
+    "stories/noelia-and-coco/audio/en/p03-lie-down.wav": {
+      "bytes": 1850712,
+      "sha256": "036aef9e8ee48c790788c10d7d4bc2d0f2ffce27cf14b2ccfeb394b434bd811b"
+    },
+    "stories/noelia-and-coco/audio/en/p04-fetch-a.wav": {
+      "bytes": 316564,
+      "sha256": "b6988b4652baa3f99c6e4ffc152bf8f021f65b0d12a9980e46a4603f09aa5127"
+    },
+    "stories/noelia-and-coco/audio/en/p04-fetch-b.wav": {
+      "bytes": 367762,
+      "sha256": "33b87bab3ba8b75a456a5ca85dcc779b180d5bdd2075b716068c08678d298b08"
+    },
+    "stories/noelia-and-coco/audio/en/p04-fetch-q.wav": {
+      "bytes": 735424,
+      "sha256": "4fbbe04a8343d53124b8e6c9c4e0f5fc6a8c143d7743030d203133087ad1e867"
+    },
+    "stories/noelia-and-coco/audio/en/p04-fetch.wav": {
+      "bytes": 1485168,
+      "sha256": "29dde5e14428385f494cf5a1fd68a5d19f09aa8f258060a431ff9acd1b6f31b4"
+    },
+    "stories/noelia-and-coco/audio/en/p05a-doghouse.wav": {
+      "bytes": 1750296,
+      "sha256": "eb7922980c60af929e52c8f8b16e44d0651efee33583d71e96ce7fd95d69bac2"
+    },
+    "stories/noelia-and-coco/audio/en/p05b-mud.wav": {
+      "bytes": 1553038,
+      "sha256": "3bb9b083a7bfdb56387ef0b5a28614a66fee8bb7d8c4beccb0c0e99a4abcc45a"
+    },
+    "stories/noelia-and-coco/audio/en/p06b-muddy.wav": {
+      "bytes": 910986,
+      "sha256": "6ab4b6e36a1ee9e4398e6d2f6146dca1808b95fbebb572b715b3b4f182470feb"
+    },
+    "stories/noelia-and-coco/audio/en/title.wav": {
+      "bytes": 343420,
+      "sha256": "f93ebe5cb10f4ca2802a871ffab749367a9e612ef6a71a96fb21dca42c16b4e7"
     },
     "stories/noelia-and-coco/audio/es/e1-broom.wav": {
       "bytes": 1876116,

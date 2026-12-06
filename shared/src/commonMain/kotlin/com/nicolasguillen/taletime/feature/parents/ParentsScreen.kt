@@ -31,8 +31,10 @@ import com.nicolasguillen.taletime.designsystem.PillButton
 import com.nicolasguillen.taletime.designsystem.Tale
 import com.nicolasguillen.taletime.designsystem.TaleColors
 import com.nicolasguillen.taletime.designsystem.TaleIcons
+import com.nicolasguillen.taletime.domain.Language
 import com.nicolasguillen.taletime.domain.TextSize
 import com.nicolasguillen.taletime.feature.LanguageChoices
+import com.nicolasguillen.taletime.i18n.LocalLanguage
 import com.nicolasguillen.taletime.i18n.LocalStrings
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -68,7 +70,7 @@ fun ParentsScreen(
 
             Section(strings.language) {
                 Text(strings.languageExplained, style = Tale.type.body)
-                LanguageChoices(state.language, onPick = { onEvent(ParentsEvent.SetLanguage(it)) })
+                LanguageChoices(state.languages, state.language, onPick = { onEvent(ParentsEvent.SetLanguage(it)) })
             }
 
             Section(strings.textSize) {
@@ -134,6 +136,10 @@ fun ParentsScreen(
             Section(strings.aboutTaleTime) {
                 Text(strings.aboutStories, style = Tale.type.body)
                 Text(strings.aboutPrivacy, style = Tale.type.body)
+                // Google Play wants the policy linked inside the app too, not only in the store listing.
+                val uriHandler = LocalUriHandler.current
+                val policy = privacyPolicyUrl(LocalLanguage.current)
+                PillButton(strings.privacyPolicy, onClick = { uriHandler.openUri(policy) }, primary = false)
                 if (state.selling) Text(strings.aboutPurchases, style = Tale.type.body)
                 Text(strings.version(state.version), style = Tale.type.small)
             }
@@ -178,6 +184,14 @@ private fun Subscription(
         }?.let { Text(it, style = Tale.type.small) }
     }
 }
+
+/** The privacy policy on the website (web/), in [language]. */
+internal fun privacyPolicyUrl(language: Language): String =
+    when (language) {
+        Language.ENGLISH -> "https://tale-time-b537d.web.app/privacy"
+        Language.SPANISH -> "https://tale-time-b537d.web.app/es/privacy"
+        Language.GERMAN -> "https://tale-time-b537d.web.app/de/privacy"
+    }
 
 @Composable
 private fun Section(

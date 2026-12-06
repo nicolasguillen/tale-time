@@ -60,7 +60,7 @@ fun shelf(
     selling: Boolean = true,
     language: String? = null,
 ): List<Book> =
-    library.stories.filter { selling || it.access == Access.FREE || it.id in bundles }.mapNotNull { entry ->
+    library.stories.filter { it.onShelf(selling, bundles.keys) }.mapNotNull { entry ->
         val bundle = bundles[entry.id]
         val saved = progress[entry.id] ?: StoryProgress()
         val story = bundle?.story
@@ -76,3 +76,26 @@ fun shelf(
             inProgress = reading != null && !reading.atEnding && reading.path.size > 1,
         ).takeIf { language == null || language in it.languages }
     }
+
+/** On the shelf: everything while the app sells the subscription; without it, the free stories and the ones [onDevice]. */
+private fun CatalogEntry.onShelf(
+    selling: Boolean,
+    onDevice: Set<String>,
+): Boolean = selling || access == Access.FREE || id in onDevice
+
+/**
+ * The languages the pickers offer (the first launch's question and the parents area), in [Language]'s order: the ones
+ * a book on the shelf can be read in ([shelf], [Book.languages]), so nobody picks a language with nothing to read
+ * (Tale Time launched with no story in English, 2026-12-06). A language comes by itself once a story is published in
+ * it. [picked] stays, so a choice made before still shows; with no book at all, every language.
+ */
+fun Library.languagesOffered(
+    selling: Boolean,
+    picked: Language? = null,
+): List<Language> {
+    val readable =
+        stories
+            .filter { it.onShelf(selling, installed.keys) }
+            .flatMapTo(mutableSetOf()) { it.published + installed[it.id]?.languages.orEmpty() }
+    return Language.entries.filter { it.code in readable || it == picked }.ifEmpty { Language.entries }
+}

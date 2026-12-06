@@ -8,6 +8,7 @@
 #   fastlane android build [version_code:N]   # signed release .aab, no upload
 #   fastlane android beta [status:draft]      # build, then upload to the internal testing track
 #   fastlane android promote [from:internal] [to:alpha] [status:draft] [rollout:0.2]   # e.g. to:production
+#   fastlane android listing                  # the store listing (text, icon, feature graphic, screenshots), no build
 #
 # iOS signs in with the personal App Store Connect API key (override with ASC_KEY_ID / ASC_ISSUER_ID / ASC_KEY_PATH);
 # Xcode manages the certificates and profiles through it. The build number is the latest TestFlight build + 1, passed
@@ -151,6 +152,10 @@ PLAY_UPLOAD_KEY = File.expand_path(
   ENV.fetch("TALETIME_UPLOAD_KEY_PROPERTIES", "~/.googleplay/taletime-upload.properties"),
 )
 PLAY_AAB = File.join(ROOT, "androidApp/build/outputs/bundle/release/androidApp-release.aab")
+# The store listing, one folder per language (es-419 is the default, then de-DE and en-US): the text is in git; each
+# folder's images/ isn't (the screenshots, made by hand: docs/releases.md, "The Play listing"; the icon and the feature
+# graphic, copied from content/app/ by the listing lane).
+PLAY_METADATA = File.join(ROOT, "fastlane/metadata/android")
 # Play's track names: alpha is closed testing, beta is open testing.
 PLAY_TRACKS = %w[internal alpha beta production]
 
@@ -179,8 +184,7 @@ platform :android do
       track: "internal",
       aab: PLAY_AAB,
       release_status: options[:status] || "completed",
-      # The listing lives in the Play Console, not in the repo: with no metadata folder, supply stops unless it's
-      # told to upload none of it, release notes included.
+      # The listing goes up with its own lane (listing), never with a build; nor do release notes.
       skip_upload_apk: true,
       skip_upload_metadata: true,
       skip_upload_changelogs: true,
@@ -211,6 +215,36 @@ platform :android do
       skip_upload_changelogs: true,
       skip_upload_images: true,
       skip_upload_screenshots: true,
+    )
+  end
+
+  # Replaces the listing on Play in each language of PLAY_METADATA: title, short and full description, icon, feature
+  # graphic and screenshots. No build and no release; the listing's changes may go to review with the next release.
+  desc "Upload the store listing in every language of fastlane/metadata/android (no build)"
+  lane :listing do
+    icon = File.join(ROOT, "content/app/app-icon.png")
+    graphic = File.join(ROOT, "content/app/feature-graphic.png")
+    [icon, graphic].each do |file|
+      UI.user_error!("#{file} is missing: cd tools && uv run story originals pull") unless File.exist?(file)
+    end
+    Dir.glob(File.join(PLAY_METADATA, "*/")).each do |folder|
+      images = File.join(folder, "images")
+      UI.user_error!("No phone screenshots in #{images} (docs/releases.md)") if Dir.glob(File.join(images, "phoneScreenshots/*.png")).empty?
+      FileUtils.cp(graphic, File.join(images, "featureGraphic.png"))
+      sh("sips", "-z", "512", "512", icon, "--out", File.join(images, "icon.png"), log: false)
+    end
+    # supply only uploads a listing alongside a release it can find on a track; the newest internal
+    # build serves, and skip_upload_changelogs leaves that release as it is.
+    code = google_play_track_version_codes(**play_auth, track: "internal").max
+    upload_to_play_store(
+      **play_auth,
+      track: "internal",
+      version_code: code,
+      metadata_path: PLAY_METADATA,
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      sync_image_upload: true,
     )
   end
 

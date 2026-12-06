@@ -19,9 +19,10 @@ plugins {
  * Builds the app's resources folder: the static resources in `src/commonMain/appResources/` (fonts, licenses), the
  * static placeholders from `content/placeholders/`, `files/shelf.json`, the shelf the app shows until it has been
  * online once: every story in `content/catalog.json`, in order, with its access, its age band, how many endings it has
- * and its title in its first language and each approved translation; and `files/intro/`, the intro stories the app
- * installs at its first launch ([FetchIntroStories]). Every other story is downloaded (data/HostedStoryLibrary.kt), and
- * the catalog fetched at launch replaces the shelf.
+ * and its title in each language approved for production (the catalog's `approved`, what the production channel has:
+ * the app offers a language only once a book has it, domain/Book.kt `languagesOffered`); and `files/intro/`, the intro
+ * stories the app installs at its first launch ([FetchIntroStories]). Every other story is downloaded
+ * (data/HostedStoryLibrary.kt), and the catalog fetched at launch replaces the shelf.
  */
 abstract class BundleContent : DefaultTask() {
     @get:InputDirectory
@@ -61,10 +62,12 @@ abstract class BundleContent : DefaultTask() {
                         .orEmpty()
                         .sortedBy { it.name }
                         .map { read(it) }
+                val forProduction = (entry["approved"] as List<*>?).orEmpty()
                 val approved =
                     texts.filter { text ->
-                        text["translatedFrom"] == null ||
-                            File(folder, "translations/${text["language"]}.json").let { it.isFile && read(it)["status"] == "approved" }
+                        val translation = File(folder, "translations/${text["language"]}.json")
+                        val nativeRead = text["translatedFrom"] == null || (translation.isFile && read(translation)["status"] == "approved")
+                        text["language"] in forProduction && nativeRead
                     }
                 // The first language first, as in the published catalog.
                 val ordered = approved.sortedBy { if (it["translatedFrom"] == null) 0 else 1 }

@@ -21,19 +21,21 @@ import com.nicolasguillen.taletime.designsystem.Tale
 import com.nicolasguillen.taletime.domain.Language
 
 /**
- * Every language Tale Time speaks, side by side, each with its flag and in its own words, so a grown-up finds theirs
- * whatever the app speaks now: in the parents area, and bigger ([big]) at the first launch (feature/welcome). The
- * tiles are as tall as the tallest, should a name take two lines.
+ * The [languages] offered ([com.nicolasguillen.taletime.domain.languagesOffered]: the ones a book can be read in), side
+ * by side, each with its flag and in its own words, so a grown-up finds theirs whatever the app speaks now: in the
+ * parents area, and bigger ([big]) at the first launch (feature/welcome). The tiles are as tall as the tallest, should
+ * a name take two lines.
  */
 @Composable
 fun LanguageChoices(
+    languages: List<Language>,
     selected: Language?,
     onPick: (Language) -> Unit,
     modifier: Modifier = Modifier,
     big: Boolean = false,
 ) {
     Row(modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        for (language in Language.entries) {
+        for (language in languages) {
             ChoiceTile(language == selected, { onPick(language) }, Modifier.weight(1f).fillMaxHeight()) { color ->
                 Column(
                     Modifier.padding(horizontal = 4.dp, vertical = if (big) 16.dp else 10.dp),

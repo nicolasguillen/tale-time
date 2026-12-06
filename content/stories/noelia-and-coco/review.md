@@ -1,6 +1,6 @@
 # Review: Noelia y Coco
 
-**Status:** v1, in Spanish (`story/es.json`, the first language). **Read through and approved by the user on 2026-12-01**, with the judgment calls below as decided. Translated into German on 2026-12-06, read and approved by the user on the studio the same day, and narrated by Lola (the last section; a Swiss Standard German version was dropped the same day); English still to come. Images aren't requested yet (step 5, the shot list); placeholders are in use.
+**Status:** v1, in Spanish (`story/es.json`, the first language). **Read through and approved by the user on 2026-12-01**, with the judgment calls below as decided. Translated into German on 2026-12-06, read and approved by the user on the studio the same day, and narrated by Lola (a Swiss Standard German version was dropped the same day). Translated into American English on 2026-12-06, approved by the user on the studio and narrated by Hope the same day (the last section). Images aren't requested yet (step 5, the shot list); placeholders are in use.
 
 Noelia's **intro story** (plan.md §5): free, inside the app from the first launch, introducing Noelia and Coco. One choice, two endings, no one else in it.
 
@@ -102,3 +102,37 @@ No other names: the story has only Noelia and Coco.
 - [ ] Read `p04-fetch` again right after each ending: does it still work?
 - [ ] Decide the judgment calls above.
 - [ ] Then approve it on the studio (or tell me), and `"status": "approved"` goes into `translations/de.json`, then `cd tools && uv run story assets`. Narration waits for a German narrator (`docs/audio.md`, "The voices").
+
+## Translation: English (en)
+
+**Status:** approved, translated from Spanish (`story/es.json`) on 2026-12-06, in American English, for the launch (the user wants one story in English). The user approved the text on the studio on 2026-12-06, with the judgment calls below as written; the 13 clips were recorded the same day (voice Hope, the names as written: `provenance.json`).
+
+**The numbers:** 13–37 words a page, about 245 in all (Spanish: 11–31, about 230; German: 12–36, about 240). Inside the intro budget of 10–45 on every page; the longest is p01, the introductions.
+
+**Names:** *Noelia* and *Coco* are kept, and sound as they do in Spanish, like in German. Their `pronounce` hints in `translations/en.json`:
+- *Noelia*: **noh-EH-lyah**, three syllables, stressed on EH. The old English hint in *Noelia and the Baby Squirrel*'s bible, "noh-eh-LEE-ah", stresses the wrong syllable (`content/characters/noelia/noelia.md`); this sheet doesn't use it.
+- *Coco*: **KOH-koh**, two short, round o's, stressed on the first.
+- When we record, p01 goes first (Noelia twice, Coco twice), and you compare it with `audio/es/p01-coco.wav` before the rest of the batch.
+
+**Refrains and sound words:**
+- *¡Muy bien, Coco!* → **"Good boy, Coco!"**, after each trick (three times on the doghouse path, twice on the mud path).
+- Noelia's refrain, twisted as in Spanish: p01 **"What will he do? Come on, Coco!"** (*¿Qué hará? ¡Vamos, Coco!*), p05a **"Where could it be? Let's find out!"** (*¿Dónde estará? ¡Vamos a ver!*), from her English refrain *What could it be? Let's find out!*
+- Coco: **"Woof, woof!"** (*¡Guau, guau!*).
+- The commands: **"Coco, sit!"**, **"Coco, lie down!"**.
+- Sound words: *¡Ñam, ñam!* → *Yum, yum!*; *¡plaf!* → *Splat!*; *Frota, frota, splash, splash* → *Scrub, scrub, splish, splash*; *¡Uy!* → *Uh-oh!*; *¡Nooo!* → *Nooo!*
+
+**Judgment calls:**
+1. **"Good boy, Coco!"** is the praise American families give a dog. *Good job, Coco!* is the other everyday choice (closer to *Muy bien*, and what a parent says to a child): say if you prefer it.
+2. **Coco's biscuit is "a treat"**, the word every dog family uses; the picture shows a bone-shaped biscuit, which is a treat.
+3. **"Coco, lie down!"** rather than the trainer's *Down!*: a two-year-old knows *lie down*, and it says what the picture shows.
+4. **The fork:** *Will Noelia roll the ball across the grass, or throw it way up high?* The labels are **Across the grass** and **Way up high**; the second echoes the next page's "Way up high!", as *Bien alto* does in Spanish. "Throw it rolling" isn't English, so the question names two actions, roll or throw.
+5. **p05a "asks Noelia"** (Spanish *dice*), since her line is a question. "Did the doghouse eat it?" keeps the silly guess for the child to correct.
+6. **"Uh-oh!"** for *¡Uy!* (p05b): the word toddlers say when something goes wrong; *Oops!* is the other choice.
+7. **p03 "says Noelia with a smile"** for *feliz*, and **p01 "her long hair flies!"** for *¡parece volar!*, both read more easily aloud.
+8. **The ending titles:** *The Treasure Under the Doghouse* and *A Bubble Bath*, in title case like the app's other English titles.
+
+**Your read-through:**
+- [ ] On the studio, or `cd tools && uv run story paths noelia-and-coco --lang en`: read both paths aloud, start to end.
+- [ ] Read `p04-fetch` again right after each ending: does it still work?
+- [ ] Decide the judgment calls above.
+- [ ] Then approve it on the studio (or tell me), and `"status": "approved"` goes into `translations/en.json`, then `cd tools && uv run story assets`. Narration waits for an English voice on ElevenLabs (`docs/audio.md`, "The voices").

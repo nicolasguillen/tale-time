@@ -14,6 +14,7 @@ This file is generated. To change a request, edit the narrators in `content/styl
 |---|---|---|---|---|---|---|---|
 | [Noelia y Coco](content/stories/noelia-and-coco/audio/es/REQUESTED_AUDIO.md) | es | first | 1/1 | 9/9 | 1/1 | 2/2 | **13/13** |
 | [Noelia und Coco](content/stories/noelia-and-coco/audio/de/REQUESTED_AUDIO.md) | de | translation | 1/1 | 9/9 | 1/1 | 2/2 | **13/13** |
+| [Noelia and Coco](content/stories/noelia-and-coco/audio/en/REQUESTED_AUDIO.md) | en | translation | 1/1 | 9/9 | 1/1 | 2/2 | **13/13** |
 | [Noelia and the Baby Squirrel](content/stories/noelia-and-the-baby-squirrel/audio/en/REQUESTED_AUDIO.md) | en | first | 1/1 | 16/20 | 5/5 | 8/10 | **30/36** |
 | [Noelia y la ardillita](content/stories/noelia-and-the-baby-squirrel/audio/es/REQUESTED_AUDIO.md) | es | translation | 1/1 | 20/20 | 5/5 | 10/10 | **36/36** |
 | [En la montaña con Noelia](content/stories/noelia-in-the-mountains/audio/es/REQUESTED_AUDIO.md) | es | first | 0/1 | 0/11 | 0/3 | 0/6 | **0/21** |
@@ -25,7 +26,7 @@ The lines the narrator says at the end of every story. They're the same for ever
 
 | Language | `the-end` | `more-endings` | `all-endings` | Total |
 |---|---|---|---|---|
-| [English (`en`)](content/app/audio/en/REQUESTED_AUDIO.md) | 0/1 | 0/1 | 0/1 | **0/3** |
+| [English (`en`)](content/app/audio/en/REQUESTED_AUDIO.md) | 1/1 | 1/1 | 1/1 | **3/3** |
 | [Latin American Spanish (`es`)](content/app/audio/es/REQUESTED_AUDIO.md) | 1/1 | 1/1 | 1/1 | **3/3** |
 | [German (`de`)](content/app/audio/de/REQUESTED_AUDIO.md) | 1/1 | 1/1 | 1/1 | **3/3** |
 

@@ -285,6 +285,63 @@
       "via": "studio",
       "date": "2026-12-06",
       "notes": "Approved for production in de by Nico Guillén, on the studio (free)."
+    },
+    {
+      "step": "translate",
+      "prompt": "translate@4",
+      "craft": [
+        "values@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-06",
+      "languages": [
+        "en"
+      ],
+      "notes": "Translated from Spanish into American English (en), as the user asked: one story in English for the launch. Noelia and Coco keep their Spanish pronunciation (noh-EH-lyah, KOH-koh) through pronounce hints. A draft, waiting for a native read-through of every path."
+    },
+    {
+      "step": "approval",
+      "what": "text",
+      "lang": "en",
+      "by": "Nico Guillén",
+      "via": "studio",
+      "date": "2026-12-06",
+      "notes": "Every path read and the text approved in en by Nico Guillén, on the studio."
+    },
+    {
+      "step": "narration",
+      "language": "en",
+      "via": "elevenlabs",
+      "model": "eleven_v4",
+      "voice": "cVd39cx0VtXNC13y5Y7z (Hope - Vibrant, Warm and Innocent, ElevenLabs voice library, the user's pick)",
+      "date": "2026-12-06",
+      "clips": [
+        "title",
+        "p01-coco",
+        "p02-sit",
+        "p03-lie-down",
+        "p04-fetch",
+        "p04-fetch-q",
+        "p04-fetch-a",
+        "p04-fetch-b",
+        "p05a-doghouse",
+        "e1-broom",
+        "p05b-mud",
+        "p06b-muddy",
+        "e2-bubble-bath"
+      ],
+      "notes": "The user approved the English text on the studio and asked for its narration with this voice, the names said as in Spanish. p01 was recorded first in two takes, Noelia as written and respelled \"Noelya\" (402 credits); the user found the one as written by far the best, and the other 12 clips followed with the names as written. Each script sent exactly as in REQUESTED_AUDIO.md (story/en.json), with a [warmly] tag (plus [curious] on the question). One take per clip; 1,360 credits for the other 12 (the end of every story, 225 more, isn't in this story's count). Checked before delivery: every word of each script in the take's word timings; pages 122-156 wpm, the question 175 (about as long as the Spanish one); no cut-off endings, no gap over 0.5 s, noise floor -70 dBFS or lower. Delivered as WAV mono 24-bit 44.1 kHz from the 128 kbps MP3s: a 10 ms fade on each take's last 10 ms, silence padded to about 0.3 s before and 0.5 s after, gain to about -16 LUFS with a fast peak limiter (true peak -1.8 dBTP or lower). ElevenLabs flows: title 5gwdMmkTyqBV6z6RoR6q, p01-coco ULnI2nDJ2YMo7NKYNZLS (the Noelya take, not delivered: WDJXez1pyJf0tbHrFiAX), p02-sit Yzc2iy5Fz8obisye7Qv5, p03-lie-down Cii5OtE0ek6d3HPlEBnj, p04-fetch 4czQuvIBZGEZxpteXxCo, p04-fetch-q yaoIw0zbuOeeGoN7qgVT, p04-fetch-a BBN2GUQCUcUa6L3MgTsP, p04-fetch-b 93PB2AmgM0NxKTDf4ahj, p05a-doghouse mCgauIuaxaWIsCqRy5UK, e1-broom DpxqQld3H9ODROwV0DU9, p05b-mud Zngg5HPVV5svqjT3T8bW, p06b-muddy 97uRJBcuI256B9S0YTsr, e2-bubble-bath sENOvRe7r4sAcCdBvzdb. The end of every story in English (the-end a31xLBXrosoCcEb58GGn, more-endings alqwI0ioYsUF7iiunQhG, all-endings HfsJdz82SQXbELrsGNit) was recorded in the same batch and delivered to content/app/audio/en/; more-endings came out at 197 wpm, about as long as the Spanish one."
+    },
+    {
+      "step": "approval",
+      "what": "publish",
+      "lang": "en",
+      "by": "Nico Guillén",
+      "via": "claude-code",
+      "date": "2026-12-06",
+      "notes": "Approved for production in en by Nico Guillén, in the chat with Claude rather than on the studio (\"do all 1 to 4\", after the English narration), free."
     }
   ]
 }

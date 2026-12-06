@@ -1,0 +1,75 @@
+{
+  "id": "noelia-and-coco",
+  "version": 1,
+  "ageBand": "2-5",
+  "language": "en",
+  "translatedFrom": "es",
+  "title": "Noelia and Coco",
+  "cover": "cover",
+  "start": "p01-coco",
+  "nodes": {
+    "p01-coco": {
+      "text": "This is Noelia. Her big brown eyes look at everything. When she runs, her long hair flies! This is Coco, her little dog. He knows lots of tricks! \"What will he do? Come on, Coco!\" says Noelia.",
+      "image": "p01-coco",
+      "next": "p02-sit"
+    },
+    "p02-sit": {
+      "text": "First trick: \"Coco, sit!\" Coco sits right away. His little tail sweeps the grass. \"Good boy, Coco!\" Noelia gives him a treat. Coco is so happy: Yum, yum!",
+      "image": "p02-sit",
+      "next": "p03-lie-down"
+    },
+    "p03-lie-down": {
+      "text": "Second trick: \"Coco, lie down!\" Coco lies down on his tummy… \"Good boy, Coco!\" says Noelia with a smile. She gives him another treat. \"Yum, yum!\" goes Coco again.",
+      "image": "p03-lie-down",
+      "next": "p04-fetch"
+    },
+    "p04-fetch": {
+      "text": "Coco's best trick is fetching the ball. Noelia holds up the orange ball. Coco is ready: he wags his tail, he wiggles his ears… Woof, woof!",
+      "image": "p04-fetch",
+      "question": "Will Noelia roll the ball across the grass, or throw it way up high?",
+      "options": [
+        {
+          "label": "Across the grass",
+          "image": "p04-fetch-a",
+          "target": "p05a-doghouse"
+        },
+        {
+          "label": "Way up high",
+          "image": "p04-fetch-b",
+          "target": "p05b-mud"
+        }
+      ]
+    },
+    "p05a-doghouse": {
+      "text": "The ball rolls… under Coco's doghouse! Coco pokes his nose in. He can't reach the ball. \"Did the doghouse eat it?\" asks Noelia. \"Where could it be? Let's find out!\"",
+      "image": "p05a-doghouse",
+      "next": "e1-broom"
+    },
+    "e1-broom": {
+      "text": "Noelia gets the broom and sweeps, very gently. Out comes the ball… and a slipper! Coco's secret treasure! And Coco fetches the ball. Noelia hugs him: \"Good boy, Coco!\"",
+      "image": "e1-broom",
+      "ending": {
+        "kind": "happy",
+        "title": "The Treasure Under the Doghouse"
+      }
+    },
+    "p05b-mud": {
+      "text": "Way up high! The ball goes up, up… and down it comes. Splat! Right in the mud. Coco jumps in after it! Uh-oh!",
+      "image": "p05b-mud",
+      "next": "p06b-muddy"
+    },
+    "p06b-muddy": {
+      "text": "And out of the mud comes… a little chocolate dog? Nooo! It's Coco!",
+      "image": "p06b-muddy",
+      "next": "e2-bubble-bath"
+    },
+    "e2-bubble-bath": {
+      "text": "\"Bath time, Coco!\" Noelia makes a bubble bath. Scrub, scrub, splish, splash… \"All white again!\" Coco shakes and shakes, and soaks Noelia. They both laugh, all wet and happy.",
+      "image": "e2-bubble-bath",
+      "ending": {
+        "kind": "silly",
+        "title": "A Bubble Bath"
+      }
+    }
+  }
+}

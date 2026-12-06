@@ -90,6 +90,26 @@ class ShelfTest {
     }
 
     @Test
+    fun thePickersOfferOnlyTheLanguagesABookCanBeReadIn() {
+        assertEquals(listOf(Language.ENGLISH, Language.SPANISH), free.languagesOffered(selling = false))
+        assertEquals(
+            listOf(Language.ENGLISH, Language.SPANISH, Language.GERMAN),
+            free.languagesOffered(selling = false, picked = Language.GERMAN),
+            "a language picked before stays",
+        )
+        val german = free.copy(installed = mapOf("tiny" to Installed("m.json", listOf("es", "de"), "es")))
+        assertEquals(Language.entries, german.languagesOffered(selling = false), "a language only on the device counts")
+    }
+
+    @Test
+    fun aBookOffTheShelfOffersNoLanguage() {
+        assertEquals(listOf(Language.ENGLISH, Language.SPANISH), locked.languagesOffered(selling = true))
+        assertEquals(Language.entries, locked.languagesOffered(selling = false), "nothing on the shelf: every language")
+        val onDevice = locked.copy(installed = mapOf("tiny" to Installed("m.json", listOf("es"), "es")))
+        assertEquals(listOf(Language.ENGLISH, Language.SPANISH), onDevice.languagesOffered(selling = false))
+    }
+
+    @Test
     fun progressShowsAsEndingsFoundAndContinue() {
         val saved = StoryProgress(path = listOf(Step("p1"), Step("f1")), endingsFound = setOf("e1", "removed-in-v2"))
         val book = shelf(free, downloaded, false, mapOf("tiny" to saved)).single()

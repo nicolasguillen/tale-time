@@ -1,0 +1,56 @@
+{
+  "clips": {
+    "e1-broom": {
+      "sha256": "9d839ba1826f0976feeeccd900f58b76d6dc85291e6c80f5d9ee895eb18e4fb2",
+      "words": "Noelia gets the broom and sweeps, very gently. Out comes the ball… and a slipper! Coco's secret treasure! And Coco fetches the ball. Noelia hugs him: \"Good boy, Coco!\""
+    },
+    "e2-bubble-bath": {
+      "sha256": "ab73f83c828bb8c6241f930d5b28f475255f56ad4d275b25db8a1793c510e089",
+      "words": "\"Bath time, Coco!\" Noelia makes a bubble bath. Scrub, scrub, splish, splash… \"All white again!\" Coco shakes and shakes, and soaks Noelia. They both laugh, all wet and happy."
+    },
+    "p01-coco": {
+      "sha256": "2b1ecd9186fb4601e4cc4b8ae9cf473e46fba10d931540559b137f7636876aba",
+      "words": "This is Noelia. Her big brown eyes look at everything. When she runs, her long hair flies! This is Coco, her little dog. He knows lots of tricks! \"What will he do? Come on, Coco!\" says Noelia."
+    },
+    "p02-sit": {
+      "sha256": "77553f40a87d719dc6610c16f907e1a97da942431ba221590c260700a4fb7bd7",
+      "words": "First trick: \"Coco, sit!\" Coco sits right away. His little tail sweeps the grass. \"Good boy, Coco!\" Noelia gives him a treat. Coco is so happy: Yum, yum!"
+    },
+    "p03-lie-down": {
+      "sha256": "036aef9e8ee48c790788c10d7d4bc2d0f2ffce27cf14b2ccfeb394b434bd811b",
+      "words": "Second trick: \"Coco, lie down!\" Coco lies down on his tummy… \"Good boy, Coco!\" says Noelia with a smile. She gives him another treat. \"Yum, yum!\" goes Coco again."
+    },
+    "p04-fetch": {
+      "sha256": "29dde5e14428385f494cf5a1fd68a5d19f09aa8f258060a431ff9acd1b6f31b4",
+      "words": "Coco's best trick is fetching the ball. Noelia holds up the orange ball. Coco is ready: he wags his tail, he wiggles his ears… Woof, woof!"
+    },
+    "p04-fetch-a": {
+      "sha256": "b6988b4652baa3f99c6e4ffc152bf8f021f65b0d12a9980e46a4603f09aa5127",
+      "words": "Across the grass"
+    },
+    "p04-fetch-b": {
+      "sha256": "33b87bab3ba8b75a456a5ca85dcc779b180d5bdd2075b716068c08678d298b08",
+      "words": "Way up high"
+    },
+    "p04-fetch-q": {
+      "sha256": "4fbbe04a8343d53124b8e6c9c4e0f5fc6a8c143d7743030d203133087ad1e867",
+      "words": "Will Noelia roll the ball across the grass, or throw it way up high?"
+    },
+    "p05a-doghouse": {
+      "sha256": "eb7922980c60af929e52c8f8b16e44d0651efee33583d71e96ce7fd95d69bac2",
+      "words": "The ball rolls… under Coco's doghouse! Coco pokes his nose in. He can't reach the ball. \"Did the doghouse eat it?\" asks Noelia. \"Where could it be? Let's find out!\""
+    },
+    "p05b-mud": {
+      "sha256": "3bb9b083a7bfdb56387ef0b5a28614a66fee8bb7d8c4beccb0c0e99a4abcc45a",
+      "words": "Way up high! The ball goes up, up… and down it comes. Splat! Right in the mud. Coco jumps in after it! Uh-oh!"
+    },
+    "p06b-muddy": {
+      "sha256": "6ab4b6e36a1ee9e4398e6d2f6146dca1808b95fbebb572b715b3b4f182470feb",
+      "words": "And out of the mud comes… a little chocolate dog? Nooo! It's Coco!"
+    },
+    "title": {
+      "sha256": "f93ebe5cb10f4ca2802a871ffab749367a9e612ef6a71a96fb21dca42c16b4e7",
+      "words": "Noelia and Coco"
+    }
+  }
+}

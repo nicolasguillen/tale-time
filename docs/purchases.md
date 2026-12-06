@@ -23,7 +23,7 @@ Decided 2026-12-05: the first version goes to both stores with nothing to buy an
 2. iOS: in `project.yml`, include `purchases.yml` always (drop `enable`), then `xcodegen generate`; drop `env -u TALETIME_PURCHASES` from the Fastfile.
 3. Android: delete `androidApp/src/release/AndroidManifest.xml`.
 4. Decide each story's `access`. A story free in v1 that turns subscription must stay open on devices that have it: build that first ("Free to subscription").
-5. The privacy policy, the support page and the in-app privacy words as "Privacy and the stores" says, deployed before the version ships; the stores' privacy answers.
+5. The privacy policy, the support page (each in English, Spanish and German: `web/`, `web/es/`, `web/de/`) and the in-app privacy words as "Privacy and the stores" says, deployed before the version ships; the stores' privacy answers; the Play listing's three descriptions ([releases.md](releases.md), "The Play listing").
 6. The stores: reactivate the Play products; add both plans to the App Store version's submission; the trader declaration; the review notes.
 7. The test matrix ("Testing") in a debug build, TestFlight and Play's internal track.
 8. AGENTS.md's privacy rule and the docs that mention "Off in v1".

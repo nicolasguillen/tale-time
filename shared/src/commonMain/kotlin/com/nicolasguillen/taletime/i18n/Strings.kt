@@ -93,6 +93,8 @@ data class Strings(
     val aboutTaleTime: String,
     val aboutStories: String,
     val aboutPrivacy: String,
+    /** The button that opens the privacy policy on the website, in the app's language (behind the gate). */
+    val privacyPolicy: String,
     /** Only while the app sells the subscription (docs/purchases.md, "Off in v1"). */
     val aboutPurchases: String,
     val version: (version: String) -> String,
@@ -193,6 +195,7 @@ val EnglishStrings =
         aboutPrivacy =
             "Tale Time collects nothing about your child: no accounts, no ads, no analytics, no tracking. Progress " +
                 "and settings never leave this device.",
+        privacyPolicy = "Privacy policy",
         aboutPurchases =
             "Purchases, and the subscription pages a grown-up opens from a locked book, go through RevenueCat under a " +
                 "random ID.",
@@ -286,6 +289,7 @@ val SpanishStrings =
         aboutPrivacy =
             "Tale Time no recopila nada sobre tu hijo o hija: ni cuentas, ni anuncios, ni analíticas, ni rastreo. El " +
                 "progreso y los ajustes nunca salen de este dispositivo.",
+        privacyPolicy = "Política de privacidad",
         aboutPurchases =
             "Las compras, y las páginas de la suscripción que un adulto abre desde un cuento con candado, pasan por " +
                 "RevenueCat con un identificador aleatorio.",

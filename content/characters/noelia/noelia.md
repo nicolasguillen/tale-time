@@ -13,7 +13,7 @@
 | | |
 |---|---|
 | Name | Noelia |
-| Pronunciation | The Spanish way in every language: no-E-lia, three syllables, stressed on the E. German hint: "no-E-lja", never "Nölia" (2026-12-06). The English hint, "noh-eh-LEE-ah", stresses the wrong syllable: fix it before the English narration ("noh-EH-lyah") |
+| Pronunciation | The Spanish way in every language: no-E-lia, three syllables, stressed on the E. German hint: "no-E-lja", never "Nölia" (2026-12-06). The English hint, "noh-eh-LEE-ah", stresses the wrong syllable: fix it before the English narration ("noh-EH-lyah", already in *Noelia and Coco*'s English sheet, 2026-12-06) |
 | Age | 6 |
 | In one line | A curious, cheerful girl who has to find out what everything is |
 | Want | To find out: what it is, where it comes from, how it works |
@@ -42,7 +42,7 @@
 | Her refrain | ¿Qué será? ¡Vamos a ver! | What could it be? Let's find out! | Was ist das wohl? Komm, wir sehen nach! |
 | Her magnifying glass | su lupa | her magnifying glass | ihre Lupe |
 
-The refrain starts every mystery, on every path, so a child says it along by the second time. The German is a proposal for a native speaker to check; in *Noelia und Coco* (2026-12-06) it's twisted to "Wo ist er wohl? Komm, wir sehen nach!".
+The refrain starts every mystery, on every path, so a child says it along by the second time. The German is a proposal for a native speaker to check; in *Noelia und Coco* (2026-12-06) it's twisted to "Wo ist er wohl? Komm, wir sehen nach!". In *Noelia and Coco* (English, 2026-12-06) it's "Where could it be? Let's find out!".
 
 ## Her first story (the fast Noelia, until 2026-11-30)
 

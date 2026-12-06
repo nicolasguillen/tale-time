@@ -57,7 +57,7 @@ fun WelcomeScreen(
                 verticalArrangement = Arrangement.spacedBy(28.dp),
             ) {
                 Text(strings.welcomeAsk, style = Tale.type.title, textAlign = TextAlign.Center)
-                LanguageChoices(state.picked, onPick = { onEvent(WelcomeEvent.Pick(it)) }, big = true)
+                LanguageChoices(state.offered, state.picked, onPick = { onEvent(WelcomeEvent.Pick(it)) }, big = true)
                 Text(strings.welcomeLater, style = Tale.type.body, color = TaleColors.InkSoft, textAlign = TextAlign.Center)
             }
         }

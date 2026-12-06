@@ -178,7 +178,7 @@ Three languages, planned for every story from the start. Spanish is the core; En
 | Language | Code | Role | Variety | Narrator (ElevenLabs) |
 |---|---|---|---|---|
 | Spanish | `es` | **The core.** Every story is written in it first; the launch needs it | Latin American: *tú*, words that read the same from Mexico to Argentina | Lily, in use |
-| English | `en` | Translated from Spanish | **American English**: spelling and words | to pick |
+| English | `en` | Translated from Spanish | **American English**: spelling and words | Hope (`cVd39cx0VtXNC13y5Y7z`), the user's pick (2026-12-06) |
 | German | `de` | Translated from Spanish | **As Germany writes it**: *ß*, *du*, words a child understands all over Germany (*Matsch*, *fegen*, *Hausschuh*, *Leckerli*) | Lola (`yWJ7hVkexxVG70fCINyw`), the user's pick (2026-12-06) |
 
 **How a story becomes three languages:**
