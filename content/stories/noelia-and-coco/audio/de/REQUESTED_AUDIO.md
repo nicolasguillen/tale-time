@@ -17,7 +17,7 @@ Noelia, ein neugieriges Mädchen mit großen braunen Augen und langen Haaren, di
 - **Ordner:** `content/stories/noelia-and-coco/audio/de/`
 - **Tempo:** etwa 120 Wörter pro Minute (2 bis 5 Jahre).
 - **Ton:** verspielt, gemütlich.
-- **Skript:** 13 Clips, 271 Wörter, 1.635 Zeichen, etwa 2 min insgesamt.
+- **Skript:** 13 Clips, 262 Wörter, 1.593 Zeichen, etwa 2 min insgesamt.
 
 ## Stimme: Warme Erzählstimme (vorgeschlagen, noch nicht freigegeben)
 
@@ -101,10 +101,10 @@ In Lesereihenfolge. Die Frage einer Seite mit Auswahl und ihre zwei Auswahlkarte
 
 - **Datei:** `content/stories/noelia-and-coco/audio/de/p03-lie-down.wav` (oder `.flac` / `.m4a`)
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: albern, zum Kichern.
-- **Länge:** 37 Wörter, etwa 19 s.
+- **Länge:** 28 Wörter, etwa 15 s.
 - **Skript:**
 
-> Zweites Kunststück: "Coco, Platz!" Coco legt sich auf den Bauch… und rollt sich im Gras, die Pfoten in der Luft! "Gut gemacht, Coco!", sagt Noelia fröhlich und gibt ihm noch ein Leckerli. "Mjam, mjam!", macht Coco wieder.
+> Zweites Kunststück: "Coco, Platz!" Coco legt sich auf den Bauch… "Gut gemacht, Coco!", sagt Noelia fröhlich und gibt ihm noch ein Leckerli. "Mjam, mjam!", hört man Coco schmatzen.
 
 ### ⬜ `p04-fetch`: Seite (vor einer Auswahl)
 

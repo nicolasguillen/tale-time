@@ -232,6 +232,18 @@
         "de-CH"
       ],
       "notes": "Translated from Spanish into German as Germany writes it (de) and Swiss Standard German (de-CH), as the user asked: the Swiss text is the German one with ss and seven Swiss words (Guetzli, wischen, Finken, Schlamm, Schoggihund, nachschauen), read by a narrator with a Swiss accent, not dialect. Noelia and Coco keep their Spanish pronunciation (no-E-lja, KO-ko) through pronounce hints and the narrators' accent. Drafts, waiting for a native read-through of every path in each."
+    },
+    {
+      "step": "narration",
+      "language": "es",
+      "via": "elevenlabs",
+      "model": "eleven_v4",
+      "voice": "zl7szWVBXnpgrJmAalgz (Lily - Spanish Storyteller, ElevenLabs voice library)",
+      "date": "2026-12-06",
+      "clips": [
+        "p03-lie-down"
+      ],
+      "notes": "Recorded again after the studio's correction of p03 (the user's, 2026-12-06: \"¡y rueda en el pasto, patas arriba!\" taken out), at the user's request. The new script sent exactly as in REQUESTED_AUDIO.md, with a [warmly] tag. One take, 178 credits; no retakes. Checked before delivery: about 119 wpm, no cut-off ending, no gap over 0.62 s, noise floor about -67 dBFS. Delivered as WAV mono 24-bit 44.1 kHz from the 128 kbps MP3: a 10 ms fade on the take's last 10 ms, silence padded to about 0.3 s before and 0.5 s after, gain to about -16 LUFS with a fast peak limiter (true peak -1.5 dBTP). ElevenLabs flow 1k556dSwVfy1CpuIS3qN."
     }
   ]
 }

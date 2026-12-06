@@ -17,7 +17,7 @@ Noelia, ein neugieriges Mädchen mit grossen braunen Augen und langen Haaren, di
 - **Ordner:** `content/stories/noelia-and-coco/audio/de-CH/`
 - **Tempo:** etwa 120 Wörter pro Minute (2 bis 5 Jahre).
 - **Ton:** verspielt, gemütlich.
-- **Skript:** 13 Clips, 271 Wörter, 1’641 Zeichen, etwa 2 min insgesamt.
+- **Skript:** 13 Clips, 265 Wörter, 1’627 Zeichen, etwa 2 min insgesamt.
 
 ## Stimme: Warme Erzählstimme aus der Schweiz (vorgeschlagen, noch nicht freigegeben)
 
@@ -93,19 +93,19 @@ In Lesereihenfolge. Die Frage einer Seite mit Auswahl und ihre zwei Auswahlkarte
 
 - **Datei:** `content/stories/noelia-and-coco/audio/de-CH/p02-sit.wav` (oder `.flac` / `.m4a`)
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: stolz, lieb.
-- **Länge:** 27 Wörter, etwa 14 s.
+- **Länge:** 26 Wörter, etwa 14 s.
 - **Skript:**
 
-> Erstes Kunststück: "Coco, Sitz!" Coco setzt sich sofort hin. Sein Schwänzchen wischt übers Gras. "Gut gemacht, Coco!" Noelia gibt ihm ein Guetzli. Coco freut sich: Mjam, mjam!
+> Erstes Kunststück: "Coco, Sitz!" Coco setzt sich sofort hin. Er wedelt ganz aufgeregt. "Gut gemacht, Coco!" Noelia gibt ihm ein Hundeguetzli. Coco freut sich: Mjam, mjam!
 
 ### ⬜ `p03-lie-down`: Seite
 
 - **Datei:** `content/stories/noelia-and-coco/audio/de-CH/p03-lie-down.wav` (oder `.flac` / `.m4a`)
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: albern, zum Kichern.
-- **Länge:** 37 Wörter, etwa 19 s.
+- **Länge:** 28 Wörter, etwa 15 s.
 - **Skript:**
 
-> Zweites Kunststück: "Coco, Platz!" Coco legt sich auf den Bauch… und rollt sich im Gras, die Pfoten in der Luft! "Gut gemacht, Coco!", sagt Noelia fröhlich und gibt ihm noch ein Guetzli. "Mjam, mjam!", macht Coco wieder.
+> Zweites Kunststück: "Coco, Platz!" Coco legt sich auf den Bauch… "Gut gemacht, Coco!", sagt Noelia fröhlich und gibt ihm noch ein Hundeguetzli. "Mjam, mjam!", hört man Coco schmatzen.
 
 ### ⬜ `p04-fetch`: Seite (vor einer Auswahl)
 
@@ -156,10 +156,10 @@ In Lesereihenfolge. Die Frage einer Seite mit Auswahl und ihre zwei Auswahlkarte
 
 - **Datei:** `content/stories/noelia-and-coco/audio/de-CH/e1-broom.wav` (oder `.flac` / `.m4a`)
 - **Regie:** Die letzte Seite eines Weges und die letzten Worte der Geschichte: Gleich danach spielt die App "Ende!", und kein Titel folgt. Lies sie wie die letzte Seite eines Gutenachtbuchs: ruhig, im letzten Satz langsamer, und ende auf einem tiefen, warmen, abschliessenden Ton, nie nach oben oder wie eine Frage. Stimmung: stolz, gemütlich, glücklich.
-- **Länge:** 29 Wörter, etwa 15 s.
+- **Länge:** 33 Wörter, etwa 17 s.
 - **Skript:**
 
-> Noelia holt den Besen und wischt ganz sachte. Heraus kommt der Ball… und ein Finken! Cocos geheimer Schatz! Und Coco bringt den Ball. Noelia umarmt ihn: "Gut gemacht, Coco!"
+> Noelia holt den Besen und wischt ganz sachte unter der Hundehütte. Heraus kommt der Ball… und ein Finken! Cocos geheimer Schatz! Und Coco schnappt sich den Ball. Noelia umarmt ihn: "Gut gemacht, Coco!"
 
 ### ⬜ `p05b-mud`: Seite
 

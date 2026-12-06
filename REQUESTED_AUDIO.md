@@ -13,8 +13,8 @@ This file is generated. To change a request, edit the narrators in `content/styl
 | Story | Language | Text | Title | Pages | Questions | Choice labels | Total |
 |---|---|---|---|---|---|---|---|
 | [Noelia y Coco](content/stories/noelia-and-coco/audio/es/REQUESTED_AUDIO.md) | es | first | 1/1 | 9/9 | 1/1 | 2/2 | **13/13** |
-| [Noelia und Coco](content/stories/noelia-and-coco/audio/de-CH/REQUESTED_AUDIO.md) | de-CH | draft translation | 0/1 | 0/9 | 0/1 | 0/2 | **0/13** |
 | [Noelia und Coco](content/stories/noelia-and-coco/audio/de/REQUESTED_AUDIO.md) | de | draft translation | 0/1 | 0/9 | 0/1 | 0/2 | **0/13** |
+| [Noelia und Coco](content/stories/noelia-and-coco/audio/de-CH/REQUESTED_AUDIO.md) | de-CH | draft translation | 0/1 | 0/9 | 0/1 | 0/2 | **0/13** |
 | [Noelia and the Baby Squirrel](content/stories/noelia-and-the-baby-squirrel/audio/en/REQUESTED_AUDIO.md) | en | first | 1/1 | 16/20 | 5/5 | 8/10 | **30/36** |
 | [Noelia y la ardillita](content/stories/noelia-and-the-baby-squirrel/audio/es/REQUESTED_AUDIO.md) | es | translation | 1/1 | 20/20 | 5/5 | 10/10 | **36/36** |
 | [En la montaña con Noelia](content/stories/noelia-in-the-mountains/audio/es/REQUESTED_AUDIO.md) | es | first | 0/1 | 0/11 | 0/3 | 0/6 | **0/21** |

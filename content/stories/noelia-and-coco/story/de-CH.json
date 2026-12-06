@@ -14,12 +14,12 @@
       "next": "p02-sit"
     },
     "p02-sit": {
-      "text": "Erstes Kunststück: \"Coco, Sitz!\" Coco setzt sich sofort hin. Sein Schwänzchen wischt übers Gras. \"Gut gemacht, Coco!\" Noelia gibt ihm ein Guetzli. Coco freut sich: Mjam, mjam!",
+      "text": "Erstes Kunststück: \"Coco, Sitz!\" Coco setzt sich sofort hin. Er wedelt ganz aufgeregt. \"Gut gemacht, Coco!\" Noelia gibt ihm ein Hundeguetzli. Coco freut sich: Mjam, mjam!",
       "image": "p02-sit",
       "next": "p03-lie-down"
     },
     "p03-lie-down": {
-      "text": "Zweites Kunststück: \"Coco, Platz!\" Coco legt sich auf den Bauch… und rollt sich im Gras, die Pfoten in der Luft! \"Gut gemacht, Coco!\", sagt Noelia fröhlich und gibt ihm noch ein Guetzli. \"Mjam, mjam!\", macht Coco wieder.",
+      "text": "Zweites Kunststück: \"Coco, Platz!\" Coco legt sich auf den Bauch… \"Gut gemacht, Coco!\", sagt Noelia fröhlich und gibt ihm noch ein Hundeguetzli. \"Mjam, mjam!\", hört man Coco schmatzen.",
       "image": "p03-lie-down",
       "next": "p04-fetch"
     },
@@ -46,7 +46,7 @@
       "next": "e1-broom"
     },
     "e1-broom": {
-      "text": "Noelia holt den Besen und wischt ganz sachte. Heraus kommt der Ball… und ein Finken! Cocos geheimer Schatz! Und Coco bringt den Ball. Noelia umarmt ihn: \"Gut gemacht, Coco!\"",
+      "text": "Noelia holt den Besen und wischt ganz sachte unter der Hundehütte. Heraus kommt der Ball… und ein Finken! Cocos geheimer Schatz! Und Coco schnappt sich den Ball. Noelia umarmt ihn: \"Gut gemacht, Coco!\"",
       "image": "e1-broom",
       "ending": {
         "kind": "happy",

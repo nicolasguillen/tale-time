@@ -18,7 +18,7 @@
       "next": "p03-lie-down"
     },
     "p03-lie-down": {
-      "text": "Segundo truco: \"¡Coco, acostado!\", le pide Noelia. Coco se acuesta panza abajo… ¡y rueda en el pasto, patas arriba! \"¡Muy bien, Coco!\", le dice Noelia feliz y le da otra galleta. \"¡Ñam, ñam!\", repite Coco.",
+      "text": "Segundo truco: \"¡Coco, acostado!\", le pide Noelia. Coco se acuesta panza abajo… \"¡Muy bien, Coco!\", le dice Noelia feliz y le da otra galleta. \"¡Ñam, ñam!\", repite Coco.",
       "image": "p03-lie-down",
       "next": "p04-fetch"
     },

@@ -15,7 +15,7 @@ Noelia, a curious girl with bright brown eyes and long hair that's always flying
 - **Carpeta:** `content/stories/noelia-and-coco/audio/es/`
 - **Ritmo:** unas 120 palabras por minuto (de 2 a 5 años).
 - **Tono:** playful, cozy.
-- **Guion:** 13 clips, 259 palabras, 1469 caracteres, unos 2 min en total.
+- **Guion:** 13 clips, 252 palabras, 1433 caracteres, unos 2 min en total.
 
 ## Voz: Voz cálida de cuentacuentos (propuesta, aún sin aprobar)
 
@@ -99,10 +99,10 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-and-coco/audio/es/p03-lie-down.wav`
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: silly, giggly.
-- **Duración:** 35 palabras, unos 18 s.
+- **Duración:** 28 palabras, unos 15 s.
 - **Guion:**
 
-> Segundo truco: "¡Coco, acostado!", le pide Noelia. Coco se acuesta panza abajo… ¡y rueda en el pasto, patas arriba! "¡Muy bien, Coco!", le dice Noelia feliz y le da otra galleta. "¡Ñam, ñam!", repite Coco.
+> Segundo truco: "¡Coco, acostado!", le pide Noelia. Coco se acuesta panza abajo… "¡Muy bien, Coco!", le dice Noelia feliz y le da otra galleta. "¡Ñam, ñam!", repite Coco.
 
 ### ✅ `p04-fetch`: Página (antes de elegir)
 
