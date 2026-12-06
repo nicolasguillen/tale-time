@@ -175,9 +175,13 @@ def app_copy(tmp_path):
 
 
 def test_the_end_of_every_story_is_requested_once_per_language_in_that_language():
-    assert APP.requested(VOICE) == ["en", "es"]
+    assert APP.requested(VOICE) == ["en", "es", "de", "de-CH"]
     en, es = audio.render_app(APP, "en", VOICE), audio.render_app(APP, "es", VOICE)
-    for lang, text in (("en", en), ("es", es)):
+    de, ch = audio.render_app(APP, "de", VOICE), audio.render_app(APP, "de-CH", VOICE)
+    assert "# Gewünschte Aufnahmen: das Ende jeder Geschichte (Deutsch)" in de and "außerhalb" in de
+    assert "# Gewünschte Aufnahmen: das Ende jeder Geschichte (Schweizer Hochdeutsch)" in ch and "ß" not in ch
+    assert "Schweizer Akzent" in ch  # its own narrator, who sounds Swiss
+    for lang, text in (("en", en), ("es", es), ("de", de), ("de-CH", ch)):
         for clip in repo.APP_CLIPS:
             line = APP.languages[lang][clip]
             assert f"`{clip}`" in text and audio._quote(line["script"]) in text and line["direction"] in text
@@ -213,14 +217,14 @@ def test_the_index_links_each_language_of_the_end_of_every_story():
 def test_app_lines_without_a_narrator_wait(tmp_path):
     app = app_copy(tmp_path)
     app.languages["fr"] = app.languages["en"]
-    assert app.requested(VOICE) == ["en", "es"]
+    assert app.requested(VOICE) == ["en", "es", "de", "de-CH"]
     assert "Not requested yet, waiting for a narrator or all three lines (`uv run story check`): `fr`." in \
         audio.render(VOICE, stories=[], app=app)
 
 
 def test_the_app_requests_files_are_written_and_old_ones_removed(tmp_path, monkeypatch):
     app = app_copy(tmp_path)
-    old = app.audio_dir("de") / "REQUESTED_AUDIO.md"
+    old = app.audio_dir("it") / "REQUESTED_AUDIO.md"
     old.parent.mkdir(parents=True)
     old.write_text(audio.GENERATED + " old -->\n")
     mine = app.audio_dir("fr") / "REQUESTED_AUDIO.md"

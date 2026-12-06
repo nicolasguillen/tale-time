@@ -1,6 +1,6 @@
 # Review: Noelia y Coco
 
-**Status:** v1, in Spanish (`story/es.json`, the first language). **Read through and approved by the user on 2026-12-01**, with the judgment calls below as decided. No translation yet: English and German come after your approval (step 6). Images aren't requested yet (step 5, the shot list); placeholders are in use.
+**Status:** v1, in Spanish (`story/es.json`, the first language). **Read through and approved by the user on 2026-12-01**, with the judgment calls below as decided. Translated into German and Swiss Standard German on 2026-12-06, drafts waiting for a native read-through (the last two sections); English still to come. Images aren't requested yet (step 5, the shot list); placeholders are in use.
 
 Noelia's **intro story** (plan.md §5): free, inside the app from the first launch, introducing Noelia and Coco. One choice, two endings, no one else in it.
 
@@ -66,3 +66,73 @@ Added to the prompts (each one's version bumped):
 - [ ] Do the last lines land before "Fin."?
 - [ ] Decide the five points above.
 - [ ] Then approve, and I'll write the shot list (step 5) and the image requests.
+
+## Translation: German (de)
+
+**Status:** draft, translated from Spanish (`story/es.json`) on 2026-12-06, as Germany writes it. A native speaker's read-through of every path is pending; narration in German waits for it. Translated together with Swiss Standard German (next section), which is this same text with *ss* and seven Swiss words.
+
+**The numbers:** 12–37 words a page, 249 in all (Spanish: 11–35, 234). Inside the intro budget of 10–45 on every page.
+
+**Names:** *Noelia* and *Coco* are kept, and **sound as they do in Spanish** (you asked): each has a `pronounce` hint in `translations/de.json`, and the narrator's accent in `content/style/voice.json` says it too.
+- *Noelia*: three syllables, **no-E-lja**, stressed on the E. The risk in German is the *oe*, which a reader can take for an *ö* ("Nölia"); the hint says never. German names like *Cornelia* and *Amelia* are stressed the same way, so a German voice should land it.
+- *Coco*: **KO-ko**, stressed on the first syllable, as German already reads it.
+- The Spanish recording to compare by ear: `audio/es/p01-coco.wav` (Noelia twice, Coco twice). When we record, p01 goes first, and you listen to it before the rest of the batch.
+
+No other names: the story has only Noelia and Coco.
+
+**Refrains and sound words:**
+- *¡Muy bien, Coco!* → **"Gut gemacht, Coco!"**, after each trick (three times on the doghouse path, twice on the mud path).
+- Noelia's refrain, twisted as in Spanish: p01 **"Was macht er wohl? Los, Coco!"** (*¿Qué hará? ¡Vamos, Coco!*), p05a **"Wo ist er wohl? Komm, wir sehen nach!"** (*¿Dónde estará? ¡Vamos a ver!*). Her German refrain becomes *Was ist das wohl? Komm, wir sehen nach!* (updated in `content/characters/noelia/noelia.md`).
+- Coco: **"Wau, wau!"** (*¡Guau, guau!*).
+- The commands: **"Coco, Sitz!"**, **"Coco, Platz!"**, what German families say to a dog.
+- Sound words: *¡Ñam, ñam!* → *Mjam, mjam!*; *¡plaf!* → *Platsch!*; *Frota, frota, splash, splash* → *Rubbel, rubbel, plitsch, platsch*; *¡Uy!* → *Hoppla!*; *¡Nooo!* → *Neeein!*
+
+**Judgment calls:**
+1. **The rule of three counted out:** *Erstes Kunststück*, *Zweites Kunststück*, *Cocos bestes Kunststück* (Spanish: *Primer truco*, *Segundo truco*, *El mejor truco*), and p01 sets it up: *Er kann viele Kunststücke!*
+2. **p03 drops "le pide Noelia"** after "Coco, Platz!": the command is plainly hers, as on p02. It's the longest page (37 words).
+3. **"den orangen Ball"** (p04) uses the everyday spoken form; *orangefarbenen* is the strict one, but stiff read aloud to a two-year-old. Say if your reader prefers it.
+4. **The fork:** *Was macht Noelia mit dem Ball: übers Gras rollen oder ganz hoch werfen?* The labels are **Übers Gras rollen** and **Ganz hoch werfen**; the second one echoes the next page's "Ganz hoch!", as *Bien alto* does in Spanish.
+5. **"Hat die Hütte ihn verschluckt?"** (p05a): *swallowed* rather than *eaten* (*¿Se la comió la casita?*), still a silly guess for the child to correct, without a house that eats.
+6. **"ein kleiner Schokohund?"** (p06b): like the *Schokohase* every German-speaking child knows at Easter. *Schokoladenhund* is too long for the highlight.
+7. **Coco's treat is a "Leckerli"**, the word German dog owners use (the picture shows a bone-shaped biscuit).
+8. **The ending titles:** *Der Schatz unter der Hütte* and *Ein Schaumbad*.
+
+**Your read-through:**
+- [ ] `cd tools && uv run story paths noelia-and-coco --lang de`: read both paths aloud, start to end.
+- [ ] Read `p04-fetch` again right after each ending: does it still work?
+- [ ] Decide the judgment calls above.
+- [ ] Then approve it on the studio (or tell me), and `"status": "approved"` goes into `translations/de.json`, then `cd tools && uv run story assets`. Narration waits for a German narrator (`docs/audio.md`, "The voices").
+
+## Translation: Swiss Standard German (de-CH)
+
+**Status:** draft, translated from Spanish on 2026-12-06, together with the German above: the same text, written the Swiss way. A native speaker's read-through of every path is pending; narration waits for it. **It's read by a narrator with a Swiss accent** (you asked): Hochdeutsch as someone from German-speaking Switzerland reads it aloud, never dialect (`content/style/voice.json`, `de-CH`).
+
+**The numbers:** 12–37 words a page, 249 in all, the same as the German.
+
+**Names:** as in the German: *Noelia* (no-E-lja, stressed on the E, never "Nölia") and *Coco* (KO-ko), with the same hints in `translations/de-CH.json`. A Swiss voice reads *oe* the same way, so the same p01 listen comes first.
+
+**What's different from the German** (every other word is the same):
+
+| Page | German (`de`) | Swiss (`de-CH`) |
+|---|---|---|
+| everywhere | *ß* (*großen*, *weiß*) | *ss* (*grossen*, *weiss*); `story check` now warns about any *ß* in a `de-CH` file |
+| p02, p03 | ein *Leckerli* | ein *Guetzli* |
+| p02, e1 | *fegt* (sweeps) | *wischt* |
+| p05a | Komm, wir *sehen nach*! | Komm, wir *schauen nach*! |
+| e1 | ein *Hausschuh* | ein *Finken* |
+| p05b, p06b | der *Matsch* | der *Schlamm* |
+| p06b | ein kleiner *Schokohund* | ein kleiner *Schoggihund* |
+
+**Refrains and sound words:** as in the German, except Noelia's *"Wo ist er wohl? Komm, wir schauen nach!"* (her refrain: *Was ist das wohl? Komm, wir schauen nach!*).
+
+**Judgment calls:**
+1. **"Schoggihund"**: *Schoggi* is everyday Swiss Standard German, and the funniest word for a two-year-old; *Schokoladenhund* if your reader wants it plainer.
+2. **"ein Finken"** for one slipper, as Swiss families say it (*der Finken*).
+3. **"wischen"** for sweeping with the broom, the Swiss word; in Germany it means *to wipe*, which is why the German says *fegen*.
+4. **Kept from the German** because Switzerland says them too: *Sitz!*, *Platz!*, *Gut gemacht!*, *Kunststück*, *Hundehütte*, *Schwänzchen*, *Wau, wau!*, *Hoppla!*. No dialect words (*Hündli*, *luege*): the rule in `translate.md` is Swiss Standard German, and the accent does the rest.
+5. **The same judgment calls as the German** (1–8 above) hold here too.
+
+**Your read-through:**
+- [ ] `cd tools && uv run story paths noelia-and-coco --lang de-CH`: read both paths aloud, start to end, ideally by someone from German-speaking Switzerland.
+- [ ] Decide the judgment calls above.
+- [ ] Then approve it on the studio (or tell me), and `"status": "approved"` goes into `translations/de-CH.json`, then `cd tools && uv run story assets`. Narration waits for a Swiss narrator (`docs/audio.md`, "The voices").

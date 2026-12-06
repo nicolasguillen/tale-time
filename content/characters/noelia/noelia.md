@@ -13,7 +13,7 @@
 | | |
 |---|---|
 | Name | Noelia |
-| Pronunciation | "noh-eh-LEE-ah" (the hint is written for an English narrator) |
+| Pronunciation | The Spanish way in every language: no-E-lia, three syllables, stressed on the E. German and Swiss hint: "no-E-lja", never "Nölia" (2026-12-06). The English hint, "noh-eh-LEE-ah", stresses the wrong syllable: fix it before the English narration ("noh-EH-lyah") |
 | Age | 6 |
 | In one line | A curious, cheerful girl who has to find out what everything is |
 | Want | To find out: what it is, where it comes from, how it works |
@@ -37,12 +37,12 @@
 
 ## Her refrain
 
-| | Spanish (Latin American, written first) | English | German (Swiss spelling) |
-|---|---|---|---|
-| Her refrain | ¿Qué será? ¡Vamos a ver! | What could it be? Let's find out! | Was ist das wohl? Komm, wir schauen! |
-| Her magnifying glass | su lupa | her magnifying glass | ihre Lupe |
+| | Spanish (Latin American, written first) | English | German (`de`) | Swiss Standard German (`de-CH`) |
+|---|---|---|---|---|
+| Her refrain | ¿Qué será? ¡Vamos a ver! | What could it be? Let's find out! | Was ist das wohl? Komm, wir sehen nach! | Was ist das wohl? Komm, wir schauen nach! |
+| Her magnifying glass | su lupa | her magnifying glass | ihre Lupe | ihre Lupe |
 
-The refrain starts every mystery, on every path, so a child says it along by the second time. The German is a first proposal for a native speaker to check.
+The refrain starts every mystery, on every path, so a child says it along by the second time. The two Germans are proposals for native speakers to check; in *Noelia und Coco* (2026-12-06) they're twisted to "Wo ist er wohl? Komm, wir sehen nach!" and "… wir schauen nach!".
 
 ## Her first story (the fast Noelia, until 2026-11-30)
 
@@ -98,8 +98,8 @@ Coco is her one recurring friend: the only character besides Noelia who comes ba
 Noelia's little white dog, a boy, always at her heels, and the nose of the team: Noelia looks and asks, Coco sniffs. In Spanish he's *un perrito*.
 
 - **Breed:** a Maltese (*maltés*, *Malteser*).
-- **Pronunciation:** the Spanish way, KOH-koh: two short, round o's, the stress on the first. The same name in every language. Hint for the English narrator: "KOH-koh, said the Spanish way".
-- **He doesn't talk.** He says it all with a "¡Guau!" (Woof! / Wuff!), his ears and his tail, so the youngest can bark along. On a scent: "snif, snif" (sniff, sniff / schnüffel, schnüffel).
+- **Pronunciation:** the Spanish way, KOH-koh: two short, round o's, the stress on the first. The same name in every language. Hint for the English narrator: "KOH-koh, said the Spanish way"; for the German and Swiss ones: "KO-ko".
+- **He doesn't talk.** He says it all with a "¡Guau!" (Woof! / Wau!), his ears and his tail, so the youngest can bark along. On a scent: "snif, snif" (sniff, sniff / schnüffel, schnüffel).
 - **His tail and ears show how he feels:** wagging when he's happy, head tilted with one ear up when he's puzzled, nose down and tail straight up when he's on a scent.
 - **Running gag:** he starts every story snowy white and ends it with something in his fur: a leaf, a burr, a bit of moss, four muddy paws.
 - **Look:**
@@ -220,7 +220,7 @@ What plan.md §3 asks of a series character that isn't settled yet:
 
 - **The redefinition (2026-11-30).** Approve the curious Noelia (her want, flaw and refrain), and Coco, once the new sheets are sketched.
 - **Ages 2 to 8.** She's 6, and the categories start at 2–3. A mystery as small as a noise under the bed should work for a toddler's two-page story; Coco helps there too.
-- **German:** her name's pronunciation, her refrain (proposed above, to check), in Swiss spelling. Also a pronunciation hint for the Spanish narrator.
+- **German and Swiss Standard German** (two since 2026-12-06): her name's pronunciation hint and her refrain are proposed (above, and in *Noelia und Coco*), to check with native readers. Also a pronunciation hint for the Spanish narrator.
 - **Recurring friends and home world (decided 2026-12-05).** Coco is her one recurring friend, and she has no home world: every story is unique, with its own places, its own grown-ups and side characters, and no references to another story.
 - **The first story.** Its fast Noelia no longer matches her. Keep it as it is, off the shelf (plan.md §9), or rewrite it later.
 - **Her look.** Her reference sheet and the look described above were approved on 2026-12-04.

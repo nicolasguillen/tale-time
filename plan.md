@@ -10,7 +10,7 @@
 - **Three categories**, named for now **Principiante**, **Avanzado** and **Muy avanzado**, for ages about 2–3, 4–5 and 6–8 (§4). Each story is written for one category.
 - **The launch is the first character only**: its **intro story** (very short, one choice, **free**, **shipped inside the app**, introducing the character and teaching how the app works, §5) and its **first story in each category**, opened by a **monthly subscription** (4.99) or **lifetime** (29.99, paid once), either of which opens every story but the free intros (decided 2026-12-04, instead of a one-time purchase per story: [docs/purchases.md](docs/purchases.md)). Four books.
 - **The first release sells nothing** (decided 2026-12-05): every story on the shelf is free, there are no in-app purchases, and the app goes in **Apple's Kids category**. The subscription is built and stays in the code, off; a later version turns it on, still in the Kids category ([docs/purchases.md](docs/purchases.md), "Off in v1").
-- **Three languages.** **Spanish** (Latin American) is the core: every story is written in it first, and the launch needs it. **English** (American) and **German** (Swiss spelling, with *ss*) are translated from it, planned for every story from the start, and each ships as soon as it's approved and narrated. The launch doesn't wait for them (§8).
+- **Three languages.** **Spanish** (Latin American) is the core: every story is written in it first, and the launch needs it. **English** (American) and **German** are translated from it, German in two versions (decided 2026-12-06): as Germany writes it (`de`, with *ß*) and **Swiss Standard German** (`de-CH`: *ss*, Swiss words, and a narrator with a Swiss accent). All are planned for every story from the start, and each ships as soon as it's approved and narrated. The launch doesn't wait for them (§8).
 - **The shelf gets a new look**, organized by character and category (§6).
 - **Narration** is made with the ElevenLabs connector ([docs/audio.md](docs/audio.md)). **Pictures**, now called **assets**, are made with Codex’s image tool or in ChatGPT ([docs/assets.md](docs/assets.md)). Both are made outside the repo, and only when you ask. Nothing in the repo generates either.
 
@@ -173,13 +173,14 @@ Each story goes through the same steps as today, through the `/new-story` skill:
 
 ## 8. Languages
 
-Three languages, planned for every story from the start. Spanish is the core; English and German are translations of it.
+Three languages, planned for every story from the start. Spanish is the core; English and German are translations of it. German comes in two versions, Germany's and Switzerland's (decided 2026-12-06, replacing one German with Swiss spelling).
 
 | Language | Code | Role | Variety | Narrator (ElevenLabs) |
 |---|---|---|---|---|
 | Spanish | `es` | **The core.** Every story is written in it first; the launch needs it | Latin American: *tú*, words that read the same from Mexico to Argentina | Lily, in use |
 | English | `en` | Translated from Spanish | **American English**: spelling and words | to pick |
-| German | `de` | Translated from Spanish | **Swiss spelling: *ss*, never *ß***; *du*; words understood the same in Switzerland, Germany and Austria (proposed, §12) | to pick |
+| German | `de` | Translated from Spanish | **As Germany writes it**: *ß*, *du*, words a child understands all over Germany (*Matsch*, *fegen*, *Hausschuh*, *Leckerli*) | to pick: neutral Standard German from Germany |
+| Swiss Standard German | `de-CH` | Made from the German: the same text with *ss* and Swiss words | **Swiss Standard German**: *ss*, never *ß*; Swiss words where a Swiss family says another (*Guetzli*, *Finken*, *wischen*, *Schlamm*, *Schoggi*); never dialect | to pick: a **Swiss accent** reading Standard German (the user's call, 2026-12-06) |
 
 **How a story becomes three languages:**
 
@@ -195,17 +196,17 @@ Three languages, planned for every story from the start. Spanish is the core; En
 - **No text in pictures**: one set of pictures serves every language (already a rule).
 - **German runs longer.** The budgets count words, and German has fewer, longer ones, so they hold; but the reader's text window and the cover's title must fit long compound words on a narrow phone. Check both with the first German story (hyphenation).
 - **Word timings** count syllables by groups of vowels (`tools/storytool/timings.py`), with ä, ö and ü included. Check them on the first German clips.
-- **No *ß* in German**: `story check` can warn about any *ß* in a German file, so the Swiss spelling holds without a read for it.
+- **No *ß* in Swiss Standard German**: `story check` warns about any *ß* in a `de-CH` file (done 2026-12-06), so the Swiss spelling holds without a read for it.
 
 **The app needs a release for a new language; the stories don't.** So the launch build speaks all three, and English and German stories can arrive afterwards with no app update:
 
-- **German**, new: a `Language` entry ("Deutsch" and its flag: the Swiss flag, like Mexico's for Latin American Spanish, proposed), a complete German `Strings` with Swiss spelling (every word the app shows, and the parental gate's multiplication in words), `de` in `CFBundleLocalizations` (`iosApp/project.yml`), its wording in `tools/storytool/audio_text.py`, a narrator in `content/style/voice.json`, and its end-of-story lines in `content/app/narration.json`, recorded once.
+- **German and Swiss Standard German**, new: a `Language` entry for each ("Deutsch" with Germany's flag, "Deutsch (Schweiz)" with Switzerland's, proposed), a complete German `Strings` and its Swiss copy with *ss* (every word the app shows, and the parental gate's multiplication in words), `de` and `de-CH` in `CFBundleLocalizations` (`iosApp/project.yml`), the device's region picking between them (a Swiss device `de-CH`, any other German one `de`), and a region code like `de-CH` in what the app downloads (`schema/published-catalog.schema.json` and `manifest.schema.json` accept only `de` today). Done in the pipeline on 2026-12-06: their wording in `tools/storytool/audio_text.py`, their narrators in `content/style/voice.json` (proposed) and their end-of-story lines in `content/app/narration.json`, each recorded once.
 - **English**, already in the app: its end-of-story lines are written but not recorded (Gemini is retired; ElevenLabs records them).
 - **Which language the app starts in**: today Spanish, whatever the device speaks. Proposal: the device's language when the app speaks it, else Spanish. A grown-up can still pick in the parents area. A book that isn't in that language yet opens in Spanish, and its cover shows the flags of the languages it has.
 
 **At launch**, Spanish is required. English and German ship story by story, as each translation is approved and narrated: at launch if they're ready, after it if not. **The launch doesn't wait for them** (decided 2026-11-29).
 
-**The stores:** store listings, subscription names and screenshots in each language with stories (App Store: Spanish (Mexico), English (U.S.), German; Google Play: es-419, en-US, de-DE), German written with *ss*.
+**The stores:** store listings, subscription names and screenshots in each language with stories (App Store: Spanish (Mexico), English (U.S.), German; Google Play: es-419, en-US, de-DE, de-CH), the Swiss listing written with *ss*.
 
 **The website** (decided 2026-11-29): the privacy policy and the support page in **Spanish, English and German**, each page in each language, linked from the store listing in that language, with the same content and the same date. A change to the policy changes all three before that version ships. Today they're English only (`web/`).
 
@@ -227,8 +228,8 @@ Everything built in the app carries over: the reader, narration, the page turn, 
 - [ ] **Pipeline: characters.** `content/characters/<id>/`, `schema/character.schema.json`, `"character"` in the bible, `story check` rules, `story assets` writing each character's `REQUESTED_ASSETS.md` and the root index, a character step in `/new-story` (seeds, bible, style, gate)
 - [x] **Pipeline: categories.** `2-3`, `4-5`, `6-8` and the intro's budget in the schemas, `budgets.py` and docs/story-format.md; a section per category in `craft/ages.md`; each category's pace in `voice.json` and the app (2026-12-05: the old bands retired, the existing stories moved into the categories)
 - [ ] **Pipeline: Spanish first.** `/new-story` defaults to Spanish and asks for the category; `text.md` and `edit.md` write and edit in Spanish; `pronounce` hints in Spanish for the narrator
-- [ ] **Pipeline: translations from Spanish.** `translate.md` translates from Spanish into American English and German (Swiss spelling, *du*), each with its own section of rules; `story check` warns about *ß* in German; `audio_text.py` gets German wording; German in `voice.json` and `content/app/narration.json`
-- [ ] **App: German.** `Language.GERMAN`, a complete German `Strings` (Swiss spelling), `CFBundleLocalizations`, the start language from the device (§8); check the reader and covers with long German words
+- [ ] **Pipeline: translations from Spanish.** `translate.md` translates from Spanish into American English and German, each with its own section of rules (German and Swiss Standard German done 2026-12-06, English to write); `story check` warns about *ß* in Swiss Standard German (done); `audio_text.py` gets German wording (done); German and Swiss Standard German in `voice.json` and `content/app/narration.json` (done)
+- [ ] **App: German.** `Language.GERMAN` and a Swiss one, a complete German `Strings` and its Swiss copy, `CFBundleLocalizations`, the start language from the device (§8), `de-CH` in the published formats; check the reader and covers with long German words
 - [ ] **Catalog:** `character` and `kind` per entry; the characters in the published catalog
 - [ ] Update AGENTS.md (and the docs it links to: docs/writing.md, docs/pipeline.md, docs/app.md…), CLAUDE.md, README.md and docs/story-format.md as each piece lands
 
@@ -297,9 +298,9 @@ Already changed (2026-11-29): narration is made with ElevenLabs in every languag
 8. **Where to sell at launch:** every storefront, or only where a language with stories is spoken (Latin America, Spain and the US for Spanish; more as English and German arrive)?
 9. ~~**Apple Kids category** or a general family app?~~ *Decided 2026-12-05: the Kids category (and Play's Families program). Its rules hold for every later version, even out of the category; subscriptions behind the parental gate are allowed (guidelines 1.3, 3.1.2).*
 10. **Spanish first** (proposed), or keep writing in English and translating?
-11. ~~**Which German?**~~ *Decided 2026-11-29: Swiss spelling, with ss, never ß.*
+11. ~~**Which German?**~~ *Decided 2026-11-29: Swiss spelling, with ss, never ß. Changed 2026-12-06: two, Germany's German (`de`) and Swiss Standard German (`de-CH`), the Swiss one read with a Swiss accent.*
 12. ~~**English variety?**~~ *Decided 2026-11-29: American.*
 13. **Native readers** for English and German (and Latin American Spanish): who reads every path in each before it's narrated?
 14. ~~**Does the launch wait for English and German?**~~ *Decided 2026-11-29: no. Each language ships story by story once it's approved and narrated, with no app update.*
 15. ~~**The website in other languages?**~~ *Decided 2026-11-29: yes, the privacy policy and the support page in Spanish, English and German.*
-16. **German words and flag:** words understood the same in Switzerland, Germany and Austria, avoiding strong Swiss-only and Germany-only words (proposed), or Swiss words too (*Velo*, *Znüni*)? And the Swiss flag for German on the covers (proposed)?
+16. **German flags:** ~~words~~ *settled by the two Germans (2026-12-06): each takes its own country's words.* Germany's flag for `de` and Switzerland's for `de-CH` on the covers (proposed)?

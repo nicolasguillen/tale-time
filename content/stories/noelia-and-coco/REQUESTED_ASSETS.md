@@ -6,7 +6,7 @@ Every image *Noelia y Coco* needs, with its size, the images to attach and a pro
 
 **Before you start:** make and approve the style anchor of `noelia-and-the-baby-squirrel`, whose art style this story shares (below), then this story's reference sheets, then its images in the order listed. Drop each file into the folder named in its entry, named exactly as shown. How to make them and the delivery rules are in the [index of requests](../../../REQUESTED_ASSETS.md).
 
-This file is generated. To change a request, edit this story's `bible.json`, `shots.json` or `style/style.json`, then run `cd tools && uv run story assets`. Run it again after delivering files, and the ⬜ entries turn ✅. These pictures are the same in every language. The narration is requested per language, in [audio/es/REQUESTED_AUDIO.md](audio/es/REQUESTED_AUDIO.md).
+This file is generated. To change a request, edit this story's `bible.json`, `shots.json` or `style/style.json`, then run `cd tools && uv run story assets`. Run it again after delivering files, and the ⬜ entries turn ✅. These pictures are the same in every language. The narration is requested per language, in [audio/es/REQUESTED_AUDIO.md](audio/es/REQUESTED_AUDIO.md), [audio/de-CH/REQUESTED_AUDIO.md](audio/de-CH/REQUESTED_AUDIO.md) and [audio/de/REQUESTED_AUDIO.md](audio/de/REQUESTED_AUDIO.md).
 
 | Style anchor | Sheets | Cover | Pages | Endings | Cards | Total |
 |---|---|---|---|---|---|---|

@@ -297,7 +297,7 @@ from storytool.repo import APP_CLIPS  # noqa: E402
 
 
 def narrate_app(content):
-    """Puts the app's narration.json (English and Spanish) into the content folder, with no clips delivered."""
+    """Puts the app's narration.json (every language) into the content folder, with no clips delivered."""
     (content / "app").mkdir(exist_ok=True)
     shutil.copy(ROOT / "content" / "app" / "narration.json", content / "app" / "narration.json")
 
@@ -327,7 +327,7 @@ def test_draft_publishes_every_delivered_app_clip_next_to_the_catalog(content, t
             assert meta == {"file": f"{lang}-{clip}-{hashlib.sha256(data).hexdigest()[:10]}.m4a",
                             "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
     assert {p.name for p in folder.iterdir()} == {m["file"] for c in narration.values() for m in c.values()}
-    assert "  app narration (the end of every story): en 1/3, es 3/3" in describe(result)
+    assert "  app narration (the end of every story): en 1/3, es 3/3, de 0/3, de-CH 0/3" in describe(result)
 
 
 def test_production_publishes_a_languages_app_clips_once_all_three_are_there(content, tmp_path):

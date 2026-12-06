@@ -59,6 +59,63 @@
         "Clonar o imitar la voz de una persona real (un actor, un narrador conocido, una celebridad) sin su permiso por escrito",
         "Hablar como bebé, cantadito, gritos, o voces que den miedo para cualquier personaje"
       ]
+    },
+    "de": {
+      "status": "proposed",
+      "name": "Warme Erzählstimme",
+      "summary": "Eine einzige Stimme für alle deutschen Geschichten der App: eine warme, ruhige erwachsene Person, die einem Kind zur Schlafenszeit ein Bilderbuch vorliest. Freundlich, mit einem Lächeln in der Stimme und klar; nie singend, kindlich oder theatralisch. Dieselbe Stimme in jedem Clip, damit Tale Time wie eine einzige Person klingt, die vorliest.",
+      "voice": "Eine erwachsene Stimme in einer weichen, mittleren Tonlage, mit einem Lächeln darin. Klare Konsonanten, damit Kinder, die mitlesen, jedem Wort folgen können, während es auf dem Bildschirm aufleuchtet.",
+      "accent": "Neutrales Hochdeutsch, wie man es in Deutschland spricht, ohne starken regionalen Akzent. Namen aus dem Spanischen klingen wie auf Spanisch: Noelia mit drei Silben, no-E-lja, betont auf dem E, nie wie ö; Coco wie KO-ko. Jeder Name hat bei \"Wer vorkommt\" seinen Hinweis.",
+      "delivery": "Lies für ein einziges Kind, ganz nah, nicht für einen Saal. Halte die Energie von Clip zu Clip sanft und gleichmäßig: Kein Clip soll lauter, schneller oder aufgeregter klingen als die daneben, denn die App spielt sie nacheinander ab.",
+      "characters": "Eine einzige Erzählstimme für alle. Gib den Sätzen jeder Figur einen leichten Hauch ihrer Persönlichkeit (etwas schneller und stolzer für einen Angeber, leiser für jemand Schüchternen), aber keine lustigen Stimmen: Die lassen sich über 50 Clips kaum gleich halten. Der Refrain einer Figur klingt jedes Mal gleich.",
+      "soundWords": "Lies die Lautwörter im Text (mjam, mjam, platsch, wau, wau) verspielt, als Teil des Vorlesens. Keine Geräusche, keine Musik, kein Hintergrund: Das macht die App.",
+      "pauses": "Eine kurze Atempause bei jedem Punkt und vor jeder neuen Figur, die spricht. Bei einer Frage mit zwei Möglichkeiten eine kleine Pause vor dem \"oder\", damit beide gleich verlockend klingen.",
+      "clips": {
+        "title": "Der Titel der Geschichte, wie du ihn vom Buchdeckel vorlesen würdest: langsam, mit ein bisschen Staunen. Nur der Titel.",
+        "page": "Der Text der Seite, genau wie er dasteht.",
+        "fork-page": "Der Text der Seite, genau wie er dasteht. Die Frage danach ist ein eigener Clip: Beende diesen als Aussage und hör dann auf.",
+        "ending-page": "Die letzte Seite eines Weges und die letzten Worte der Geschichte: Gleich danach spielt die App \"Ende!\", und kein Titel folgt. Lies sie wie die letzte Seite eines Gutenachtbuchs: ruhig, im letzten Satz langsamer, und ende auf einem tiefen, warmen, abschließenden Ton, nie nach oben oder wie eine Frage.",
+        "question": "Eine echte, offene Frage an das Kind, warm und neugierig. Bevorzuge keine der beiden Möglichkeiten.",
+        "option": "Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich."
+      },
+      "avoid": [
+        "Musik, Geräusche, Atmosphäre, Hall oder Raumecho",
+        "Atemgeräusche, Schmatzen, Seitenrascheln oder Plopp-Laute in der Datei",
+        "Eine andere Stimme, oder eine hörbar andere Aufnahme oder ein anderes Mikrofon, zwischen Clips derselben Geschichte",
+        "Alles, was nicht im Skript steht: keine Clipnamen, Seitenzahlen, kein Einzählen und keine Wiederholungen in der Datei",
+        "Ein starker regionaler Akzent oder Dialekt",
+        "Die Stimme einer echten Person (ein Schauspieler, eine bekannte Sprecherin, eine berühmte Person) ohne ihre schriftliche Erlaubnis klonen oder nachahmen",
+        "Babysprache, Singsang, Schreien oder gruselige Stimmen für irgendeine Figur"
+      ]
+    },
+    "de-CH": {
+      "status": "proposed",
+      "name": "Warme Erzählstimme aus der Schweiz",
+      "summary": "Eine einzige Stimme für alle Geschichten der App auf Schweizer Hochdeutsch: eine warme, ruhige erwachsene Person aus der Deutschschweiz, die einem Kind zur Schlafenszeit ein Bilderbuch vorliest. Freundlich, mit einem Lächeln in der Stimme und klar; nie singend, kindlich oder theatralisch. Dieselbe Stimme in jedem Clip, damit Tale Time wie eine einzige Person klingt, die vorliest.",
+      "voice": "Eine erwachsene Stimme in einer weichen, mittleren Tonlage, mit einem Lächeln darin. Klare Konsonanten, damit Kinder, die mitlesen, jedem Wort folgen können, während es auf dem Bildschirm aufleuchtet.",
+      "accent": "Schweizer Hochdeutsch: Hochdeutsch, so wie es jemand aus der Deutschschweiz vorliest, mit einem gut hörbaren, warmen Schweizer Akzent (die Sprachmelodie der Deutschschweiz, das ch immer hinten im Hals, ein gerolltes r). Kein Dialekt: Der Text ist Hochdeutsch und wird Wort für Wort so gelesen. Und kein Akzent aus Deutschland: Es soll nach der Schweiz klingen. Namen aus dem Spanischen klingen wie auf Spanisch: Noelia mit drei Silben, no-E-lja, betont auf dem E, nie wie ö; Coco wie KO-ko. Jeder Name hat bei \"Wer vorkommt\" seinen Hinweis.",
+      "delivery": "Lies für ein einziges Kind, ganz nah, nicht für einen Saal. Halte die Energie von Clip zu Clip sanft und gleichmässig: Kein Clip soll lauter, schneller oder aufgeregter klingen als die daneben, denn die App spielt sie nacheinander ab.",
+      "characters": "Eine einzige Erzählstimme für alle. Gib den Sätzen jeder Figur einen leichten Hauch ihrer Persönlichkeit (etwas schneller und stolzer für einen Angeber, leiser für jemand Schüchternen), aber keine lustigen Stimmen: Die lassen sich über 50 Clips kaum gleich halten. Der Refrain einer Figur klingt jedes Mal gleich.",
+      "soundWords": "Lies die Lautwörter im Text (mjam, mjam, platsch, wau, wau) verspielt, als Teil des Vorlesens. Keine Geräusche, keine Musik, kein Hintergrund: Das macht die App.",
+      "pauses": "Eine kurze Atempause bei jedem Punkt und vor jeder neuen Figur, die spricht. Bei einer Frage mit zwei Möglichkeiten eine kleine Pause vor dem \"oder\", damit beide gleich verlockend klingen.",
+      "clips": {
+        "title": "Der Titel der Geschichte, wie du ihn vom Buchdeckel vorlesen würdest: langsam, mit ein bisschen Staunen. Nur der Titel.",
+        "page": "Der Text der Seite, genau wie er dasteht.",
+        "fork-page": "Der Text der Seite, genau wie er dasteht. Die Frage danach ist ein eigener Clip: Beende diesen als Aussage und hör dann auf.",
+        "ending-page": "Die letzte Seite eines Weges und die letzten Worte der Geschichte: Gleich danach spielt die App \"Ende!\", und kein Titel folgt. Lies sie wie die letzte Seite eines Gutenachtbuchs: ruhig, im letzten Satz langsamer, und ende auf einem tiefen, warmen, abschliessenden Ton, nie nach oben oder wie eine Frage.",
+        "question": "Eine echte, offene Frage an das Kind, warm und neugierig. Bevorzuge keine der beiden Möglichkeiten.",
+        "option": "Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich."
+      },
+      "avoid": [
+        "Musik, Geräusche, Atmosphäre, Hall oder Raumecho",
+        "Atemgeräusche, Schmatzen, Seitenrascheln oder Plopp-Laute in der Datei",
+        "Eine andere Stimme, oder eine hörbar andere Aufnahme oder ein anderes Mikrofon, zwischen Clips derselben Geschichte",
+        "Alles, was nicht im Skript steht: keine Clipnamen, Seitenzahlen, kein Einzählen und keine Wiederholungen in der Datei",
+        "Mundart: Der Text ist Hochdeutsch und wird so gelesen, nicht auf Schweizerdeutsch",
+        "Ein Akzent aus Deutschland oder ein ganz neutrales Bühnendeutsch: Man soll hören, dass die Stimme aus der Schweiz kommt",
+        "Die Stimme einer echten Person (ein Schauspieler, eine bekannte Sprecherin, eine berühmte Person) ohne ihre schriftliche Erlaubnis klonen oder nachahmen",
+        "Babysprache, Singsang, Schreien oder gruselige Stimmen für irgendeine Figur"
+      ]
     }
   }
 }

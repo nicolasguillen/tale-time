@@ -4,12 +4,14 @@ from content/style/voice.json (`narrators.<lang>`), the names, refrains and mood
 first language) or translations/<lang>.json (the others). The lines at the end of every story (`app-*`) are requested
 the same way, in content/app/audio/<lang>/, from content/app/narration.json.
 
-A language can be requested once it's here and has a narrator in voice.json; `story check` asks for both.
+A language can be requested once it's here and has a narrator in voice.json; `story check` asks for both. German is
+written once, as Germany writes it (`de`); Swiss Standard German (`de-CH`) is the same wording with ss for ß.
 """
 
 TEXT: dict[str, dict] = {
     "en": {
-        "languages": {"en": "English", "es": "Latin American Spanish"},
+        "languages": {"en": "English", "es": "Latin American Spanish", "de": "German",
+                      "de-CH": "Swiss Standard German"},
         "title": "Requested audio: {title} ({language})",
         "intro": "Every narration clip *{title}* needs in {language}, with its exact script and voice direction. "
                  "**No audio in this project is generated: no text-to-speech and no voice models run in the repo or "
@@ -123,7 +125,8 @@ TEXT: dict[str, dict] = {
         },
     },
     "es": {
-        "languages": {"en": "inglés", "es": "español latinoamericano"},
+        "languages": {"en": "inglés", "es": "español latinoamericano", "de": "alemán",
+                      "de-CH": "alemán estándar suizo"},
         "title": "Narración solicitada: {title} ({language})",
         "intro": "Cada clip de narración que necesita *{title}* en {language}, con su guion exacto y su indicación de "
                  "voz. **En este proyecto no se genera audio: ni texto a voz ni modelos de voz, ni en el repositorio "
@@ -241,7 +244,140 @@ TEXT: dict[str, dict] = {
                            "los finales del cuento.",
         },
     },
+    "de": {
+        "languages": {"en": "Englisch", "es": "lateinamerikanisches Spanisch", "de": "Deutsch",
+                      "de-CH": "Schweizer Hochdeutsch"},
+        "title": "Gewünschte Aufnahmen: {title} ({language})",
+        "intro": "Jeder Erzähl-Clip, den *{title}* auf {language} braucht, mit seinem genauen Skript und der "
+                 "Regieanweisung. **In diesem Projekt wird kein Audio erzeugt: Weder Text-zu-Sprache noch Stimmmodelle "
+                 "laufen im Repository oder in der Pipeline.** Jeder Clip wird außerhalb des Repositorys aufgenommen "
+                 "oder produziert und in diesen Ordner gelegt, genau so benannt wie hier angegeben.",
+        "draft": "**Der Text auf {language} ist ein Entwurf:** Eine Muttersprachlerin oder ein Muttersprachler muss "
+                 "noch jeden Weg lesen (das `review.md` der Geschichte). Nimm ihn auf, sobald die Übersetzung "
+                 "freigegeben ist (`\"status\": \"approved\"` in `translations/{lang}.json`), damit kein Clip zweimal "
+                 "gemacht werden muss.",
+        "generated": "Diese Datei wird erzeugt. Um eine Anfrage zu ändern, bearbeite das `story/{lang}.json` dieser "
+                     "Geschichte (die Wörter), {sources} oder `content/style/voice.json` (die Stimme) und führe dann "
+                     "`cd tools && uv run story assets` aus. Führe es nach dem Abliefern von Dateien noch einmal aus, "
+                     "und die ⬜ werden zu ✅. Die Bilder, in allen Sprachen dieselben, werden in "
+                     "[REQUESTED_ASSETS.md]({assets}) angefragt; alle Geschichten und Sprachen stehen im "
+                     "[Verzeichnis]({index}).",
+        "sources-first": "`bible.json` (Namen und Persönlichkeiten) oder `shots.json` (die Stimmung jeder Seite)",
+        "sources-translation": "`translations/{lang}.json` (Namen, Refrains, Persönlichkeiten und die Stimmung jeder "
+                               "Seite auf {language})",
+        "columns": ["Titel", "Seiten", "Fragen", "Auswahlkarten", "Gesamt"],
+        "folder": "Ordner",
+        "pace": "Tempo",
+        "pace-value": "etwa {wpm} Wörter pro Minute ({band}).",
+        "tone": "Ton",
+        "script": "Skript",
+        "script-value": "{clips} Clips, {words} Wörter, {chars} Zeichen, {duration} insgesamt.",
+        "narrator": "Stimme: {name} ({status})",
+        "status": {"proposed": "vorgeschlagen, noch nicht freigegeben", "approved": "freigegeben"},
+        "narrator-fields": {"voice": "Stimme", "accent": "Akzent", "delivery": "Vortrag", "characters": "Figuren",
+                            "soundWords": "Lautwörter", "pauses": "Pausen"},
+        "narrator-pace": "**Tempo** (Wörter pro Minute; lieber langsamer als schneller): {pace}.",
+        "never": "**Nie, in keinem Clip:**",
+        "delivery": "Abliefern",
+        "delivery-rules": [
+            "**Benenne** jede Datei nach ihrer Clip-ID, in diesem Ordner: `<Clip-ID>.wav` (oder `.flac` / `.m4a`).",
+            "**Eine Stimme** für die ganze Geschichte, wenn möglich in einer Sitzung, damit jeder Clip gleich klingt.",
+            "**Zeitmarken für die Wörter sind nicht nötig.** Die Pipeline richtet jeden Clip an seinem Text aus, um die "
+            "Wörter aufleuchten zu lassen (docs/archive/plan-v1.md §5.2, Schritt 8).",
+            "**Beim Verpacken** werden die abgelieferten Dateien in Mono-AAC `.m4a` mit etwa 64 kbps umgewandelt und "
+            "die Lautheit angeglichen. Sonst ändert sich nichts: keine Schnitte, keine Effekte.",
+            "**Lizenzen**: Bewahre die Freigabe oder Lizenz jeder Stimme bei den Dateien auf (die schriftliche "
+            "Freigabe der aufgenommenen Person oder die Bedingungen eines Stimmwerkzeugs, die den Vertrieb in einer "
+            "kommerziellen App erlauben), und vermerke die Herkunft im `provenance.json` der Geschichte.",
+        ],
+        "tech-header": "| | Jeder Clip |",
+        "tech": [
+            ("Format", "WAV (bevorzugt) oder FLAC. AAC `.m4a` mit 128 kbps oder mehr nur, wenn nichts anderes geht."),
+            ("Kanäle", "Mono."),
+            ("Abtastrate und Bittiefe", "48 kHz (44,1 kHz geht auch), 24 Bit (16 Bit geht auch)."),
+            ("Lautheit", "Etwa −16 LUFS integriert, True Peak höchstens −1 dBTP, derselbe Pegel in jedem Clip. Das "
+                         "letzte dB gleicht das Verpacken an."),
+            ("Stille", "Etwa 0,3 s vor dem ersten Wort und 0,5 s nach dem letzten. Kein Ausblenden über einem Wort."),
+            ("Raum", "Ruhig und trocken: kein Brummen, Rauschen, Echo oder Hall (Grundrauschen unter etwa −60 dBFS)."),
+            ("Inhalt", "Genau das Skript seines Eintrags, einmal gelesen, und sonst nichts."),
+        ],
+        "who": "Wer vorkommt",
+        "who-intro": "Zuerst die Namen, dann wie die Sätze jeder Figur die Erzählstimme färben sollen.",
+        "say": "gesprochen: {pronounce}",
+        "refrain": "Refrain, jedes Mal gleich: \"{refrain}\"",
+        "clips": "Clips",
+        "clips-intro": "In Lesereihenfolge. Die Frage einer Seite mit Auswahl und ihre zwei Auswahlkarten folgen nach "
+                       "der Seite.",
+        "kinds": {"title": "Titel", "page": "Seite", "question": "Frage", "option": "Auswahlkarte"},
+        "page-fork": "Seite (vor einer Auswahl)",
+        "page-ending": "Seite (ein Ende)",
+        "file": "Datei",
+        "file-or": "(oder `.flac` / `.m4a`)",
+        "again": "**Neu aufnehmen:** Der Text hat sich seit dieser Aufnahme geändert. Das Skript unten ist das neue.",
+        "direction": "Regie",
+        "mood": "Stimmung: {mood}.",
+        "question": "Die zwei Möglichkeiten: \"{a}\" oder \"{b}\".",
+        "option": "Karte {letter} zu *{question}* Die andere Karte: \"{other}\".",
+        "length": "Länge",
+        "length-value": "{words} {unit}, {duration}.",
+        "word": ("Wort", "Wörter"),
+        "seconds": "etwa {n} s",
+        "minutes": "etwa {n} min",
+        "bands": {"2-5": "2 bis 5 Jahre", "2-3": "2 bis 3 Jahre", "4-5": "4 bis 5 Jahre", "6-8": "6 bis 8 Jahre"},
+        "thousands": ".",
+        "app-title": "Gewünschte Aufnahmen: das Ende jeder Geschichte ({language})",
+        "app-intro": "Die Sätze, die die Stimme am Ende jeder Geschichte der App sagt, auf {language}, mit ihrem "
+                     "genauen Skript und der Regieanweisung. Sie sind für jede Geschichte gleich, also werden sie "
+                     "einmal aufgenommen, nicht pro Geschichte, mit derselben Stimme wie die Geschichten: Das Ende eines "
+                     "Buches soll klingen wie der Rest. **In diesem Projekt wird kein Audio erzeugt: Weder "
+                     "Text-zu-Sprache noch Stimmmodelle laufen im Repository oder in der Pipeline.** Jeder Clip wird "
+                     "außerhalb des Repositorys aufgenommen oder produziert und in diesen Ordner gelegt, genau so "
+                     "benannt wie hier angegeben.",
+        "app-generated": "Diese Datei wird erzeugt. Um eine Anfrage zu ändern, bearbeite `content/app/narration.json` "
+                         "(die Skripte und Anweisungen, in allen Sprachen) oder `content/style/voice.json` (die Stimme) "
+                         "und führe dann `cd tools && uv run story assets` aus. Führe es nach dem Abliefern von Dateien "
+                         "noch einmal aus, und die ⬜ werden zu ✅. Alle Geschichten und Sprachen stehen im "
+                         "[Verzeichnis]({index}).",
+        "app-pace": "etwa {wpm} Wörter pro Minute, das langsamste Tempo ({band}): Diese Sätze schließen jede "
+                    "Geschichte ab, für jedes Alter.",
+        "app-delivery-rules": [
+            "**Benenne** jede Datei nach ihrer Clip-ID, in diesem Ordner: `<Clip-ID>.wav` (oder `.flac` / `.m4a`).",
+            "**Dieselbe Stimme wie die Geschichten** in dieser Sprache, mit demselben Klang, demselben Mikrofon und "
+            "demselben Pegel wie ihre Clips: Die App spielt diese gleich nach der letzten Seite einer Geschichte.",
+            "**Beim Verpacken** werden die abgelieferten Dateien in Mono-AAC `.m4a` mit etwa 64 kbps umgewandelt und "
+            "die Lautheit angeglichen. Sonst ändert sich nichts: keine Schnitte, keine Effekte.",
+            "**Lizenzen**: Wie bei den Geschichten: Bewahre die Freigabe oder Lizenz jeder Stimme bei den Dateien auf "
+            "(die schriftliche Freigabe der aufgenommenen Person oder die Bedingungen eines Stimmwerkzeugs, die den "
+            "Vertrieb in einer kommerziellen App erlauben).",
+        ],
+        "app-clips-intro": "In der Reihenfolge, in der die App sie am Ende einer Geschichte spielt: zuerst `the-end`, "
+                           "dann `more-endings` oder `all-endings`, nie beide.",
+        "app-kinds": {"the-end": "\"Ende\"", "more-endings": "Noch mehr Enden zu finden",
+                      "all-endings": "Jedes Ende gefunden"},
+        "when": "Wann",
+        "app-when": {
+            "the-end": "Wenn \"Ende\" auf dem Schlussbildschirm erscheint, gleich nach der letzten Seite einer "
+                       "Geschichte.",
+            "more-endings": "Nach \"Ende\", sobald die Abzeichen der Enden zu sehen sind, solange die Geschichte noch "
+                            "Enden hat, die das Kind nicht gefunden hat: Die Abzeichen mit \"?\" sind diese Enden.",
+            "all-endings": "Nach \"Ende\", statt `more-endings`, wenn das Kind jedes Ende der Geschichte gefunden hat.",
+        },
+    },
 }
+
+
+def _swiss(value):
+    """Swiss Standard German writes ss, never ß (plan.md §8)."""
+    if isinstance(value, str):
+        return value.replace("ß", "ss")
+    if isinstance(value, dict):
+        return {key: _swiss(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return type(value)(_swiss(item) for item in value)
+    return value
+
+
+TEXT["de-CH"] = {**_swiss(TEXT["de"]), "thousands": "’"}  # Switzerland groups digits with an apostrophe: 17’000
 
 
 def text(lang: str) -> dict:

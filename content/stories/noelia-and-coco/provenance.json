@@ -216,6 +216,22 @@
         "cover"
       ],
       "notes": "The cover made again: the first one put Noelia's head almost at the top edge with the bottom third an empty lawn, top-heavy on the shelf. The shot was rewritten first (medium-wide, headroom of sky and leaves above her head and the ball, the pair in the middle, calm lawn only in the bottom quarter). Codex made two takes from the request with its four references; Claude reviewed both against the shot and the sheets and took the first (Coco looking up at the ball; in both Noelia looks at the ball rather than down at Coco). Scaled proportionally from 1086×1448 to 1200×1600 with sips. No edits or crops."
+    },
+    {
+      "step": "translate",
+      "prompt": "translate@4",
+      "craft": [
+        "values@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-06",
+      "languages": [
+        "de",
+        "de-CH"
+      ],
+      "notes": "Translated from Spanish into German as Germany writes it (de) and Swiss Standard German (de-CH), as the user asked: the Swiss text is the German one with ss and seven Swiss words (Guetzli, wischen, Finken, Schlamm, Schoggihund, nachschauen), read by a narrator with a Swiss accent, not dialect. Noelia and Coco keep their Spanish pronunciation (no-E-lja, KO-ko) through pronounce hints and the narrators' accent. Drafts, waiting for a native read-through of every path in each."
     }
   ]
 }

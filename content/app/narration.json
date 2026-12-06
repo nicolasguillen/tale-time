@@ -26,5 +26,33 @@
       "script": "¡Encontraste todos los finales de este cuento! Espero que te hayan gustado mucho.",
       "direction": "Con orgullo y calidez, un verdadero \"¡muy bien!\" por encontrarlos todos, y luego cariñosa y sincera, como quien acaba de compartir sus cuentos favoritos."
     }
+  },
+  "de": {
+    "the-end": {
+      "script": "Ende!",
+      "direction": "Fröhlich, wie wenn man das Ende einer schönen Geschichte feiert: hell und warm, mit einem Lächeln in der Stimme, nie laut oder in die Länge gezogen, und danach eine kleine Pause."
+    },
+    "more-endings": {
+      "script": "Diese Geschichte geht auch noch anders aus! Tipp auf ein Fragezeichen und such ein anderes Ende! Und es warten noch mehr Geschichten auf dich.",
+      "direction": "Eine verspielte Einladung, weiterzusuchen, nie Werbung: neugierig und hell beim Fragezeichen, eine kleine Pause vor dem \"Und\", dann warm bei den anderen Geschichten."
+    },
+    "all-endings": {
+      "script": "Du hast jedes Ende dieser Geschichte gefunden! Ich hoffe, sie hat dir gut gefallen.",
+      "direction": "Stolz und warm, ein echtes \"Gut gemacht!\", weil das Kind alle gefunden hat, dann zärtlich und ehrlich, wie jemand, der gerade seine Lieblingsgeschichten geteilt hat."
+    }
+  },
+  "de-CH": {
+    "the-end": {
+      "script": "Ende!",
+      "direction": "Fröhlich, wie wenn man das Ende einer schönen Geschichte feiert: hell und warm, mit einem Lächeln in der Stimme, nie laut oder in die Länge gezogen, und danach eine kleine Pause."
+    },
+    "more-endings": {
+      "script": "Diese Geschichte geht auch noch anders aus! Tipp auf ein Fragezeichen und such ein anderes Ende! Und es warten noch mehr Geschichten auf dich.",
+      "direction": "Eine verspielte Einladung, weiterzusuchen, nie Werbung: neugierig und hell beim Fragezeichen, eine kleine Pause vor dem \"Und\", dann warm bei den anderen Geschichten."
+    },
+    "all-endings": {
+      "script": "Du hast jedes Ende dieser Geschichte gefunden! Ich hoffe, sie hat dir gut gefallen.",
+      "direction": "Stolz und warm, ein echtes \"Gut gemacht!\", weil das Kind alle gefunden hat, dann zärtlich und ehrlich, wie jemand, der gerade seine Lieblingsgeschichten geteilt hat."
+    }
   }
 }

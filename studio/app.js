@@ -29,7 +29,8 @@ import { excerpt, highlight, kind, layout, position, treeHtml } from "./tree.js"
 const LANGS = {
   es: { name: "Español", flag: "🇲🇽" },
   en: { name: "English", flag: "🇺🇸" },
-  de: { name: "Deutsch", flag: "🇨🇭" },
+  de: { name: "Deutsch", flag: "🇩🇪" },
+  "de-CH": { name: "Deutsch (Schweiz)", flag: "🇨🇭" },
 };
 
 const STRINGS = {
@@ -200,7 +201,7 @@ const STRINGS = {
       notes: (t) => `Mira las notas de “${t}”`,
     },
     copy: "Copiar", copied: "Copiado",
-    langIn: { es: "español", en: "inglés", de: "alemán" },
+    langIn: { es: "español", en: "inglés", de: "alemán", "de-CH": "alemán de Suiza" },
     original: "original",
     approveText: (l) => `Aprobar el texto en ${l}`,
     approveTextHint: (l) => `Cuando hayas leído cada camino en ${l} y esté bien.`,
@@ -387,7 +388,7 @@ const STRINGS = {
       notes: (t) => `Look at the notes on “${t}”`,
     },
     copy: "Copy", copied: "Copied",
-    langIn: { es: "Spanish", en: "English", de: "German" },
+    langIn: { es: "Spanish", en: "English", de: "German", "de-CH": "Swiss Standard German" },
     original: "original",
     approveText: (l) => `Approve the text in ${l}`,
     approveTextHint: (l) => `Once you've read every path in ${l} and it's right.`,

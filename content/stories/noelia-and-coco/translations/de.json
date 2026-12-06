@@ -1,0 +1,75 @@
+{
+  "language": "de",
+  "from": "es",
+  "status": "draft",
+  "pitch": "Noelia, ein neugieriges Mädchen mit großen braunen Augen und langen Haaren, die immer fliegen, zeigt im Garten, was ihr kleiner weißer Hund Coco kann: Sitz, Platz, und jetzt sein bestes Kunststück, den Ball holen. Aber Noelias Wurf schickt den Ball dahin, wo er nicht hingehört. Entweder rollt er übers Gras unter Cocos Hundehütte, wo Coco nicht hinkommt, und Noelia fegt ihn mit dem Besen heraus. Oder er fliegt ganz hoch und landet, platsch, im Matsch; Coco springt hinterher und kommt als brauner Hund wieder heraus, also bekommt er von Noelia ein Schaumbad. Hoppla!",
+  "tone": [
+    "verspielt",
+    "gemütlich"
+  ],
+  "cast": {
+    "noelia": {
+      "name": "Noelia",
+      "pronounce": "no-E-lja, drei Silben wie auf Spanisch, betont auf dem E; o und e getrennt, nie wie ö, also nie Nölia",
+      "personality": "Fantasievoll, freundlich und neugierig auf alles. Sie schaut sich ganz genau an, was um sie herum passiert, am liebsten Tiere. Sie klettert gern (darum fliegen ihre langen Haare immer), hilft Mama beim Kochen, ist gern bei Papa, wenn er mit seinem Werkzeug etwas Besonderes macht, geht mit ihrem Opa spazieren und liebt schöne Geschichten, jeden Abend eine andere. Ihre lustige Schwäche: Ihre Fantasie ist schneller als sie. Bevor sie richtig hingeschaut hat, ist sie sicher, dass ein Rätsel etwas Riesiges ist, und die echte Antwort ist immer kleiner und noch wunderbarer. Sie findet es selbst heraus, mit ihren Augen und ihrer Lupe.",
+      "refrain": "Was macht er wohl? Los, Coco! ... Wo ist er wohl? Komm, wir sehen nach!"
+    },
+    "coco": {
+      "name": "Coco",
+      "pronounce": "KO-ko, wie auf Spanisch: betont auf dem ersten o",
+      "personality": "Noelias kleiner weißer Hund, ein Junge, immer dicht hinter ihr und immer zu einem Streich aufgelegt. Er spricht nicht: Er sagt alles mit einem \"Wau!\", mit den Ohren und mit dem Schwanz. Er kann Kunststücke (\"Sitz!\", \"Platz!\" und den Ball holen) und macht sie stolz für ein Leckerli. Was ihm gefällt, versteckt er in seinen Geheimverstecken: unter dem Sofa im Wohnzimmer und unter seiner Hundehütte im Garten. Er ist nie absichtlich frech und bekommt nie Ärger: Über seine Streiche lachen alle.",
+      "refrain": "Wau, wau!"
+    },
+    "ball": {
+      "name": "der Ball"
+    },
+    "dog-biscuits": {
+      "name": "die Leckerli"
+    },
+    "magnifying-glass": {
+      "name": "Noelias Lupe"
+    },
+    "broom": {
+      "name": "der Besen"
+    },
+    "slipper": {
+      "name": "der Hausschuh"
+    },
+    "washtub": {
+      "name": "die Wanne"
+    }
+  },
+  "glossary": {
+    "el jardín": "der Garten",
+    "el pasto": "das Gras",
+    "la casita de Coco": "Cocos Hundehütte, kurz: die Hütte",
+    "el barro": "der Matsch",
+    "truco": "Kunststück (Erstes Kunststück, Zweites Kunststück, Cocos bestes Kunststück)",
+    "¡Coco, sentado!": "Coco, Sitz!",
+    "¡Coco, acostado!": "Coco, Platz!",
+    "traer la pelota": "den Ball holen",
+    "¡Muy bien, Coco!": "Gut gemacht, Coco!",
+    "una galleta": "ein Leckerli",
+    "¡Ñam, ñam!": "Mjam, mjam!",
+    "¡Guau, guau!": "Wau, wau!",
+    "barrer": "fegen",
+    "la pantufla": "der Hausschuh",
+    "el tesoro secreto de Coco": "Cocos geheimer Schatz",
+    "¡plaf!": "Platsch!",
+    "¡Uy!": "Hoppla!",
+    "un perrito de chocolate": "ein kleiner Schokohund",
+    "un baño de burbujas": "ein Schaumbad",
+    "Frota, frota, splash, splash": "Rubbel, rubbel, plitsch, platsch"
+  },
+  "moods": {
+    "p01-coco": "munter, fröhlich, ein Hallo",
+    "p02-sit": "stolz, lieb",
+    "p03-lie-down": "albern, zum Kichern",
+    "p04-fetch": "aufgeregt, bereit, gespannt, was jetzt passiert",
+    "p05a-doghouse": "neugierig, lustig",
+    "e1-broom": "stolz, gemütlich, glücklich",
+    "p05b-mud": "verspielte Vorfreude",
+    "p06b-muddy": "überrascht, lustig, ein Hoppla",
+    "e2-bubble-bath": "albern, zum Kichern, glücklich"
+  }
+}

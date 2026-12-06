@@ -4,7 +4,7 @@
   "description": "content/app/narration.json: the lines the narrator says at the end of every story, the same for every story, so they're recorded once per language, not per story. One entry per language, written in that language, said by that language's narrator (content/style/voice.json); every narrator has one. Rendered into content/app/audio/<lang>/REQUESTED_AUDIO.md; the delivered clips go next to it and are published in the catalog's `narration` (schema/published-catalog.schema.json). The app plays them by these clip ids. See docs/story-format.md, \"Narration clips\".",
   "type": "object",
   "minProperties": 1,
-  "propertyNames": { "pattern": "^[a-z]{2,3}$" },
+  "propertyNames": { "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
   "additionalProperties": { "$ref": "#/$defs/language" },
   "$defs": {
     "language": {

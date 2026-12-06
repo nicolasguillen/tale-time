@@ -348,6 +348,24 @@ def test_a_language_needs_a_narrator_and_a_sheet_for_it_must_be_one_of_the_story
                                       ("bible-title", WARNING)}
 
 
+def test_swiss_standard_german_is_written_with_ss_never_sharp_s(tmp_path):
+    import json
+
+    from storytool.check import check_folder
+    folder = fox_copy(tmp_path)
+    story = json.loads((folder / "story" / "en.json").read_text())
+    story.update(language="de-CH", translatedFrom="en", title="Der Fuchs und die grosse Laterne")
+    (folder / "story" / "de-CH.json").write_text(json.dumps(story, ensure_ascii=False))
+    sheet = json.loads((folder / "translations" / "es.json").read_text())
+    sheet["language"] = "de-CH"
+    (folder / "translations" / "de-CH.json").write_text(json.dumps(sheet, ensure_ascii=False))
+    assert ("swiss-spelling", WARNING) not in language_codes(folder)
+    story["title"] = "Der Fuchs und die große Laterne"
+    (folder / "story" / "de-CH.json").write_text(json.dumps(story, ensure_ascii=False))
+    assert [i.message for i in check_folder(folder) if i.code == "swiss-spelling"] == [
+        "story/de-CH.json: Swiss Standard German writes ss, never ß (große)"]
+
+
 def test_the_narrators_pass_their_schema():
     from storytool.check import check_voice
     voice = load_json(ROOT / "content" / "style" / "voice.json")
@@ -460,7 +478,7 @@ def test_the_app_narration_has_exactly_the_three_lines_each_with_words():
     doc["es"]["the-end"]["script"] = ""
     assert narration_codes(doc) == {("schema", ERROR)}
     doc = copy.deepcopy(NARRATION)
-    doc["en-US"] = doc["en"]
+    doc["en_US"] = doc["en"]  # a region is written en-US (de-CH), never with an underscore
     assert narration_codes(doc) == {("schema", ERROR)}
 
 
@@ -477,7 +495,7 @@ def test_app_clips_not_delivered_are_requests_and_warnings_when_strict(tmp_path)
     (tmp_path / "audio" / "es").mkdir(parents=True)
     (tmp_path / "audio" / "es" / "the-end.wav").write_bytes(b"")
     found = check_app_narration(NARRATION, NARRATORS, tmp_path)
-    assert [(i.code, i.level) for i in found] == [("app-audio-missing", REQUEST)] * 2
+    assert [(i.code, i.level) for i in found] == [("app-audio-missing", REQUEST)] * len(NARRATION)
     assert "app narration 'es': 1 of 3 clips delivered" in found[1].message
     assert {i.level for i in check_app_narration(NARRATION, NARRATORS, tmp_path, strict=True)} == {WARNING}
     for lang in NARRATION:
