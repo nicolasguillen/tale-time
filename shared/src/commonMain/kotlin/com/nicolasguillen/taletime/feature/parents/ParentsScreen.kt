@@ -1,7 +1,6 @@
 package com.nicolasguillen.taletime.feature.parents
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -9,13 +8,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -24,19 +21,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nicolasguillen.taletime.designsystem.ChoiceTile
 import com.nicolasguillen.taletime.designsystem.HomeButton
 import com.nicolasguillen.taletime.designsystem.PillButton
 import com.nicolasguillen.taletime.designsystem.Tale
 import com.nicolasguillen.taletime.designsystem.TaleColors
 import com.nicolasguillen.taletime.designsystem.TaleIcons
-import com.nicolasguillen.taletime.domain.Language
 import com.nicolasguillen.taletime.domain.TextSize
+import com.nicolasguillen.taletime.feature.LanguageGrid
 import com.nicolasguillen.taletime.i18n.LocalStrings
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -72,20 +68,13 @@ fun ParentsScreen(
 
             Section(strings.language) {
                 Text(strings.languageExplained, style = Tale.type.body)
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    for (language in Language.entries) {
-                        // Each language in its own words, so a parent finds theirs whatever the app speaks now.
-                        Choice(language == state.language, { onEvent(ParentsEvent.SetLanguage(language)) }, Modifier.weight(1f)) { color ->
-                            Text(language.nativeName, style = Tale.type.label, color = color)
-                        }
-                    }
-                }
+                LanguageGrid(state.language, onPick = { onEvent(ParentsEvent.SetLanguage(it)) })
             }
 
             Section(strings.textSize) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     for (size in TextSize.entries) {
-                        Choice(size == state.textSize, { onEvent(ParentsEvent.SetTextSize(size)) }, Modifier.weight(1f)) { color ->
+                        ChoiceTile(size == state.textSize, { onEvent(ParentsEvent.SetTextSize(size)) }, Modifier.weight(1f)) { color ->
                             Text("Aa", style = Tale.type.label.copy(fontSize = (22 * size.scale).sp), color = color)
                         }
                     }
@@ -187,27 +176,6 @@ private fun Subscription(
             Restored.UNAVAILABLE -> strings.storeUnavailable
             null -> null
         }?.let { Text(it, style = Tale.type.small) }
-    }
-}
-
-/** One option of a row of choices (a language, a text size): a big tile, filled in when it's the one picked. */
-@Composable
-private fun Choice(
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    content: @Composable (color: Color) -> Unit,
-) {
-    Box(
-        modifier
-            .height(64.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (selected) TaleColors.NightBlue else TaleColors.Paper)
-            .border(2.dp, if (selected) TaleColors.NightBlue else TaleColors.Line, RoundedCornerShape(16.dp))
-            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        content(if (selected) TaleColors.Cream else TaleColors.Ink)
     }
 }
 

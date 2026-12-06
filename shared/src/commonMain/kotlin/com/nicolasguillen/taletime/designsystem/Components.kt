@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -262,5 +263,30 @@ fun EndingBadge(
                 color = if (inviting) TaleColors.LanternGold else TaleColors.InkSoft,
             )
         }
+    }
+}
+
+/**
+ * One option of a set of choices (a language, a text size): a big tile, filled in when it's the one picked. At least
+ * 64 dp tall, taller when its content needs it.
+ */
+@Composable
+fun ChoiceTile(
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    content: @Composable (color: Color) -> Unit,
+) {
+    val shape = RoundedCornerShape(16.dp)
+    Box(
+        modifier
+            .heightIn(min = 64.dp)
+            .clip(shape)
+            .background(if (selected) TaleColors.NightBlue else TaleColors.Paper)
+            .border(2.dp, if (selected) TaleColors.NightBlue else TaleColors.Line, shape)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        content(if (selected) TaleColors.Cream else TaleColors.Ink)
     }
 }

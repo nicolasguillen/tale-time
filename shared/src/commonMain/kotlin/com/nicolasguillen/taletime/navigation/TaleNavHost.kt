@@ -1,5 +1,6 @@
 package com.nicolasguillen.taletime.navigation
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.EnterTransition
@@ -9,6 +10,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -16,6 +18,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,6 +36,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.nicolasguillen.taletime.designsystem.TaleColors
+import com.nicolasguillen.taletime.domain.Settings
+import com.nicolasguillen.taletime.domain.SettingsRepository
 import com.nicolasguillen.taletime.feature.BookTransit
 import com.nicolasguillen.taletime.feature.CoverCamera
 import com.nicolasguillen.taletime.feature.INTO_BOOK_MILLIS
@@ -43,9 +48,40 @@ import com.nicolasguillen.taletime.feature.cover.CoverRoute
 import com.nicolasguillen.taletime.feature.parents.ParentsRoute
 import com.nicolasguillen.taletime.feature.reader.ReaderRoute
 import com.nicolasguillen.taletime.feature.shelf.ShelfRoute
+import com.nicolasguillen.taletime.feature.welcome.WelcomeRoute
 import com.nicolasguillen.taletime.platform.AgentFlags
 import com.nicolasguillen.taletime.platform.reduceMotion
+import kotlinx.coroutines.flow.map
 import org.koin.compose.koinInject
+
+/**
+ * The first launch's question, which language the stories speak (feature/welcome), then the shelf, which fades in once
+ * it's answered. Until the settings are read, only the paper.
+ */
+@Composable
+fun TaleNavHost(modifier: Modifier = Modifier) {
+    val settings = koinInject<SettingsRepository>()
+    val chosen by remember(settings) { settings.settings.map<Settings, Boolean?> { it.chosenLanguage != null } }
+        .collectAsState(initial = null)
+    AnimatedContent(
+        targetState = chosen,
+        modifier = modifier.fillMaxSize().background(TaleColors.Paper),
+        transitionSpec = {
+            if (initialState == false) {
+                fadeIn(tween(FADE_MILLIS)) togetherWith fadeOut(tween(FADE_MILLIS))
+            } else {
+                EnterTransition.None togetherWith ExitTransition.None
+            }
+        },
+        label = "welcome",
+    ) { state ->
+        when (state) {
+            null -> Unit
+            false -> WelcomeRoute()
+            true -> Books()
+        }
+    }
+}
 
 /**
  * Shelf → cover → reader, and the parents area behind the gate (docs/archive/plan-v1.md §3.1). Between the shelf and a
@@ -53,7 +89,7 @@ import org.koin.compose.koinInject
  * move, and every one when the device asks for less motion, cross-fades.
  */
 @Composable
-fun TaleNavHost(modifier: Modifier = Modifier) {
+private fun Books(modifier: Modifier = Modifier) {
     val nav = rememberNavController()
 
     fun backToShelf() {

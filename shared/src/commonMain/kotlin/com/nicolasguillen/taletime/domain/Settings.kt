@@ -13,13 +13,16 @@ enum class TextSize(
 /**
  * The parents area's settings, kept on the device.
  *
- * @property language the language the app and its stories speak: the one a grown-up picked, or the device's own
- *   until then (when Tale Time speaks it).
+ * @property chosenLanguage the language a grown-up picked: at the first launch (feature/welcome), then in the parents
+ *   area. Null until then: the app asks before it shows the shelf.
  */
 data class Settings(
     val textSize: TextSize = TextSize.MEDIUM,
-    val language: Language = Language.DEFAULT,
-)
+    val chosenLanguage: Language? = null,
+) {
+    /** The language the app and its stories speak: the one picked, or [Language.DEFAULT] until then. */
+    val language: Language get() = chosenLanguage ?: Language.DEFAULT
+}
 
 interface SettingsRepository {
     val settings: Flow<Settings>

@@ -17,9 +17,11 @@ import com.nicolasguillen.taletime.feature.cover.CoverViewModel
 import com.nicolasguillen.taletime.feature.parents.ParentsViewModel
 import com.nicolasguillen.taletime.feature.reader.ReaderViewModel
 import com.nicolasguillen.taletime.feature.shelf.ShelfViewModel
+import com.nicolasguillen.taletime.feature.welcome.WelcomeViewModel
 import com.nicolasguillen.taletime.platform.AgentFlags
 import com.nicolasguillen.taletime.platform.BuildInfo
 import com.nicolasguillen.taletime.platform.LibraryDirectory
+import com.nicolasguillen.taletime.platform.deviceLanguages
 import com.nicolasguillen.taletime.platform.platformModule
 import com.nicolasguillen.taletime.resources.Res
 import kotlinx.coroutines.CoroutineScope
@@ -90,6 +92,7 @@ val featureModule =
             )
         }
         viewModelOf(::ParentsViewModel)
+        viewModel { WelcomeViewModel(settings = get(), library = get(), device = deviceLanguages()) }
     }
 
 /** All Koin modules, in the order they're loaded. */

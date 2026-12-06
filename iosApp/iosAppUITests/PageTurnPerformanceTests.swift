@@ -17,6 +17,16 @@ final class PageTurnPerformanceTests: XCTestCase {
         XCUIDevice.shared.orientation = .portrait
         app.launchArguments = ["-skipReading"]
         app.launch()
+        // A fresh install asks which language to read in before the shelf (feature/welcome).
+        let spanish = any(["Español"])
+        let shelf = any(["Tale Time"])
+        for _ in 0..<40 where !shelf.exists {
+            if spanish.exists {
+                spanish.tap()
+                break
+            }
+            usleep(250_000)
+        }
     }
 
     /// The first element labeled with any of [labels] (the app may speak English or Spanish).

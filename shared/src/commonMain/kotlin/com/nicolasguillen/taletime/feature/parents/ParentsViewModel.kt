@@ -99,7 +99,7 @@ class ParentsViewModel(
     override fun onEvent(event: ParentsEvent) {
         when (event) {
             is ParentsEvent.SetLanguage -> {
-                viewModelScope.launch { settings.update { it.copy(language = event.language) } }
+                viewModelScope.launch { settings.update { it.copy(chosenLanguage = event.language) } }
             }
 
             is ParentsEvent.SetTextSize -> {

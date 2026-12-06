@@ -15,6 +15,7 @@ import kotlin.random.Random
 import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 /**
  * The real Room database (bundled SQLite) and DataStore, end to end. iOS only: on Android, Room needs a Context,
@@ -63,17 +64,21 @@ class LocalStorageTest {
             assertEquals(Settings(), settings.settings.first())
             settings.update { it.copy(textSize = TextSize.LARGE) }
             assertEquals(TextSize.LARGE, settings.settings.first().textSize)
-            settings.update { it.copy(language = Language.ENGLISH) }
-            assertEquals(Language.ENGLISH, settings.settings.first().language)
+            settings.update { it.copy(chosenLanguage = Language.SWISS_GERMAN) }
+            assertEquals(Language.SWISS_GERMAN, settings.settings.first().language)
         }
 
     @Test
-    fun spanishIsTheLanguageUntilAGrownUpPicksOne() =
+    fun noLanguageIsChosenUntilAGrownUpPicksOne() =
         runTest {
             val settings = DataStoreSettingsRepository(createPreferencesDataStore(settingsPath, backgroundScope))
-            assertEquals(Language.SPANISH, settings.settings.first().language)
-            settings.update { it.copy(language = Language.ENGLISH) }
+            assertNull(settings.settings.first().chosenLanguage, "the first launch asks")
+            assertEquals(Language.SPANISH, settings.settings.first().language, "the default meanwhile")
+            settings.update { it.copy(textSize = TextSize.LARGE) }
+            assertNull(settings.settings.first().chosenLanguage, "another setting isn't a pick")
+            // Spanish, the default, is a pick too: the first launch doesn't ask again.
+            settings.update { it.copy(chosenLanguage = Language.SPANISH) }
             settings.update { it.copy(textSize = TextSize.MEDIUM) }
-            assertEquals(Language.ENGLISH, settings.settings.first().language, "a grown-up's pick stays")
+            assertEquals(Language.SPANISH, settings.settings.first().chosenLanguage, "a grown-up's pick stays")
         }
 }

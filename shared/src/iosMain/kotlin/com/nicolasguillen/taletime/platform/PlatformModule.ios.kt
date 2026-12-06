@@ -26,7 +26,6 @@ import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSURL
 import platform.Foundation.NSURLIsExcludedFromBackupKey
 import platform.Foundation.NSUserDomainMask
-import platform.Foundation.preferredLanguages
 import kotlin.experimental.ExperimentalNativeApi
 import kotlin.native.Platform
 

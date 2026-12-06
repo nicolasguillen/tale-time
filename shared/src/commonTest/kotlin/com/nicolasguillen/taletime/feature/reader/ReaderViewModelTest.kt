@@ -278,7 +278,7 @@ class ReaderViewModelTest {
         kotlinx.coroutines.test.runTest {
             val vm = reader()
             vm.onEvent(ReaderEvent.Next)
-            settings.update { it.copy(language = Language.SPANISH) }
+            settings.update { it.copy(chosenLanguage = Language.SPANISH) }
             assertEquals("Pip saw two doors.", vm.page.text)
             assertEquals("Tiny", vm.state.value.title)
         }

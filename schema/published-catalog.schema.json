@@ -27,13 +27,13 @@
   },
   "$defs": {
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
-    "lang": { "type": "string", "pattern": "^[a-z]{2,3}$" },
+    "lang": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
     "file": {
       "type": "object",
       "additionalProperties": false,
       "required": ["file", "bytes", "sha256"],
       "properties": {
-        "file": { "type": "string", "pattern": "^[a-z0-9-]+-[0-9a-f]{10}\\.(json|webp|m4a)$", "description": "A file named after its contents, in the story's folder (stories/<channel>/<id>/) or, for the catalog's narration, in app/ (stories/<channel>/app/)." },
+        "file": { "type": "string", "pattern": "^[A-Za-z0-9-]+-[0-9a-f]{10}\\.(json|webp|m4a)$", "description": "A file named after its contents, in the story's folder (stories/<channel>/<id>/) or, for the catalog's narration, in app/ (stories/<channel>/app/)." },
         "bytes": { "type": "integer", "minimum": 1 },
         "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
       }

@@ -60,6 +60,10 @@ data class Strings(
     val erase: String,
     // Languages
     val storyLanguage: String,
+    /** The first launch's question, over a flag for each language (feature/welcome). */
+    val welcomeAsk: String,
+    /** Under it: where a grown-up changes the language later. */
+    val welcomeLater: String,
     // Parents area
     val language: String,
     val languageExplained: String,
@@ -93,10 +97,10 @@ data class Strings(
 )
 
 /** The numbers the parental gate writes out, 3 to 9. */
-private fun numberWords(vararg words: String): (Int) -> String = { n -> words.getOrNull(n - 3) ?: n.toString() }
+internal fun numberWords(vararg words: String): (Int) -> String = { n -> words.getOrNull(n - 3) ?: n.toString() }
 
 /** "1.3 MB", "12 MB", with the language's decimal mark: at least 0.1 MB, whole megabytes from 10 MB. */
-private fun megabytes(decimal: Char): (Long) -> String =
+internal fun megabytes(decimal: Char): (Long) -> String =
     { bytes ->
         val tenths = ((bytes + 50_000) / 100_000).coerceAtLeast(1)
         if (tenths >= 100) "${(tenths + 5) / 10} MB" else "${tenths / 10}$decimal${tenths % 10} MB"
@@ -145,6 +149,8 @@ val EnglishStrings =
         times = { a, b -> "${englishNumber(a)} times ${englishNumber(b)}" },
         erase = "Erase",
         storyLanguage = "Story language",
+        welcomeAsk = "Which language shall we read in?",
+        welcomeLater = "You can change it later, in “For grown-ups”.",
         language = "Language",
         languageExplained =
             "The app's words, and the language a new story is read in first. Each story can switch to another of its " +
@@ -231,6 +237,8 @@ val SpanishStrings =
         times = { a, b -> "${spanishNumber(a)} por ${spanishNumber(b)}" },
         erase = "Borrar",
         storyLanguage = "Idioma del cuento",
+        welcomeAsk = "¿En qué idioma leemos?",
+        welcomeLater = "Puedes cambiarlo más tarde, en “Para adultos”.",
         language = "Idioma",
         languageExplained =
             "Las palabras de la app y el idioma en que se lee primero un cuento nuevo. Cada cuento puede cambiar a " +
@@ -284,6 +292,8 @@ fun stringsFor(language: Language): Strings =
     when (language) {
         Language.ENGLISH -> EnglishStrings
         Language.SPANISH -> SpanishStrings
+        Language.GERMAN -> GermanStrings
+        Language.SWISS_GERMAN -> SwissGermanStrings
     }
 
 /** The app's words in the language Tale Time speaks right now. */

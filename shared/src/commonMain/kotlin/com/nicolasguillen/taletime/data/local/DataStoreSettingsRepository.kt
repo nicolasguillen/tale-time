@@ -36,8 +36,8 @@ class DataStoreSettingsRepository(
             val current = prefs.toSettings()
             val next = transform(current)
             prefs[Keys.textSize] = next.textSize.name
-            // Only a real choice is kept: the default stays a default, not a pick.
-            if (next.language != current.language) prefs[Keys.language] = next.language.code
+            // Only a real choice is kept: until a grown-up picks one, there's none, and the first launch asks.
+            next.chosenLanguage?.let { prefs[Keys.language] = it.code }
         }
     }
 
@@ -45,7 +45,7 @@ class DataStoreSettingsRepository(
         val defaults = Settings()
         return Settings(
             textSize = TextSize.entries.firstOrNull { it.name == this[Keys.textSize] } ?: defaults.textSize,
-            language = Language.of(this[Keys.language]) ?: defaults.language,
+            chosenLanguage = Language.of(this[Keys.language]),
         )
     }
 

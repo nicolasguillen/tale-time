@@ -2,8 +2,8 @@ import XCTest
 
 /// Walks the whole app the way a child and a grown-up would: the shelf, Noelia's cover (subscribed in the Test Store from
 /// its locked tile if this simulator isn't yet, its download and its language cog), a play-through to an ending
-/// (turning the device on the way), a "?" badge back toward another ending, the parental gate and the parents area, in Spanish, the app's
-/// language until a grown-up picks one (domain/Language). It fails if the app crashes.
+/// (turning the device on the way), a "?" badge back toward another ending, the parental gate and the parents area, in Spanish
+/// (picked at the first launch's question on a fresh install). It fails if the app crashes.
 final class WalkthroughTests: XCTestCase {
     private let app = XCUIApplication()
 
@@ -16,6 +16,19 @@ final class WalkthroughTests: XCTestCase {
         app.launchArguments += ["-purchases"]
         #endif
         app.launch()
+        answerTheFirstLaunch()
+    }
+
+    /// A fresh install asks which language to read in before the shelf (feature/welcome): these tests read in Spanish.
+    private func answerTheFirstLaunch() {
+        let spanish = element("Español")
+        for _ in 0..<40 where !shelf.exists {
+            if spanish.exists {
+                spanish.tap()
+                return
+            }
+            usleep(250_000)
+        }
     }
 
     /// The tests that buy need RevenueCat in the build: `TALETIME_PURCHASES=YES xcodegen generate`.
@@ -98,6 +111,32 @@ final class WalkthroughTests: XCTestCase {
         tap("Sí, olvidar")
         tap("Volver a los cuentos")
         XCTAssertTrue(shelf.waitForExistence(timeout: 5))
+    }
+
+    /// The parents area lists every language with its flag and in its own words: Swiss Standard German switches the
+    /// app's words (written with ss) at once, on the shelf too, then Spanish switches them back.
+    func testTheParentsAreaSwitchesTheAppsLanguage() {
+        tap("Para adultos", timeout: 20)
+        passTheGate()
+        tap("Deutsch (Schweiz)", timeout: 10)
+        XCTAssertTrue(element("Für Erwachsene").waitForExistence(timeout: 5), "The parents area isn't in Swiss Standard German")
+        XCTAssertTrue(element("Schriftgrösse").exists, "Swiss Standard German writes ss, never ß")
+        keepScreenshot("Parents area in Swiss Standard German")
+        tap("Zurück zum Regal")
+        XCTAssertTrue(shelf.waitForExistence(timeout: 5))
+        keepScreenshot("Shelf in Swiss Standard German")
+        tap("Für Erwachsene")
+        passTheGate(words: ["drei": 3, "vier": 4, "fünf": 5, "sechs": 6, "sieben": 7, "acht": 8, "neun": 9], times: " mal ")
+        tap("Español", timeout: 10)
+        XCTAssertTrue(element("Para adultos").waitForExistence(timeout: 5), "Back in Spanish")
+        tap("Volver a los cuentos")
+    }
+
+    private func keepScreenshot(_ name: String) {
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = name
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
     }
 
     /// Restore purchases, in the parents area, asks RevenueCat (its Test Store, in a debug build) and says whether the
@@ -305,12 +344,15 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(shelf.waitForExistence(timeout: 20), "The paywall didn't close after the purchase")
     }
 
-    /// Answers the parental gate: a multiplication written in Spanish words, typed on its number pad.
-    private func passTheGate() {
-        let question = app.staticTexts.matching(NSPredicate(format: "label CONTAINS ' por '")).firstMatch
+    /// Answers the parental gate: a multiplication written in words (Spanish unless [words] and [times] say otherwise),
+    /// typed on its number pad.
+    private func passTheGate(
+        words: [String: Int] = ["tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9],
+        times: String = " por "
+    ) {
+        let question = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", times)).firstMatch
         XCTAssertTrue(question.waitForExistence(timeout: 5))
-        let words = ["tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7, "ocho": 8, "nueve": 9]
-        let parts = question.label.components(separatedBy: " por ")
+        let parts = question.label.components(separatedBy: times)
         let answer = String(words[parts[0]]! * words[parts[1]]!)
         for digit in answer { tap(String(digit)) }
     }
