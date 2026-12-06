@@ -21,8 +21,18 @@ struct ComposeView: UIViewControllerRepresentable {
 }
 
 struct ContentView: View {
+    #if DEBUG
+    /// An agent taking the store screenshots (`-hideSystemBars`, docs/releases.md, "Store screenshots"): no status bar,
+    /// and the home indicator hides until the screen is touched.
+    private static let bare = ProcessInfo.processInfo.arguments.contains("-hideSystemBars")
+    #else
+    private static let bare = false
+    #endif
+
     var body: some View {
         ComposeView()
             .ignoresSafeArea()
+            .statusBarHidden(Self.bare)
+            .persistentSystemOverlays(Self.bare ? .hidden : .automatic)
     }
 }

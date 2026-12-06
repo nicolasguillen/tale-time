@@ -39,6 +39,12 @@ class BuildInfo(
  * @property purchases the app sells the subscription, through RevenueCat's Test Store, although this version doesn't
  *   ([com.nicolasguillen.taletime.domain.SELLS_SUBSCRIPTION], docs/purchases.md, "Off in v1"). On iOS RevenueCat must
  *   be in the build too ([BuildInfo.revenueCat]).
+ * @property holdReading a page's words stop coming once this share of them (0 to 1) has come, the next one half faded
+ *   in, and the page stays like that: for the store screenshots (docs/releases.md, "Store screenshots").
+ * @property holdFold once a plain page is read, a finger holds its corner this far (0 to 1) along a turn's arc instead
+ *   of letting it fold up, and the page stays mid-turn: for the store screenshots.
+ * @property production the debug build reads the production channel, as the stores' builds do, instead of the draft:
+ *   the store screenshots show what's published.
  */
 class AgentFlags(
     val skipReading: Boolean = false,
@@ -47,6 +53,9 @@ class AgentFlags(
     val openEnding: String? = null,
     val skipGate: Boolean = false,
     val purchases: Boolean = false,
+    val holdReading: Float? = null,
+    val holdFold: Float? = null,
+    val production: Boolean = false,
 )
 
 /**

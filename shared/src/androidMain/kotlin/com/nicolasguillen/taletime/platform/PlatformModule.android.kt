@@ -70,7 +70,9 @@ private var launchedWith = AgentFlags()
  * with `-S`, so the app starts afresh with them: `adb shell am start -S -n com.nicolasguillen.taletime/.MainActivity
  * --ez skipReading true --ez autoTurn true --es openStory noelia-and-the-baby-squirrel`, or `--es openStory
  * noelia-and-the-baby-squirrel --es openEnding e1-up-up-up` to try an ending, `--ez skipGate true` to pass the parental
- * gate without its question, `--ez purchases true` to sell the subscription in RevenueCat's Test Store.
+ * gate without its question, `--ez purchases true` to sell the subscription in RevenueCat's Test Store, `--ef
+ * holdReading 0.8` or `--ef holdFold 0.3` to hold a page still for a screenshot, `--ez production true` to read the
+ * production channel.
  */
 fun takeAgentFlags(intent: Intent) {
     launchedWith =
@@ -81,8 +83,13 @@ fun takeAgentFlags(intent: Intent) {
             openEnding = intent.getStringExtra("openEnding"),
             skipGate = intent.getBooleanExtra("skipGate", false),
             purchases = intent.getBooleanExtra("purchases", false),
+            holdReading = intent.floatOrNull("holdReading"),
+            holdFold = intent.floatOrNull("holdFold"),
+            production = intent.getBooleanExtra("production", false),
         )
 }
+
+private fun Intent.floatOrNull(name: String): Float? = if (hasExtra(name)) getFloatExtra(name, 0f) else null
 
 /** "1.0 (6)": versionName and versionCode. */
 private fun appVersion(context: Context): String {

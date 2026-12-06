@@ -51,3 +51,6 @@ fastlane/test_output/
 # Play listing images (screenshots, and the icon and feature graphic the listing lane copies from content/app/):
 # Play keeps them, and docs/releases.md says how to make them again.
 fastlane/metadata/android/*/images/
+# App Store screenshots, made by `fastlane ios screenshots` (docs/releases.md, "Store screenshots"); their headlines,
+# fastlane/screenshots/captions.json, are in git.
+fastlane/screenshots/*/

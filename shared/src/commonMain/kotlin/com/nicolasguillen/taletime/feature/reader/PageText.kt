@@ -87,28 +87,40 @@ internal val AllRead: State<Long> = Still(Long.MAX_VALUE)
  * negative during the breath before it. While the page is read aloud, it's where the narrator is in the clip
  * ([narrationMillis]), so the words come as they're said and wait while the narration pauses (docs/archive/plan-v1.md §7.4).
  * Otherwise it runs on frames, so it stops while the app is in the background. It runs only while the page is
- * [running]: in front and lying flat. It's saved, so turning the device doesn't start the page over.
+ * [running]: in front and lying flat. It's saved, so turning the device doesn't start the page over. An agent may
+ * [hold] it partway, as a share of the page's words ([heldAt]).
  */
 @Composable
 internal fun rememberReadingClock(
     page: ReaderPage,
     narrationMillis: (nodeId: String) -> Long?,
     running: Boolean,
+    hold: Float? = null,
 ): State<Long> {
     val clock: MutableLongState = rememberSaveable(page.nodeId) { mutableLongStateOf(-FIRST_WORD_DELAY_MILLIS) }
-    val end = page.readMillis
+    val end = hold?.let(page::heldAt) ?: page.readMillis
     val narrator by rememberUpdatedState(narrationMillis)
     LaunchedEffect(page.nodeId, end, running) {
         if (!running) return@LaunchedEffect
         var last = withFrameMillis { it }
         while (clock.longValue < end) {
             val now = withFrameMillis { it }
-            clock.longValue = narrator(page.nodeId) ?: (clock.longValue + (now - last).coerceAtMost(MAX_FRAME_STEP_MILLIS))
+            val next = narrator(page.nodeId) ?: (clock.longValue + (now - last).coerceAtMost(MAX_FRAME_STEP_MILLIS))
+            clock.longValue = if (hold != null) next.coerceAtMost(end) else next
             last = now
         }
     }
     return clock
 }
+
+/**
+ * Where an agent holds the reading clock for a screenshot (platform/AgentFlags.holdReading): once [share] of the words
+ * have come, with the next one half faded in. Null for a page without words.
+ */
+internal fun ReaderPage.heldAt(share: Float): Long? =
+    words.getOrNull((words.size * share.coerceIn(0f, 1f)).toInt().coerceAtMost(words.size - 1))?.let {
+        it.atMillis + WORD_FADE_MILLIS / 2
+    }
 
 /** Erases the text from [start] to [end] (left to right), line by line, by [alpha]. */
 private fun DrawScope.erase(

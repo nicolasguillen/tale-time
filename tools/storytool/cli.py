@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 from . import (approvals, assets, audio, corrections, drafts, graph, icons, notes, originals, package, publish, recorded,
-               stages, studio)
+               screenshots, stages, studio)
 from .check import (ERROR, REQUEST, STAGES, WARNING, Issue, check_app_assets, check_app_narration, check_catalog,
                     check_folder, check_places, check_style, check_voice)
 from .repo import (APP, APP_ASSETS, APP_NARRATION, APP_STYLE, CATALOG, CHARACTERS, PRODUCTION, ROOT, STORIES, VOICE,
@@ -219,6 +219,19 @@ def cmd_assets(args) -> int:
     return _publish_studio(args, "after `story assets`")
 
 
+def cmd_screenshots(args) -> int:
+    captions = screenshots.load_captions()
+    missing = screenshots.missing(args.captures, captions)
+    if missing:
+        print(f"{len(missing)} captures missing, such as {missing[0]}: `fastlane ios screenshots` takes them "
+              "(docs/releases.md, \"Store screenshots\")")
+        return 1
+    written = screenshots.make(args.captures, captions)
+    print(f"Store screenshots: wrote {len(written)}, the App Store's in fastlane/screenshots/<locale>/ and Google "
+          "Play's in fastlane/metadata/android/<locale>/images/")
+    return 0
+
+
 def cmd_icons(args) -> int:
     result = icons.sync(check_only=args.check)
     names = ", ".join(p.relative_to(ROOT).as_posix() for p in result.changed)
@@ -357,6 +370,13 @@ def main(argv: list[str] | None = None) -> int:
                        "scaled down and converted only")
     p.add_argument("--check", action="store_true", help="only report whether the apps' icon files are up to date")
     p.set_defaults(func=cmd_icons)
+
+    p = sub.add_parser("screenshots", help="lay out the store screenshots from the app's captures, which `fastlane "
+                       "ios screenshots` takes before it runs this: the App Store's in fastlane/screenshots/, Google "
+                       "Play's in fastlane/metadata/android/*/images/")
+    p.add_argument("--captures", type=Path, default=screenshots.CAPTURES,
+                   help="where the captures are, <device>/<lang>/<shot>.png (default: iosApp/build/screenshots)")
+    p.set_defaults(func=cmd_screenshots)
 
     p = sub.add_parser("package", help="build what the app downloads (the catalog, and per story its manifest, pictures "
                        "as WebP, texts and clips as AAC) into content/.build/stories/<channel>/")

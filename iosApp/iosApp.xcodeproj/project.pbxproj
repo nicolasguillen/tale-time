@@ -14,6 +14,7 @@
 		9071293D309484E1B6C030F7 /* RevenueCatPaywall.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBD318E34D788874813D745C /* RevenueCatPaywall.swift */; };
 		9E0F2FDF32013921354F1431 /* WalkthroughTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21ED572D1C8BC53BDD21645D /* WalkthroughTests.swift */; };
 		B225D6991D803BC0EE69B1C5 /* RevenueCatStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3913A7CE6DD0B01BA34446C0 /* RevenueCatStore.swift */; };
+		F467D93EEB2A7F0B0010E6D0 /* StoreScreenshots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91B011B68989842E9D4D9563 /* StoreScreenshots.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -32,6 +33,7 @@
 		3913A7CE6DD0B01BA34446C0 /* RevenueCatStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevenueCatStore.swift; sourceTree = "<group>"; };
 		668CECA83ACC03A83C85A623 /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
 		86038AE1032E284E79B32AD6 /* iosApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = iosApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		91B011B68989842E9D4D9563 /* StoreScreenshots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreScreenshots.swift; sourceTree = "<group>"; };
 		A8C4E091B3E5099EC3C08E50 /* PageTurnPerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageTurnPerformanceTests.swift; sourceTree = "<group>"; };
 		C117AD187833E2513BD2F553 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		CE8509E5A49E4A5CAAEB3ADB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -75,6 +77,7 @@
 			isa = PBXGroup;
 			children = (
 				A8C4E091B3E5099EC3C08E50 /* PageTurnPerformanceTests.swift */,
+				91B011B68989842E9D4D9563 /* StoreScreenshots.swift */,
 				21ED572D1C8BC53BDD21645D /* WalkthroughTests.swift */,
 			);
 			path = iosAppUITests;
@@ -199,6 +202,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				69A523BB928F28A36A0C2741 /* PageTurnPerformanceTests.swift in Sources */,
+				F467D93EEB2A7F0B0010E6D0 /* StoreScreenshots.swift in Sources */,
 				9E0F2FDF32013921354F1431 /* WalkthroughTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

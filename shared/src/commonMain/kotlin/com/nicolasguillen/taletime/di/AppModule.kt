@@ -44,8 +44,10 @@ val dataModule =
                 http = get(),
                 fileSystem = FileSystem.SYSTEM,
                 directory = get<LibraryDirectory>().path,
-                // Debug builds read every story as it is (`story publish draft`); release builds, the finished ones.
-                source = if (get<BuildInfo>().debug) ContentSource.Draft else ContentSource.Production,
+                // Debug builds read every story as it is (`story publish draft`); release builds, the finished ones,
+                // and so does a debug build taking the store screenshots (AgentFlags.production).
+                source =
+                    if (get<BuildInfo>().debug && !get<AgentFlags>().production) ContentSource.Draft else ContentSource.Production,
                 readInsideTheApp = { path -> Res.readBytes("files/$path") },
                 scope = get(),
                 preferredLanguage = {

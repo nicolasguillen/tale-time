@@ -1,0 +1,38 @@
+{
+  "$comment": "The store screenshots' headlines (docs/releases.md, \"Store screenshots\"): `cd tools && uv run story screenshots` lays them over the captures. `mark` is the words on the gold marker. Shots 1-3 go to both stores, shot 4 to Google Play only.",
+  "languages": {
+    "es": { "play": "es-419", "appStore": "es-MX" },
+    "de": { "play": "de-DE", "appStore": "de-DE" },
+    "en": { "play": "en-US", "appStore": "en-US" }
+  },
+  "shots": [
+    {
+      "id": "1-reader",
+      "stores": ["appStore", "play"],
+      "es": { "text": "Cuentos que se leen en voz alta", "mark": "en voz alta" },
+      "de": { "text": "Geschichten zum Zuhören", "mark": "Zuhören" },
+      "en": { "text": "Stories read aloud, word by word", "mark": "aloud" }
+    },
+    {
+      "id": "2-choice",
+      "stores": ["appStore", "play"],
+      "es": { "text": "Elige cómo sigue la historia", "mark": "Elige" },
+      "de": { "text": "Wähle, wie es weitergeht", "mark": "Wähle" },
+      "en": { "text": "Choose what happens next", "mark": "Choose" }
+    },
+    {
+      "id": "3-endings",
+      "stores": ["appStore", "play"],
+      "es": { "text": "Descubre todos los finales", "mark": "todos" },
+      "de": { "text": "Finde jedes Ende", "mark": "jedes" },
+      "en": { "text": "Find every ending", "mark": "every" }
+    },
+    {
+      "id": "4-page-turn",
+      "stores": ["play"],
+      "es": { "text": "Pasa la página como en un libro de verdad", "mark": "de verdad" },
+      "de": { "text": "Umblättern wie in einem echten Buch", "mark": "echten Buch" },
+      "en": { "text": "Turn the page, just like a real book", "mark": "real book" }
+    }
+  ]
+}

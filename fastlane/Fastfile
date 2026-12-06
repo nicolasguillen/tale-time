@@ -4,6 +4,7 @@
 #   fastlane ios beta                     # build, then upload to TestFlight (doesn't wait for Apple's processing)
 #   fastlane ios distribute groups:Friends [build:N] [changelog:"What to test"]   # send a processed build to external testers
 #   fastlane ios submit_review [build:N] [auto_release:true]   # attach a TestFlight build and submit it for App Review
+#   fastlane ios screenshots              # both stores' screenshots on the iPhone and iPad simulators, laid out, no upload
 #
 #   fastlane android build [version_code:N]   # signed release .aab, no upload
 #   fastlane android beta [status:draft]      # build, then upload to the internal testing track
@@ -44,6 +45,16 @@ end
 
 def flag?(value)
   value == true || value.to_s == "true"
+end
+
+# The simulator called [name] (e.g. "iPhone 17 Pro Max") on the newest iOS that has one: its udid and state.
+def newest_simulator(name)
+  require "json"
+  devices = JSON.parse(`xcrun simctl list devices available -j`)["devices"]
+  _, list = devices.select { |runtime, ds| runtime.include?(".iOS-") && ds.any? { |d| d["name"] == name } }
+                   .max_by { |runtime, _| Gem::Version.new(runtime[/iOS-([\d-]+)/, 1].tr("-", ".")) }
+  UI.user_error!("No #{name} simulator: add one in Xcode (Window > Devices and Simulators)") unless list
+  list.find { |d| d["name"] == name }
 end
 
 ASC_KEY_ID = ENV.fetch("ASC_KEY_ID", "C78CP77HT2")
@@ -116,6 +127,42 @@ platform :ios do
     )
   end
 
+  # The store screenshots (docs/releases.md, "Store screenshots"): Noelia y Coco held still with the agent switches
+  # (iosAppUITests/StoreScreenshots.swift) on an iPhone 6.9" and an iPad 13" simulator, a fresh install in each store
+  # language, then laid out by `story screenshots` into fastlane/screenshots/ (App Store) and
+  # fastlane/metadata/android/*/images/ (Play). Nothing is uploaded: `fastlane android listing` takes Play's.
+  desc "Take the store screenshots on the iPhone and iPad simulators and lay them out (no upload)"
+  lane :screenshots do
+    require "json"
+    captures = File.join(ROOT, "iosApp/build/screenshots")
+    derived = File.join(ROOT, "iosApp/build/DerivedData-Screenshots")
+    languages = JSON.parse(File.read(File.join(ROOT, "fastlane/screenshots/captions.json")))["languages"].keys
+    sh("cd #{ROOT}/iosApp && env -u TALETIME_PURCHASES xcodegen generate")
+    # The intro story inside the app as the stores have it (the production channel), not the draft a debug build takes.
+    sh("ORG_GRADLE_PROJECT_contentChannel=production xcodebuild build-for-testing -project #{IOS_PROJECT.shellescape} " \
+       "-scheme iosApp -configuration Debug " \
+       "-destination 'generic/platform=iOS Simulator' -derivedDataPath #{derived.shellescape} -quiet")
+    FileUtils.rm_rf(captures)
+    { "iphone" => "iPhone 17 Pro Max", "ipad" => "iPad Pro 13-inch (M5)" }.each do |device, name|
+      simulator = newest_simulator(name)
+      udid = simulator["udid"]
+      booted = simulator["state"] == "Booted"
+      sh("xcrun simctl boot #{udid}") unless booted
+      sh("xcrun simctl bootstatus #{udid} -b > /dev/null")
+      languages.each do |lang|
+        folder = File.join(captures, device, lang)
+        FileUtils.mkdir_p(folder)
+        # A fresh install: the first launch asks which language to read in, and no ending is found yet.
+        sh("xcrun simctl uninstall #{udid} com.nicolasguillen.taletime")
+        sh("TEST_RUNNER_SHOTS_LANGUAGE=#{lang} TEST_RUNNER_SHOTS_DIR=#{folder.shellescape} xcodebuild " \
+           "test-without-building -project #{IOS_PROJECT.shellescape} -scheme iosApp -destination id=#{udid} " \
+           "-derivedDataPath #{derived.shellescape} -only-testing:iosAppUITests/StoreScreenshots -quiet")
+      end
+      sh("xcrun simctl shutdown #{udid}") unless booted
+    end
+    sh("cd #{ROOT}/tools && uv run story screenshots")
+  end
+
   # The store listing, screenshots, age rating, Kids category and privacy answers are set in App Store Connect.
   # auto_release:true puts the version on sale as soon as it's approved; otherwise release it from App Store Connect.
   desc "Attach a TestFlight build (latest, or build:N) to the version in project.yml and submit it for App Review"
@@ -153,8 +200,8 @@ PLAY_UPLOAD_KEY = File.expand_path(
 )
 PLAY_AAB = File.join(ROOT, "androidApp/build/outputs/bundle/release/androidApp-release.aab")
 # The store listing, one folder per language (es-419 is the default, then de-DE and en-US): the text is in git; each
-# folder's images/ isn't (the screenshots, made by hand: docs/releases.md, "The Play listing"; the icon and the feature
-# graphic, copied from content/app/ by the listing lane).
+# folder's images/ isn't (the screenshots, made by `fastlane ios screenshots`: docs/releases.md, "Store screenshots";
+# the icon and the feature graphic, copied from content/app/ by the listing lane).
 PLAY_METADATA = File.join(ROOT, "fastlane/metadata/android")
 # Play's track names: alpha is closed testing, beta is open testing.
 PLAY_TRACKS = %w[internal alpha beta production]

@@ -98,6 +98,18 @@ private const val LANDING_AREA = 0.45f
 private const val AUTO_TURN_MILLIS = 1_500L
 
 /**
+ * An agent holds the page still for a store screenshot: its words partway ([reading], [AgentFlags.holdReading]), or
+ * its corner partway through a turn ([fold], [AgentFlags.holdFold]). Null: as usual.
+ */
+data class Hold(
+    val reading: Float? = null,
+    val fold: Float? = null,
+)
+
+/** With [Hold.fold], the corner folds up first, for this long, before the finger lifts it. */
+private const val HOLD_FOLD_AFTER_MILLIS = 500L
+
+/**
  * @param opening the book's cover opening over the first page, coming from the cover screen (feature/BookMotion), or
  *   null: the first page waits for it before its words and narration start.
  */
@@ -122,7 +134,16 @@ fun ReaderRoute(
     val open by remember(opening) { derivedStateOf { opening?.done() ?: true } }
     // The open page, shrunk into the book on the cover screen under its cover while the camera closes in.
     Box(Modifier.fillMaxSize().graphicsLayer { opening?.apply(this) }) {
-        ReaderScreen(state, viewModel::onEvent, onHome, viewModel::narrationMillis, lessMotion, agent.autoTurn, coverOpen = open)
+        ReaderScreen(
+            state,
+            viewModel::onEvent,
+            onHome,
+            viewModel::narrationMillis,
+            lessMotion,
+            agent.autoTurn,
+            coverOpen = open,
+            hold = Hold(agent.holdReading, agent.holdFold),
+        )
         if (opening != null && !open) OpeningCover(opening)
     }
 }
@@ -136,6 +157,7 @@ fun ReaderRoute(
  * @param reduceMotion the device asks for less motion: pages cross-fade instead of turning, and a choice only glows.
  * @param autoTurn an agent asked the reader to turn its pages by itself ([AgentFlags.autoTurn]).
  * @param coverOpen false while the book's cover is still opening over the first page, which waits for it.
+ * @param hold an agent holds the page still for a screenshot ([AgentFlags.holdReading], [AgentFlags.holdFold]).
  */
 @Composable
 fun ReaderScreen(
@@ -146,6 +168,7 @@ fun ReaderScreen(
     reduceMotion: Boolean = false,
     autoTurn: Boolean = false,
     coverOpen: Boolean = true,
+    hold: Hold = Hold(),
 ) {
     Box(Modifier.fillMaxSize().background(TaleColors.Paper)) {
         val page = state.page
@@ -174,7 +197,7 @@ fun ReaderScreen(
         val rewind = book.rewind
 
         // A page's words and narration start once it's in front and lying flat, never beneath a turning page.
-        val clock = rememberReadingClock(page, narrationMillis, running = !state.landing && magic == null)
+        val clock = rememberReadingClock(page, narrationMillis, running = !state.landing && magic == null, hold.reading)
         val read by remember(page.nodeId) { derivedStateOf { clock.value >= page.readMillis } }
 
         // Once a plain page is read, its corner folds up; it lies flat again on the next page.
@@ -182,6 +205,11 @@ fun ReaderScreen(
         LaunchedEffect(page.nodeId, cornerUp) {
             if (cornerUp) {
                 turn.foldUp(page.nodeId, reduceMotion)
+                // An agent's screenshot: once the corner is up on this sheet, a finger lifts it partway through a turn.
+                hold.fold?.let { along ->
+                    delay(HOLD_FOLD_AFTER_MILLIS)
+                    turn.hold { TurnPath(turn.home, turn.width, turn.height).at(along) }
+                }
             } else if (book.magic == null) {
                 turn.lie()
             }
