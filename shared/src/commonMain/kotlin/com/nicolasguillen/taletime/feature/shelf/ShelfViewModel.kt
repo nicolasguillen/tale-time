@@ -6,6 +6,7 @@ import com.nicolasguillen.taletime.domain.Language
 import com.nicolasguillen.taletime.domain.Paywall
 import com.nicolasguillen.taletime.domain.ProgressRepository
 import com.nicolasguillen.taletime.domain.Purchases
+import com.nicolasguillen.taletime.domain.SettingsRepository
 import com.nicolasguillen.taletime.domain.StoryBundle
 import com.nicolasguillen.taletime.domain.StoryLibrary
 import com.nicolasguillen.taletime.domain.shelf
@@ -35,15 +36,17 @@ sealed interface ShelfEvent {
 }
 
 /**
- * The bookshelf: every story in the catalog, in shelf order, downloaded or not. A book that needs the subscription
- * shows a lock while there's none; a grown-up unlocks it from here, behind the parental gate. While nothing is sold
- * ([Purchases.selling]), the shelf has the free stories and the ones on the device, all open ([shelf]).
+ * The bookshelf: every story in the catalog that can be read in the app's language, in shelf order, downloaded or not.
+ * A book that needs the subscription shows a lock while there's none; a grown-up unlocks it from here, behind the
+ * parental gate. While nothing is sold ([Purchases.selling]), the shelf has the free stories and the ones on the
+ * device, all open ([shelf]).
  */
 class ShelfViewModel(
     library: StoryLibrary,
     purchases: Purchases,
     progress: ProgressRepository,
     paywall: Paywall,
+    settings: SettingsRepository,
 ) : StateViewModel<ShelfUiState, ShelfEvent>(ShelfUiState()) {
     private val unlocking = Unlocking(paywall, library)
 
@@ -51,8 +54,9 @@ class ShelfViewModel(
         viewModelScope.launch {
             val ready = library.state.filter { it.ready }
             val subscribed = purchases.subscription.map { it.active }.distinctUntilChanged()
-            combine(ready, library.downloadedBundles(), subscribed, progress.all()) { lib, bundles, active, saved ->
-                shelf(lib, bundles, active, saved, purchases.selling)
+            val language = settings.settings.map { it.language.code }.distinctUntilChanged()
+            combine(ready, library.downloadedBundles(), subscribed, progress.all(), language) { lib, bundles, active, saved, lang ->
+                shelf(lib, bundles, active, saved, purchases.selling, lang)
             }.collect { books ->
                 setState { copy(loading = false, books = books) }
                 unlocking.onShelf(books)

@@ -4,8 +4,8 @@ import androidx.lifecycle.viewModelScope
 import com.nicolasguillen.taletime.domain.Language
 import com.nicolasguillen.taletime.domain.SettingsRepository
 import com.nicolasguillen.taletime.domain.StoryLibrary
+import com.nicolasguillen.taletime.domain.readIn
 import com.nicolasguillen.taletime.feature.StateViewModel
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /**
@@ -43,12 +43,7 @@ class WelcomeViewModel(
                 viewModelScope.launch {
                     // The stories on the device already (the intro story inside the app, put there before anyone picked)
                     // are read in it too, when they have it. Then the shelf comes in.
-                    val code = event.language.code
-                    library.state
-                        .first { it.ready }
-                        .installed
-                        .filter { (_, story) -> code in story.languages && story.reading != code }
-                        .forEach { (id, _) -> library.download(id, code) }
+                    library.readIn(event.language)
                     settings.update { it.copy(chosenLanguage = event.language) }
                 }
             }

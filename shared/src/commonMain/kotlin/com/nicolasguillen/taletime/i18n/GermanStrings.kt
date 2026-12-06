@@ -19,6 +19,7 @@ val GermanStrings =
         endingsFoundOf = { found, total -> "Gefundene Enden: $found von $total" },
         storyMissing = "Diese Geschichte gibt es hier nicht.",
         backToShelf = "Zurück zum Regal",
+        noStoriesInLanguage = "Noch gibt es keine Geschichten auf Deutsch. Unter „Für Erwachsene“ kannst du eine andere Sprache wählen.",
         download = "Herunterladen",
         downloading = "Wird heruntergeladen",
         downloadFailed =
@@ -48,8 +49,8 @@ val GermanStrings =
         welcomeLater = "Du kannst sie später unter „Für Erwachsene“ ändern.",
         language = "Sprache",
         languageExplained =
-            "Die Wörter der App und die Sprache, in der eine neue Geschichte zuerst gelesen wird. Jede Geschichte kann " +
-                "mit dem Zahnrad auf ihrem Cover in eine andere ihrer Sprachen wechseln.",
+            "Die Wörter der App und die Geschichten: Im Regal stehen nur die in dieser Sprache, und sie werden in ihr " +
+                "gelesen. Jede Geschichte kann mit dem Zahnrad auf ihrem Cover in eine andere ihrer Sprachen wechseln.",
         textSize = "Schriftgröße",
         progress = "Fortschritt",
         progressExplained = "Gespeicherte Seiten und die Enden, die dein Kind gefunden hat, bleiben nur auf diesem Gerät.",

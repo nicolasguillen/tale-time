@@ -28,6 +28,8 @@ data class Strings(
     val endingsFoundOf: (found: Int, total: Int) -> String,
     val storyMissing: String,
     val backToShelf: String,
+    /** The shelf when no story can be read in the app's language yet, and where a grown-up picks another. */
+    val noStoriesInLanguage: String,
     // Downloads
     val download: String,
     val downloading: String,
@@ -125,6 +127,7 @@ val EnglishStrings =
         endingsFoundOf = { found, total -> "Endings found: $found of $total" },
         storyMissing = "This story isn't here.",
         backToShelf = "Back to the shelf",
+        noStoriesInLanguage = "There are no stories in English yet. You can pick another language in “For grown-ups”.",
         download = "Download",
         downloading = "Downloading",
         downloadFailed = "The story didn't download. Check the internet connection and try again.",
@@ -153,8 +156,8 @@ val EnglishStrings =
         welcomeLater = "You can change it later, in “For grown-ups”.",
         language = "Language",
         languageExplained =
-            "The app's words, and the language a new story is read in first. Each story can switch to another of its " +
-                "languages with the cog on its cover.",
+            "The app's words and the stories: the shelf shows only those in this language, and they're read in it. " +
+                "Each story can switch to another of its languages with the cog on its cover.",
         textSize = "Text size",
         progress = "Progress",
         progressExplained = "Saved pages and the endings your child has found stay on this device only.",
@@ -213,6 +216,7 @@ val SpanishStrings =
         endingsFoundOf = { found, total -> "Finales encontrados: $found de $total" },
         storyMissing = "Este cuento no está aquí.",
         backToShelf = "Volver a los cuentos",
+        noStoriesInLanguage = "Todavía no hay cuentos en español. Puedes elegir otro idioma en “Para adultos”.",
         download = "Descargar",
         downloading = "Descargando",
         downloadFailed = "El cuento no se descargó. Revisa la conexión a internet e inténtalo de nuevo.",
@@ -241,8 +245,8 @@ val SpanishStrings =
         welcomeLater = "Puedes cambiarlo más tarde, en “Para adultos”.",
         language = "Idioma",
         languageExplained =
-            "Las palabras de la app y el idioma en que se lee primero un cuento nuevo. Cada cuento puede cambiar a " +
-                "otro de sus idiomas con el engranaje de su portada.",
+            "Las palabras de la app y los cuentos: el estante muestra solo los que están en este idioma, y se leen en " +
+                "él. Cada cuento puede cambiar a otro de sus idiomas con el engranaje de su portada.",
         textSize = "Tamaño de la letra",
         progress = "Progreso",
         progressExplained =

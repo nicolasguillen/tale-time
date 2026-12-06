@@ -1,5 +1,6 @@
 package com.nicolasguillen.taletime.feature.parents
 
+import com.nicolasguillen.taletime.domain.Language
 import com.nicolasguillen.taletime.domain.NoPurchases
 import com.nicolasguillen.taletime.domain.Purchases
 import com.nicolasguillen.taletime.domain.Subscription
@@ -34,6 +35,34 @@ class ParentsViewModelTest {
         purchases: Purchases,
         library: FakeStoryLibrary = tinyLibrary(),
     ) = ParentsViewModel(FakeSettings(), FakeProgress(), library, purchases, BuildInfo(debug = true, version = "1.0 (1)"))
+
+    @Test
+    fun aNewLanguageSwitchesTheBooksOnTheDeviceThatHaveIt() {
+        val settings = FakeSettings()
+        // Read in English, picked with its cover's cog.
+        val library = tinyLibrary(downloaded = listOf("en", "es"))
+        val vm = ParentsViewModel(settings, FakeProgress(), library, FakePurchases(), BuildInfo(debug = true, version = "1.0 (1)"))
+
+        vm.onEvent(ParentsEvent.SetLanguage(Language.SPANISH))
+        assertEquals(Language.SPANISH, settings.state.value.chosenLanguage)
+        assertEquals(
+            "es",
+            library.state.value.installed
+                .getValue("tiny")
+                .reading,
+        )
+
+        vm.onEvent(ParentsEvent.SetLanguage(Language.GERMAN))
+        assertEquals(Language.GERMAN, settings.state.value.chosenLanguage)
+        assertEquals(
+            "es",
+            library.state.value.installed
+                .getValue("tiny")
+                .reading,
+            "tiny has no German: it stays as it is",
+        )
+        assertEquals(listOf("tiny" to "es"), library.downloaded, "a switch on the device, nothing else")
+    }
 
     @Test
     fun anIntroStoryInsideTheAppIsNeverDeleted() {

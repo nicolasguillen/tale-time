@@ -3,6 +3,7 @@ package com.nicolasguillen.taletime.domain
 import com.nicolasguillen.taletime.story.Story
 import com.nicolasguillen.taletime.story.WordTime
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.Serializable
 
 /**
@@ -121,4 +122,17 @@ interface StoryLibrary {
 
     /** Deletes the downloaded stories ([Library.deletable]; the parents area). The intro stories, the shelf and the covers stay. */
     suspend fun deleteDownloadedStories()
+}
+
+/**
+ * A grown-up picked the app's language (at the first launch, or in the parents area): every story on the device that
+ * has it is read in it from now on, whatever its cover's cog picked before. A story without it stays as it is.
+ */
+suspend fun StoryLibrary.readIn(language: Language) {
+    val code = language.code
+    state
+        .first { it.ready }
+        .installed
+        .filter { (_, story) -> code in story.languages && story.reading != code }
+        .forEach { (id, _) -> download(id, code) }
 }

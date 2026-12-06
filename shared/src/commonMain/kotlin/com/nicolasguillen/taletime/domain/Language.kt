@@ -2,8 +2,8 @@ package com.nicolasguillen.taletime.domain
 
 /**
  * The languages Tale Time speaks: its own words (`i18n/`) and the stories' texts. A grown-up picks one at the first
- * launch (feature/welcome) and can change it in the parents area. A story that isn't in the chosen language yet shows
- * in its first language ([com.nicolasguillen.taletime.story.Story.languageFor]).
+ * launch (feature/welcome) and can change it in the parents area. The shelf has only the stories that can be read in
+ * the chosen language ([shelf]).
  *
  * @property code the language code the stories use (docs/story-format.md). Spanish is Latin American Spanish, English
  *   American English, German as Germany writes it.

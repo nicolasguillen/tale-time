@@ -68,6 +68,28 @@ class ShelfTest {
     }
 
     @Test
+    fun theShelfHasOnlyTheBooksThatCanBeReadInTheChosenLanguage() {
+        assertEquals(listOf("tiny"), shelf(free, emptyMap(), false, emptyMap(), language = "es").map { it.id })
+        assertEquals(emptyList(), shelf(free, emptyMap(), false, emptyMap(), language = "de"), "not published in German")
+        assertEquals(listOf("tiny"), shelf(free, emptyMap(), false, emptyMap()).map { it.id }, "no language: every book")
+    }
+
+    @Test
+    fun aBookInTheChosenLanguageOnlyOnTheDeviceStaysOnTheShelf() {
+        // The catalog lists German alone now; the device still has the English and Spanish it downloaded.
+        val german = Library(ready = true, stories = listOf(tinyEntry().copy(languages = mapOf("de" to LanguageOffer(1)))))
+        assertEquals(emptyList(), shelf(german, emptyMap(), false, emptyMap(), language = "es"))
+        assertEquals(listOf("tiny"), shelf(german, downloaded, false, emptyMap(), language = "es").map { it.id })
+    }
+
+    @Test
+    fun theShelfInsideTheAppKnowsTheLanguagesFromTheTitles() {
+        val bundled = Library(ready = true, stories = listOf(tinyEntry().copy(languages = emptyMap(), manifest = null)))
+        assertEquals(listOf("tiny"), shelf(bundled, emptyMap(), false, emptyMap(), language = "en").map { it.id })
+        assertEquals(emptyList(), shelf(bundled, emptyMap(), false, emptyMap(), language = "de"))
+    }
+
+    @Test
     fun progressShowsAsEndingsFoundAndContinue() {
         val saved = StoryProgress(path = listOf(Step("p1"), Step("f1")), endingsFound = setOf("e1", "removed-in-v2"))
         val book = shelf(free, downloaded, false, mapOf("tiny" to saved)).single()

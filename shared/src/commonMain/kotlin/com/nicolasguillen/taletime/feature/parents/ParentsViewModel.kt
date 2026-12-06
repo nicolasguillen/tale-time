@@ -8,6 +8,7 @@ import com.nicolasguillen.taletime.domain.SettingsRepository
 import com.nicolasguillen.taletime.domain.StoryLibrary
 import com.nicolasguillen.taletime.domain.Subscription
 import com.nicolasguillen.taletime.domain.TextSize
+import com.nicolasguillen.taletime.domain.readIn
 import com.nicolasguillen.taletime.feature.StateViewModel
 import com.nicolasguillen.taletime.platform.BuildInfo
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -45,7 +46,7 @@ enum class Restored {
 }
 
 sealed interface ParentsEvent {
-    /** The app and its stories speak this language from now on. */
+    /** The app and its stories speak this language from now on, the books on the device too when they have it. */
     data class SetLanguage(
         val language: Language,
     ) : ParentsEvent
@@ -99,7 +100,11 @@ class ParentsViewModel(
     override fun onEvent(event: ParentsEvent) {
         when (event) {
             is ParentsEvent.SetLanguage -> {
-                viewModelScope.launch { settings.update { it.copy(chosenLanguage = event.language) } }
+                viewModelScope.launch {
+                    settings.update { it.copy(chosenLanguage = event.language) }
+                    // The books on the device are read in it too, when they have it, as after the first launch's pick.
+                    library.readIn(event.language)
+                }
             }
 
             is ParentsEvent.SetTextSize -> {

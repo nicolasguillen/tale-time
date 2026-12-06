@@ -126,6 +126,7 @@ fun ShelfScreen(
                     content = TaleColors.InkSoft,
                 )
             }
+            if (!state.loading && state.books.isEmpty()) NoStories()
             Bookshelf(
                 books = state.books,
                 // An open book opens its cover; a locked one asks for a grown-up, then RevenueCat's paywall.
@@ -149,6 +150,18 @@ fun ShelfScreen(
             )
         }
     }
+}
+
+/** Over an empty shelf: no story can be read in the app's language yet, and where a grown-up picks another. */
+@Composable
+private fun NoStories() {
+    Text(
+        LocalStrings.current.noStoriesInLanguage,
+        style = Tale.type.body,
+        color = TaleColors.InkSoft,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 16.dp),
+    )
 }
 
 /** Room above the books on each shelf. */

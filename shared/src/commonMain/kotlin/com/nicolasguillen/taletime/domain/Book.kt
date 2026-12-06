@@ -49,6 +49,8 @@ data class Book(
  * @param selling the app sells the subscription ([Purchases.selling]). When it doesn't (docs/purchases.md, "Off in
  *   v1"), the shelf has the free stories and any other story already on the device, and every one is open: nothing
  *   shows a lock no one can open, and a story that stops being free stays on the devices that have it.
+ * @param language the language a grown-up picked ([Settings.language]): the shelf has only the books that can be read
+ *   in it ([Book.languages]). Null keeps every book, for a cover that's already open.
  */
 fun shelf(
     library: Library,
@@ -56,8 +58,9 @@ fun shelf(
     subscribed: Boolean,
     progress: Map<String, StoryProgress>,
     selling: Boolean = true,
+    language: String? = null,
 ): List<Book> =
-    library.stories.filter { selling || it.access == Access.FREE || it.id in bundles }.map { entry ->
+    library.stories.filter { selling || it.access == Access.FREE || it.id in bundles }.mapNotNull { entry ->
         val bundle = bundles[entry.id]
         val saved = progress[entry.id] ?: StoryProgress()
         val story = bundle?.story
@@ -71,5 +74,5 @@ fun shelf(
             // Endings a new version removed don't count any more.
             endingsFound = story?.let { s -> saved.endingsFound intersect s.endings.map { it.id }.toSet() } ?: saved.endingsFound,
             inProgress = reading != null && !reading.atEnding && reading.path.size > 1,
-        )
+        ).takeIf { language == null || language in it.languages }
     }
