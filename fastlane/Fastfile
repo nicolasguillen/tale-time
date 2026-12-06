@@ -5,6 +5,7 @@
 #   fastlane ios distribute groups:Friends [build:N] [changelog:"What to test"]   # send a processed build to external testers
 #   fastlane ios submit_review [build:N] [auto_release:true]   # attach a TestFlight build and submit it for App Review
 #   fastlane ios screenshots              # both stores' screenshots on the iPhone and iPad simulators, laid out, no upload
+#   fastlane ios upload_screenshots       # the App Store's screenshots (fastlane/screenshots/) to the version in project.yml
 #
 #   fastlane android build [version_code:N]   # signed release .aab, no upload
 #   fastlane android beta [status:draft]      # build, then upload to the internal testing track
@@ -130,7 +131,8 @@ platform :ios do
   # The store screenshots (docs/releases.md, "Store screenshots"): Noelia y Coco held still with the agent switches
   # (iosAppUITests/StoreScreenshots.swift) on an iPhone 6.9" and an iPad 13" simulator, a fresh install in each store
   # language, then laid out by `story screenshots` into fastlane/screenshots/ (App Store) and
-  # fastlane/metadata/android/*/images/ (Play). Nothing is uploaded: `fastlane android listing` takes Play's.
+  # fastlane/metadata/android/*/images/ (Play). Nothing is uploaded: `upload_screenshots` takes the App Store's,
+  # `fastlane android listing` Play's.
   desc "Take the store screenshots on the iPhone and iPad simulators and lay them out (no upload)"
   lane :screenshots do
     require "json"
@@ -163,7 +165,27 @@ platform :ios do
     sh("cd #{ROOT}/tools && uv run story screenshots")
   end
 
-  # The store listing, screenshots, age rating, Kids category and privacy answers are set in App Store Connect.
+  # Only the screenshots: each language folder in fastlane/screenshots/ replaces that language's on the version in
+  # project.yml, which must still be editable (Prepare for Submission). A language the version doesn't have yet is
+  # added to it, without text: its description and keywords are written in App Store Connect.
+  desc "Upload the App Store screenshots in fastlane/screenshots/ to the version in project.yml, replacing its own"
+  lane :upload_screenshots do
+    upload_to_app_store(
+      api_key: asc_key,
+      app_version: marketing_version,
+      screenshots_path: File.join(ROOT, "fastlane/screenshots"),
+      overwrite_screenshots: true,
+      skip_binary_upload: true,
+      skip_metadata: true,
+      skip_app_version_update: true,
+      submit_for_review: false,
+      run_precheck_before_submit: false,
+      force: true, # skip the HTML preview
+    )
+  end
+
+  # The store listing's text, age rating, Kids category and privacy answers are set in App Store Connect; the
+  # screenshots go up with upload_screenshots.
   # auto_release:true puts the version on sale as soon as it's approved; otherwise release it from App Store Connect.
   desc "Attach a TestFlight build (latest, or build:N) to the version in project.yml and submit it for App Review"
   lane :submit_review do |options|

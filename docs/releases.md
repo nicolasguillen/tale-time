@@ -25,10 +25,11 @@ fastlane ios beta                        # build + upload to TestFlight (doesn't
 fastlane ios distribute groups:Friends [build:N] [changelog:"…"]   # once processed: external testers (Beta App Review)
 fastlane ios submit_review [build:N] [auto_release:true]           # once processed: App Review for the version in project.yml
 fastlane ios screenshots                 # both stores' screenshots, on the simulators, no upload ("Store screenshots" below)
+fastlane ios upload_screenshots          # the App Store's screenshots to the version in project.yml, replacing its own
 ```
 
 - Signs in with the personal App Store Connect API key (`~/.appstoreconnect/AuthKey_C78CP77HT2.p8`; override with `ASC_KEY_ID` / `ASC_ISSUER_ID` / `ASC_KEY_PATH`). Xcode manages signing automatically through that key (team `T9TJS97YP6`), so no certificates or profiles are kept by hand.
-- `submit_review` sends only the build: the listing, screenshots, age rating, Kids category, privacy answers and review notes are set in App Store Connect. Without `auto_release:true`, release the approved version from App Store Connect.
+- `submit_review` sends only the build: the listing's text, age rating, Kids category, privacy answers and review notes are set in App Store Connect, the screenshots by `upload_screenshots`. Without `auto_release:true`, release the approved version from App Store Connect.
 - The app record already exists in App Store Connect (`com.nicolasguillen.taletime`).
 
 ## Android
@@ -79,7 +80,7 @@ Since 2026-12-06 both stores' screenshots are made by one command, `fastlane ios
 
 1. **Captures.** They show what's published for the stores: the lane builds the debug build with production's intro story inside (`ORG_GRADLE_PROJECT_contentChannel=production`), and the app reads the production channel (`-production`), not the draft a debug build reads. `iosAppUITests/StoreScreenshots.swift` installs that build afresh for each store language, answers the first launch's question with that language, and launches *Noelia y Coco* (the free intro story, the only book in every language) four times with the agent switches ([app.md](app.md)): page 1 read aloud, held with most of its words come and the next one fading in (`-holdReading 0.86`); the fork's cards (`-openEnding p04-fetch`); page 2 caught mid-turn (`-holdFold 0.22`); and the first ending, the only one found ("1 of 2 endings found"), taken last. `-hideSystemBars` hides the status bar and the home indicator, so the same captures serve both stores. The iPad reads in landscape. They go to `iosApp/build/screenshots/<device>/<lang>/`.
 2. **Layout.** `cd tools && uv run story screenshots` puts each capture on a store-sized canvas: its own picture blurred and washed in cream behind, a headline in Andika Bold with a few words on a gold marker, the screen as a rounded page with a soft shadow, a few gold sparkles. No device frames (Google advises against them). The headlines are in `fastlane/screenshots/captions.json`: edit them there and run `story screenshots` again, without capturing. The App Store gets shots 1–3 (iPhone 1320×2868, iPad 2752×2064), in `fastlane/screenshots/<locale>/` (deliver's layout: es-MX, de-DE, en-US); Play gets all four (phone 1080×1920, tablet 2560×1440 with the headline in a column on the left), in `fastlane/metadata/android/<locale>/images/`. Each folder's screenshots are replaced; none are in git.
-3. **Upload**, only when the user asks: `fastlane android listing` for Play; the App Store's from App Store Connect (drag each locale's folder in), since no lane uploads App Store metadata yet.
+3. **Upload**, only when the user asks: `fastlane ios upload_screenshots` for the App Store (only the screenshots, into the version in `project.yml` while it's still editable; a language the version lacks is added, and its text is then written in App Store Connect), `fastlane android listing` for Play (the whole listing). First uploaded on 2026-12-06.
 
 Take them again when the screens change. A new language needs its headlines in `captions.json` and its name on the first launch's question in `StoreScreenshots.swift`.
 
