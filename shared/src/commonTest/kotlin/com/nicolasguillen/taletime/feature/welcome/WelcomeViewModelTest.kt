@@ -32,7 +32,7 @@ class WelcomeViewModelTest {
     @Test
     fun asksInTheDevicesLanguageWhenTaleTimeSpeaksIt() {
         fun asksIn(vararg device: String) = WelcomeViewModel(FakeSettings(), tinyLibrary(), device.toList()).state.value.asksIn
-        assertEquals(Language.SWISS_GERMAN, asksIn("de-CH"))
+        assertEquals(Language.GERMAN, asksIn("de-CH"))
         assertEquals(Language.GERMAN, asksIn("de-AT"))
         assertEquals(Language.SPANISH, asksIn("fr-FR", "es-419"), "the first one it speaks")
         assertEquals(Language.ENGLISH, asksIn("fr-FR"), "else in English")
@@ -61,9 +61,9 @@ class WelcomeViewModelTest {
     fun aStoryNotInThePickedLanguageStaysAsItIs() {
         val settings = FakeSettings()
         val library = tinyLibrary(downloaded = listOf("en", "es"))
-        WelcomeViewModel(settings, library, emptyList()).onEvent(WelcomeEvent.Pick(Language.SWISS_GERMAN))
-        assertEquals(Language.SWISS_GERMAN, settings.state.value.chosenLanguage)
-        assertEquals(emptyList(), library.downloaded, "tiny has no de-CH: nothing to download or switch")
+        WelcomeViewModel(settings, library, emptyList()).onEvent(WelcomeEvent.Pick(Language.GERMAN))
+        assertEquals(Language.GERMAN, settings.state.value.chosenLanguage)
+        assertEquals(emptyList(), library.downloaded, "tiny has no de: nothing to download or switch")
         assertEquals(
             "en",
             library.state.value.installed

@@ -5,13 +5,12 @@ first language) or translations/<lang>.json (the others). The lines at the end o
 the same way, in content/app/audio/<lang>/, from content/app/narration.json.
 
 A language can be requested once it's here and has a narrator in voice.json; `story check` asks for both. German is
-written once, as Germany writes it (`de`); Swiss Standard German (`de-CH`) is the same wording with ss for ß.
+Germany's (`de`).
 """
 
 TEXT: dict[str, dict] = {
     "en": {
-        "languages": {"en": "English", "es": "Latin American Spanish", "de": "German",
-                      "de-CH": "Swiss Standard German"},
+        "languages": {"en": "English", "es": "Latin American Spanish", "de": "German"},
         "title": "Requested audio: {title} ({language})",
         "intro": "Every narration clip *{title}* needs in {language}, with its exact script and voice direction. "
                  "**No audio in this project is generated: no text-to-speech and no voice models run in the repo or "
@@ -125,8 +124,7 @@ TEXT: dict[str, dict] = {
         },
     },
     "es": {
-        "languages": {"en": "inglés", "es": "español latinoamericano", "de": "alemán",
-                      "de-CH": "alemán estándar suizo"},
+        "languages": {"en": "inglés", "es": "español latinoamericano", "de": "alemán"},
         "title": "Narración solicitada: {title} ({language})",
         "intro": "Cada clip de narración que necesita *{title}* en {language}, con su guion exacto y su indicación de "
                  "voz. **En este proyecto no se genera audio: ni texto a voz ni modelos de voz, ni en el repositorio "
@@ -245,8 +243,7 @@ TEXT: dict[str, dict] = {
         },
     },
     "de": {
-        "languages": {"en": "Englisch", "es": "lateinamerikanisches Spanisch", "de": "Deutsch",
-                      "de-CH": "Schweizer Hochdeutsch"},
+        "languages": {"en": "Englisch", "es": "lateinamerikanisches Spanisch", "de": "Deutsch"},
         "title": "Gewünschte Aufnahmen: {title} ({language})",
         "intro": "Jeder Erzähl-Clip, den *{title}* auf {language} braucht, mit seinem genauen Skript und der "
                  "Regieanweisung. **In diesem Projekt wird kein Audio erzeugt: Weder Text-zu-Sprache noch Stimmmodelle "
@@ -364,20 +361,6 @@ TEXT: dict[str, dict] = {
         },
     },
 }
-
-
-def _swiss(value):
-    """Swiss Standard German writes ss, never ß (plan.md §8)."""
-    if isinstance(value, str):
-        return value.replace("ß", "ss")
-    if isinstance(value, dict):
-        return {key: _swiss(item) for key, item in value.items()}
-    if isinstance(value, (list, tuple)):
-        return type(value)(_swiss(item) for item in value)
-    return value
-
-
-TEXT["de-CH"] = {**_swiss(TEXT["de"]), "thousands": "’"}  # Switzerland groups digits with an apostrophe: 17’000
 
 
 def text(lang: str) -> dict:

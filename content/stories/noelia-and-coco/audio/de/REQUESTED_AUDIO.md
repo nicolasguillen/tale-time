@@ -4,13 +4,11 @@
 
 Jeder Erzähl-Clip, den *Noelia und Coco* auf Deutsch braucht, mit seinem genauen Skript und der Regieanweisung. **In diesem Projekt wird kein Audio erzeugt: Weder Text-zu-Sprache noch Stimmmodelle laufen im Repository oder in der Pipeline.** Jeder Clip wird außerhalb des Repositorys aufgenommen oder produziert und in diesen Ordner gelegt, genau so benannt wie hier angegeben.
 
-**Der Text auf Deutsch ist ein Entwurf:** Eine Muttersprachlerin oder ein Muttersprachler muss noch jeden Weg lesen (das `review.md` der Geschichte). Nimm ihn auf, sobald die Übersetzung freigegeben ist (`"status": "approved"` in `translations/de.json`), damit kein Clip zweimal gemacht werden muss.
-
 Diese Datei wird erzeugt. Um eine Anfrage zu ändern, bearbeite das `story/de.json` dieser Geschichte (die Wörter), `translations/de.json` (Namen, Refrains, Persönlichkeiten und die Stimmung jeder Seite auf Deutsch) oder `content/style/voice.json` (die Stimme) und führe dann `cd tools && uv run story assets` aus. Führe es nach dem Abliefern von Dateien noch einmal aus, und die ⬜ werden zu ✅. Die Bilder, in allen Sprachen dieselben, werden in [REQUESTED_ASSETS.md](../../REQUESTED_ASSETS.md) angefragt; alle Geschichten und Sprachen stehen im [Verzeichnis](../../../../../REQUESTED_AUDIO.md).
 
 | Titel | Seiten | Fragen | Auswahlkarten | Gesamt |
 |---|---|---|---|---|
-| 0/1 | 0/9 | 0/1 | 0/2 | **0/13** |
+| 1/1 | 9/9 | 1/1 | 2/2 | **13/13** |
 
 Noelia, ein neugieriges Mädchen mit großen braunen Augen und langen Haaren, die immer fliegen, zeigt im Garten, was ihr kleiner weißer Hund Coco kann: Sitz, Platz, und jetzt sein bestes Kunststück, den Ball holen. Aber Noelias Wurf schickt den Ball dahin, wo er nicht hingehört. Entweder rollt er übers Gras unter Cocos Hundehütte, wo Coco nicht hinkommt, und Noelia fegt ihn mit dem Besen heraus. Oder er fliegt ganz hoch und landet, platsch, im Matsch; Coco springt hinterher und kommt als brauner Hund wieder heraus, also bekommt er von Noelia ein Schaumbad. Hoppla!
 
@@ -70,117 +68,117 @@ Zuerst die Namen, dann wie die Sätze jeder Figur die Erzählstimme färben soll
 
 In Lesereihenfolge. Die Frage einer Seite mit Auswahl und ihre zwei Auswahlkarten folgen nach der Seite.
 
-### ⬜ `title`: Titel
+### ✅ `title`: Titel
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/title.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/title.wav`
 - **Regie:** Der Titel der Geschichte, wie du ihn vom Buchdeckel vorlesen würdest: langsam, mit ein bisschen Staunen. Nur der Titel.
 - **Länge:** 3 Wörter, etwa 2 s.
 - **Skript:**
 
 > Noelia und Coco
 
-### ⬜ `p01-coco`: Seite
+### ✅ `p01-coco`: Seite
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/p01-coco.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/p01-coco.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: munter, fröhlich, ein Hallo.
 - **Länge:** 36 Wörter, etwa 19 s.
 - **Skript:**
 
 > Das ist Noelia. Ihre großen braunen Augen schauen sich alles an. Wenn sie rennt, fliegen ihre langen Haare! Das ist Coco, ihr kleiner Hund. Er kann viele Kunststücke! "Was macht er wohl? Los, Coco!", sagt Noelia.
 
-### ⬜ `p02-sit`: Seite
+### ✅ `p02-sit`: Seite
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/p02-sit.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/p02-sit.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: stolz, lieb.
 - **Länge:** 27 Wörter, etwa 14 s.
 - **Skript:**
 
 > Erstes Kunststück: "Coco, Sitz!" Coco setzt sich sofort hin. Sein Schwänzchen fegt übers Gras. "Gut gemacht, Coco!" Noelia gibt ihm ein Leckerli. Coco freut sich: Mjam, mjam!
 
-### ⬜ `p03-lie-down`: Seite
+### ✅ `p03-lie-down`: Seite
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/p03-lie-down.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/p03-lie-down.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: albern, zum Kichern.
 - **Länge:** 28 Wörter, etwa 15 s.
 - **Skript:**
 
 > Zweites Kunststück: "Coco, Platz!" Coco legt sich auf den Bauch… "Gut gemacht, Coco!", sagt Noelia fröhlich und gibt ihm noch ein Leckerli. "Mjam, mjam!", hört man Coco schmatzen.
 
-### ⬜ `p04-fetch`: Seite (vor einer Auswahl)
+### ✅ `p04-fetch`: Seite (vor einer Auswahl)
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/p04-fetch.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/p04-fetch.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Die Frage danach ist ein eigener Clip: Beende diesen als Aussage und hör dann auf. Stimmung: aufgeregt, bereit, gespannt, was jetzt passiert.
 - **Länge:** 26 Wörter, etwa 14 s.
 - **Skript:**
 
 > Cocos bestes Kunststück: den Ball holen! Noelia hält den orangen Ball hoch. Coco ist bereit: Er wedelt mit dem Schwanz, wackelt mit den Ohren… Wau, wau!
 
-### ⬜ `p04-fetch-q`: Frage
+### ✅ `p04-fetch-q`: Frage
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/p04-fetch-q.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/p04-fetch-q.wav`
 - **Regie:** Eine echte, offene Frage an das Kind, warm und neugierig. Bevorzuge keine der beiden Möglichkeiten. Die zwei Möglichkeiten: "Übers Gras rollen" oder "Ganz hoch werfen".
 - **Länge:** 13 Wörter, etwa 7 s.
 - **Skript:**
 
 > Was macht Noelia mit dem Ball: übers Gras rollen oder ganz hoch werfen?
 
-### ⬜ `p04-fetch-a`: Auswahlkarte
+### ✅ `p04-fetch-a`: Auswahlkarte
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/p04-fetch-a.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/p04-fetch-a.wav`
 - **Regie:** Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich. Karte A zu *Was macht Noelia mit dem Ball: übers Gras rollen oder ganz hoch werfen?* Die andere Karte: "Ganz hoch werfen".
 - **Länge:** 3 Wörter, etwa 2 s.
 - **Skript:**
 
 > Übers Gras rollen
 
-### ⬜ `p04-fetch-b`: Auswahlkarte
+### ✅ `p04-fetch-b`: Auswahlkarte
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/p04-fetch-b.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/p04-fetch-b.wav`
 - **Regie:** Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich. Karte B zu *Was macht Noelia mit dem Ball: übers Gras rollen oder ganz hoch werfen?* Die andere Karte: "Übers Gras rollen".
 - **Länge:** 3 Wörter, etwa 2 s.
 - **Skript:**
 
 > Ganz hoch werfen
 
-### ⬜ `p05a-doghouse`: Seite
+### ✅ `p05a-doghouse`: Seite
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/p05a-doghouse.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/p05a-doghouse.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: neugierig, lustig.
 - **Länge:** 32 Wörter, etwa 17 s.
 - **Skript:**
 
 > Der Ball rollt… unter Cocos Hundehütte! Coco steckt die Nase darunter. Er kommt nicht an den Ball. "Hat die Hütte ihn verschluckt?", fragt Noelia. "Wo ist er wohl? Komm, wir sehen nach!"
 
-### ⬜ `e1-broom`: Seite (ein Ende)
+### ✅ `e1-broom`: Seite (ein Ende)
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/e1-broom.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/e1-broom.wav`
 - **Regie:** Die letzte Seite eines Weges und die letzten Worte der Geschichte: Gleich danach spielt die App "Ende!", und kein Titel folgt. Lies sie wie die letzte Seite eines Gutenachtbuchs: ruhig, im letzten Satz langsamer, und ende auf einem tiefen, warmen, abschließenden Ton, nie nach oben oder wie eine Frage. Stimmung: stolz, gemütlich, glücklich.
 - **Länge:** 29 Wörter, etwa 15 s.
 - **Skript:**
 
 > Noelia holt den Besen und fegt ganz sachte. Heraus kommt der Ball… und ein Hausschuh! Cocos geheimer Schatz! Und Coco bringt den Ball. Noelia umarmt ihn: "Gut gemacht, Coco!"
 
-### ⬜ `p05b-mud`: Seite
+### ✅ `p05b-mud`: Seite
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/p05b-mud.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/p05b-mud.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: verspielte Vorfreude.
 - **Länge:** 20 Wörter, etwa 11 s.
 - **Skript:**
 
 > Ganz hoch! Der Ball steigt und steigt… und fällt wieder herunter. Platsch! Mitten in den Matsch. Coco springt hinterher! Hoppla!
 
-### ⬜ `p06b-muddy`: Seite
+### ✅ `p06b-muddy`: Seite
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/p06b-muddy.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/p06b-muddy.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: überrascht, lustig, ein Hoppla.
 - **Länge:** 12 Wörter, etwa 7 s.
 - **Skript:**
 
 > Und aus dem Matsch kommt… ein kleiner Schokohund? Neeein! Das ist Coco!
 
-### ⬜ `e2-bubble-bath`: Seite (ein Ende)
+### ✅ `e2-bubble-bath`: Seite (ein Ende)
 
-- **Datei:** `content/stories/noelia-and-coco/audio/de/e2-bubble-bath.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-coco/audio/de/e2-bubble-bath.wav`
 - **Regie:** Die letzte Seite eines Weges und die letzten Worte der Geschichte: Gleich danach spielt die App "Ende!", und kein Titel folgt. Lies sie wie die letzte Seite eines Gutenachtbuchs: ruhig, im letzten Satz langsamer, und ende auf einem tiefen, warmen, abschließenden Ton, nie nach oben oder wie eine Frage. Stimmung: albern, zum Kichern, glücklich.
 - **Länge:** 30 Wörter, etwa 16 s.
 - **Skript:**

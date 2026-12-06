@@ -6,7 +6,6 @@ Issue levels:
 - warning: worth a look, doesn't block.
 - request: an asset that isn't delivered yet (a placeholder is used). Blocks only with --strict (publishing).
 """
-import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -24,8 +23,6 @@ RESERVED_IDS = ("app",)
 
 ERROR, WARNING, REQUEST = "error", "warning", "request"
 WORD = re.compile(r"[^\W_]+(?:['’-][^\W_]+)*")
-SS_ONLY = ("de-CH",)  # languages written with ss, never ß: Swiss Standard German (plan.md §8)
-SHARP_S = re.compile(r"\w*ß\w*")
 
 
 @dataclass(frozen=True)
@@ -578,14 +575,6 @@ def check_languages(folder: Path, story: dict[str, dict], bible: dict | None, sh
         if lang not in narrators:
             issues.append(Issue(ERROR, "narrator-missing", f"no '{lang}' narrator in content/style/voice.json, so its "
                                                            "narration can't be requested"))
-    for lang in (lang for lang in story if lang in SS_ONLY):
-        sheet = translation_file(folder, lang)
-        for where, doc in ((f"story/{lang}.json", story[lang]),
-                           (f"translations/{lang}.json", load_json(sheet) if sheet.is_file() else {})):
-            found = sorted(set(SHARP_S.findall(json.dumps(doc, ensure_ascii=False))))
-            if found:
-                issues.append(Issue(WARNING, "swiss-spelling", f"{where}: Swiss Standard German writes ss, never ß "
-                                                               f"({', '.join(found)})"))
     if bible is not None:
         for lang in story:
             if lang not in bible["title"]:

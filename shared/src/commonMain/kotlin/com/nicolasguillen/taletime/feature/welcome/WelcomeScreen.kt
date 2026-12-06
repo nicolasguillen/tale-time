@@ -22,7 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nicolasguillen.taletime.designsystem.Tale
 import com.nicolasguillen.taletime.designsystem.TaleColors
-import com.nicolasguillen.taletime.feature.LanguageGrid
+import com.nicolasguillen.taletime.feature.LanguageChoices
 import com.nicolasguillen.taletime.i18n.LocalStrings
 import com.nicolasguillen.taletime.i18n.ProvideLanguage
 import org.koin.compose.viewmodel.koinViewModel
@@ -57,7 +57,7 @@ fun WelcomeScreen(
                 verticalArrangement = Arrangement.spacedBy(28.dp),
             ) {
                 Text(strings.welcomeAsk, style = Tale.type.title, textAlign = TextAlign.Center)
-                LanguageGrid(state.picked, onPick = { onEvent(WelcomeEvent.Pick(it)) }, big = true)
+                LanguageChoices(state.picked, onPick = { onEvent(WelcomeEvent.Pick(it)) }, big = true)
                 Text(strings.welcomeLater, style = Tale.type.body, color = TaleColors.InkSoft, textAlign = TextAlign.Center)
             }
         }

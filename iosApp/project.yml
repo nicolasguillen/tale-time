@@ -28,7 +28,7 @@ targets:
         # The languages Tale Time speaks (domain/Language.kt): the App Store lists them, and system sheets (the store,
         # alerts) follow the device in them. The app's own words and the stories switch in the parents area.
         CFBundleDevelopmentRegion: en
-        CFBundleLocalizations: [en, es, de, de-CH]
+        CFBundleLocalizations: [en, es, de]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false

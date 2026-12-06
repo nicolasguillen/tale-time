@@ -1,6 +1,6 @@
 # Review: Noelia y Coco
 
-**Status:** v1, in Spanish (`story/es.json`, the first language). **Read through and approved by the user on 2026-12-01**, with the judgment calls below as decided. Translated into German and Swiss Standard German on 2026-12-06, drafts waiting for a native read-through (the last two sections); English still to come. Images aren't requested yet (step 5, the shot list); placeholders are in use.
+**Status:** v1, in Spanish (`story/es.json`, the first language). **Read through and approved by the user on 2026-12-01**, with the judgment calls below as decided. Translated into German on 2026-12-06, read and approved by the user on the studio the same day, and narrated by Lola (the last section; a Swiss Standard German version was dropped the same day); English still to come. Images aren't requested yet (step 5, the shot list); placeholders are in use.
 
 Noelia's **intro story** (plan.md §5): free, inside the app from the first launch, introducing Noelia and Coco. One choice, two endings, no one else in it.
 
@@ -69,7 +69,7 @@ Added to the prompts (each one's version bumped):
 
 ## Translation: German (de)
 
-**Status:** draft, translated from Spanish (`story/es.json`) on 2026-12-06, as Germany writes it. A native speaker's read-through of every path is pending; narration in German waits for it. Translated together with Swiss Standard German (next section), which is this same text with *ss* and seven Swiss words.
+**Status:** approved, translated from Spanish (`story/es.json`) on 2026-12-06, as Germany writes it. The user read every path and approved the text on the studio on 2026-12-06; the 13 clips were recorded the same day (voice Lola, `provenance.json`).
 
 **The numbers:** 12–37 words a page, 249 in all (Spanish: 11–35, 234). Inside the intro budget of 10–45 on every page.
 
@@ -102,37 +102,3 @@ No other names: the story has only Noelia and Coco.
 - [ ] Read `p04-fetch` again right after each ending: does it still work?
 - [ ] Decide the judgment calls above.
 - [ ] Then approve it on the studio (or tell me), and `"status": "approved"` goes into `translations/de.json`, then `cd tools && uv run story assets`. Narration waits for a German narrator (`docs/audio.md`, "The voices").
-
-## Translation: Swiss Standard German (de-CH)
-
-**Status:** draft, translated from Spanish on 2026-12-06, together with the German above: the same text, written the Swiss way. A native speaker's read-through of every path is pending; narration waits for it. **It's read by a narrator with a Swiss accent** (you asked): Hochdeutsch as someone from German-speaking Switzerland reads it aloud, never dialect (`content/style/voice.json`, `de-CH`).
-
-**The numbers:** 12–37 words a page, 249 in all, the same as the German.
-
-**Names:** as in the German: *Noelia* (no-E-lja, stressed on the E, never "Nölia") and *Coco* (KO-ko), with the same hints in `translations/de-CH.json`. A Swiss voice reads *oe* the same way, so the same p01 listen comes first.
-
-**What's different from the German** (every other word is the same):
-
-| Page | German (`de`) | Swiss (`de-CH`) |
-|---|---|---|
-| everywhere | *ß* (*großen*, *weiß*) | *ss* (*grossen*, *weiss*); `story check` now warns about any *ß* in a `de-CH` file |
-| p02, p03 | ein *Leckerli* | ein *Guetzli* |
-| p02, e1 | *fegt* (sweeps) | *wischt* |
-| p05a | Komm, wir *sehen nach*! | Komm, wir *schauen nach*! |
-| e1 | ein *Hausschuh* | ein *Finken* |
-| p05b, p06b | der *Matsch* | der *Schlamm* |
-| p06b | ein kleiner *Schokohund* | ein kleiner *Schoggihund* |
-
-**Refrains and sound words:** as in the German, except Noelia's *"Wo ist er wohl? Komm, wir schauen nach!"* (her refrain: *Was ist das wohl? Komm, wir schauen nach!*).
-
-**Judgment calls:**
-1. **"Schoggihund"**: *Schoggi* is everyday Swiss Standard German, and the funniest word for a two-year-old; *Schokoladenhund* if your reader wants it plainer.
-2. **"ein Finken"** for one slipper, as Swiss families say it (*der Finken*).
-3. **"wischen"** for sweeping with the broom, the Swiss word; in Germany it means *to wipe*, which is why the German says *fegen*.
-4. **Kept from the German** because Switzerland says them too: *Sitz!*, *Platz!*, *Gut gemacht!*, *Kunststück*, *Hundehütte*, *Schwänzchen*, *Wau, wau!*, *Hoppla!*. No dialect words (*Hündli*, *luege*): the rule in `translate.md` is Swiss Standard German, and the accent does the rest.
-5. **The same judgment calls as the German** (1–8 above) hold here too.
-
-**Your read-through:**
-- [ ] `cd tools && uv run story paths noelia-and-coco --lang de-CH`: read both paths aloud, start to end, ideally by someone from German-speaking Switzerland.
-- [ ] Decide the judgment calls above.
-- [ ] Then approve it on the studio (or tell me), and `"status": "approved"` goes into `translations/de-CH.json`, then `cd tools && uv run story assets`. Narration waits for a Swiss narrator (`docs/audio.md`, "The voices").

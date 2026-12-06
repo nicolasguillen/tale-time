@@ -1,0 +1,56 @@
+{
+  "clips": {
+    "e1-broom": {
+      "sha256": "b9e6de51233f53f4cab882eac3af57f2179974e41379d4e864e069ef9c286f9c",
+      "words": "Noelia holt den Besen und fegt ganz sachte. Heraus kommt der Ball… und ein Hausschuh! Cocos geheimer Schatz! Und Coco bringt den Ball. Noelia umarmt ihn: \"Gut gemacht, Coco!\""
+    },
+    "e2-bubble-bath": {
+      "sha256": "f8ae981b9928e43667c96f32a6c746496a97686c184a24b59a5dbb1300cda639",
+      "words": "\"Coco, ab in die Wanne!\" Noelia macht ihm ein Schaumbad. Rubbel, rubbel, plitsch, platsch… \"Wieder ganz weiß!\" Coco schüttelt sich und macht Noelia pitschnass. Die beiden lachen, nass und glücklich."
+    },
+    "p01-coco": {
+      "sha256": "3107c5c57c78793d0e713298ea4912145d1061d3cbaa8c0335d2bf658e8bd2d8",
+      "words": "Das ist Noelia. Ihre großen braunen Augen schauen sich alles an. Wenn sie rennt, fliegen ihre langen Haare! Das ist Coco, ihr kleiner Hund. Er kann viele Kunststücke! \"Was macht er wohl? Los, Coco!\", sagt Noelia."
+    },
+    "p02-sit": {
+      "sha256": "d470a7218f4e8711409a47715f15637d58a329646bfb1c28fab4f59352757ef9",
+      "words": "Erstes Kunststück: \"Coco, Sitz!\" Coco setzt sich sofort hin. Sein Schwänzchen fegt übers Gras. \"Gut gemacht, Coco!\" Noelia gibt ihm ein Leckerli. Coco freut sich: Mjam, mjam!"
+    },
+    "p03-lie-down": {
+      "sha256": "3c4d495a62c6f3ec1d89a6de686ac3dec255371c19e2c8fd867bf71e0185527e",
+      "words": "Zweites Kunststück: \"Coco, Platz!\" Coco legt sich auf den Bauch… \"Gut gemacht, Coco!\", sagt Noelia fröhlich und gibt ihm noch ein Leckerli. \"Mjam, mjam!\", hört man Coco schmatzen."
+    },
+    "p04-fetch": {
+      "sha256": "9be8650ee46bc2993a6d381e9505abe121c8df3b61bd32d6f9ac4ef254a37db1",
+      "words": "Cocos bestes Kunststück: den Ball holen! Noelia hält den orangen Ball hoch. Coco ist bereit: Er wedelt mit dem Schwanz, wackelt mit den Ohren… Wau, wau!"
+    },
+    "p04-fetch-a": {
+      "sha256": "a7cbc27b719f29cd83f13f8e5f33e1980de5aeb2c04e29c801a46cef927b89cf",
+      "words": "Übers Gras rollen"
+    },
+    "p04-fetch-b": {
+      "sha256": "7f8ac879308af1f1f63aee0fd987a2d8eecfce80d635f6fffb27b0727046172c",
+      "words": "Ganz hoch werfen"
+    },
+    "p04-fetch-q": {
+      "sha256": "8c56ed9b83d2e48f16de303c42c4648c958de6aab2a7b88982c605c4079904bf",
+      "words": "Was macht Noelia mit dem Ball: übers Gras rollen oder ganz hoch werfen?"
+    },
+    "p05a-doghouse": {
+      "sha256": "7c73a1984cfd2841c9e8abcb1275c3f8a11393398f73f708e5fdb5fcc94803de",
+      "words": "Der Ball rollt… unter Cocos Hundehütte! Coco steckt die Nase darunter. Er kommt nicht an den Ball. \"Hat die Hütte ihn verschluckt?\", fragt Noelia. \"Wo ist er wohl? Komm, wir sehen nach!\""
+    },
+    "p05b-mud": {
+      "sha256": "b9d305e44911fc4cf16e2b3953fb11bdd6c826a68ebf82919e825e9ae358683d",
+      "words": "Ganz hoch! Der Ball steigt und steigt… und fällt wieder herunter. Platsch! Mitten in den Matsch. Coco springt hinterher! Hoppla!"
+    },
+    "p06b-muddy": {
+      "sha256": "ccb4b27ddaacba6775235418f6f8d666497b114ac47458d1725624ae36b04f92",
+      "words": "Und aus dem Matsch kommt… ein kleiner Schokohund? Neeein! Das ist Coco!"
+    },
+    "title": {
+      "sha256": "83a95bee6774aafe71472d44904a9e3b0752cd2a4ff39bd927f71ef2b6ea0d87",
+      "words": "Noelia und Coco"
+    }
+  }
+}

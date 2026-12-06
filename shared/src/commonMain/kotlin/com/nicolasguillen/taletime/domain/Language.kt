@@ -5,11 +5,11 @@ package com.nicolasguillen.taletime.domain
  * launch (feature/welcome) and can change it in the parents area. A story that isn't in the chosen language yet shows
  * in its first language ([com.nicolasguillen.taletime.story.Story.languageFor]).
  *
- * @property code the language code the stories use (docs/story-format.md): a region only for a variety of its own, like
- *   Swiss Standard German's `de-CH`. Spanish is Latin American Spanish, English American English.
+ * @property code the language code the stories use (docs/story-format.md). Spanish is Latin American Spanish, English
+ *   American English, German as Germany writes it.
  * @property nativeName how the language calls itself: the language pickers show each one in its own words.
  * @property flag the flag the pickers and a book's cover show for it, as an emoji: the United States for English,
- *   Mexico for Latin American Spanish, Germany for German, Switzerland for Swiss Standard German.
+ *   Mexico for Latin American Spanish, Germany for German.
  */
 enum class Language(
     val code: String,
@@ -19,9 +19,6 @@ enum class Language(
     ENGLISH("en", "English", "🇺🇸"),
     SPANISH("es", "Español", "🇲🇽"),
     GERMAN("de", "Deutsch", "🇩🇪"),
-
-    /** Swiss Standard German: *ss*, never *ß*, and Swiss words (plan.md §8). Never dialect. */
-    SWISS_GERMAN("de-CH", "Deutsch (Schweiz)", "🇨🇭"),
     ;
 
     companion object {
@@ -32,15 +29,12 @@ enum class Language(
         val DEFAULT = SPANISH
 
         /**
-         * The language for a code like "es", "es-MX", "es_419", "de-CH" or "de_Latn_CH", or null if Tale Time doesn't
-         * speak it. A region picks its own variety when Tale Time has one (a Swiss device reads `de-CH`), else the
-         * language alone (`de-AT` reads `de`).
+         * The language for a code like "es", "es-MX", "es_419" or "de-CH", or null if Tale Time doesn't speak it. Only
+         * the language counts, never the region: a Swiss or Austrian device reads German.
          */
         fun of(code: String?): Language? {
-            val parts = code?.split('-', '_')?.filter { it.isNotEmpty() }.orEmpty()
-            val base = parts.firstOrNull()?.lowercase() ?: return null
-            val region = parts.drop(1).firstOrNull { it.length == 2 && it.all(Char::isLetter) }?.uppercase()
-            return entries.firstOrNull { it.code == "$base-$region" } ?: entries.firstOrNull { it.code == base }
+            val base = code?.substringBefore('-')?.substringBefore('_')?.lowercase() ?: return null
+            return entries.firstOrNull { it.code == base }
         }
 
         /**

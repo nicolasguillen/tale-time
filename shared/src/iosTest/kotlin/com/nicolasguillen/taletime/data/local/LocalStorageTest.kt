@@ -64,8 +64,8 @@ class LocalStorageTest {
             assertEquals(Settings(), settings.settings.first())
             settings.update { it.copy(textSize = TextSize.LARGE) }
             assertEquals(TextSize.LARGE, settings.settings.first().textSize)
-            settings.update { it.copy(chosenLanguage = Language.SWISS_GERMAN) }
-            assertEquals(Language.SWISS_GERMAN, settings.settings.first().language)
+            settings.update { it.copy(chosenLanguage = Language.GERMAN) }
+            assertEquals(Language.GERMAN, settings.settings.first().language)
         }
 
     @Test

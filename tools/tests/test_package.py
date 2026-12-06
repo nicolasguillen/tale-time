@@ -313,12 +313,11 @@ def test_draft_publishes_every_delivered_app_clip_next_to_the_catalog(content, t
     narrate_app(content)
     deliver_app_clips(content, "es")
     deliver_app_clips(content, "en", ["the-end"])
-    deliver_app_clips(content, "de-CH", ["the-end"])
     result, catalog, _ = build(content, tmp_path)
-    assert not list(CATALOG_SCHEMA.iter_errors(catalog))  # a region code too: de-CH
+    assert not list(CATALOG_SCHEMA.iter_errors(catalog))
     assert list(catalog) == ["format", "narration", "stories"] and catalog["format"] == 1
     narration = catalog["narration"]
-    assert list(narration) == ["en", "es", "de-CH"] and list(narration["en"]) == ["the-end"]
+    assert list(narration) == ["en", "es"] and list(narration["en"]) == ["the-end"]
     assert list(narration["es"]) == list(APP_CLIPS)
     folder = result.root / APP_FOLDER
     for lang, clips in narration.items():
@@ -328,7 +327,7 @@ def test_draft_publishes_every_delivered_app_clip_next_to_the_catalog(content, t
             assert meta == {"file": f"{lang}-{clip}-{hashlib.sha256(data).hexdigest()[:10]}.m4a",
                             "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
     assert {p.name for p in folder.iterdir()} == {m["file"] for c in narration.values() for m in c.values()}
-    assert "  app narration (the end of every story): en 1/3, es 3/3, de 0/3, de-CH 1/3" in describe(result)
+    assert "  app narration (the end of every story): en 1/3, es 3/3, de 0/3" in describe(result)
 
 
 def test_production_publishes_a_languages_app_clips_once_all_three_are_there(content, tmp_path):

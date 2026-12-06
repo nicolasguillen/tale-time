@@ -228,10 +228,9 @@
       "via": "claude-code",
       "date": "2026-12-06",
       "languages": [
-        "de",
-        "de-CH"
+        "de"
       ],
-      "notes": "Translated from Spanish into German as Germany writes it (de) and Swiss Standard German (de-CH), as the user asked: the Swiss text is the German one with ss and seven Swiss words (Guetzli, wischen, Finken, Schlamm, Schoggihund, nachschauen), read by a narrator with a Swiss accent, not dialect. Noelia and Coco keep their Spanish pronunciation (no-E-lja, KO-ko) through pronounce hints and the narrators' accent. Drafts, waiting for a native read-through of every path in each."
+      "notes": "Translated from Spanish into German as Germany writes it (de), as the user asked. Noelia and Coco keep their Spanish pronunciation (no-E-lja, KO-ko) through pronounce hints and the narrator's accent. A Swiss Standard German version (de-CH) made the same day was dropped on 2026-12-06 (the user's call: German only). A draft, waiting for a native read-through of every path."
     },
     {
       "step": "narration",
@@ -244,6 +243,48 @@
         "p03-lie-down"
       ],
       "notes": "Recorded again after the studio's correction of p03 (the user's, 2026-12-06: \"¡y rueda en el pasto, patas arriba!\" taken out), at the user's request. The new script sent exactly as in REQUESTED_AUDIO.md, with a [warmly] tag. One take, 178 credits; no retakes. Checked before delivery: about 119 wpm, no cut-off ending, no gap over 0.62 s, noise floor about -67 dBFS. Delivered as WAV mono 24-bit 44.1 kHz from the 128 kbps MP3: a 10 ms fade on the take's last 10 ms, silence padded to about 0.3 s before and 0.5 s after, gain to about -16 LUFS with a fast peak limiter (true peak -1.5 dBTP). ElevenLabs flow 1k556dSwVfy1CpuIS3qN."
+    },
+    {
+      "step": "narration",
+      "language": "de",
+      "via": "elevenlabs",
+      "model": "eleven_v4",
+      "voice": "yWJ7hVkexxVG70fCINyw (Lola - Children Adventures, ElevenLabs voice library)",
+      "date": "2026-12-06",
+      "clips": [
+        "title",
+        "p01-coco",
+        "p02-sit",
+        "p03-lie-down",
+        "p04-fetch",
+        "p04-fetch-q",
+        "p04-fetch-a",
+        "p04-fetch-b",
+        "p05a-doghouse",
+        "e1-broom",
+        "p05b-mud",
+        "p06b-muddy",
+        "e2-bubble-bath"
+      ],
+      "notes": "The user asked for the German narration with this voice (their pick, 2026-12-06), after Swiss Standard German was dropped, and chose to record all 13 clips at once, before a native speaker has approved the German text (translations/de.json is still a draft). Each script sent exactly as in REQUESTED_AUDIO.md (story/de.json), with a [warmly] tag (plus [curious] on the question); Noelia and Coco left as written. One take per clip, 1,720 credits; no retakes. Checked before delivery: every word of each script in the take's word timings; pages 120-153 wpm (German judged by ear against the Spanish), the question 146; no cut-off endings, no gap over 0.5 s, noise floor -69 dBFS or lower. Delivered as WAV mono 24-bit 44.1 kHz from the 128 kbps MP3s: a 10 ms fade on each take's last 10 ms, silence padded to about 0.3 s before and 0.5 s after, gain to about -16 LUFS with a fast peak limiter (true peak about -2.4 dBTP). ElevenLabs flows: title uTzxTVSFbayCWcJBe7dw, p01-coco lyAzc8SWFJWW3lZQTaSO, p02-sit 26GKeV2yWszVcy3akV2c, p03-lie-down cF8diqjpRex94H6Tkllp, p04-fetch h5okSyT1AGbxaKa8Gb3J, p04-fetch-q ZYWFKeQNHUhdmWTu9h5m, p04-fetch-a jNsG6PCI90YlCWvLgeSB, p04-fetch-b YFoZFmWlzVU4i1JFLbTi, p05a-doghouse 8Rvxn1wV3dFuh7kzI4fO, e1-broom j5Bs7HH5iYjpsHfkZ8Dm, p05b-mud mL1BHboEFZA0NJhQqICT, p06b-muddy BxqL053pB575wAkvzoKz, e2-bubble-bath CAueZyQsAupxpqhYICHO."
+    },
+    {
+      "step": "approval",
+      "what": "text",
+      "lang": "de",
+      "by": "Nico Guillén",
+      "via": "studio",
+      "date": "2026-12-06",
+      "notes": "Every path read and the text approved in de by Nico Guillén, on the studio."
+    },
+    {
+      "step": "approval",
+      "what": "publish",
+      "lang": "de",
+      "by": "Nico Guillén",
+      "via": "studio",
+      "date": "2026-12-06",
+      "notes": "Approved for production in de by Nico Guillén, on the studio (free)."
     }
   ]
 }

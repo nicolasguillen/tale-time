@@ -32,7 +32,7 @@ import com.nicolasguillen.taletime.designsystem.Tale
 import com.nicolasguillen.taletime.designsystem.TaleColors
 import com.nicolasguillen.taletime.designsystem.TaleIcons
 import com.nicolasguillen.taletime.domain.TextSize
-import com.nicolasguillen.taletime.feature.LanguageGrid
+import com.nicolasguillen.taletime.feature.LanguageChoices
 import com.nicolasguillen.taletime.i18n.LocalStrings
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -68,7 +68,7 @@ fun ParentsScreen(
 
             Section(strings.language) {
                 Text(strings.languageExplained, style = Tale.type.body)
-                LanguageGrid(state.language, onPick = { onEvent(ParentsEvent.SetLanguage(it)) })
+                LanguageChoices(state.language, onPick = { onEvent(ParentsEvent.SetLanguage(it)) })
             }
 
             Section(strings.textSize) {

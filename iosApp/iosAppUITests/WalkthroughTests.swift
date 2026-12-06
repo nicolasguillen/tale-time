@@ -113,18 +113,18 @@ final class WalkthroughTests: XCTestCase {
         XCTAssertTrue(shelf.waitForExistence(timeout: 5))
     }
 
-    /// The parents area lists every language with its flag and in its own words: Swiss Standard German switches the
-    /// app's words (written with ss) at once, on the shelf too, then Spanish switches them back.
+    /// The parents area lists every language with its flag and in its own words: German switches the app's words at
+    /// once, on the shelf too, then Spanish switches them back.
     func testTheParentsAreaSwitchesTheAppsLanguage() {
         tap("Para adultos", timeout: 20)
         passTheGate()
-        tap("Deutsch (Schweiz)", timeout: 10)
-        XCTAssertTrue(element("Für Erwachsene").waitForExistence(timeout: 5), "The parents area isn't in Swiss Standard German")
-        XCTAssertTrue(element("Schriftgrösse").exists, "Swiss Standard German writes ss, never ß")
-        keepScreenshot("Parents area in Swiss Standard German")
+        tap("Deutsch", timeout: 10)
+        XCTAssertTrue(element("Für Erwachsene").waitForExistence(timeout: 5), "The parents area isn't in German")
+        XCTAssertTrue(element("Schriftgröße").exists, "German writes ß")
+        keepScreenshot("Parents area in German")
         tap("Zurück zum Regal")
         XCTAssertTrue(shelf.waitForExistence(timeout: 5))
-        keepScreenshot("Shelf in Swiss Standard German")
+        keepScreenshot("Shelf in German")
         tap("Für Erwachsene")
         passTheGate(words: ["drei": 3, "vier": 4, "fünf": 5, "sechs": 6, "sieben": 7, "acht": 8, "neun": 9], times: " mal ")
         tap("Español", timeout: 10)

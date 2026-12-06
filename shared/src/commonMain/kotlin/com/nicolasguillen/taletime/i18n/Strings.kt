@@ -293,7 +293,6 @@ fun stringsFor(language: Language): Strings =
         Language.ENGLISH -> EnglishStrings
         Language.SPANISH -> SpanishStrings
         Language.GERMAN -> GermanStrings
-        Language.SWISS_GERMAN -> SwissGermanStrings
     }
 
 /** The app's words in the language Tale Time speaks right now. */

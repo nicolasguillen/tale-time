@@ -93,15 +93,3 @@ val GermanStrings =
                 "einer zufälligen ID.",
         version = { version -> "Version $version" },
     )
-
-/**
- * Swiss Standard German (`de-CH`): the German with *ss*, never *ß*, the Swiss decimal point and «» quotes. Only what
- * differs is written here; a test checks that no *ß* comes through from [GermanStrings].
- */
-val SwissGermanStrings =
-    GermanStrings.copy(
-        megabytes = megabytes('.'),
-        close = "Schliessen",
-        welcomeLater = "Du kannst sie später unter «Für Erwachsene» ändern.",
-        textSize = "Schriftgrösse",
-    )

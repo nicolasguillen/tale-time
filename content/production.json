@@ -5,9 +5,12 @@
       "languages": {
         "es": {
           "narration": true
+        },
+        "de": {
+          "narration": true
         }
       },
-      "manifest": "21f1183e8cebd13aaed35f2ee000f2ac22675f86784845ad1caa3e94d746728d"
+      "manifest": "fa06ebb52b056a776e143f492a00af08d8dc9f6d2ff82671e9956632cf5b5106"
     },
     "noelia-and-the-baby-squirrel": {
       "languages": {

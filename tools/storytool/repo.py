@@ -97,8 +97,7 @@ def first_language(story: dict[str, dict]) -> str:
 def load_story(folder: Path) -> dict[str, dict] | None:
     """Every language of a story, language -> its story/<lang>.json, the first language first and then the others
     alphabetically. None while the story has no text yet (before step 3)."""
-    # By language, not file name: de before de-CH (de-CH.json sorts before de.json).
-    files = sorted((folder / "story").glob("*.json"), key=lambda path: path.stem)
+    files = sorted((folder / "story").glob("*.json"))
     if not files:
         return None
     story = {path.stem: load_json(path) for path in files}

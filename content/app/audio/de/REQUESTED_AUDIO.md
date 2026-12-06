@@ -8,7 +8,7 @@ Diese Datei wird erzeugt. Um eine Anfrage zu ändern, bearbeite `content/app/nar
 
 | "Ende" | Noch mehr Enden zu finden | Jedes Ende gefunden | Gesamt |
 |---|---|---|---|
-| 0/1 | 0/1 | 0/1 | **0/3** |
+| 1/1 | 1/1 | 1/1 | **3/3** |
 
 - **Ordner:** `content/app/audio/de/`
 - **Tempo:** etwa 110 Wörter pro Minute, das langsamste Tempo (2 bis 3 Jahre): Diese Sätze schließen jede Geschichte ab, für jedes Alter.
@@ -57,9 +57,9 @@ Eine einzige Stimme für alle deutschen Geschichten der App: eine warme, ruhige 
 
 In der Reihenfolge, in der die App sie am Ende einer Geschichte spielt: zuerst `the-end`, dann `more-endings` oder `all-endings`, nie beide.
 
-### ⬜ `the-end`: "Ende"
+### ✅ `the-end`: "Ende"
 
-- **Datei:** `content/app/audio/de/the-end.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/app/audio/de/the-end.wav`
 - **Wann:** Wenn "Ende" auf dem Schlussbildschirm erscheint, gleich nach der letzten Seite einer Geschichte.
 - **Regie:** Fröhlich, wie wenn man das Ende einer schönen Geschichte feiert: hell und warm, mit einem Lächeln in der Stimme, nie laut oder in die Länge gezogen, und danach eine kleine Pause.
 - **Länge:** 1 Wort, etwa 1 s.
@@ -67,9 +67,9 @@ In der Reihenfolge, in der die App sie am Ende einer Geschichte spielt: zuerst `
 
 > Ende!
 
-### ⬜ `more-endings`: Noch mehr Enden zu finden
+### ✅ `more-endings`: Noch mehr Enden zu finden
 
-- **Datei:** `content/app/audio/de/more-endings.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/app/audio/de/more-endings.wav`
 - **Wann:** Nach "Ende", sobald die Abzeichen der Enden zu sehen sind, solange die Geschichte noch Enden hat, die das Kind nicht gefunden hat: Die Abzeichen mit "?" sind diese Enden.
 - **Regie:** Eine verspielte Einladung, weiterzusuchen, nie Werbung: neugierig und hell beim Fragezeichen, eine kleine Pause vor dem "Und", dann warm bei den anderen Geschichten.
 - **Länge:** 24 Wörter, etwa 14 s.
@@ -77,9 +77,9 @@ In der Reihenfolge, in der die App sie am Ende einer Geschichte spielt: zuerst `
 
 > Diese Geschichte geht auch noch anders aus! Tipp auf ein Fragezeichen und such ein anderes Ende! Und es warten noch mehr Geschichten auf dich.
 
-### ⬜ `all-endings`: Jedes Ende gefunden
+### ✅ `all-endings`: Jedes Ende gefunden
 
-- **Datei:** `content/app/audio/de/all-endings.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/app/audio/de/all-endings.wav`
 - **Wann:** Nach "Ende", statt `more-endings`, wenn das Kind jedes Ende der Geschichte gefunden hat.
 - **Regie:** Stolz und warm, ein echtes "Gut gemacht!", weil das Kind alle gefunden hat, dann zärtlich und ehrlich, wie jemand, der gerade seine Lieblingsgeschichten geteilt hat.
 - **Länge:** 14 Wörter, etwa 8 s.

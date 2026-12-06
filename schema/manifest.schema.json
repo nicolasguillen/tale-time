@@ -16,7 +16,7 @@
     "languages": {
       "type": "object",
       "description": "Each language: its story/<lang>.json, clip id → file for its narration (empty until it's narrated), and the timings of its narrated pages.",
-      "propertyNames": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$" },
+      "propertyNames": { "type": "string", "pattern": "^[a-z]{2,3}$" },
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
@@ -48,6 +48,6 @@
     }
   },
   "$defs": {
-    "name": { "type": "string", "pattern": "^[A-Za-z0-9-]+-[0-9a-f]{10}\\.(json|webp|m4a)$" }
+    "name": { "type": "string", "pattern": "^[a-z0-9-]+-[0-9a-f]{10}\\.(json|webp|m4a)$" }
   }
 }
