@@ -25,11 +25,11 @@ fastlane ios beta                        # build + upload to TestFlight (doesn't
 fastlane ios distribute groups:Friends [build:N] [changelog:"…"]   # once processed: external testers (Beta App Review)
 fastlane ios submit_review [build:N] [auto_release:true]           # once processed: App Review for the version in project.yml
 fastlane ios screenshots                 # both stores' screenshots, on the simulators, no upload ("Store screenshots" below)
-fastlane ios upload_screenshots          # the App Store's screenshots to the version in project.yml, replacing its own
+fastlane ios listing                     # the App Store listing (text, screenshots) of the version in project.yml, no build
 ```
 
 - Signs in with the personal App Store Connect API key (`~/.appstoreconnect/AuthKey_C78CP77HT2.p8`; override with `ASC_KEY_ID` / `ASC_ISSUER_ID` / `ASC_KEY_PATH`). Xcode manages signing automatically through that key (team `T9TJS97YP6`), so no certificates or profiles are kept by hand.
-- `submit_review` sends only the build: the listing's text, age rating, Kids category, privacy answers and review notes are set in App Store Connect, the screenshots by `upload_screenshots`. Without `auto_release:true`, release the approved version from App Store Connect.
+- `submit_review` sends only the build: the listing goes up with `listing` ("The App Store listing" below); the age rating, Kids category, privacy answers, copyright and review notes are set in App Store Connect. Without `auto_release:true`, release the approved version from App Store Connect.
 - The app record already exists in App Store Connect (`com.nicolasguillen.taletime`).
 
 ## Android
@@ -74,13 +74,20 @@ Since 2026-12-06 the listing is in the repo, in fastlane's layout: `fastlane/met
 - **Play's rules for the words**: no "free", "best", "#1", prices or calls to action in the title; no testimonials. The AI paragraph stays (how the stories, pictures and voices are made).
 - **Screenshots** (`images/phoneScreenshots/`, `images/tenInchScreenshots/`) aren't in git: Play keeps them (`fastlane run download_from_play_store` gets them back), and `fastlane ios screenshots` makes them again ("Store screenshots" below). Play wants PNG without alpha, phones 9:16 (1080×1920) and tablets 16:9 (2560×1440), and at least 4 of each for the listing to be eligible for promotion in Play's recommendations.
 
+## The App Store listing
+
+Since 2026-12-06 it's in the repo too, in deliver's layout: `fastlane/metadata/ios/<locale>/` with `name.txt` (30 characters at most), `promotional_text.txt` (170), `description.txt` (4,000), `keywords.txt` (100 bytes, comma-separated, no spaces, none of the name's words, which the App Store already searches), `support_url.txt` and `privacy_url.txt` (the site's page in that language). The languages are English (`en-US`, the app's primary language in App Store Connect), Spanish (Mexico) (`es-MX`) and German (`de-DE`). `fastlane ios listing` uploads it with the screenshots (`fastlane/screenshots/<locale>/`), with no build, onto the version in `project.yml` while it's still editable, replacing what App Store Connect has in those languages; a language the version lacks is added.
+
+- **It began as Play's words** (2026-12-06): the name is Play's title, the promotional text its short description, the description its full description, so the two stores say the same. Change both when one changes; the rules of "The Play listing" above hold here too. The keywords are the App Store's own.
+- **No subtitle yet** (30 characters, optional): one would go in `subtitle.txt`. The copyright is set in App Store Connect.
+
 ## Store screenshots
 
 Since 2026-12-06 both stores' screenshots are made by one command, `fastlane ios screenshots` (about 10 minutes, nothing uploaded). It takes them from the app itself, on the iPhone 17 Pro Max and iPad Pro 13-inch (M5) simulators (the newest iOS that has them), and lays them out:
 
 1. **Captures.** They show what's published for the stores: the lane builds the debug build with production's intro story inside (`ORG_GRADLE_PROJECT_contentChannel=production`), and the app reads the production channel (`-production`), not the draft a debug build reads. `iosAppUITests/StoreScreenshots.swift` installs that build afresh for each store language, answers the first launch's question with that language, and launches *Noelia y Coco* (the free intro story, the only book in every language) four times with the agent switches ([app.md](app.md)): page 1 read aloud, held with most of its words come and the next one fading in (`-holdReading 0.86`); the fork's cards (`-openEnding p04-fetch`); page 2 caught mid-turn (`-holdFold 0.22`); and the first ending, the only one found ("1 of 2 endings found"), taken last. `-hideSystemBars` hides the status bar and the home indicator, so the same captures serve both stores. The iPad reads in landscape. They go to `iosApp/build/screenshots/<device>/<lang>/`.
 2. **Layout.** `cd tools && uv run story screenshots` puts each capture on a store-sized canvas: its own picture blurred and washed in cream behind, a headline in Andika Bold with a few words on a gold marker, the screen as a rounded page with a soft shadow, a few gold sparkles. No device frames (Google advises against them). The headlines are in `fastlane/screenshots/captions.json`: edit them there and run `story screenshots` again, without capturing. The App Store gets shots 1–3 (iPhone 1320×2868, iPad 2752×2064), in `fastlane/screenshots/<locale>/` (deliver's layout: es-MX, de-DE, en-US); Play gets all four (phone 1080×1920, tablet 2560×1440 with the headline in a column on the left), in `fastlane/metadata/android/<locale>/images/`. Each folder's screenshots are replaced; none are in git.
-3. **Upload**, only when the user asks: `fastlane ios upload_screenshots` for the App Store (only the screenshots, into the version in `project.yml` while it's still editable; a language the version lacks is added, and its text is then written in App Store Connect), `fastlane android listing` for Play (the whole listing). First uploaded on 2026-12-06.
+3. **Upload**, only when the user asks, with each store's listing: `fastlane ios listing` and `fastlane android listing`. First uploaded on 2026-12-06.
 
 Take them again when the screens change. A new language needs its headlines in `captions.json` and its name on the first launch's question in `StoreScreenshots.swift`.
 
@@ -88,7 +95,7 @@ Take them again when the screens change. A new language needs its headlines in `
 
 - **Families / Kids:** Play's target audience (children: the app falls under the Families policy and the Teacher Approved program is optional) and App Store's Kids category with its age band. Both forbid third-party analytics and ads, which the app doesn't have.
 - **Privacy:** nothing is collected (App Store "Data Not Collected", Play Data safety: no data collected or shared), content rating questionnaires. That's v1, which sells nothing ([purchases.md](purchases.md), "Off in v1"). It changes with the subscription: the answers for RevenueCat are in purchases.md, "Privacy and the stores". Privacy policy URL: https://tale-time-b537d.web.app/privacy; Support URL (App Store): https://tale-time-b537d.web.app/support (the site is `web/`, see [firebase.md](firebase.md)).
-- **Listing:** text, screenshots (phone and tablet), icon, Play's feature graphic.
+- **Listing:** in the repo and uploaded by the `listing` lanes ("The Play listing", "The App Store listing"), but the App Store's copyright, which is set in App Store Connect.
 - **The subscription:** not in v1, which sells nothing: don't add the plans to the App Store version's submission, deactivate them on Play, and declare the Kids category ([purchases.md](purchases.md), "Off in v1"). From the version that turns it on, the app sells every story two ways through RevenueCat: a monthly subscription or lifetime, a non-consumable paid once (built 2026-12-04, instead of a one-time purchase per story). The steps on both stores are in [purchases.md](purchases.md), "The plans on the stores". The first subscription and in-app purchase go to App Review with an app version, App Store Connect needs the Terms of Use (EULA) in the description or its EULA field, and Play lets you create subscriptions and one-time products only after a build with RevenueCat is on a track.
 - **Production access on Play:** a personal developer account created after November 2023 needs a closed test with at least 12 testers opted in for 14 days in a row before it can apply for production. Granted for Tale Time (2026-12-06).
 
@@ -110,4 +117,5 @@ What the app does in v1 (nothing sold, nothing collected), so the answers below;
 
 - A release APK signed with the upload key can't install over a debug build (different signature).
 - versionCode must go up with every upload, drafts included. Let fastlane pick it.
+- Production needs its countries first: Play Console → Production → Countries / regions. The API can't set them, and `promote to:production` fails with "Release in track targeting no countries" until they're there (2026-12-06).
 - `fastlane lanes` lists the lanes and fails if the Fastfile doesn't parse.
