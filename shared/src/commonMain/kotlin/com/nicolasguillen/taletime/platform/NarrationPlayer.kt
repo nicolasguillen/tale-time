@@ -13,7 +13,10 @@ interface NarrationPlayer {
      */
     suspend fun play(path: String)
 
-    /** How far into the clip playing the narrator is, in milliseconds; null when no clip is playing. */
+    /**
+     * How far into the clip playing the narrator is, in milliseconds; null when no clip is playing. Asked on every
+     * frame, so it's counted by a [NarrationClock] rather than asked of the system's player.
+     */
     fun positionMillis(): Long?
 
     /** The app left the screen: the clip playing stops where it is, and so does the next one. */

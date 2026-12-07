@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.nicolasguillen.taletime.designsystem.TaleColors
 import com.nicolasguillen.taletime.platform.excludeSystemGestures
+import com.nicolasguillen.taletime.platform.immutable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -177,7 +178,7 @@ internal class PageTurn(
         run {
             val from = free ?: home
             val to = dogEar(1f)
-            animate(SETTLE_MILLIS) { t -> free = from + (to - from) * Ease.outCubic(t) }
+            animate(SETTLE_MILLIS) { t, _ -> free = from + (to - from) * Ease.outCubic(t) }
             wait(reduceMotion = false, growIn = false)
         }
 
@@ -193,47 +194,48 @@ internal class PageTurn(
 
     /**
      * Turns [owner] over: its corner travels the arc of a [TurnPath] from where it is to the far left, in [millis]
-     * (by default as long as the path asks), and [onFrame] sees the fold on every frame. The page stays folded away
-     * at the end, until [lie].
+     * (by default as long as the path asks), and [onFrame] sees the fold on every frame, with the frame's length in
+     * milliseconds. The page stays folded away at the end, until [lie].
      */
     suspend fun turnNow(
         owner: Any,
         easing: (Float) -> Float,
         millis: Long? = null,
-        onFrame: (PageFold) -> Unit = {},
+        onFrame: (fold: PageFold, frameMillis: Float) -> Unit = { _, _ -> },
     ) {
         this.owner = owner
         turning = true
         arrow = 0f
         val path = TurnPath(corner ?: home, width, height)
-        animate((millis ?: path.millis).toFloat()) { t ->
+        animate((millis ?: path.millis).toFloat()) { t, frameMillis ->
             val at = path.at(easing(t))
             free = at
-            onFrame(PageFold(width, height, at))
+            onFrame(PageFold(width, height, at), frameMillis)
         }
     }
 
     /**
      * Brings [owner] back over the sheet beneath, the way a turn took it away, as when a reader turns back a page: its
      * corner travels a turn's arc backward, from the far left (the sheet all folded away) to its place, in [millis],
-     * and [onFrame] sees the fold on every frame. [owner] must be the sheet in front from the frame this is called,
-     * so it never shows unfolded first. It lies flat at the end, still the owner until [lie].
+     * and [onFrame] sees the fold on every frame, with the frame's length in milliseconds. [owner] must be the sheet in
+     * front from the frame this is called, so it never shows unfolded first. It lies flat at the end, still the owner
+     * until [lie].
      */
     suspend fun returnNow(
         owner: Any,
         easing: (Float) -> Float,
         millis: Long,
-        onFrame: (PageFold) -> Unit = {},
+        onFrame: (fold: PageFold, frameMillis: Float) -> Unit = { _, _ -> },
     ) {
         val path = TurnPath(home, width, height)
         this.owner = owner
         turning = true
         arrow = 0f
         free = path.at(1f)
-        animate(millis.toFloat()) { t ->
+        animate(millis.toFloat()) { t, frameMillis ->
             val at = path.at(1f - easing(t))
             free = at
-            onFrame(PageFold(width, height, at))
+            onFrame(PageFold(width, height, at), frameMillis)
         }
     }
 
@@ -280,17 +282,19 @@ internal class PageTurn(
         }
     }
 
-    /** Calls [frame] with 0 to 1 on every frame for [millis]. */
+    /** Calls [frame] on every frame for [millis], with 0 to 1 and the frame's length in milliseconds. */
     private suspend fun animate(
         millis: Float,
-        frame: (Float) -> Unit,
+        frame: (t: Float, frameMillis: Float) -> Unit,
     ) {
         val start = withFrameMillis { it }
+        var last = start
         var t = 0f
         while (t < 1f) {
             withFrameMillis { now ->
                 t = ((now - start) / millis).coerceIn(0f, 1f)
-                frame(t)
+                frame(t, (now - last).toFloat())
+                last = now
             }
         }
     }
@@ -532,7 +536,7 @@ private class FoldInk(
                     drawPath(arrow, Color.White, style = Stroke(arrowStroke, cap = StrokeCap.Round, join = StrokeJoin.Round))
                 }
             }
-            image
+            image.immutable()
         }
 }
 

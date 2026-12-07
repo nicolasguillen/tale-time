@@ -27,13 +27,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -65,11 +68,14 @@ import com.nicolasguillen.taletime.domain.Access
 import com.nicolasguillen.taletime.domain.Book
 import com.nicolasguillen.taletime.domain.Download
 import com.nicolasguillen.taletime.domain.Language
+import com.nicolasguillen.taletime.feature.AUTO_OPEN_STILL_MILLIS
 import com.nicolasguillen.taletime.feature.CoverCamera
+import com.nicolasguillen.taletime.feature.INTO_BOOK_MILLIS
 import com.nicolasguillen.taletime.feature.parents.ParentalGate
 import com.nicolasguillen.taletime.feature.shelf.BookCover
 import com.nicolasguillen.taletime.i18n.LocalLanguage
 import com.nicolasguillen.taletime.i18n.LocalStrings
+import kotlinx.coroutines.delay
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -78,6 +84,8 @@ import org.koin.core.parameter.parametersOf
  * @param preview the book as the shelf had it, shown until the cover's own is read, so it's there from the first frame.
  * @param camera the camera on its way from the shelf, or into the book (feature/BookMotion).
  * @param onBookPlaced where the book stands in the window, while nothing moves.
+ * @param autoOpen an agent measuring the camera asked the book to open by itself, from the start, a moment after the
+ *   cover is still (platform/AgentFlags).
  */
 @Composable
 fun CoverRoute(
@@ -87,6 +95,7 @@ fun CoverRoute(
     preview: Book? = null,
     camera: CoverCamera? = null,
     onBookPlaced: (Rect) -> Unit = {},
+    autoOpen: Boolean = false,
     viewModel: CoverViewModel = koinViewModel(key = storyId) { parametersOf(storyId) },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -96,14 +105,23 @@ fun CoverRoute(
         onStopOrDispose { viewModel.onEvent(CoverEvent.Hidden) }
     }
     val shown = if (state.book == null && !state.missing) state.copy(book = preview) else state
+    val read: (Boolean) -> Unit = { restart ->
+        // The title stops before the first page is read aloud.
+        viewModel.onEvent(CoverEvent.OpenBook)
+        shown.book?.let { onRead(it, restart) }
+    }
+    if (autoOpen && shown.book?.downloaded == true) {
+        val latest by rememberUpdatedState(read)
+        // After the camera's way back from the pages, if that's how it came.
+        LaunchedEffect(Unit) {
+            delay((INTO_BOOK_MILLIS + AUTO_OPEN_STILL_MILLIS).toLong())
+            latest(true)
+        }
+    }
     CoverScreen(
         shown,
         viewModel::onEvent,
-        onRead = { restart ->
-            // The title stops before the first page is read aloud.
-            viewModel.onEvent(CoverEvent.OpenBook)
-            shown.book?.let { onRead(it, restart) }
-        },
+        onRead = read,
         onBack,
         camera,
         onBookPlaced,
@@ -157,8 +175,8 @@ fun CoverScreen(
                         open,
                         modifier
                             .onGloballyPositioned { if (camera?.still() != false) onBookPlaced(it.boundsInRoot()) }
-                            // Until the shelf's book has landed here, it's the one that's seen.
-                            .graphicsLayer { alpha = if (camera?.bookShown() != false) 1f else 0f },
+                            // Until the shelf's book has landed here it's the one that's seen, and into the book the reader's.
+                            .drawWithContent { if (camera?.bookShown() != false) drawContent() },
                     )
                 }
                 if (wide) {

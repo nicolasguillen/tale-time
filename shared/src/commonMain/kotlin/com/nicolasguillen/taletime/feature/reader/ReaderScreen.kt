@@ -42,6 +42,7 @@ import com.nicolasguillen.taletime.feature.Opening
 import com.nicolasguillen.taletime.feature.OpeningCover
 import com.nicolasguillen.taletime.i18n.LocalStrings
 import com.nicolasguillen.taletime.platform.AgentFlags
+import com.nicolasguillen.taletime.platform.KeepScreenOn
 import com.nicolasguillen.taletime.platform.reduceMotion
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -77,9 +78,12 @@ private const val REWIND_FROM_MILLIS = 450L
 private val REWIND_LEAF_MILLIS = listOf(330L, 380L, 430L)
 private const val REWIND_PAGE_MILLIS = 640L
 
-/** Sparkles burst from the picked card, then come off its edge, two a frame, for this long. */
+/**
+ * Sparkles burst from the picked card, then come off its edge for this long, 120 a second (two a frame at 60 Hz, as
+ * they were made: a 120 Hz screen gets as many, not twice as many).
+ */
 private const val BURST = 36
-private const val EDGE_PER_FRAME = 2
+private const val EDGE_PER_SECOND = 120f
 private const val EDGE_MILLIS = 700L
 
 /**
@@ -88,7 +92,9 @@ private const val EDGE_MILLIS = 700L
  */
 private const val RIFFLE_FROM_MILLIS = 700L
 private val RIFFLE_MILLIS = listOf(620L, 420L, 330L, 380L)
-private const val DUST_PER_FRAME = 3
+
+/** Gold dust off the crease of a page the book turns by itself: 180 a second (three a frame at 60 Hz). */
+private const val DUST_PER_SECOND = 180f
 
 /** As the new page lands, sparkles drift down over its picture: the top part of the screen. */
 private const val LANDING_SPARKLES = 28
@@ -239,6 +245,7 @@ fun ReaderScreen(
             turn.lie()
             delay(REWIND_FROM_MILLIS)
             val leaves = REWIND_LEAF_MILLIS.takeLast(back.leaves)
+            val dust = Trickle(DUST_PER_SECOND)
             for (i in 0..back.leaves) {
                 val last = i == back.leaves
                 // The sheet joins the stack in the same frame its fold starts, all folded away.
@@ -247,9 +254,9 @@ fun ReaderScreen(
                     if (last) back.to else Sheet.Leaf(i + 1),
                     if (last) Ease::outCubic else Ease::inOutSine,
                     if (last) REWIND_PAGE_MILLIS else leaves[i],
-                ) { fold ->
+                ) { fold, frameMillis ->
                     // Gold dust flies off the crease, the way the flap goes: back to the right.
-                    fold.crease()?.let { (a, b) -> sparkles.dust(a, b, fold.n, DUST_PER_FRAME) }
+                    fold.crease()?.let { (a, b) -> sparkles.dust(a, b, fold.n, dust.due(frameMillis)) }
                 }
                 turn.lie()
             }
@@ -293,16 +300,23 @@ fun ReaderScreen(
                 where.cards[index]?.translate(-where.origin)?.let { card ->
                     sparkles.burst(card.center, BURST)
                     launch {
+                        val edge = Trickle(EDGE_PER_SECOND)
                         val start = withFrameMillis { it }
-                        while (withFrameMillis { it } - start < EDGE_MILLIS) sparkles.edge(card, EDGE_PER_FRAME)
+                        var last = start
+                        while (last - start < EDGE_MILLIS) {
+                            val now = withFrameMillis { it }
+                            sparkles.edge(card, edge.due((now - last).toFloat()))
+                            last = now
+                        }
                     }
                 }
                 delay(RIFFLE_FROM_MILLIS)
                 val order = listOf<Any>(chosen.fork.key) + (1..LEAVES).map { Sheet.Leaf(it) }
+                val dust = Trickle(DUST_PER_SECOND)
                 RIFFLE_MILLIS.forEachIndexed { i, millis ->
-                    turn.turnNow(order[i], Ease::inOutSine, millis) { fold ->
+                    turn.turnNow(order[i], Ease::inOutSine, millis) { fold, frameMillis ->
                         // Gold dust flies off the crease, the way the flap goes.
-                        fold.crease()?.let { (a, b) -> sparkles.dust(a, b, -fold.n, DUST_PER_FRAME) }
+                        fold.crease()?.let { (a, b) -> sparkles.dust(a, b, -fold.n, dust.due(frameMillis)) }
                     }
                     chosen.turned = i + 1
                     turn.lie()
@@ -326,6 +340,7 @@ fun ReaderScreen(
         }
 
         if (autoTurn) {
+            KeepScreenOn()
             var picks by remember { mutableIntStateOf(0) }
             LaunchedEffect(page.nodeId, cornerUp, state.phase, magic, state.landing, state.closing) {
                 delay(AUTO_TURN_MILLIS)

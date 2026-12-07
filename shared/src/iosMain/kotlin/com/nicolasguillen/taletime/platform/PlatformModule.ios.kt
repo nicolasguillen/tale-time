@@ -58,14 +58,15 @@ actual val platformModule =
     }
 
 /**
- * An agent's switches in the app's launch arguments: `-skipReading -autoTurn -openStory <id> -openEnding <id> -skipGate
- * -purchases -holdReading <share> -holdFold <share> -production`.
+ * An agent's switches in the app's launch arguments: `-skipReading -autoTurn -autoOpen -openStory <id> -openEnding <id>
+ * -skipGate -purchases -holdReading <share> -holdFold <share> -production`.
  */
 private fun agentFlags(arguments: List<String>) =
     AgentFlags(
         skipReading = "-skipReading" in arguments,
         openStory = arguments.valueOf("-openStory"),
         autoTurn = "-autoTurn" in arguments,
+        autoOpen = "-autoOpen" in arguments,
         openEnding = arguments.valueOf("-openEnding"),
         skipGate = "-skipGate" in arguments,
         purchases = "-purchases" in arguments,

@@ -97,13 +97,14 @@ card picks it, as today. Then:
 1. **The chosen card lights up** (550 ms): it grows to 114%, then settles at 110%, with a gold glow
    (`LanternGold` ring 6 dp at 60%, and a 40 dp glow at 80%, settling to 4 dp at 50% and 30 dp at 65%).
 2. **The rest steps back** (350 ms): the other card and the question fade out and shrink to 90%.
-3. **Sparkles burst from the card:** 36 at once from its center, then 2 per frame around its edge for 700 ms.
+3. **Sparkles burst from the card:** 36 at once from its center, then 120 a second around its edge for 700 ms
+   (2 a frame at 60 Hz; counted per second, so a 120 Hz screen gets as many: `Trickle`).
 4. **At 700 ms the book riffles by itself:** the fork page turns from its corner, then three blank leaves, faster
    each time, and the last turn uncovers the new page. Turn lengths: 620, 420, 330 and 380 ms, each from the
    bottom-right corner along the curve of §2 (ease-in-out-sine). The leaves are paper with a soft gold glow in the
    middle (a radial gradient, `LanternGold` at 30% at the center to 0 at 62% of the way out), and their backs are
-   painted like any page's back. Gold dust flies off the crease all along: 3 sparkles per frame from random points
-   on the crease, moving the way the flap goes (−n, give or take 0.7 rad).
+   painted like any page's back. Gold dust flies off the crease all along: 180 sparkles a second (3 a frame at
+   60 Hz) from random points on the crease, moving the way the flap goes (−n, give or take 0.7 rad).
 5. **The new page lands:** its picture fades in (it isn't drawn under the leaves) while 28 sparkles drift slowly down
    over it (top 45% of the screen) and fade. Then its words and its narration start (§6).
 
@@ -222,7 +223,9 @@ the CPU and uploads it as a texture, every frame. So the fold and the reader dra
   front and lying flat;
 - the flap's soft shadow is the flap filled a few times, bigger and fainter, not its outline stroked;
 - the arrow on the fold and the sparkles are images drawn once (with their shadows and glows, a twinkle in each of
-  five turns), then placed each frame by their rectangle alone: one image call per sparkle, no transform;
+  five turns), then placed each frame by their rectangle alone: one image call per sparkle, no transform. Each is
+  marked immutable once drawn (`platform/immutable`): on iOS, Skia copies an image that can still change and uploads
+  it to the GPU again on every draw, which cost an iPhone 18 Pro a fifth of the app's time (2026-12-07);
 - the chosen card's glow is its rounded shape filled behind it, bigger and fainter, not wide strokes;
 - the words not read yet are hidden with rectangles over their lines, not with their letters' outlines; and a text
   layer is offscreen only while some words have come and some haven't;

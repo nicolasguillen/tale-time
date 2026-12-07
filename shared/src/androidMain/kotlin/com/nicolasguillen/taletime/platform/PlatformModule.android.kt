@@ -69,10 +69,10 @@ private var launchedWith = AgentFlags()
  * Takes an agent's switches ([AgentFlags]) from the intent that launched the app, before anything reads them. Launch
  * with `-S`, so the app starts afresh with them: `adb shell am start -S -n com.nicolasguillen.taletime/.MainActivity
  * --ez skipReading true --ez autoTurn true --es openStory noelia-and-the-baby-squirrel`, or `--es openStory
- * noelia-and-the-baby-squirrel --es openEnding e1-up-up-up` to try an ending, `--ez skipGate true` to pass the parental
- * gate without its question, `--ez purchases true` to sell the subscription in RevenueCat's Test Store, `--ef
- * holdReading 0.8` or `--ef holdFold 0.3` to hold a page still for a screenshot, `--ez production true` to read the
- * production channel.
+ * noelia-and-the-baby-squirrel --es openEnding e1-up-up-up` to try an ending, `--ez autoOpen true` with `--es openStory`
+ * to open and close the book from its cover over and over, `--ez skipGate true` to pass the parental gate without its
+ * question, `--ez purchases true` to sell the subscription in RevenueCat's Test Store, `--ef holdReading 0.8` or `--ef
+ * holdFold 0.3` to hold a page still for a screenshot, `--ez production true` to read the production channel.
  */
 fun takeAgentFlags(intent: Intent) {
     launchedWith =
@@ -80,6 +80,7 @@ fun takeAgentFlags(intent: Intent) {
             skipReading = intent.getBooleanExtra("skipReading", false),
             openStory = intent.getStringExtra("openStory"),
             autoTurn = intent.getBooleanExtra("autoTurn", false),
+            autoOpen = intent.getBooleanExtra("autoOpen", false),
             openEnding = intent.getStringExtra("openEnding"),
             skipGate = intent.getBooleanExtra("skipGate", false),
             purchases = intent.getBooleanExtra("purchases", false),

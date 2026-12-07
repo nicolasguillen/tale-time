@@ -38,6 +38,7 @@ import androidx.navigation.toRoute
 import com.nicolasguillen.taletime.designsystem.TaleColors
 import com.nicolasguillen.taletime.domain.Settings
 import com.nicolasguillen.taletime.domain.SettingsRepository
+import com.nicolasguillen.taletime.feature.AUTO_OPEN_STILL_MILLIS
 import com.nicolasguillen.taletime.feature.BookTransit
 import com.nicolasguillen.taletime.feature.CoverCamera
 import com.nicolasguillen.taletime.feature.INTO_BOOK_MILLIS
@@ -47,10 +48,13 @@ import com.nicolasguillen.taletime.feature.TO_COVER_MILLIS
 import com.nicolasguillen.taletime.feature.cover.CoverRoute
 import com.nicolasguillen.taletime.feature.parents.ParentsRoute
 import com.nicolasguillen.taletime.feature.reader.ReaderRoute
+import com.nicolasguillen.taletime.feature.reader.countFrames
 import com.nicolasguillen.taletime.feature.shelf.ShelfRoute
 import com.nicolasguillen.taletime.feature.welcome.WelcomeRoute
 import com.nicolasguillen.taletime.platform.AgentFlags
+import com.nicolasguillen.taletime.platform.KeepScreenOn
 import com.nicolasguillen.taletime.platform.reduceMotion
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.map
 import org.koin.compose.koinInject
 
@@ -96,7 +100,7 @@ private fun Books(modifier: Modifier = Modifier) {
         nav.popBackStack(ShelfRoute, inclusive = false)
     }
     // An agent asked for a story at launch (platform/AgentFlags): its reader, from the first page or on the ending it
-    // asked for, once.
+    // asked for, once; or its cover, to open and close the book over and over.
     val agent = koinInject<AgentFlags>()
     var opened by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
@@ -104,17 +108,24 @@ private fun Books(modifier: Modifier = Modifier) {
         if (story != null && !opened) {
             opened = true
             nav.navigate(CoverRoute(story))
-            nav.navigate(ReaderRoute(story, restart = true, at = agent.openEnding))
+            if (!agent.autoOpen) nav.navigate(ReaderRoute(story, restart = true, at = agent.openEnding))
         }
     }
+    if (agent.autoOpen) {
+        KeepScreenOn()
+        // Busy while two screens are on: the camera moving between them.
+        val visible by nav.visibleEntries.collectAsState()
+        LaunchedEffect(Unit) { countFrames(doing = "moving") { visible.size > 1 } }
+    }
     // The screens' own background: the cover screen has none, so the shelf shows through it while the camera moves.
-    TaleNavGraph(nav, ::backToShelf, modifier.fillMaxSize().background(TaleColors.Paper))
+    TaleNavGraph(nav, ::backToShelf, agent.autoOpen, modifier.fillMaxSize().background(TaleColors.Paper))
 }
 
 @Composable
 private fun TaleNavGraph(
     nav: NavHostController,
     backToShelf: () -> Unit,
+    autoOpen: Boolean,
     modifier: Modifier,
 ) {
     val transit = remember { BookTransit() }
@@ -208,6 +219,7 @@ private fun TaleNavGraph(
                 preview = transit.book?.takeIf { it.id == route.storyId },
                 camera = CoverCamera({ toCover.value }, { intoBook.value }, { transit.onCover }),
                 onBookPlaced = { transit.onCover = it },
+                autoOpen = autoOpen,
             )
         }
         composable<ReaderRoute> { entry ->
@@ -217,6 +229,13 @@ private fun TaleNavGraph(
             val clock = clock(moving, INTO_BOOK_MILLIS, atRest = 1f)
             val book = transit.book
             val onCover = transit.onCover
+            if (autoOpen) {
+                // An agent measuring the camera closes the book a moment after it's open (platform/AgentFlags).
+                LaunchedEffect(entry.id) {
+                    delay((INTO_BOOK_MILLIS + AUTO_OPEN_STILL_MILLIS).toLong())
+                    if (nav.currentBackStackEntry?.id == entry.id) nav.popBackStack()
+                }
+            }
             ReaderRoute(
                 storyId = route.storyId,
                 restart = route.restart,

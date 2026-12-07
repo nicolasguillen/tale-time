@@ -3,16 +3,19 @@ package com.nicolasguillen.taletime.feature.reader
 import androidx.compose.runtime.withFrameNanos
 import com.nicolasguillen.taletime.platform.AgentFlags
 
-/** With [AgentFlags.autoTurn], the reader prints how many frames it drew and missed this often. */
+/** With [AgentFlags.autoTurn] or [AgentFlags.autoOpen], the app prints how many frames it drew and missed this often. */
 private const val FRAME_REPORT_MILLIS = 10_000L
 
 /**
- * Counts the frames the screen draws and the ones it misses, while [busy] and the rest of the time, and prints them
- * every [FRAME_REPORT_MILLIS], for an agent measuring the page turn ([AgentFlags.autoTurn]): on iOS `xcrun devicectl
- * device process launch --console …` shows them, on Android logcat. The display's pace is the median frame of each
- * report; a frame that takes n paces missed n - 1 frames.
+ * Counts the frames the screen draws and the ones it misses, while [busy] ([doing] it) and the rest of the time, and
+ * prints them every [FRAME_REPORT_MILLIS], for an agent measuring the page turn ([AgentFlags.autoTurn]) or the camera
+ * into the book ([AgentFlags.autoOpen]): on iOS `xcrun devicectl device process launch --console …` shows them, on
+ * Android logcat. The display's pace is the median frame of each report; a frame that takes n paces missed n - 1 frames.
  */
-internal suspend fun countFrames(busy: () -> Boolean) {
+internal suspend fun countFrames(
+    doing: String = "turning",
+    busy: () -> Boolean,
+) {
     val gaps = LongArray(4_096)
     val during = BooleanArray(gaps.size)
     var n = 0
@@ -37,7 +40,7 @@ internal suspend fun countFrames(busy: () -> Boolean) {
             if (during[i]) worst = maxOf(worst, gaps[i])
         }
         println(
-            "TaleTime frames: turning ${counts[0]} drawn, ${counts[1]} missed, worst ${worst / 1_000_000} ms; " +
+            "TaleTime frames: $doing ${counts[0]} drawn, ${counts[1]} missed, worst ${worst / 1_000_000} ms; " +
                 "otherwise ${counts[2]} drawn, ${counts[3]} missed (pace ${pace / 100_000 / 10f} ms)",
         )
         n = 0

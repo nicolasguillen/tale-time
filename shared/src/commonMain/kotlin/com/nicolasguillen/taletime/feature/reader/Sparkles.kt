@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import com.nicolasguillen.taletime.designsystem.TaleColors
+import com.nicolasguillen.taletime.platform.immutable
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.ceil
@@ -48,6 +49,9 @@ private const val DRAG_PER_16_MILLIS = 0.985f
 
 /** …and fall a little (dp per ms²). */
 private const val GRAVITY = 0.0003f
+
+/** A frame longer than this counts as this long: sparkles don't leap, and don't pour out, after a pause. */
+private const val MAX_STEP_MILLIS = 100f
 
 /** A twinkle is turned by one of these angles (degrees), drawn into its picture once rather than on every frame. */
 private val TURNS = listOf(-20f, -10f, 0f, 10f, 20f)
@@ -150,8 +154,9 @@ internal class Sparkles(
         )
     }
 
-    /** Moves every sparkle [dt] ms on, and lets go of the ones whose life is over. */
-    fun step(dt: Float) {
+    /** Moves every sparkle a frame of [millis] on (at most [MAX_STEP_MILLIS]), and lets go of the ones whose life is over. */
+    fun step(millis: Float) {
+        val dt = millis.coerceAtMost(MAX_STEP_MILLIS)
         val drag = DRAG_PER_16_MILLIS.pow(dt / 16f)
         val fall = GRAVITY * density * dt
         val i = alive.iterator()
@@ -239,6 +244,30 @@ internal class Sparkles(
 }
 
 /**
+ * Sparkles made at [perSecond] however often the screen draws: a 120 Hz screen gets as many a second as a 60 Hz one,
+ * each frame half as many. The fraction of a sparkle a frame is owed waits for the next one.
+ */
+internal class Trickle(
+    perSecond: Float,
+) {
+    private val perMillisecond = perSecond / 1_000f
+    private var owed = 0f
+
+    /** How many are due after a frame of [millis]. */
+    fun due(millis: Float): Int {
+        owed += perMillisecond * millis.coerceIn(0f, MAX_STEP_MILLIS)
+        // A hair more, so a frame owed 1.9999999 sparkles by rounding gets its 2.
+        val count = (owed + ROUNDING).toInt()
+        owed -= count
+        return count
+    }
+
+    private companion object {
+        const val ROUNDING = 1e-4f
+    }
+}
+
+/**
  * The sparkles' pictures, drawn once in code for this [density]: a four-pointed twinkle (turned by each of [TURNS]) and
  * a dot in each color, each with its amber glow around it (blur 8 dp, 90%). UI effects, not story art.
  */
@@ -298,7 +327,7 @@ internal class SparkleSprites(
                 drawCircle(color, radius = radius, center = center)
             }
         }
-        return image
+        return image.immutable()
     }
 
     private companion object {
@@ -321,8 +350,7 @@ internal fun SparkleLayer(
         var last = withFrameMillis { it }
         while (sparkles.running) {
             val now = withFrameMillis { it }
-            // At most 100 ms at once, so they don't leap after a pause.
-            sparkles.step((now - last).coerceAtMost(100L).toFloat())
+            sparkles.step((now - last).toFloat())
             last = now
         }
     }

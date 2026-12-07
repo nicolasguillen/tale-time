@@ -49,11 +49,20 @@ private const val CLOSE_IN_ON_SHELF_MILLIS = 600
 /** Cover to pages: the camera closing in and the cover opening, together. */
 const val INTO_BOOK_MILLIS = 1_000
 
+/** With platform/AgentFlags.autoOpen, the book stays still this long, open or shut, before it moves again. */
+const val AUTO_OPEN_STILL_MILLIS = 1_500
+
 /** The share of the shelf's clock the camera takes to close in. */
 private const val ON_SHELF = CLOSE_IN_ON_SHELF_MILLIS.toFloat() / TO_COVER_MILLIS
 
 /** The share of the clock into the book by which the rest of the cover screen is gone. */
 private const val DETAILS_GONE_BY = 0.3f
+
+/**
+ * The share of the clock into the book from which the cover screen's book is left to the reader's opening cover: a
+ * moment for that one to show its picture, while the book is still small.
+ */
+private const val HANDED_OVER_BY = 0.2f
 
 /**
  * The book a child is going into, so each screen can take it over from the one before: the book itself, for the screens
@@ -113,8 +122,12 @@ class CoverCamera(
     private val intoBook: () -> Float,
     private val onCover: () -> Rect?,
 ) {
-    /** Its own book stands once the shelf's has landed where it is: until then the shelf's is the one that's seen. */
-    fun bookShown(): Boolean = toCover() >= ON_SHELF
+    /**
+     * Its own book stands once the shelf's has landed where it is: until then the shelf's is the one that's seen. Into the
+     * book, the reader's opening cover ([OpeningCover]) stands on it exactly, so once the camera is on its way it isn't
+     * drawn beneath: on an iPad 7 the GPU ran out filling both as the camera closed in (2026-12-07).
+     */
+    fun bookShown(): Boolean = toCover() >= ON_SHELF && intoBook() < HANDED_OVER_BY
 
     /** Everything but the book: in once the book has landed, out as the camera starts closing in on it. */
     fun details(): Float = phase(toCover(), ON_SHELF, 1f) * (1f - phase(intoBook(), 0f, DETAILS_GONE_BY))
