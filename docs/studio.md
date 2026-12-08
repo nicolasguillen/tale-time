@@ -102,7 +102,9 @@ with or without a correction: anything to change in its picture, its choice or i
 right of its picture, each with who wrote it, when, and the language being read; the page has a 📝 in the tree, and
 the story a count. Both accounts can delete any note (🗑, once it's confirmed), when it's been dealt with. Notes are
 never applied by themselves: ask Claude to look at them. `uv run story notes [<story id>…]` lists them, story by story
-and page by page, with names only.
+and page by page, with names only and each note's id. **Once Claude has applied a note, it deletes it** (the user,
+2026-12-08: an applied note never stays on the website): `uv run story notes delete <note id>…`, or a story id for all
+of its notes, with `--dry-run` first. A note left out on purpose stays, and Claude says why.
 
 ## Picture briefs
 
@@ -245,7 +247,7 @@ From `tools/`:
 uv run story studio                  build what the website shows (content/.build/studio/)
 uv run story studio publish          build it and upload it (studio/ in the bucket), deleting what it no longer uses
 uv run story corrections …           the corrections (above): list, approve, reject
-uv run story notes [<story id>…]     the notes (above), per story and page
+uv run story notes [<story id>…]     the notes (above), per story and page; `notes delete` once they're applied
 uv run story briefs …                the pictures' descriptions (above): list, apply
 uv run story approvals …             the approvals (above): list, apply, reject
 uv run story drafts                  the ideas, the last changed first, with where each one is

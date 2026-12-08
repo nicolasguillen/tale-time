@@ -99,6 +99,10 @@ class Firestore:
                 for name, v in values.items() if v is not None}
         self._call("PATCH", f"{self.base}/{collection}/{doc_id}?{mask}&currentDocument.exists=true", {"fields": body})
 
+    def delete(self, collection: str, doc_id: str) -> None:
+        """Deletes a document that exists."""
+        self._call("DELETE", f"{self.base}/{collection}/{doc_id}?currentDocument.exists=true")
+
     def query(self, collection: str, equals: tuple[str, str] | None = None) -> list[dict]:
         """Every document of a collection (or those whose field equals a string), as REST documents."""
         q = {"from": [{"collectionId": collection}]}

@@ -212,7 +212,7 @@ When one of these stories is written, every page set in a place attaches its pla
 
 | Story | Band | Status |
 |---|---|---|
-| *Noelia and the Baby Squirrel* | Muy avanzado, 6–8 (written for 4–7 under the first plan) | 20 pages, 4 endings, 16 play-throughs. Every picture delivered. Spanish approved and fully narrated. English written first, not approved for production. Needs the subscription in `content/catalog.json` (since 2026-12-04; before, a one-time product that existed only in RevenueCat's Test Store). The launch plan proposes taking it off the shelf (plan.md §9). |
+| *Noelia and the Baby Squirrel* | Muy avanzado, 6–8 (written for 4–7 under the first plan) | 20 pages, 4 endings, 16 play-throughs. Every picture delivered. Spanish approved and fully narrated, and its first language since 2026-12-08 (the family's corrections applied, 10 clips to record again); English (*Noelia and the Little Squirrel*) and German (*Noelia und das kleine Eichhörnchen*) translated from it, drafts waiting for their read-through. Needs the subscription in `content/catalog.json` (since 2026-12-04; before, a one-time product that existed only in RevenueCat's Test Store). The launch plan proposes taking it off the shelf (plan.md §9). |
 
 ## Still to decide before she's a recurring character
 

@@ -212,6 +212,8 @@ Every file is named after its contents (the first 10 hex characters of its SHA-2
 
 These live in `tools/storytool/budgets.py`. They hold in every language: a translation tightens its wording rather than going over.
 
+**A category follows the length of the story, not its shape** (the user, 2026-12-08). Going over a range is an error: the story is too long for its category. Staying under one (fewer pages, forks or endings, a short page) is only a warning, and nobody adds a branch to fill a category. *Esperando a Papá Noel* is Avanzado for its words, in 9 pages and 2 endings.
+
 ## `story check`
 
 From `tools/`: `uv run story check [<id> …] [--strict] [-v]`

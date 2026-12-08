@@ -15,10 +15,12 @@ This file is generated. To change a request, edit the narrators in `content/styl
 | [Noelia y Coco](content/stories/noelia-and-coco/audio/es/REQUESTED_AUDIO.md) | es | first | 1/1 | 9/9 | 1/1 | 2/2 | **13/13** |
 | [Noelia und Coco](content/stories/noelia-and-coco/audio/de/REQUESTED_AUDIO.md) | de | translation | 1/1 | 9/9 | 1/1 | 2/2 | **13/13** |
 | [Noelia and Coco](content/stories/noelia-and-coco/audio/en/REQUESTED_AUDIO.md) | en | translation | 1/1 | 9/9 | 1/1 | 2/2 | **13/13** |
-| [Noelia and the Baby Squirrel](content/stories/noelia-and-the-baby-squirrel/audio/en/REQUESTED_AUDIO.md) | en | first | 1/1 | 16/20 | 5/5 | 8/10 | **30/36** |
-| [Noelia y la ardillita](content/stories/noelia-and-the-baby-squirrel/audio/es/REQUESTED_AUDIO.md) | es | translation | 1/1 | 20/20 | 5/5 | 10/10 | **36/36** |
-| [En la montaña con Noelia](content/stories/noelia-in-the-mountains/audio/es/REQUESTED_AUDIO.md) | es | first | 0/1 | 0/11 | 0/3 | 0/6 | **0/21** |
-| [Una galleta para Papá Noel](content/stories/noelia-leaves-a-cookie-for-santa/audio/es/REQUESTED_AUDIO.md) | es | first | 0/1 | 0/9 | 0/2 | 0/4 | **0/16** |
+| [Noelia y la ardillita](content/stories/noelia-and-the-baby-squirrel/audio/es/REQUESTED_AUDIO.md) | es | first | 1/1 | 20/20 | 5/5 | 10/10 | **36/36** |
+| [Noelia und das kleine Eichhörnchen](content/stories/noelia-and-the-baby-squirrel/audio/de/REQUESTED_AUDIO.md) | de | draft translation | 0/1 | 0/20 | 0/5 | 0/10 | **0/36** |
+| [Noelia and the Little Squirrel](content/stories/noelia-and-the-baby-squirrel/audio/en/REQUESTED_AUDIO.md) | en | draft translation | 0/1 | 7/20 | 5/5 | 8/10 | **20/36** |
+| [Navidad en familia](content/stories/noelia-family-christmas/audio/es/REQUESTED_AUDIO.md) | es | first | 0/1 | 0/6 | 0/1 | 0/2 | **0/10** |
+| [En la montaña con Noelia](content/stories/noelia-in-the-mountains/audio/es/REQUESTED_AUDIO.md) | es | first | 1/1 | 11/11 | 3/3 | 6/6 | **21/21** |
+| [Esperando a Papá Noel](content/stories/noelia-leaves-a-cookie-for-santa/audio/es/REQUESTED_AUDIO.md) | es | first | 1/1 | 9/9 | 2/2 | 4/4 | **16/16** |
 
 ## The end of every story
 

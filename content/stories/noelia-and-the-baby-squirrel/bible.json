@@ -1,17 +1,27 @@
 {
   "id": "noelia-and-the-baby-squirrel",
-  "title": { "en": "Noelia and the Baby Squirrel", "es": "Noelia y la ardillita" },
+  "title": {
+    "es": "Noelia y la ardillita",
+    "en": "Noelia and the Little Squirrel",
+    "de": "Noelia und das kleine Eichhörnchen"
+  },
   "pitch": "Noelia does everything fast. On a walk in Pinecone Wood with her slow, smiling Abuelo, she finds Pipa, a baby squirrel who climbed down to chase an acorn and now only knows that home is \"up, up, up!\" Noelia zooms from tree to tree to find it, but every time she rushes, the wood goes quiet, until she sits still long enough to hear Pipa's mama calling.",
   "ageBand": "6-8",
   "theme": "Sometimes the fastest way to help is the slow, quiet way.",
   "craft": {
     "value": "patience",
-    "alsoValues": ["caring-for-nature", "curiosity"],
+    "alsoValues": [
+      "caring-for-nature",
+      "curiosity"
+    ],
     "structure": "rule-of-three",
     "arc": "growth",
     "payoff": "Calm, warm and proud: when Noelia slowed down, she found Pipa's family, and the whole wood came close to say hello."
   },
-  "tone": ["playful", "cozy"],
+  "tone": [
+    "playful",
+    "cozy"
+  ],
   "cast": [
     {
       "id": "noelia",
@@ -23,7 +33,11 @@
       "refrain": "Ready, set, ZOOM!",
       "look": "A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, big brown eyes and thick, wavy dark-brown hair to her shoulders, held back by a bright turquoise headband. A raspberry-pink hoodie with the hood down, navy leggings with small white dots, and white sneakers with a yellow lightning bolt on each side.",
       "sheet": true,
-      "expressions": ["excited, mid-run", "droopy and out of ideas", "whispering, wide-eyed"]
+      "expressions": [
+        "excited, mid-run",
+        "droopy and out of ideas",
+        "whispering, wide-eyed"
+      ]
     },
     {
       "id": "pipa",
@@ -34,7 +48,11 @@
       "refrain": "Home is up! Up, up, up!",
       "look": "A baby red squirrel about as long as Noelia's hand, round and fluffy. Soft orange-red fur, a cream-white tummy and chest, a fluffy tail as big as her body, big shiny black eyes and a tiny pink nose. Small rounded ears with short tufts; her left ear tuft flops over.",
       "sheet": true,
-      "expressions": ["curious, head tilted", "tired, tail drooping", "overjoyed, tail curled high"]
+      "expressions": [
+        "curious, head tilted",
+        "tired, tail drooping",
+        "overjoyed, tail curled high"
+      ]
     },
     {
       "id": "abuelo",
@@ -45,7 +63,11 @@
       "refrain": "Mira, mira! Look at that!",
       "look": "Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.",
       "sheet": true,
-      "expressions": ["warm crinkly smile", "peering closely at something tiny", "chuckling"]
+      "expressions": [
+        "warm crinkly smile",
+        "peering closely at something tiny",
+        "chuckling"
+      ]
     },
     {
       "id": "mama-squirrel",
@@ -54,7 +76,11 @@
       "personality": "Gentle and patient. She has been calling for Pipa all afternoon with a soft chitter-chitter from high in the tall pine, too soft to hear over noise and running feet. Shy of loud, fast things, like all squirrels. Never frantic, never cross.",
       "look": "A grown red squirrel, about three times Pipa's size. Orange-red fur, a cream-white tummy and chest, tall pointed ear tufts that both stand straight up, bright dark eyes, and a big plume of a tail with a darker red-brown tip.",
       "sheet": true,
-      "expressions": ["peeking shyly", "joyful", "nuzzling gently"]
+      "expressions": [
+        "peeking shyly",
+        "joyful",
+        "nuzzling gently"
+      ]
     },
     {
       "id": "tock",
@@ -76,18 +102,51 @@
     }
   ],
   "extras": [
-    { "id": "squirrel-kits", "name": "Pipa's brother and sister", "look": "Two baby red squirrels just like Pipa, the same size and colors, but with both ear tufts standing straight up." },
-    { "id": "fluffballs", "name": "The fluffball birds", "look": "Long-tailed tits: tiny round birds like cotton balls on a stick. Fluffy white heads with a broad black stripe over each eye, pink-and-black backs, white fronts and very long, thin black-and-white tails. Cute and simple." },
-    { "id": "wood-birds", "name": "The wood birds", "look": "Small round songbirds in soft browns, robin red and blue-gray, simple and cute, mostly seen fluttering up together in a little flock." }
+    {
+      "id": "squirrel-kits",
+      "name": "Pipa's brother and sister",
+      "look": "Two baby red squirrels just like Pipa, the same size and colors, but with both ear tufts standing straight up."
+    },
+    {
+      "id": "fluffballs",
+      "name": "The fluffball birds",
+      "look": "Long-tailed tits: tiny round birds like cotton balls on a stick. Fluffy white heads with a broad black stripe over each eye, pink-and-black backs, white fronts and very long, thin black-and-white tails. Cute and simple."
+    },
+    {
+      "id": "wood-birds",
+      "name": "The wood birds",
+      "look": "Small round songbirds in soft browns, robin red and blue-gray, simple and cute, mostly seen fluttering up together in a little flock."
+    }
   ],
   "places": [
-    { "id": "wood-gate", "look": "The way into Pinecone Wood from the bottom of Abuelo's garden: a low green wooden gate in a hedge, a wooden bench beside it, and a sandy path going in under the trees. Abuelo's small yellow house with a red-tiled roof sits just behind, up the garden." },
-    { "id": "big-log", "look": "A huge fallen tree lying beside the sandy loop path, soft with green moss, with a round hollow at one end. Ferns and small white flowers around it, sunlight falling through the leaves in patches." },
-    { "id": "woodpecker-oak", "look": "A wide, gnarled old oak on a little slope above the path, its bark deeply grooved, with three small round holes one above the other up its trunk. Acorns and brown oak leaves in the grass at its roots." },
-    { "id": "root-hollow", "look": "A low, ferny dip just below the path, where an old beech tree's big twisty roots grip a mossy bank. Between two roots, at ground level, a small round hole. Smooth gray bark, beechnut husks and green-gold leaves on the ground." },
-    { "id": "birch-grove", "look": "A light, airy grove of slim white birch trees with black markings beside the path, their small leaves turning yellow, sunlight dappling the grass between them." },
-    { "id": "clearing", "look": "A round, sunny clearing in the middle of the wood, where the loop path meets itself: soft green grass, buttercups, and a wide, flat old tree stump like a little table. The tall pine stands at its edge." },
-    { "id": "tall-pine", "look": "The tallest tree in Pinecone Wood, at the edge of the sunny clearing: a pine with a straight orange-brown trunk, branches only near the top, and dark green needles. High up against the trunk, a round ball of twigs and leaves: a squirrel's nest, called a drey. Around its roots, a scattering of nibbled pinecone cores and pinecone scales." }
+    {
+      "id": "wood-gate",
+      "look": "The way into Pinecone Wood from the bottom of Abuelo's garden: a low green wooden gate in a hedge, a wooden bench beside it, and a sandy path going in under the trees. Abuelo's small yellow house with a red-tiled roof sits just behind, up the garden."
+    },
+    {
+      "id": "big-log",
+      "look": "A huge fallen tree lying beside the sandy loop path, soft with green moss, with a round hollow at one end. Ferns and small white flowers around it, sunlight falling through the leaves in patches."
+    },
+    {
+      "id": "woodpecker-oak",
+      "look": "A wide, gnarled old oak on a little slope above the path, its bark deeply grooved, with three small round holes one above the other up its trunk. Acorns and brown oak leaves in the grass at its roots."
+    },
+    {
+      "id": "root-hollow",
+      "look": "A low, ferny dip just below the path, where an old beech tree's big twisty roots grip a mossy bank. Between two roots, at ground level, a small round hole. Smooth gray bark, beechnut husks and green-gold leaves on the ground."
+    },
+    {
+      "id": "birch-grove",
+      "look": "A light, airy grove of slim white birch trees with black markings beside the path, their small leaves turning yellow, sunlight dappling the grass between them."
+    },
+    {
+      "id": "clearing",
+      "look": "A round, sunny clearing in the middle of the wood, where the loop path meets itself: soft green grass, buttercups, and a wide, flat old tree stump like a little table. The tall pine stands at its edge."
+    },
+    {
+      "id": "tall-pine",
+      "look": "The tallest tree in Pinecone Wood, at the edge of the sunny clearing: a pine with a straight orange-brown trunk, branches only near the top, and dark green needles. High up against the trunk, a round ball of twigs and leaves: a squirrel's nest, called a drey. Around its roots, a scattering of nibbled pinecone cores and pinecone scales."
+    }
   ],
   "worldRules": [
     "Pinecone Wood is a small, sunny wood at the bottom of Abuelo's garden, with one loop path. Noelia stays on the path, and Abuelo is never far behind her. He's in the pictures of the pages whose text has him (and on a page edited from one of those, so he never vanishes mid-scene). On the side-branch pages whose text doesn't mention him, he's just back down the path, out of the picture.",

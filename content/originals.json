@@ -882,40 +882,40 @@
       "sha256": "672e66ca887178c99beb99b9a9a13d82b405c502e727223384fd787340ef61e0"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/e1-up-up-up.wav": {
-      "bytes": 4729828,
-      "sha256": "52d3f2008f8ba002ff53f48829124b464be7efb9a9896d291105d23573c9d276"
+      "bytes": 5322532,
+      "sha256": "4c5d041e6709627a0b4850a3ea81b2589b5fcbcd9092654d56f350fb5b905d72"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/e2-chitter-chatter-end.wav": {
       "bytes": 295396,
       "sha256": "45ce30265b4cfd2e36e0b2627be33d5df578a59c09ea83a6b66e681d87d0c897"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/e2-chitter-chatter.wav": {
-      "bytes": 4398150,
-      "sha256": "9bbab3f0b1b37191fb38c6b2ada1b7fc5b66e3583fbcd7b319c058dde8e1058d"
+      "bytes": 4510210,
+      "sha256": "e65224295a613d40e0fbcf040dcb1c48e4bf4a35d13a2494cbb9e1cf1e56091f"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/e3-whole-wood-end.wav": {
       "bytes": 366970,
       "sha256": "30621552f493144caacc9449811cf6632b446386adbb4b5c28f88b8b501e8bc9"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/e3-whole-wood.wav": {
-      "bytes": 4833022,
-      "sha256": "a837d0dc3add3c7ed036054f97838d821ab308ee2530f5517860565aad311888"
+      "bytes": 5601684,
+      "sha256": "871ff56e426df35bc11fe55bdf40c4b3fb8c906382c206cc75eddc46f68e1297"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/e4-window-end.wav": {
       "bytes": 335616,
       "sha256": "4d44766daba1e1f74aee529e87edd816786fd93f91387e1bce447be64de7ae1d"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/e4-window.wav": {
-      "bytes": 4731150,
-      "sha256": "c0bd442213465803c36a6865aa647a608da91ae56bb2779314a11513bb1509ab"
+      "bytes": 5818656,
+      "sha256": "fabd745c632f98b54005159489a0eb4cc97458fa8137cad15f1342f4e359c477"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/p01-gate.wav": {
       "bytes": 4559556,
       "sha256": "f4f2637f9fa4b107f458a8006a0fec5019a5526388c6152ca48f905ab1876985"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/p02-pipa.wav": {
-      "bytes": 4850748,
-      "sha256": "0a1ebee52e3787a860232727c4bf44869d941c02d973d44b3f81a0e459f75508"
+      "bytes": 4958706,
+      "sha256": "5fa929dbdd27b3015045e1a48b9a3a36b2afc5e5cbecb4d5fdd9f565f38c0bba"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/p03-clues-a.wav": {
       "bytes": 299364,
@@ -942,12 +942,12 @@
       "sha256": "ad8663f0c1d77bd9dc8c44f4597c8feb8950c7e0682142ae2090260bb90f1307"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/p05a-tock-home.wav": {
-      "bytes": 4479516,
-      "sha256": "6f3853b1bed03e6ab40edc6de649e6623d53c16a5853d79295ad4e79c838b374"
+      "bytes": 4960030,
+      "sha256": "b0309a2cb4f333776cabf2e8c27c070bd4fe29fc1bd45393e954ba25617a4506"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/p05b-nibs.wav": {
-      "bytes": 4220076,
-      "sha256": "3431cf28be8166b57d1472653ba44f6db3e661e5521ea247fbef1bb101c63fe2"
+      "bytes": 4540638,
+      "sha256": "f7cd8852ac2fdb412850234abafa9f49a2d6e61bb5e41e4fe8b10992d5a6fdf4"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/p06-path-a.wav": {
       "bytes": 328338,
@@ -974,16 +974,16 @@
       "sha256": "8a5686aeac1e8e91fa05b3a8f2d56ee57ffe87212beac0d5c635236383edd951"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/p08a-fluffballs.wav": {
-      "bytes": 3916314,
-      "sha256": "5d2a144138a78f01ec2cef5c1b8a4b10e33e368ac581df0dfadbba49bc1ff44d"
+      "bytes": 4141092,
+      "sha256": "7748e3b9832fe70600ec21215403b161da941f2670671796937c849a5aa281d7"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/p08b-not-us.wav": {
       "bytes": 4242568,
       "sha256": "bcf724468445c6b605f5ae789ad426b324162b7c920907ca1b25fbd204557727"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/p09-clearing.wav": {
-      "bytes": 4476076,
-      "sha256": "a393cf6261ace4acd0472d3fb3734c149b8f10da5048fd7c0e182b6bcf99c303"
+      "bytes": 4754964,
+      "sha256": "2813f0b77967501d960cd762439bc636d383d4af362ac8ce534cfb1f0fc367f6"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/p10-chitter-a.wav": {
       "bytes": 395944,
@@ -998,8 +998,8 @@
       "sha256": "25e029ea1d3abda5602f5c0adcd541953269178d9b351f407322269114419a20"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/p10-chitter.wav": {
-      "bytes": 4869666,
-      "sha256": "9af518408383df54398b8a7250a6f0730253fc823ced3e781e885584e30fea33"
+      "bytes": 4825084,
+      "sha256": "975f5260496ac3665a6cf20be8a8d1be4f3fd0966b9b665e26baa1d0d4a88e9c"
     },
     "stories/noelia-and-the-baby-squirrel/audio/es/p11a-tiptoe-a.wav": {
       "bytes": 345010,
@@ -1181,6 +1181,90 @@
       "bytes": 3033799,
       "sha256": "4e210235de7c571629d7cd3b1da665784e2a1bc5bd8cb5707250fa80df08785d"
     },
+    "stories/noelia-in-the-mountains/audio/es/e1-watermelon.wav": {
+      "bytes": 2697700,
+      "sha256": "bf301b4f2e54f92f60192b7b0751ceca54dcab8ca8365f3466fe76228521b092"
+    },
+    "stories/noelia-in-the-mountains/audio/es/e2-clouds.wav": {
+      "bytes": 2549524,
+      "sha256": "8604725c2324d1ec20f96cc843928be08903f90ccd40963889f9d2c8c911c3c1"
+    },
+    "stories/noelia-in-the-mountains/audio/es/e3-binoculars.wav": {
+      "bytes": 2827354,
+      "sha256": "001d63ef809b2413b68ebff2834f690f6e620a666215220a710bbba73d732b7c"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p01-castle.wav": {
+      "bytes": 2718868,
+      "sha256": "78bb4a39f8e64a79780179beb6fdf03640b9e71e141ad25e74cedd13961a1bd3"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p02-sounds-a.wav": {
+      "bytes": 272640,
+      "sha256": "64fe2192ed034331345cb818994f0178722e8bf56f709a38859422c14354d93b"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p02-sounds-b.wav": {
+      "bytes": 285870,
+      "sha256": "2fc1771a5600005bc8d3d0fdbe4d3fe3ca4135fd27284e247bc86bb69a3722a4"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p02-sounds-q.wav": {
+      "bytes": 973830,
+      "sha256": "934695d5bcb5483ddcd88f70ebf87b49751f172f62956dd086271ce349f9ebd0"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p02-sounds.wav": {
+      "bytes": 3032418,
+      "sha256": "51869cd72e24e20a42cff66c5397bfbbf4e1c72fcd2b0f798dbbae4eb607e3b4"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p03a-bells.wav": {
+      "bytes": 2624934,
+      "sha256": "aab075e09f7526b49f9d17ee1a12b9353facbe302df18a6e4c60e653ecb0f74f"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p03b-whistle.wav": {
+      "bytes": 3044326,
+      "sha256": "30e0317d9565dbb6379ddc8e8d790bb83ec276fd0bd5913ff65e1ae4c7dbfb6e"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p04-zigzag.wav": {
+      "bytes": 2688438,
+      "sha256": "1008eee52d5ad3aa0f8cd471cd466793e1fab21fad4cf7780cd9b9a449d4079a"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p05-top-a.wav": {
+      "bytes": 304392,
+      "sha256": "bbb330a3b023581ac34f54c77d09c34b64287e95c206ea14938de3400d313193"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p05-top-b.wav": {
+      "bytes": 266026,
+      "sha256": "35b015535f06a5530a404f9ef4c7961e98cc928be86608882dcb7acac71d56d3"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p05-top-q.wav": {
+      "bytes": 763474,
+      "sha256": "9c1d74813dd0eac16e89fd326f3991b2aa7a5b387ee709fa0f2936e7f92ce81a"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p05-top.wav": {
+      "bytes": 2675208,
+      "sha256": "c17dcdbeb1ea23fc751eeb501024d6bc512792b752e50589834d1767f5facfc2"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p06-flowers.wav": {
+      "bytes": 2353720,
+      "sha256": "5b2fae36ce9da2f0c6426baab8db28705edd3bacaa210ddd756d4878912b0f1b"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p07-little-while-a.wav": {
+      "bytes": 316300,
+      "sha256": "4efc6a348f99cbfecdef38d224abba01919eb07df27c5ec4dad76d61dba8c386"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p07-little-while-b.wav": {
+      "bytes": 301746,
+      "sha256": "4e80b020fdc945a5b01c785f2f847aaa62d7420d56fc0dabaafe53f4c6facc68"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p07-little-while-q.wav": {
+      "bytes": 951340,
+      "sha256": "f39f777c877e693c142d85d352699cdab0331798801916a3259d89ff8609b992"
+    },
+    "stories/noelia-in-the-mountains/audio/es/p07-little-while.wav": {
+      "bytes": 2336520,
+      "sha256": "f4baf2abd5943f22dddff96cf177ae7d03ad7cc478d50a21aefdd841cb100ab6"
+    },
+    "stories/noelia-in-the-mountains/audio/es/title.wav": {
+      "bytes": 332176,
+      "sha256": "235034fc92db7a431fe323edb1802d2d8235f17b5b121283666a6171db5b7220"
+    },
     "stories/noelia-in-the-mountains/characters/lucia.png": {
       "bytes": 4941705,
       "sha256": "9d0d2051902b1326420486109be499c737e347e2116048f3b45b755d9e56765c"
@@ -1260,6 +1344,70 @@
     "stories/noelia-in-the-mountains/images/p07-little-while.png": {
       "bytes": 2720418,
       "sha256": "4a7cb806b6c417e14f4c091eb01796b1eb4b5903305cc800ba52b432462703ce"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/e1-hoofprints.wav": {
+      "bytes": 1401160,
+      "sha256": "f7b19026c04447d5835e85c350a4c071980412dba9eae1b56e29649897f3b351"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/e2-bell.wav": {
+      "bytes": 2284924,
+      "sha256": "f1728bb65a3d4c069493bf57acad040a3f04df5e36b592862cd452b206782694"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p01-cookie.wav": {
+      "bytes": 1665760,
+      "sha256": "d96318fc0ff0a0139a21a56e1451b8da8eef26696546091e89954e9cdc8ea729"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p02-reindeer-a.wav": {
+      "bytes": 262056,
+      "sha256": "b48ba84818065fe3aaa88d4f4db67afec9cc7ab08f9f670d91d6c8c316d958e5"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p02-reindeer-b.wav": {
+      "bytes": 248826,
+      "sha256": "f0cb695cd535d37e8ecb4ab8f056cd56c2f9135e4c40b2d0f4db6a2ee1ccff80"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p02-reindeer-q.wav": {
+      "bytes": 673510,
+      "sha256": "e9c1859f0681a1f9a228bf45249f2415dd0f08a39f21ecad28e6277bda6ff6e4"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p02-reindeer.wav": {
+      "bytes": 984414,
+      "sha256": "bd5322e69cc8356b075a57366ca13779b52d3133ad82a1ccc97dc1840800a158"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p03a-carrot.wav": {
+      "bytes": 1951528,
+      "sha256": "3102fd685b04ff8c5af8fedb1317714280607a136a4751a4c48aede01190982a"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p03b-apple.wav": {
+      "bytes": 2038846,
+      "sha256": "aa4a772dc832b9f35a251ba016696ec330c7fb9e7ae116dfcfec1674844d398f"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p04-asleep.wav": {
+      "bytes": 1725294,
+      "sha256": "32475c4df1eafcf8b221611bed598d56e3062c186298139ac2e86c294f9c1b77"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p05-crumbs.wav": {
+      "bytes": 1525522,
+      "sha256": "39b94db9f43120f3946c59ee988283c462b2318526aa23dd2ecd87d94fc5840c"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p06-look-a.wav": {
+      "bytes": 232950,
+      "sha256": "2132a40e2e3aadab55ec32db60c73386d186d7bef324356e12abd9b1142e5eed"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p06-look-b.wav": {
+      "bytes": 276610,
+      "sha256": "9411a92676f16650a9af1aef8f7d0ccf83327915fc5ab7731f40bd0ededf70a5"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p06-look-q.wav": {
+      "bytes": 631174,
+      "sha256": "0b766348bd210f826c85cf691beba108ff2e1c26150d498d1077442ce52b5ff0"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/p06-look.wav": {
+      "bytes": 1967404,
+      "sha256": "fb0c4f9ebf5ad285a9b0b5c6ba38cdf68fd0e6956f87df5c6769d2237f66addf"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/audio/es/title.wav": {
+      "bytes": 304392,
+      "sha256": "d8300ea9efa214ecc05268795d4f5ad6e51d05c62d272f755c88a1818a233361"
     }
   }
 }

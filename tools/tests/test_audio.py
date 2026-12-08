@@ -119,7 +119,7 @@ def test_each_story_has_one_file_per_language_inside_its_audio_folder():
     assert files.get(NOELIA / "REQUESTED_AUDIO.md") is None  # the story folder itself has none any more
     assert not [path for path in files if FOX in path.parents]  # archived: nothing is requested for it
     shared = audio.render()
-    assert "[Noelia and the Baby Squirrel](content/stories/noelia-and-the-baby-squirrel/audio/en/REQUESTED_AUDIO.md)" \
+    assert "[Noelia and the Little Squirrel](content/stories/noelia-and-the-baby-squirrel/audio/en/REQUESTED_AUDIO.md)" \
         in shared
     assert "[Noelia y la ardillita](content/stories/noelia-and-the-baby-squirrel/audio/es/REQUESTED_AUDIO.md)" in shared
     assert "fox-and-the-lantern" not in shared

@@ -288,9 +288,9 @@
     {
       "id": "noelia-leaves-a-cookie-for-santa",
       "title": {
-        "es": "Una galleta para Papá Noel"
+        "es": "Esperando a Papá Noel"
       },
-      "setting": "One Christmas Eve evening and the next morning, all in one cozy corner of Noelia's living room: the Christmas tree with a low table for Santa's plate, the green sofa, and the big window looking out on the snowy front garden. Snow only outside, seen through the glass. A Principiante story: one place, simple and uncluttered.",
+      "setting": "One Christmas Eve evening and the next morning, all in one cozy corner of Noelia's living room: the Christmas tree with a low table for Santa's plate, the green sofa, and the big window looking out on the snowy front garden. Snow only outside, seen through the glass. An Avanzado story in one place, simple and uncluttered.",
       "palette": {
         "christmas red": "#C8343A",
         "fir green": "#2E6B4A",
@@ -308,6 +308,33 @@
           "mood": "cozy, warm and a little magical",
           "mustShow": ["the decorated tree with its golden star", "the low round side table in front of it", "the big four-paned window with the snowy garden outside", "the green sofa under the window"],
           "avoid": ["a fireplace, candles or open flames", "presents", "footprints or tracks in the snow", "letters, numbers or words anywhere", "people or animals"]
+        }
+      ]
+    },
+    {
+      "id": "noelia-family-christmas",
+      "title": {
+        "es": "Navidad en familia"
+      },
+      "setting": "One Christmas Eve, from the afternoon to nightfall, all in the front hall of Noelia's house: the front door the family will come in by, and the tall window beside it, where a star can shine out into the night. Noelia and Mamá get it ready for the family. A Principiante story in one place, planned 2026-12-08 from the studio idea Navidad en familia. A different room from the Christmas corner: no Christmas tree, no sofa and no snow, and a clear, starry night outside.",
+      "palette": {
+        "door cobalt": "#3557A8",
+        "terracotta tile": "#C8673F",
+        "warm white wall": "#FBF3E4",
+        "garland green": "#3C8A4A",
+        "star gold": "#F2C14E",
+        "lamp glow": "#FFD98A",
+        "night blue": "#26346B"
+      },
+      "places": [
+        {
+          "id": "front-hall",
+          "name": "The front hall",
+          "look": "The front hall of a small, cozy house, seen from inside, with warm white walls, a floor of square terracotta tiles and a round woven rug striped in mustard and berry red. The front wall faces us: on its left, the front door, solid wood painted cobalt blue, with a round brass knob, and beside the door a round white light switch and a wall lamp with a round frosted-glass shade; on its right, a tall window with a white wooden frame of six square panes and a deep, wide windowsill at the height of a small child's chest. Through the glass, a short garden path of flat stones leads to a low white wooden gate, with a round green bush and the sky. Along the left side wall, a low wooden bench with a woven basket under it and a row of three wooden coat pegs above it.",
+          "light": "Christmas Eve afternoon: warm golden sunlight through the window, falling in soft squares on the tiles",
+          "mood": "cozy and expectant: a house getting ready for visitors",
+          "mustShow": ["the cobalt-blue front door with its brass knob", "the tall six-paned window with its deep sill, beside the door on the same wall", "the wall lamp and the light switch by the door", "the garden path and the little gate through the window"],
+          "avoid": ["snow", "a Christmas tree, a fireplace, candles or open flames", "decorations: they're added in each picture", "a house number, letters or words anywhere", "people or animals"]
         }
       ]
     }

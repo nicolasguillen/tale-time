@@ -3,7 +3,6 @@
   "version": 1,
   "ageBand": "6-8",
   "language": "es",
-  "translatedFrom": "en",
   "title": "Noelia y la ardillita",
   "cover": "cover",
   "start": "p01-gate",
@@ -14,7 +13,7 @@
       "next": "p02-pipa"
     },
     "p02-pipa": {
-      "text": "¡Iiic! Noelia frenó junto a un tronco con musgo. Arriba había una ardillita bebé, tan chiquita como la mano de Noelia. Noelia estiró la mano. La ardillita saltó hacia atrás, con la cola esponjada. \"¡Uy, perdón!\", dijo Noelia, y escondió las manos en la espalda. \"¡Abuelo! ¡Ven a ver!\" \"Soy Pipa\", chilló la ardillita. \"¿Mamá?\" Pipa había perseguido una bellota hasta el suelo. Ahora todos los árboles se veían iguales. \"¡Mi casa está arriba!\", dijo Pipa. \"¡Arriba, arriba, arriba!\"",
+      "text": "¡Iiic! Noelia frenó junto a un tronco con musgo. Arriba había una ardillita bebé, tan chiquita como la mano de Noelia. Noelia estiró la mano. La ardillita saltó hacia atrás, con la cola esponjada. \"¡Uy, perdón!\", dijo Noelia, y escondió las manos en la espalda. \"¡Abuelo! ¡Ven a ver!\" \"Soy Pipa\", chilló la ardillita. \"¿Dónde está mi mamá?\". Pipa había perseguido una bellota hasta el suelo. Ahora todos los árboles se veían iguales. \"¡Mi casa está arriba!\", dijo Pipa. \"¡Arriba, arriba, arriba!\"",
       "image": "p02-pipa",
       "next": "p03-clues"
     },
@@ -41,7 +40,7 @@
       "next": "p05a-tock-home"
     },
     "p05a-tock-home": {
-      "text": "...astillas. ¡Un montón de astillas y nada más! \"¡Toc-toc! ¡Esa es MI casa!\", graznó Toc. \"La hice yo solito\". Pipa bajó correteando. \"No es mi casa\", chilló. \"¡Al siguiente árbol!\", gritó Noelia, y salió zumbando. \"¡Espera!\", la llamó Toc. \"Las ardillas viven en una cosa redonda...\" Pero Noelia ya iba por la mitad de la colina, con Pipa saltando detrás. Toc sacudió la cabeza y se rio. Luego volvió a su trabajo. ¡Toc-toc-toc!",
+      "text": "...astillas. ¡Un montón de astillas y nada más! \"¡Toc-toc! ¡Esa es MI casa!\", graznó Toc, el pájaro carpintero. \"La hice yo solito\". Pipa bajó correteando. \"No es mi casa\", chilló. \"¡Al siguiente árbol!\", gritó Noelia, y salió zumbando. \"¡Espera!\", la llamó Toc. \"Las ardillas viven en una cosa redonda...\" Pero Noelia no lo escuchó, ya iba por la mitad de la colina, con Pipa saltando detrás. Toc sacudió la cabeza y se rió. Luego volvió a su trabajo. ¡Toc-toc-toc!",
       "image": "p05a-tock-home",
       "next": "p06-path"
     },
@@ -51,7 +50,7 @@
       "next": "p05b-nibs"
     },
     "p05b-nibs": {
-      "text": "De ahí salió un ratoncito de orejas muy grandes y cachetes muy llenos. \"¡Mmf! Soy Nibs\", dijo, y tragó. \"Esas son MIS migajas. ¡Ay, qué desorden!\" Con la cola, barrió las cascaritas en un montoncito ordenado. \"¿Ardillas? Viven por allá arriba, en algún lado. Yo soy un ratón de aquí abajo. ¡Nunca miro para arriba!\" Noelia se rio. Luego Nibs se metió otra vez en su agujero, a terminar su almuerzo.",
+      "text": "De ahí salió un ratoncito de orejas muy grandes y cachetes muy llenos. \"¡Mmf! Soy Nibs\", dijo, y tragó. \"Esas son MIS migajas. ¡Ay, qué desorden!\" Con la cola, barrió las cascaritas haciendo con ellas un montoncito ordenado. \"¿Las ardillas? Viven por allá arriba, en algún lado. Yo soy un ratón de aquí abajo. ¡Nunca miro para arriba!\" Noelia se rió. Luego Nibs, el ratoncito, se metió otra vez en su agujero, a terminar su almuerzo.",
       "image": "p05b-nibs",
       "next": "p06-path"
     },
@@ -78,7 +77,7 @@
       "next": "p08a-fluffballs"
     },
     "p08a-fluffballs": {
-      "text": "...¡uno, dos, tres, cuatro, cinco pajaritos pompón! Parecían bolitas de algodón con colas largas y delgaditas. \"¡Tsi-tsi-tsi!\" Los gritos no les gustaron nada. ¡Frrr! Se fueron volando a un árbol más tranquilo. Noelia abrió la boca en una O grande y redonda. \"No es mi casa\", dijo Pipa con una vocecita muy chiquita. Más abajo en el camino, el abuelo saludó con la mano.",
+      "text": "...¡uno, dos, tres, cuatro, cinco pajaritos pompón! Parecían bolitas de algodón con colas largas y delgaditas. \"¡Tsi-tsi-tsi!\" Los gritos no les gustaron nada. ¡Frrr! Se fueron volando a un árbol más tranquilo. Noelia abrió la boca en una O grande y redonda. \"No es mi casa\", dijo Pipa con una vocecita muy triste. Más abajo en el camino, el abuelo saludó con la mano.",
       "image": "p08a-fluffballs",
       "next": "p09-clearing"
     },
@@ -93,12 +92,12 @@
       "next": "p09-clearing"
     },
     "p09-clearing": {
-      "text": "Eso tampoco funcionó. En un claro lleno de sol, Noelia se dejó caer en el pasto. Había zumbado y zumbado y zumbado. \"No la puedo encontrar\", suspiró. Pipa se hizo bolita a su lado, cansada. Por fin llegó el abuelo. Se sentó en un tronco cortado, grande y plano, y le dio a Noelia un gajo de naranja. Nadie dijo nada. Por primera vez en todo el día, Noelia se quedó quieta. Y en el silencio, oyó...",
+      "text": "Eso tampoco funcionó. En una parte del bosque llena de sol, Noelia se dejó caer en el pasto. Había zumbado y zumbado y zumbado. \"No la puedo encontrar\", suspiró preocupada. Pipa se hizo bolita a su lado, cansada. Por fin llegó el abuelo. Se sentó en un tronco cortado, grande y plano, y le dio a Noelia un gajo de naranja. Nadie dijo nada. Por primera vez en todo el día, Noelia se quedó quieta. Y en el silencio, oyó...",
       "image": "p09-clearing",
       "next": "p10-chitter"
     },
     "p10-chitter": {
-      "text": "...chiqui-chiqui. Suave y lejos, desde algún lugar allá arriba. Chiqui-chiqui. Pipa paró las orejas. \"¡Mamá!\", chilló. Noelia se levantó de un salto. \"¡En sus marcas, listos, ZU...!\" Y se detuvo. Los pies que corren hacen ruido, y el chiqui-chiqui era tan suave. Despacito, se volvió a sentar. \"Shh\", susurró, con un dedo en los labios. Podía ir de puntitas hacia el sonido, lenta como un caracol. O podía quedarse quieta como una piedra, y escuchar.",
+      "text": "...chiqui-chiqui. Suave y lejos, desde algún lugar allá arriba. Chiqui-chiqui. Pipa paró las orejas. \"¡Mamá!\", chilló. Noelia se levantó de un salto. \"¡En sus marcas, listos, ZU...!\" Y se detuvo. Los pies que corren hacen ruido, y el chiqui-chiqui era tan suave. Despacito, se volvió a sentar. \"Shh\", susurró, con un dedo en los labios. Podía ir en puntitas de pie hacia el sonido, lenta como un caracol. O podía quedarse quieta como una piedra, y escuchar.",
       "image": "p10-chitter",
       "question": "¿Noelia va de puntitas, despacito, hacia el sonido o se queda quieta como una piedra y escucha?",
       "options": [
@@ -149,7 +148,7 @@
       ]
     },
     "e1-up-up-up": {
-      "text": "\"Hola, Mamá Ardilla\", susurró Noelia. \"Encontramos a Pipa\". Mamá Ardilla hizo un chiqui-chiqui suavecito y bajó hasta la mitad del tronco. \"¡Mi casa está arriba!\", chilló Pipa. Y arriba, arriba, arriba subió, hasta el nido. Mamá envolvió a Pipa en su cola grande y esponjosa. Entonces Pipa movió su colita, solo para Noelia. \"Adiós, Pipa\", susurró Noelia. Volvió a casa con el abuelo, de la mano, despacito. ¿Y mañana? Mañana volvería. De puntitas.",
+      "text": "\"Hola, Mamá Ardilla\", susurró Noelia. \"Encontramos a Pipa\". Mamá Ardilla hizo un chiqui-chiqui suavecito y bajó hasta la mitad del tronco. \"¡Mi casa está arriba!\", chilló Pipa. Y arriba, arriba, arriba subió, hasta el nido. Mamá envolvió a Pipa en su cola grande y esponjosa. Entonces Pipa movió su colita, solo para Noelia, diciéndole adiós. \"Adiós, Pipa\", susurró dulcemente Noelia. Volvió a casa con el abuelo, de la mano, despacito. \"¿Y mañana?\", preguntó Noelia. Mañana volvería, pero esta vez, iría en puntitas de pie.",
       "image": "e1-up-up-up",
       "ending": {
         "kind": "happy",
@@ -157,7 +156,7 @@
       }
     },
     "e2-chitter-chatter": {
-      "text": "\"¿Chiqui-chiqui?\", dijo Noelia. Mamá Ardilla ladeó la cabeza. \"¡Chiqui-chiqui!\", le contestó. Del nido salieron el hermanito y la hermanita de Pipa. \"¡Chiqui-chiqui-chiqui!\" Pipa subió, arriba, arriba, arriba, para estar con ellos. Al ratito todos hacían chiqui-chiqui, hasta el abuelo, con su bigote blanco temblando. Todo el camino a casa, Noelia y el abuelo hicieron chiqui-chiqui. Y en la cena, cuando Noelia pidió más sopa, le salió... \"¡Chiqui-chiqui!\"",
+      "text": "\"¿Chiqui-chiqui?\", dijo Noelia. Mamá Ardilla ladeó la cabeza. \"¡Chiqui-chiqui!\", le contestó. Del nido salieron el hermanito y la hermanita de Pipa. \"¡Chiqui-chiqui-chiqui!\" Pipa subió, arriba, arriba, arriba, para estar con ellos. Al ratito todos hacían chiqui-chiqui, hasta el abuelo, con su bigote blanco temblando. Todo el camino a casa, Noelia y el abuelo hicieron chiqui-chiqui. Y en la cena, cuando Noelia pidió más sopa, le salió... \"¡Chiqui-chiqui!\", como su amiga Pipa, la ardilla.",
       "image": "e2-chitter-chatter",
       "ending": {
         "kind": "silly",
@@ -165,7 +164,7 @@
       }
     },
     "e3-whole-wood": {
-      "text": "Noelia se quedó quieta como una piedra. Mamá y Pipa subieron por el pino, arriba, arriba, arriba. Poquito a poquito, todo el bosque se acercó. Los hermanitos de Pipa se asomaron de su nido de hojas, allá en lo alto. Los pájaros se acercaron a saltitos. \"Mira, Abuelo\", susurró Noelia. \"¡Mira nada más!\" Desde entonces, cada vez que ella y el abuelo volvían de puntitas al bosque, Pipa bajaba corriendo a saludar. Noelia lo hacía todo rápido. Bueno... casi todo.",
+      "text": "Noelia se quedó quieta como una piedra. Mamá y Pipa subieron por el pino, arriba, arriba, arriba. Poquito a poquito, todo el bosque se acercó. Los hermanitos de Pipa se asomaron de su nido de hojas, allá en lo alto. Los pájaros se acercaron a saltitos. \"Mira, Abuelo\", susurró Noelia. \"¡Mira nada más!\" Desde entonces, cada vez que ella y el abuelo volvían al bosque, iban en puntitas de pie y Pipa bajaba corriendo a saludar. Noelia aprendió que no siempre es lo mejor hacer todo rápido. A veces, hay que saber parar, escuchar e ir en puntitas de pie.",
       "image": "e3-whole-wood",
       "ending": {
         "kind": "best",
@@ -173,7 +172,7 @@
       }
     },
     "e4-window": {
-      "text": "\"Adiós, Pipa\", susurró Noelia. \"¡Mi casa está arriba!\", chilló Pipa, y arriba, arriba, arriba se fue con Mamá. Noelia y el abuelo volvieron por el bosque dorado, despacito. Esa noche, Noelia se arrodilló en una silla junto a la ventana del abuelo. El abuelo trajo dos tazas de leche tibia. Ella se quedó muy quieta. Y lejos y suave, desde el Bosque de los Pinos, llegó un sonido. Chiqui-chiqui. Noelia sonrió hasta la punta de sus zapatos de rayos.",
+      "text": "\"Adiós, Pipa\", susurró Noelia. \"¡Mi casa está arriba!\", chilló Pipa, y arriba, arriba, arriba se fue con Mamá. Noelia y el abuelo volvieron por el bosque dorado, despacito. Esa noche, Noelia se arrodilló en una silla junto a la ventana. El abuelo trajo dos tazas de leche tibia. Ella se quedó muy quieta. Y lejos y suave, desde el Bosque de los Pinos, llegó un sonido. Chiqui-chiqui. Noelia sonrió, feliz por haber encontrado una nueva amiga en el bosque dorado que le enseñó que, a veces, es mucho mejor parar y escuchar, para poder encontrar lo que buscamos.",
       "image": "e4-window",
       "ending": {
         "kind": "cozy",

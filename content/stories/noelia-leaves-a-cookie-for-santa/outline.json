@@ -1,33 +1,33 @@
 {
   "story": "noelia-leaves-a-cookie-for-santa",
   "start": "p01-cookie",
-  "note": "Un círculo corto para los más chiquitos: empieza y termina junto al árbol de Navidad. En Nochebuena, Noelia tiene una galleta riquísima y la deja para Papá Noel (el valor: dar algo rico). La primera elección: qué le deja a los renos, una zanahoria (Coco la huele) o una manzana (rueda y Coco la para con la nariz). Los caminos se juntan de noche: Noelia espera en el sofá, oye tilín, tilín en el techo y se duerme. De mañana, en el plato solo hay migas: ¿un conejo gigante? Después de una página, la última elección: buscar por la ventana (huellas de reno en la nieve) o debajo del árbol (una campanita de Papá Noel, el mejor final). Los dos finales cierran el círculo: la galleta que Noelia quería ahora es de Papá Noel, que vino por ella, y Noelia le desea feliz Navidad a Coco. Nunca dos elecciones seguidas. La luz va de la tarde de Nochebuena a la noche y a la mañana de Navidad, siempre en casa.",
+  "note": "Un círculo corto, Avanzado por la largura del texto (9 páginas, 2 finales): empieza y termina junto al árbol de Navidad. En Nochebuena, Noelia prepara un plato de ricas galletas de chocolate para Papá Noel, y Coco quiere una: \"¡No, Coco!\" (el valor: dar algo rico). La primera elección: qué les ponen a los renos, tres zanahorias de la cocina (Coco las huele) o dos manzanas rojas junto a las galletas (Coco las toca con el hocico). Los caminos se juntan al anochecer: Noelia espera en el sofá, oye una campanita a lo lejos, tilín, tilín, y se duerme. A la mañana siguiente, en el plato solo hay migas: ¿un conejo gigante? \"¡Vamos a ver, Coco!\" La última elección: buscar por la ventana (huellas de reno en la nieve) o debajo del árbol (una campanita dorada de Papá Noel, el mejor final, que responde a la de la noche). Los dos finales cierran en \"¡Feliz Navidad, Coco!\". Nunca dos elecciones seguidas. La luz va de la tarde de Nochebuena a la noche y a la mañana de Navidad, siempre en casa. El texto de cada página es el de Sandra, la revisora.",
   "nodes": {
     "p01-cookie": {
-      "beat": "Gancho: es Nochebuena y Noelia tiene una galleta grande de estrella. ¡Qué rica! Coco la quiere, y Noelia también… pero es para Papá Noel.",
+      "beat": "Gancho: ¡es Nochebuena! Noelia prepara un plato con ricas galletas de chocolate. Coco corre y quiere comer una. —¡No, Coco! ¡Son para Papá Noel!",
       "next": "p02-reindeer",
       "visual": {
         "time": "Christmas Eve evening, the tree's little lights glowing, deep-blue dusk in the window",
         "present": [
-          "noelia (standing by the Christmas tree, holding the cookie in both hands, looking at it with longing, licking her lips)",
-          "coco (snow-white, sitting up at her feet, nose up toward the cookie, tail wagging)",
-          "cookie (in Noelia's hands)",
-          "plate (empty, on the low table by the tree)",
+          "noelia (standing at the low table, laying the last cookie on the plate, wagging a finger at Coco with a big smile)",
+          "coco (snow-white, just run up to the table, nose up toward the cookies, tail wagging)",
+          "plate (on the low table by the tree)",
+          "cookie (four on the plate, the last one in Noelia's hand)",
           "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
         ]
       }
     },
     "p02-reindeer": {
-      "beat": "Noelia pone la galleta para Papá Noel en el platito, junto al árbol. ¿Y los renos? ¿Zanahoria o manzana?",
-      "question": "¿Qué les deja Noelia a los renos: una zanahoria, o una manzana?",
+      "beat": "Noelia le pregunta a Coco: ¿y para los renos? ¿Qué les ponemos? ¿Zanahorias o manzanas?",
+      "question": "¿Qué les deja Noelia a los renos: zanahorias, o manzanas?",
       "options": [
         {
-          "label": "Una zanahoria",
+          "label": "Zanahorias",
           "target": "p03a-carrot",
           "why": "Thinking of what the reindeer like: generous with a crunchy treat for someone else."
         },
         {
-          "label": "Una manzana",
+          "label": "Manzanas",
           "target": "p03b-apple",
           "why": "Sharing something she loves herself: a sweet red apple, her own favorite."
         }
@@ -35,46 +35,46 @@
       "visual": {
         "time": "Christmas Eve evening, the tree's little lights glowing",
         "present": [
-          "noelia (kneeling by the low table, one finger on her chin, thinking)",
+          "noelia (kneeling by the low table, one finger on her chin, turned to Coco, asking him)",
           "coco (head tilted, one ear lifted)",
           "plate (on the low table)",
-          "cookie (on the plate)",
+          "cookie (four on the plate)",
           "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
         ]
       }
     },
     "p03a-carrot": {
-      "beat": "Una zanahoria junto a la galleta. Coco la huele: snif, snif. —¡No, Coco! Es para los renos. ¡Guau!",
+      "beat": "—¡Zanahorias! Noelia trae tres de la nevera. Coco mueve la colita y las huele: snif, snif. —¡No, Coco! Son para los renos.",
       "next": "p04-asleep",
       "visual": {
         "time": "Christmas Eve evening, a little later, the dusk deeper blue",
         "present": [
-          "noelia (laying the carrot on the plate beside the cookie, wagging a finger, smiling)",
-          "coco (nose stretched toward the carrot, sniffing, tail up)",
+          "noelia (kneeling at the low table, laying the three carrots beside the plate, laughing, turned to Coco)",
+          "coco (beside the table, tail wagging, nose stretched toward the carrots, sniffing)",
           "plate (on the low table)",
-          "cookie (on the plate)",
-          "carrot (on the plate, next to the cookie)",
+          "cookie (four on the plate)",
+          "carrot (three, on the low table beside the plate)",
           "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
         ]
       }
     },
     "p03b-apple": {
-      "beat": "Una manzana junto a la galleta. ¡Uy, rueda! Coco la para con la nariz. ¡Al plato otra vez! Un pequeño lío gracioso.",
+      "beat": "¡Manzanas! Noelia escoge dos manzanas rojas y las pone junto a las galletas. Coco las toca con el hocico. —¡No, Coco! Son para los renos.",
       "next": "p04-asleep",
       "visual": {
         "time": "Christmas Eve evening, a little later, the dusk deeper blue",
         "present": [
-          "noelia (laughing, hands out, at the edge of the rug)",
-          "coco (on the rug, stopping the rolling apple with the tip of his nose, very proud)",
-          "apple (rolling on the rug, stopped by Coco's nose)",
+          "noelia (kneeling at the low table, one hand still on an apple she just set down, smiling at Coco, one finger up)",
+          "coco (front paws at the table's edge, touching an apple with the tip of his nose)",
           "plate (on the low table)",
-          "cookie (on the plate)",
+          "cookie (four on the plate)",
+          "apple (two, on the low table beside the plate)",
           "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
         ]
       }
     },
     "p04-asleep": {
-      "beat": "Unión, de noche: Noelia espera a Papá Noel en el sofá. Espera… espera… En el techo: tilín, tilín. —¿Qué será…? Y se duerme, sonriendo.",
+      "beat": "Unión, al anochecer: Noelia se sienta en el sofá a esperar a Papá Noel. Espera, espera… Oye una campanita a lo lejos: tilín, tilín… y se duerme, sonriendo.",
       "next": "p05-crumbs",
       "visual": {
         "time": "Christmas night: the tree's little lights glowing softly, a round moon and stars over the snowy garden in the window",
@@ -84,31 +84,32 @@
           "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
         ],
         "mustNot": [
-          "the plate or anything on it (the carrot or the apple)",
+          "the plate or anything near it (the cookies, the carrots or the apples)",
           "Santa, a sleigh or reindeer, or any silhouette or shadow of them",
+          "the bell (it's only heard, far away)",
           "Coco's tinsel (it comes in the night)"
         ]
       }
     },
     "p05-crumbs": {
-      "beat": "¡Buenos días! Noelia corre al plato: ¡solo hay migas! Mira con su lupa. —¿Qué será? ¡Vamos a ver!",
+      "beat": "A la mañana siguiente: —¡Feliz Navidad! Noelia corre hacia el plato. —¡Sólo hay migas! ¿Quién las habrá comido? ¡Vamos a ver, Coco!",
       "next": "p06-look",
       "visual": {
         "time": "Christmas morning: soft, bright winter daylight through the window",
         "present": [
-          "noelia (kneeling at the low table, peering through her magnifying glass at the plate, one eye huge behind the lens)",
+          "noelia (just run up to the low table, bending over the plate, hands on her cheeks, eyes wide, mouth a small \"o\")",
           "coco (beside her, sniffing at the edge of the table, a strand of gold tinsel on one ear)",
-          "plate (on the low table, empty but for a scatter of big golden cookie crumbs)",
-          "magnifying-glass (in Noelia's hand)"
+          "plate (on the low table, empty but for a scatter of big chocolate-cookie crumbs)",
+          "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
         ],
         "mustNot": [
-          "the cookie, the carrot or the apple",
+          "the cookies, the carrots or the apples",
           "presents"
         ]
       }
     },
     "p06-look": {
-      "beat": "—¿Un conejo gigante se comió la galleta?, piensa Noelia. Coco olfatea: snif, snif. ¿Hacia la ventana? ¿Hacia el árbol?",
+      "beat": "—¿Un conejo gigante se comió las galletas?, piensa Noelia. Coco olfatea: snif, snif. —Coco, ¡vamos a ver! ¿Hacia la ventana? ¿Hacia el árbol?",
       "question": "¿Dónde busca Noelia: por la ventana, o debajo del árbol?",
       "options": [
         {
@@ -128,7 +129,7 @@
           "noelia (standing between the tree and the window, finger on her chin, eyes up, grinning at her own big idea)",
           "coco (nose up, sniffing the air, a strand of gold tinsel on one ear)",
           "plate (on the low table, empty but for crumbs)",
-          "magnifying-glass (in Noelia's hand)"
+          "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
         ],
         "mustNot": [
           "a rabbit (it's only Noelia's guess)",
@@ -138,7 +139,7 @@
       }
     },
     "e1-hoofprints": {
-      "beat": "Por la ventana: ¡huellas en la nieve! ¿De conejo? ¡De reno! ¡Papá Noel vino por su galleta! Círculo completo: —¡Feliz Navidad, Coco!",
+      "beat": "Corren hacia la ventana: ¡huellas en la nieve! ¿De conejo? ¡No, de renos! ¡Vino Papá Noel! Círculo completo: —¡Feliz Navidad, Coco!",
       "ending": {
         "kind": "happy",
         "title": "Huellas en la nieve"
@@ -158,7 +159,7 @@
       }
     },
     "e2-bell": {
-      "beat": "Debajo del árbol: ¡una campanita! Tilín, tilín: ¡es de Papá Noel! El sonido de la noche. ¡Vino por su galleta! Círculo completo: —¡Feliz Navidad, Coco!",
+      "beat": "Debajo del árbol: miran, miran… ¡una campanita dorada! Tilín, tilín, la hace sonar Noelia: la campanita de la noche. ¡Es de Papá Noel, que vino por sus galletas con sus renos! Círculo completo: —¡Feliz Navidad, Coco!",
       "ending": {
         "kind": "best",
         "title": "La campanita"

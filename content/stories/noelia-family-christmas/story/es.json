@@ -1,0 +1,59 @@
+{
+  "id": "noelia-family-christmas",
+  "version": 1,
+  "ageBand": "2-3",
+  "language": "es",
+  "title": "Navidad en familia",
+  "cover": "cover",
+  "start": "p01-christmas-eve",
+  "nodes": {
+    "p01-christmas-eve": {
+      "text": "¡Es Nochebuena! Esta noche viene la familia. Noelia, Mamá y Coco preparan la casa.",
+      "image": "p01-christmas-eve",
+      "next": "p02-box"
+    },
+    "p02-box": {
+      "text": "Mamá trae una caja. \"¿Qué será? ¡Vamos a ver!\", dice Noelia. ¡Una guirnalda verde y una estrella dorada!",
+      "image": "p02-box",
+      "question": "¿Qué pone Noelia: la guirnalda verde, o la estrella dorada?",
+      "options": [
+        {
+          "label": "Guirnalda verde",
+          "image": "p02-box-a",
+          "target": "p03a-garland"
+        },
+        {
+          "label": "Estrella dorada",
+          "image": "p02-box-b",
+          "target": "p03b-star"
+        }
+      ]
+    },
+    "p03a-garland": {
+      "text": "Noelia y Mamá cuelgan la guirnalda. ¡Guau! Coco quiere jugar. Da vueltas, y vueltas, y vueltas…",
+      "image": "p03a-garland",
+      "next": "e1-little-tree"
+    },
+    "p03b-star": {
+      "text": "Ya es de noche. Noelia pone la estrella en la ventana. Mamá prende la luz: ¡clic! ¡La estrella brilla!",
+      "image": "p03b-star",
+      "next": "e2-star"
+    },
+    "e1-little-tree": {
+      "text": "¡Coco es un arbolito de Navidad! ¡Din, don! ¿Quién será? ¡Es la familia! Todos se ríen con Coco.",
+      "image": "e1-little-tree",
+      "ending": {
+        "kind": "happy",
+        "title": "Coco, el arbolito"
+      }
+    },
+    "e2-star": {
+      "text": "¡Din, don! ¿Quién será? ¡Es la familia! \"¡Vimos tu estrella!\", dice la abuela. ¡Un abrazo grande, grande!",
+      "image": "e2-star",
+      "ending": {
+        "kind": "best",
+        "title": "La estrella en la ventana"
+      }
+    }
+  }
+}

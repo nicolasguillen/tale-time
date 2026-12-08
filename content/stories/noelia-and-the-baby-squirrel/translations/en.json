@@ -1,0 +1,97 @@
+{
+  "language": "en",
+  "from": "es",
+  "status": "draft",
+  "pitch": "Noelia does everything fast. On a walk in Pinecone Wood with her slow, smiling Abuelo, she finds Pipa, a little baby squirrel who climbed down to chase an acorn and now only knows that home is \"up, up, up!\" Noelia zooms from tree to tree to find it, but every time she rushes, the wood goes quiet, until she sits still long enough to hear Pipa's mama calling.",
+  "tone": [
+    "playful",
+    "cozy"
+  ],
+  "cast": {
+    "noelia": {
+      "name": "Noelia",
+      "pronounce": "noh-EH-lyah: three syllables, the Spanish way, stressed on EH; never noh-eh-LEE-ah",
+      "personality": "Bright, bouncy and kind, with a laugh you can hear across the wood. She does everything fast: runs fast, talks fast, even eats her toast fast. Her fun flaw: she rushes, so she misses the small, quiet things. Once she slows down, her refrain becomes \"Ready, set... tiptoe.\"",
+      "refrain": "Ready, set, ZOOM!"
+    },
+    "pipa": {
+      "name": "Pipa",
+      "pronounce": "PEE-pah",
+      "personality": "A little baby squirrel, curious and wriggly. She climbed down her tree to chase a rolling acorn, and now every tree looks the same from the bottom. She talks like a toddler, one or two words at a time. Her tail shows how she feels: fluffed up when startled, drooping when tired, curled high when happy.",
+      "refrain": "Home is up! Up, up, up!"
+    },
+    "abuelo": {
+      "name": "Abuelo",
+      "pronounce": "ah-BWEH-loh (\"Abuelo\" means grandpa; his \"mira\" is MEE-rah, \"look\")",
+      "personality": "Noelia's grandpa. Slow, calm and smiling; never in a hurry, never worried, never cross. He stops for every small thing on the path: a beetle, a ladybug, a very interesting leaf (the running joke). He never solves Noelia's problem for her. He's just there, always in sight.",
+      "refrain": "Mira, mira! Look at that!"
+    },
+    "mama-squirrel": {
+      "name": "Mama Squirrel",
+      "personality": "Sweet and patient. She has been calling Pipa all afternoon with a soft chitter from high in the tallest pine, too soft to hear over noise and running feet. Like every squirrel, she's startled by loud and fast. Never frantic, never cross."
+    },
+    "tock": {
+      "name": "Tock",
+      "pronounce": "TOCK, as in \"tick-tock\"",
+      "personality": "A busy, bossy woodpecker who grumbles at the noise and then laughs. He taps while he talks: \"Tap-tap! So busy, so busy!\""
+    },
+    "nibs": {
+      "name": "Nibs",
+      "pronounce": "NIBS, rhymes with \"ribs\"",
+      "personality": "A small, polite field mouse with a big appetite, always halfway through a bite. Kind, and a little fussy about crumbs."
+    },
+    "squirrel-kits": {
+      "name": "Pipa's little brother and sister"
+    },
+    "fluffballs": {
+      "name": "the fluffball birds"
+    },
+    "wood-birds": {
+      "name": "the wood birds"
+    }
+  },
+  "glossary": {
+    "el Bosque de los Pinos": "Pinecone Wood",
+    "el abuelo (in the narration), Abuelo (when Noelia talks to him)": "Abuelo, always",
+    "¡Mira, mira! ¡Mira nada más!": "Mira, mira! Look at that!",
+    "¡En sus marcas, listos, ZUUM!": "Ready, set, ZOOM!",
+    "En sus marcas, listos... de puntitas": "Ready, set... tiptoe",
+    "salir zumbando": "zoom (off she zoomed)",
+    "de puntitas, en puntitas de pie": "on tiptoe, tiptoe",
+    "chiqui-chiqui": "chitter-chitter",
+    "¡Toc-toc!": "Tap-tap!",
+    "¡Mi casa está arriba! ¡Arriba, arriba, arriba!": "Home is up! Up, up, up!",
+    "la ardillita": "the little squirrel",
+    "nido de ardilla": "a squirrel's nest, then: the nest",
+    "cascaritas de nuez": "nutshells",
+    "el roble viejo": "the old oak",
+    "los abedules": "the birch trees",
+    "una parte del bosque llena de sol": "a sunny spot in the wood",
+    "el pino más alto": "the tallest pine",
+    "quieta como una piedra": "still as a stone",
+    "los pajaritos pompón": "the fluffball birds",
+    "Mamá Ardilla": "Mama Squirrel"
+  },
+  "moods": {
+    "p01-gate": "bouncy, playful",
+    "p02-pipa": "surprise, gentle",
+    "p03-clues": "curious, lots to choose from",
+    "p04a-oak": "breathless, funny",
+    "p05a-tock-home": "funny, a little deflated",
+    "p04b-nutshells": "busy, curious",
+    "p05b-nibs": "surprised, giggly",
+    "p06-path": "bouncy, impatient, sweet",
+    "p07a-birches": "excited, loud",
+    "p08a-fluffballs": "surprised, funny",
+    "p07b-call": "loud, funny",
+    "p08b-not-us": "flustered, then hushed",
+    "p09-clearing": "tired, quiet, still",
+    "p10-chitter": "hushed, alert",
+    "p11a-tiptoe": "hushed wonder",
+    "p11b-still": "hushed, joyful",
+    "e1-up-up-up": "happy, tender, goodbye",
+    "e2-chitter-chatter": "silly, joyful",
+    "e3-whole-wood": "wonder, peace, the best day",
+    "e4-window": "cozy, calm, content"
+  }
+}

@@ -367,8 +367,8 @@ def check_story(story: dict[str, dict], folder: Path | None = None, budget: Budg
         for nid, node in doc["nodes"].items():
             words = word_count(node["text"])
             if not lo <= words <= hi:
-                issues.append(Issue(ERROR, "words", f"{words} words in story/{lang}.json, the band allows {lo}–{hi}",
-                                    nid))
+                issues.append(Issue(ERROR if words > hi else WARNING, "words",
+                                    f"{words} words in story/{lang}.json, the band allows {lo}–{hi}", nid))
     unique_images = set(image_ids(first))
     if len(unique_images) > b.max_images:
         issues.append(Issue(ERROR, "images-budget", f"{len(unique_images)} images, the band allows {b.max_images}"))
@@ -725,19 +725,22 @@ def check_folder(folder: Path, strict: bool = False) -> list[Issue]:
     return issues
 
 
+# A category follows the length of the story (the user, 2026-12-08): too much for the band is an error, less than its
+# range only a warning. A long text in a small shape (Esperando a Papá Noel: Avanzado's words in 9 pages, 2 endings) is
+# still Avanzado.
 def _range(code: str, what: str, value: int, allowed: tuple[int, int]) -> list[Issue]:
     lo, hi = allowed
     if lo <= value <= hi:
         return []
-    return [Issue(ERROR, code, f"{value} {what}, the band allows {lo}–{hi}")]
+    return [Issue(ERROR if value > hi else WARNING, code, f"{value} {what}, the band allows {lo}–{hi}")]
 
 
 def _span(code: str, what: str, low: int, high: int, allowed: tuple[int, int]) -> list[Issue]:
     lo, hi = allowed
     issues = []
     if low < lo:
-        issues.append(Issue(ERROR, f"{code}-low", f"the shortest play-through has {low} {what}, "
-                                                  f"the band allows {lo}–{hi}"))
+        issues.append(Issue(WARNING, f"{code}-low", f"the shortest play-through has {low} {what}, "
+                                                    f"the band allows {lo}–{hi}"))
     if high > hi:
         issues.append(Issue(ERROR, f"{code}-high", f"the longest play-through has {high} {what}, "
                                                    f"the band allows {lo}–{hi}"))

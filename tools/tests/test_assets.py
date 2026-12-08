@@ -79,7 +79,7 @@ def test_extras_stay_in_the_background_layer():
 def test_the_index_links_each_story_and_holds_no_story_style_or_character():
     doc = render()
     noelia = Story("noelia-and-the-baby-squirrel")
-    assert "[Noelia and the Baby Squirrel](content/stories/noelia-and-the-baby-squirrel/REQUESTED_ASSETS.md)" in doc
+    assert "[Noelia y la ardillita](content/stories/noelia-and-the-baby-squirrel/REQUESTED_ASSETS.md)" in doc
     assert "fox-and-the-lantern" not in doc  # archived: nothing is requested for it
     assert "style-anchor" not in doc  # each story's anchor is in its own file
     assert noelia.style.doc["prompt"] not in doc

@@ -39,8 +39,9 @@ final class PageTurnPerformanceTests: XCTestCase {
     /// Opens Noelia's story from its first page and waits for its corner, then for Instruments.
     private func openTheStory() throws {
         // Its tile's label starts with "Locked" without a subscription.
-        let story = app.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@",
-                                                     "Noelia and the Baby Squirrel", "Noelia y la ardillita")).firstMatch
+        let story = app.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@ OR label CONTAINS %@",
+                                                     "Noelia and the Little Squirrel", "Noelia and the Baby Squirrel",
+                                                     "Noelia y la ardillita")).firstMatch
         XCTAssertTrue(story.waitForExistence(timeout: 20), "No Noelia on the shelf:\n\(app.debugDescription)")
         // A locked book opens the parental gate, not its cover.
         if story.label.contains("Locked") || story.label.contains("Bloqueado") {

@@ -1,0 +1,68 @@
+{
+  "clips": {
+    "e1-hoofprints": {
+      "sha256": "f7b19026c04447d5835e85c350a4c071980412dba9eae1b56e29649897f3b351",
+      "words": "Corren hacia la ventana. \"¡Huellas en la nieve! ¿Son de conejo? ¡¡Nooo!! ¡¡¡Son de renos!!! ¡Vino Papá Noel! ¡Feliz Navidad, Coco!\""
+    },
+    "e2-bell": {
+      "sha256": "f1728bb65a3d4c069493bf57acad040a3f04df5e36b592862cd452b206782694",
+      "words": "Van juntos para ver debajo del árbol. Miran, miran… ¡Una hermosa campanita dorada está bajo el árbol! Tilín, tilín, la hace sonar Noelia: \"¡Es de Papá Noel! ¡Vino por sus galletas con sus renos! ¡Feliz Navidad, Coco!\""
+    },
+    "p01-cookie": {
+      "sha256": "d96318fc0ff0a0139a21a56e1451b8da8eef26696546091e89954e9cdc8ea729",
+      "words": "¡Es Nochebuena! Noelia está preparando un plato con ricas galletas de chocolate. Coco corre y quiere comer una. \"¡No, Coco! ¡Son para Papá Noel!\", le explica Noelia."
+    },
+    "p02-reindeer": {
+      "sha256": "bd5322e69cc8356b075a57366ca13779b52d3133ad82a1ccc97dc1840800a158",
+      "words": "Noelia le pregunta a Coco. ¿Y para los renos? ¿Qué les ponemos? ¿Zanahorias o manzanas?"
+    },
+    "p02-reindeer-a": {
+      "sha256": "b48ba84818065fe3aaa88d4f4db67afec9cc7ab08f9f670d91d6c8c316d958e5",
+      "words": "Zanahorias"
+    },
+    "p02-reindeer-b": {
+      "sha256": "f0cb695cd535d37e8ecb4ab8f056cd56c2f9135e4c40b2d0f4db6a2ee1ccff80",
+      "words": "Manzanas"
+    },
+    "p02-reindeer-q": {
+      "sha256": "e9c1859f0681a1f9a228bf45249f2415dd0f08a39f21ecad28e6277bda6ff6e4",
+      "words": "¿Qué les deja Noelia a los renos: zanahorias, o manzanas?"
+    },
+    "p03a-carrot": {
+      "sha256": "3102fd685b04ff8c5af8fedb1317714280607a136a4751a4c48aede01190982a",
+      "words": "\"¡Zanahorias!\", exclama Noelia feliz, trayendo tres zanahorias de la nevera. Coco mueve su colita y las huele: snif, snif. \"¡No, Coco! Son para los renos\", le explica Noelia."
+    },
+    "p03b-apple": {
+      "sha256": "aa4a772dc832b9f35a251ba016696ec330c7fb9e7ae116dfcfec1674844d398f",
+      "words": "¡Manzanas! Corre Noelia a la mesa y escoge dos hermosas manzanas rojas. Las pone junto a las galletas. Coco las toca con su hocico. \"¡No, Coco! Son para los renos\", le explica Noelia."
+    },
+    "p04-asleep": {
+      "sha256": "32475c4df1eafcf8b221611bed598d56e3062c186298139ac2e86c294f9c1b77",
+      "words": "Va anocheciendo y Noelia se sienta en el sofá para esperar a Papá Noel. Espera, espera… Escucha una campanita a lo lejos… Tilín, tilín… y se duerme."
+    },
+    "p05-crumbs": {
+      "sha256": "39b94db9f43120f3946c59ee988283c462b2318526aa23dd2ecd87d94fc5840c",
+      "words": "A la mañana siguiente: \"¡Feliz Navidad!\", dice Noelia feliz mientras va corriendo hacia el plato. \"¡Sólo hay migas! ¿Quién las habrá comido? ¡Vamos a ver, Coco!\""
+    },
+    "p06-look": {
+      "sha256": "fb0c4f9ebf5ad285a9b0b5c6ba38cdf68fd0e6956f87df5c6769d2237f66addf",
+      "words": "\"¿Un conejo gigante se comió las galletas?\", piensa Noelia. Coco olfatea: snif, snif. \"Coco\", le dice Noelia, \"¡vamos a ver! ¿Hacia dónde vamos? ¿Hacia la ventana? ¿Hacia el árbol?\""
+    },
+    "p06-look-a": {
+      "sha256": "2132a40e2e3aadab55ec32db60c73386d186d7bef324356e12abd9b1142e5eed",
+      "words": "Por la ventana"
+    },
+    "p06-look-b": {
+      "sha256": "9411a92676f16650a9af1aef8f7d0ccf83327915fc5ab7731f40bd0ededf70a5",
+      "words": "Debajo del árbol"
+    },
+    "p06-look-q": {
+      "sha256": "0b766348bd210f826c85cf691beba108ff2e1c26150d498d1077442ce52b5ff0",
+      "words": "¿Dónde busca Noelia: por la ventana, o debajo del árbol?"
+    },
+    "title": {
+      "sha256": "d8300ea9efa214ecc05268795d4f5ad6e51d05c62d272f755c88a1818a233361",
+      "words": "Esperando a Papá Noel"
+    }
+  }
+}

@@ -346,7 +346,12 @@ def cmd_briefs(args) -> int:
 
 
 def cmd_notes(args) -> int:
-    return notes.run(args.stories)
+    words = list(args.words)
+    if words[:1] == ["delete"]:
+        return notes.delete(words[1:], dry_run=args.dry_run)
+    if args.dry_run:
+        raise SystemExit("--dry-run goes with `story notes delete`.")
+    return notes.run(words[1:] if words[:1] == ["list"] else words)
 
 
 def cmd_originals(args) -> int:
@@ -472,8 +477,11 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(func=cmd_briefs)
 
     p = sub.add_parser("notes", help="the notes left on the studio website's pages (anything to change in a picture, a "
-                       "choice or the words), per story and page")
-    p.add_argument("stories", nargs="*", help="only these stories (default: every one)")
+                       "choice or the words), per story and page; `notes delete` deletes them once applied")
+    p.add_argument("words", nargs="*", metavar="[list] <story id>… | delete <note or story id>…",
+                   help="list (the default): only these stories' notes (default: every one); delete: these notes, or "
+                   "every note on these stories")
+    p.add_argument("--dry-run", action="store_true", help="with delete: show what would be deleted, delete nothing")
     p.set_defaults(func=cmd_notes)
 
     p = sub.add_parser("originals", help="the delivered pictures and narration, which aren't in git: kept in Firebase "

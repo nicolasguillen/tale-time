@@ -1,5 +1,5 @@
 {
-  "published": "2026-12-06",
+  "published": "2026-12-08",
   "stories": {
     "noelia-and-coco": {
       "languages": {
@@ -21,15 +21,15 @@
           "narration": true
         }
       },
-      "manifest": "1f940274242300775764100e6e258f3efc3f88f4517921630050d8d9fcd16975"
+      "manifest": "5088b257c8ad62ee681927d61bd78d449115a61c8def3109eb94a34ea7ff3878"
     },
     "noelia-in-the-mountains": {
       "languages": {
         "es": {
-          "narration": false
+          "narration": true
         }
       },
-      "manifest": "09d3afe3c39e28e2b149d8027bb3e2964490ec2820298e2af9fb62e4bdd610c5"
+      "manifest": "75a61e5489811955992684b47aba887c950de06aa2b4e568aa0dd841751fd968"
     }
   }
 }

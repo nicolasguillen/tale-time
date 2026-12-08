@@ -1,56 +1,56 @@
 {
   "id": "noelia-leaves-a-cookie-for-santa",
   "version": 1,
-  "ageBand": "2-3",
+  "ageBand": "4-5",
   "language": "es",
-  "title": "Una galleta para Papá Noel",
+  "title": "Esperando a Papá Noel",
   "cover": "cover",
   "start": "p01-cookie",
   "nodes": {
     "p01-cookie": {
-      "text": "¡Es Nochebuena! Noelia tiene una galleta. ¡Mmm, qué rica! Coco la quiere. Noelia también… pero es para Papá Noel.",
+      "text": "¡Es Nochebuena! Noelia está preparando un plato con ricas galletas de chocolate. Coco corre y quiere comer una. \"¡No, Coco! ¡Son para Papá Noel!\", le explica Noelia.",
       "image": "p01-cookie",
       "next": "p02-reindeer"
     },
     "p02-reindeer": {
-      "text": "Noelia pone la galleta para Papá Noel en un platito. ¿Y para los renos? ¿Zanahoria o manzana?",
+      "text": "Noelia le pregunta a Coco. ¿Y para los renos? ¿Qué les ponemos? ¿Zanahorias o manzanas?",
       "image": "p02-reindeer",
-      "question": "¿Qué les deja Noelia a los renos: una zanahoria, o una manzana?",
+      "question": "¿Qué les deja Noelia a los renos: zanahorias, o manzanas?",
       "options": [
         {
-          "label": "Una zanahoria",
+          "label": "Zanahorias",
           "image": "p02-reindeer-a",
           "target": "p03a-carrot"
         },
         {
-          "label": "Una manzana",
+          "label": "Manzanas",
           "image": "p02-reindeer-b",
           "target": "p03b-apple"
         }
       ]
     },
     "p03a-carrot": {
-      "text": "Una zanahoria, junto a la galleta. Coco la huele: snif, snif. \"¡No, Coco! Es para los renos.\" ¡Guau!",
+      "text": "\"¡Zanahorias!\", exclama Noelia feliz, trayendo tres zanahorias de la nevera. Coco mueve su colita y las huele: snif, snif. \"¡No, Coco! Son para los renos\", le explica Noelia.",
       "image": "p03a-carrot",
       "next": "p04-asleep"
     },
     "p03b-apple": {
-      "text": "Una manzana, junto a la galleta. ¡Uy, rueda! Coco la para con la nariz. ¡Al plato otra vez!",
+      "text": "¡Manzanas! Corre Noelia a la mesa y escoge dos hermosas manzanas rojas. Las pone junto a las galletas. Coco las toca con su hocico. \"¡No, Coco! Son para los renos\", le explica Noelia.",
       "image": "p03b-apple",
       "next": "p04-asleep"
     },
     "p04-asleep": {
-      "text": "Noelia espera a Papá Noel en el sofá. Espera… espera… Tilín, tilín. \"¿Qué será…?\" Y se duerme.",
+      "text": "Va anocheciendo y Noelia se sienta en el sofá para esperar a Papá Noel. Espera, espera… Escucha una campanita a lo lejos… Tilín, tilín… y se duerme.",
       "image": "p04-asleep",
       "next": "p05-crumbs"
     },
     "p05-crumbs": {
-      "text": "¡Buenos días! Noelia corre al plato. ¡Solo hay migas! Mira con su lupa. \"¿Qué será? ¡Vamos a ver!\"",
+      "text": "A la mañana siguiente: \"¡Feliz Navidad!\", dice Noelia feliz mientras va corriendo hacia el plato. \"¡Sólo hay migas! ¿Quién las habrá comido? ¡Vamos a ver, Coco!\"",
       "image": "p05-crumbs",
       "next": "p06-look"
     },
     "p06-look": {
-      "text": "\"¿Un conejo gigante se comió la galleta?\", piensa Noelia. Coco olfatea: snif, snif. ¿Hacia la ventana? ¿Hacia el árbol?",
+      "text": "\"¿Un conejo gigante se comió las galletas?\", piensa Noelia. Coco olfatea: snif, snif. \"Coco\", le dice Noelia, \"¡vamos a ver! ¿Hacia dónde vamos? ¿Hacia la ventana? ¿Hacia el árbol?\"",
       "image": "p06-look",
       "question": "¿Dónde busca Noelia: por la ventana, o debajo del árbol?",
       "options": [
@@ -67,7 +67,7 @@
       ]
     },
     "e1-hoofprints": {
-      "text": "¡Huellas en la nieve! ¿De conejo? ¡De reno! ¡Papá Noel vino por su galleta! \"¡Feliz Navidad, Coco!\"",
+      "text": "Corren hacia la ventana. \"¡Huellas en la nieve! ¿Son de conejo? ¡¡Nooo!! ¡¡¡Son de renos!!! ¡Vino Papá Noel! ¡Feliz Navidad, Coco!\"",
       "image": "e1-hoofprints",
       "ending": {
         "kind": "happy",
@@ -75,7 +75,7 @@
       }
     },
     "e2-bell": {
-      "text": "¡Una campanita bajo el árbol! Tilín, tilín: ¡es de Papá Noel! ¡Vino por su galleta! \"¡Feliz Navidad, Coco!\"",
+      "text": "Van juntos para ver debajo del árbol. Miran, miran… ¡Una hermosa campanita dorada está bajo el árbol! Tilín, tilín, la hace sonar Noelia: \"¡Es de Papá Noel! ¡Vino por sus galletas con sus renos! ¡Feliz Navidad, Coco!\"",
       "image": "e2-bell",
       "ending": {
         "kind": "best",

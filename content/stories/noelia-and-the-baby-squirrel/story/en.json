@@ -3,7 +3,8 @@
   "version": 1,
   "ageBand": "6-8",
   "language": "en",
-  "title": "Noelia and the Baby Squirrel",
+  "translatedFrom": "es",
+  "title": "Noelia and the Little Squirrel",
   "cover": "cover",
   "start": "p01-gate",
   "nodes": {
@@ -13,12 +14,12 @@
       "next": "p02-pipa"
     },
     "p02-pipa": {
-      "text": "Squeak! Noelia skidded to a stop by a mossy log. On top sat a baby squirrel, as small as Noelia's hand. Noelia reached out. The squirrel jumped back, tail fluffed up. \"Oops, sorry!\" said Noelia, and she tucked her hands behind her back. \"Abuelo! Come and see!\" \"I'm Pipa,\" squeaked the squirrel. \"Mama?\" Pipa had chased an acorn down her tree. Now every tree looked the same from the bottom. \"Home is up!\" said Pipa. \"Up, up, up!\"",
+      "text": "Squeak! Noelia skidded to a stop by a mossy log. On top sat a little baby squirrel, as small as Noelia's hand. Noelia reached out. The little squirrel jumped back, tail fluffed up. \"Oops, sorry!\" said Noelia, and she tucked her hands behind her back. \"Abuelo! Come and see!\" \"I'm Pipa,\" squeaked the little squirrel. \"Where's my mama?\" Pipa had chased an acorn down her tree. Now every tree looked the same from the bottom. \"Home is up!\" said Pipa. \"Up, up, up!\"",
       "image": "p02-pipa",
       "next": "p03-clues"
     },
     "p03-clues": {
-      "text": "Noelia looked up. Pinecone Wood was full of trees. Tall trees, thin trees, old trees, young trees. Which one was Pipa's? \"Don't worry, Pipa,\" said Noelia. \"I'll find your home. Fast!\" Abuelo came slowly along the path, smiling. Tap-tap-tap! Up the hill, a woodpecker was busy on the old oak. And at Noelia's feet lay a trail of little nutshells.",
+      "text": "Noelia looked up. Pinecone Wood was full of trees. Tall trees, thin trees, old trees, young trees. Which one was Pipa's? \"Don't worry, Pipa,\" said Noelia. \"I'll find your home. Super fast!\" Abuelo came slowly along the path, smiling. Tap-tap-tap! Up the hill, a woodpecker was busy on the old oak. And at Noelia's feet lay a trail of little nutshells.",
       "image": "p03-clues",
       "question": "Should Noelia ask the woodpecker who's tapping up the hill, or follow the trail of nutshells on the ground?",
       "options": [
@@ -40,7 +41,7 @@
       "next": "p05a-tock-home"
     },
     "p05a-tock-home": {
-      "text": "...wood chips. Just a heap of wood chips! \"Tap-tap! That's MY house!\" squawked Tock. \"I made it myself.\" Pipa scampered back down. \"Not home,\" she squeaked. \"Next tree!\" cried Noelia, and off she zoomed. \"Wait!\" called Tock. \"Squirrels live in a round...\" But Noelia was already halfway down the hill, with Pipa hopping behind. Tock shook his head and laughed. Then he went back to his tapping. Tap-tap-tap!",
+      "text": "...wood chips. Just a heap of wood chips! \"Tap-tap! That's MY house!\" squawked Tock the woodpecker. \"I made it myself.\" Pipa scampered back down. \"Not home,\" she squeaked. \"Next tree!\" cried Noelia, and off she zoomed. \"Wait!\" called Tock. \"Squirrels live in a round...\" But Noelia didn't hear him. She was already halfway down the hill, with Pipa hopping behind. Tock shook his head and laughed. Then he went back to his tapping. Tap-tap-tap!",
       "image": "p05a-tock-home",
       "next": "p06-path"
     },
@@ -50,12 +51,12 @@
       "next": "p05b-nibs"
     },
     "p05b-nibs": {
-      "text": "Out popped a little mouse with very big ears and very full cheeks. \"Mmf! I'm Nibs,\" he said, and gulped. \"These are MY crumbs. Oh dear, what a mess!\" He swept the nutshells into a tidy pile with his tail. \"Squirrels? They live up there somewhere. I'm a down-low mouse. I never look up!\" Noelia giggled. Then Nibs popped back into his hole to finish his lunch.",
+      "text": "Out popped a little mouse with very big ears and very full cheeks. \"Mmf! I'm Nibs,\" he said, and gulped. \"These are MY crumbs. Oh dear, what a mess!\" With his tail, he swept the nutshells into a tidy little pile. \"The squirrels? They live up there somewhere. I'm a down-low mouse. I never look up!\" Noelia giggled. Then Nibs, the little mouse, popped back into his hole to finish his lunch.",
       "image": "p05b-nibs",
       "next": "p06-path"
     },
     "p06-path": {
-      "text": "That round hole wasn't Pipa's home. Her tail drooped. Along came Abuelo, smiling. He stopped and bent down, very slowly. \"Mira, mira! Look at that!\" A tiny ladybug was walking up a leaf. \"No time, Abuelo!\" said Noelia, bouncing on her toes. \"We need a new idea!\" Maybe she could look up high for a round home. Or maybe she could call for Pipa's mama!",
+      "text": "That round hole wasn't Pipa's home. The little squirrel's tail drooped. Along came Abuelo, smiling. He stopped and bent down, very slowly. \"Mira, mira! Look at that!\" A tiny ladybug was walking up a leaf. \"No time, Abuelo!\" said Noelia, bouncing on her toes. \"We need a new idea!\" Maybe she could look up high for a round home. Or maybe she could call for Pipa's mama!",
       "image": "p06-path",
       "question": "Should Noelia look up high for a round home, or call out for Pipa's mama?",
       "options": [
@@ -77,7 +78,7 @@
       "next": "p08a-fluffballs"
     },
     "p08a-fluffballs": {
-      "text": "...one, two, three, four, five fluffball birds! They looked like cotton balls with long, thin tails. \"Tsee-tsee-tsee!\" They did not like the shouting one bit. Whirr! Off they flew to a quieter tree. Noelia's mouth made a big round O. \"Not home,\" said Pipa in a very small voice. Down the path, Abuelo waved.",
+      "text": "...one, two, three, four, five fluffball birds! They looked like cotton balls with long, thin tails. \"Tsee-tsee-tsee!\" They did not like the shouting one bit. Whirr! Off they flew to a quieter tree. Noelia's mouth made a big round O. \"Not home,\" said Pipa in a very sad little voice. Down the path, Abuelo waved.",
       "image": "p08a-fluffballs",
       "next": "p09-clearing"
     },
@@ -87,12 +88,12 @@
       "next": "p08b-not-us"
     },
     "p08b-not-us": {
-      "text": "...up popped the wood birds! \"Not us!\" chirped the brown ones. \"Not us!\" chirped the red ones. \"Not us, not us!\" chirped the blue-gray ones. Flutter, flutter, whirr! Away they flew. And then a hush fell over the wood. Not a rustle. Not a tail. Not a whisker. Not one squirrel answered. Pipa's ears went flat. \"Mama?\" she whispered.",
+      "text": "...up popped the wood birds! \"Not us!\" chirped the brown ones. \"Not us!\" chirped the red ones. \"Not us, not us!\" chirped the blue ones. Flutter, flutter, whirr! Away they flew. And then a hush fell over the wood. Not a rustle. Not a tail. Not a whisker. Not one squirrel answered. Pipa's ears went flat. \"Mama?\" she whispered.",
       "image": "p08b-not-us",
       "next": "p09-clearing"
     },
     "p09-clearing": {
-      "text": "That didn't work either. In a sunny clearing, Noelia flopped down in the grass. She had zoomed and zoomed and zoomed. \"I can't find it,\" she sighed. Pipa curled up beside her, tired. Abuelo came along at last. He sat on a big flat stump and gave Noelia an orange slice. Nobody said anything. For the first time all day, Noelia was still. And in the hush, she heard...",
+      "text": "That didn't work either. In a sunny spot in the wood, Noelia flopped down in the grass. She had zoomed and zoomed and zoomed. \"I can't find it,\" she said with a worried sigh. Pipa curled up beside her, tired. Abuelo came along at last. He sat on a big flat stump and gave Noelia an orange slice. Nobody said anything. For the first time all day, Noelia was still. And in the hush, she heard...",
       "image": "p09-clearing",
       "next": "p10-chitter"
     },
@@ -114,7 +115,7 @@
       ]
     },
     "p11a-tiptoe": {
-      "text": "\"Ready, set... tiptoe,\" whispered Noelia. Slow feet, soft feet, all the way to the tallest pine. Around its roots lay nibbled pinecone bits. Squirrel crumbs! Noelia looked up, up, up. High on the trunk was a round ball of twigs and leaves, a squirrel nest called a drey. Peeking over its edge was a face with two tall ear tufts. \"Mama!\" whispered Pipa. Noelia wanted to say hello. With a whisper? Or the squirrel way?",
+      "text": "\"Ready, set... tiptoe,\" whispered Noelia. Slow feet, soft feet, all the way to the tallest pine. Around its roots lay nibbled pinecone bits. Squirrel crumbs! Noelia looked up, up, up. High on the trunk was a round ball of twigs and leaves: a squirrel's nest. Peeking over its edge was a little face with two tall ear tufts. \"Mama!\" whispered Pipa. Noelia wanted to say hello. With a whisper? Or the squirrel way?",
       "image": "p11a-tiptoe",
       "question": "Should Noelia whisper hello to Mama Squirrel, or say hello the squirrel way: chitter-chitter?",
       "options": [
@@ -148,7 +149,7 @@
       ]
     },
     "e1-up-up-up": {
-      "text": "\"Hello, Mama Squirrel,\" whispered Noelia. \"We found Pipa.\" Mama Squirrel chittered softly and came halfway down the trunk. \"Home is up!\" squeaked Pipa. Up, up, up she went, all the way to the drey. Mama wrapped Pipa in her big, fluffy tail. Then Pipa waved her little tail, just for Noelia. \"Bye, Pipa,\" Noelia whispered. She walked home with Abuelo, hand in hand, slowly. And tomorrow? Tomorrow she would come back. On tiptoe.",
+      "text": "\"Hello, Mama Squirrel,\" whispered Noelia. \"We found Pipa.\" Mama Squirrel chittered softly and came halfway down the trunk. \"Home is up!\" squeaked Pipa. Up, up, up she went, all the way to the nest. Mama wrapped Pipa in her big, fluffy tail. Then Pipa waved her little tail, just for Noelia, to say goodbye. \"Bye, Pipa,\" Noelia whispered gently. She walked home with Abuelo, hand in hand, slowly. \"And tomorrow?\" asked Noelia. Tomorrow she would come back. But this time, she would come on tiptoe.",
       "image": "e1-up-up-up",
       "ending": {
         "kind": "happy",
@@ -156,7 +157,7 @@
       }
     },
     "e2-chitter-chatter": {
-      "text": "\"Chitter-chitter?\" said Noelia. Mama Squirrel tilted her head. \"Chitter-chitter!\" she said back. Out of the drey popped Pipa's brother and sister. \"Chitter-chitter-chitter!\" Pipa scampered up, up, up to join them. Soon everyone was chittering, even Abuelo, his white mustache wiggling. All the way home, Noelia and Abuelo chittered. And at supper, when Noelia asked for more soup, it came out... \"Chitter-chitter!\"",
+      "text": "\"Chitter-chitter?\" said Noelia. Mama Squirrel tilted her head. \"Chitter-chitter!\" she said back. Out of the nest popped Pipa's little brother and sister. \"Chitter-chitter-chitter!\" Pipa scampered up, up, up to join them. Soon everyone was chittering, even Abuelo, his white mustache wiggling. All the way home, Noelia and Abuelo chittered. And at supper, when Noelia asked for more soup, it came out... \"Chitter-chitter!\" just like her friend Pipa the squirrel.",
       "image": "e2-chitter-chatter",
       "ending": {
         "kind": "silly",
@@ -164,7 +165,7 @@
       }
     },
     "e3-whole-wood": {
-      "text": "Noelia kept as still as a stone. Mama and Pipa scampered up, up, up the tallest pine. Little by little, the whole wood came close. Pipa's brother and sister peeked out of their drey, a round, leafy nest high in the pine. The wood birds hopped closer. \"Mira, Abuelo,\" Noelia whispered. \"Look at that!\" After that, whenever she and Abuelo tiptoed into Pinecone Wood, Pipa came scampering down to say hello. Noelia did everything fast. Well... almost everything.",
+      "text": "Noelia kept as still as a stone. Mama and Pipa scampered up, up, up the pine. Little by little, the whole wood came close. Pipa's little brother and sister peeked out of their leafy nest, high up in the pine. The birds hopped closer. \"Mira, Abuelo,\" Noelia whispered. \"Look at that!\" After that, whenever she and Abuelo went back to the wood, they went on tiptoe, and Pipa came scampering down to say hello. Noelia learned that it isn't always best to do everything fast. Sometimes you have to stop, listen and go on tiptoe.",
       "image": "e3-whole-wood",
       "ending": {
         "kind": "best",
@@ -172,7 +173,7 @@
       }
     },
     "e4-window": {
-      "text": "\"Goodbye, Pipa,\" Noelia whispered. \"Home is up!\" squeaked Pipa, and up, up, up she went with Mama. Noelia and Abuelo walked back through the golden wood, slowly. That evening, Noelia knelt on a chair at Abuelo's window. Abuelo brought two cups of warm milk. She kept very still. And far and soft, from Pinecone Wood, came a sound. Chitter-chitter. Noelia smiled, all the way down to her lightning-bolt sneakers.",
+      "text": "\"Goodbye, Pipa,\" Noelia whispered. \"Home is up!\" squeaked Pipa, and up, up, up she went with Mama. Noelia and Abuelo walked back through the golden wood, slowly. That evening, Noelia knelt on a chair by the window. Abuelo brought two cups of warm milk. She kept very still. And far and soft, from Pinecone Wood, came a sound. Chitter-chitter. Noelia smiled, happy to have found a new friend in the golden wood, a friend who taught her that sometimes it's much better to stop and listen, so you can find what you're looking for.",
       "image": "e4-window",
       "ending": {
         "kind": "cozy",

@@ -126,8 +126,10 @@ def test_every_text_in_every_language_has_words():
 
 
 def test_budgets_of_the_age_band():
-    found = codes(tiny(), budget=BANDS["6-8"])
+    # Less than the band's range only warns: a category follows the length, not the shape (the user, 2026-12-08).
+    found = {i.code for i in issues(tiny(), budget=BANDS["6-8"]) if i.level == WARNING}
     assert {"pages-total", "endings", "words", "pages-per-playthrough-low", "forks-per-playthrough-low"} <= found
+    assert codes(tiny(), budget=BANDS["6-8"]) == set()
 
 
 def test_path_too_long():
@@ -282,12 +284,13 @@ def test_story_must_match_the_outline():
     assert found == {("p08a-across", "outline-mismatch"), ("e5-windowsill", "outline-mismatch")}
 
 
-# The archived fox too: it's the prompts' worked example (tools/prompts/README.md).
+# The archived fox too: it's the prompts' worked example (tools/prompts/README.md). Clips that say words the text has
+# since changed (audio-old-words) wait for a recording, like a request: the story itself still passes.
 @pytest.mark.parametrize("folder", ["archive/fox-and-the-lantern", "stories/noelia-and-the-baby-squirrel"])
 def test_real_story_passes_in_draft_mode(folder):
     from storytool.check import check_folder
     issues = check_folder(ROOT / "content" / folder)
-    assert [str(i) for i in issues if i.level != "request"] == []
+    assert [str(i) for i in issues if i.level != "request" and i.code != "audio-old-words"] == []
 
 
 def test_requested_assets_is_up_to_date():

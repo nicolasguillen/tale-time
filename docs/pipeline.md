@@ -65,6 +65,8 @@ uv run story corrections [list|approve|reject] [<id>…]  the text corrections s
                                              record again with their credits; look at git diff
 uv run story notes [<id>…]                   the notes left on the website's pages (anything to change in a picture, a
                                              choice or the words), per story and page: Claude acts on them when asked
+uv run story notes delete <note or story id>…  delete notes once they're applied (a story id: all of its notes);
+                                             --dry-run shows first
 uv run story briefs [apply] [<id>…]          the family's own descriptions of pictures, written on the website: list the
                                              pending ones; apply records each in its shot (`brief`, word for word) once
                                              the shot follows it, asks again for a picture delivered before it

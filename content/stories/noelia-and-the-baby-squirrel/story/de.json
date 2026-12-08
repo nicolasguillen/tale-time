@@ -1,0 +1,184 @@
+{
+  "id": "noelia-and-the-baby-squirrel",
+  "version": 1,
+  "ageBand": "6-8",
+  "language": "de",
+  "translatedFrom": "es",
+  "title": "Noelia und das kleine Eichhörnchen",
+  "cover": "cover",
+  "start": "p01-gate",
+  "nodes": {
+    "p01-gate": {
+      "text": "Noelia machte alles schnell. Sie aß ihren Toast schnell. Sie putzte sich schnell die Zähne. Sie nieste sogar schnell! An einem sonnigen Nachmittag stand sie am kleinen grünen Tor ganz hinten in Opas Garten. \"Auf die Plätze, fertig, WUSCH!\" Und schon flitzte sie los, den Weg entlang in den Zapfenwald. Hinter ihr blieb Opa stehen. Er bückte sich, ganz langsam. \"Schau mal, schau mal! Schau nur!\" Es war ein glänzender grüner Käfer.",
+      "image": "p01-gate",
+      "next": "p02-pipa"
+    },
+    "p02-pipa": {
+      "text": "Iiik! Noelia bremste an einem moosigen Baumstamm. Oben drauf saß ein kleines Eichhörnchen, noch ein Baby, so klein wie Noelias Hand. Noelia streckte die Hand aus. Das kleine Eichhörnchen sprang zurück, der Schwanz ganz dick und buschig. \"Oh, tut mir leid!\", sagte Noelia und versteckte die Hände hinter dem Rücken. \"Opa! Komm, schau mal!\" \"Ich bin Pipa\", piepste das kleine Eichhörnchen. \"Wo ist meine Mama?\" Pipa war einer Eichel nachgelaufen, bis ganz hinunter auf den Boden. Jetzt sahen alle Bäume gleich aus. \"Mein Zuhause ist oben!\", sagte Pipa. \"Hoch, hoch, hoch!\"",
+      "image": "p02-pipa",
+      "next": "p03-clues"
+    },
+    "p03-clues": {
+      "text": "Noelia schaute nach oben. Der Zapfenwald war voller Bäume. Hohe Bäume, dünne Bäume, alte Bäume, junge Bäume. Welcher war Pipas Baum? \"Keine Sorge, Pipa\", sagte Noelia. \"Ich finde dein Zuhause. Superschnell!\" Opa kam langsam den Weg entlang und lächelte. Tock-tock-tock! Oben am Hügel klopfte ein Specht an der alten Eiche. Und vor Noelias Füßen lag eine kleine Spur aus Nussschalen.",
+      "image": "p03-clues",
+      "question": "Fragt Noelia den Specht, der oben am Hügel tock-tock macht, oder folgt sie der Spur aus Nussschalen auf dem Boden?",
+      "options": [
+        {
+          "label": "Den Specht fragen",
+          "image": "p03-clues-a",
+          "target": "p04a-oak"
+        },
+        {
+          "label": "Nussschalen folgen",
+          "image": "p03-clues-b",
+          "target": "p04b-nutshells"
+        }
+      ]
+    },
+    "p04a-oak": {
+      "text": "\"Auf die Plätze, fertig, WUSCH!\" Noelia flitzte hinauf zur alten Eiche, und Pipa huschte hinterher. \"Hallo-ich-bin-Noelia-das-ist-Pipa-wo-wohnen-Eichhörnchen?\", fragte sie, ohne Luft zu holen. Der Specht hörte auf zu klopfen. \"Tock-tock! Ich bin Tock. Eichhörnchen? Na, die wohnen da oben, in einem runden ...\" \"RUND! DA OBEN!\", rief Noelia. Im Stamm war ein kleines rundes Loch. Pipa kletterte hinauf und schaute hinein. Und drinnen war ...",
+      "image": "p04a-oak",
+      "next": "p05a-tock-home"
+    },
+    "p05a-tock-home": {
+      "text": "... Holzspäne. Nur ein Haufen Holzspäne! \"Tock-tock! Das ist MEIN Haus!\", krächzte Tock, der Specht. \"Das hab ich selbst gebaut.\" Pipa huschte wieder herunter. \"Nicht mein Zuhause\", piepste sie. \"Zum nächsten Baum!\", rief Noelia und flitzte los. \"Warte!\", rief Tock ihr nach. \"Eichhörnchen wohnen in einem runden ...\" Aber Noelia hörte ihn nicht. Sie war schon halb den Hügel hinunter, und Pipa hüpfte hinterher. Tock schüttelte den Kopf und lachte. Dann machte er sich wieder an die Arbeit. Tock-tock-tock!",
+      "image": "p05a-tock-home",
+      "next": "p06-path"
+    },
+    "p04b-nutshells": {
+      "text": "\"Eine Spur!\", sagte Noelia. \"Auf die Plätze, fertig, WUSCH!\" Sie flitzte den Nussschalen hinterher, die Nase fast am Boden. Sie war so schnell, dass sie kein einziges Mal nach oben schaute. Die Spur führte an den Farnen vorbei und hörte an einer großen, krummen Wurzel auf. Darunter war ein kleines rundes Loch. \"Rund!\", sagte Noelia. \"Ist es hier, Pipa?\" Pipa schüttelte den Kopf. \"Mein Zuhause ist OBEN!\" Da kam aus dem Loch ein Geräusch. Knusper. Knusper, knusper ...",
+      "image": "p04b-nutshells",
+      "next": "p05b-nibs"
+    },
+    "p05b-nibs": {
+      "text": "Heraus kam ein Mäuschen mit sehr großen Ohren und sehr vollen Backen. \"Mmf! Ich bin Nibs\", sagte er und schluckte. \"Das sind MEINE Krümel. Oje, was für eine Unordnung!\" Mit dem Schwanz fegte er die Nussschalen zu einem ordentlichen Häufchen zusammen. \"Die Eichhörnchen? Die wohnen irgendwo da oben. Ich bin eine Maus von hier unten. Ich schaue nie nach oben!\" Noelia lachte. Dann verschwand Nibs, das Mäuschen, wieder in seinem Loch, um sein Mittagessen aufzuessen.",
+      "image": "p05b-nibs",
+      "next": "p06-path"
+    },
+    "p06-path": {
+      "text": "Dieses runde Loch war nicht Pipas Zuhause. Das kleine Eichhörnchen ließ traurig den Schwanz hängen. Da kam Opa und lächelte. Er blieb stehen und bückte sich, ganz langsam. \"Schau mal, schau mal! Schau nur!\" Ein kleiner Marienkäfer krabbelte ein Blatt hinauf. \"Keine Zeit, Opa!\", rief Noelia und wippte ungeduldig auf und ab. \"Wir brauchen eine neue Idee!\" Vielleicht konnte sie oben nach einem runden Zuhause suchen. Oder vielleicht konnte sie nach Pipas Mama rufen!",
+      "image": "p06-path",
+      "question": "Sucht Noelia oben nach einem runden Zuhause oder ruft sie laut nach Pipas Mama?",
+      "options": [
+        {
+          "label": "Oben suchen",
+          "image": "p06-path-a",
+          "target": "p07a-birches"
+        },
+        {
+          "label": "Nach Mama rufen",
+          "image": "p06-path-b",
+          "target": "p07b-call"
+        }
+      ]
+    },
+    "p07a-birches": {
+      "text": "\"Auf die Plätze, fertig, WUSCH!\" Noelia flitzte zwischen die Birken, weiß und dünn, mit glitzernden gelben Blättchen. Den Kopf im Nacken, schaute sie hoch, hoch, hoch. Und da sah sie es: ganz oben in einer Birke ein Nest, rund wie ein Ball! \"DA!\", rief sie und hüpfte. \"Rund! Da oben! Pipa, das ist dein Zuhause!\" Pipa blinzelte nach oben. Das Nest wackelte. Und aus seiner kleinen runden Tür kamen ...",
+      "image": "p07a-birches",
+      "next": "p08a-fluffballs"
+    },
+    "p08a-fluffballs": {
+      "text": "... eins, zwei, drei, vier, fünf Puschelvögel! Sie sahen aus wie Wattebällchen mit langen, dünnen Schwänzchen. \"Zi-zi-zi!\" Das Geschrei gefiel ihnen gar nicht. Frrr! Sie flogen davon, zu einem ruhigeren Baum. Noelias Mund wurde zu einem großen, runden O. \"Nicht mein Zuhause\", sagte Pipa mit einem ganz traurigen Stimmchen. Weiter unten am Weg winkte Opa.",
+      "image": "p08a-fluffballs",
+      "next": "p09-clearing"
+    },
+    "p07b-call": {
+      "text": "Noelia legte die Hände um den Mund. Sie holte Luft, ganz viel Luft, alle Luft der Welt. \"MAMA EICHHÖRNCHEN!\", rief sie. \"WO BIST DU?\" Ihre Stimme hallte zwischen den Bäumen: bist du ... bist du ... bist du ... Es war so laut, dass Pipa sich mit den Pfötchen die Ohren zuhielt. Es war so laut, dass Opas gelbe Kappe ihm fast vom Kopf hüpfte. Und dann, aus jedem Busch und von jedem Ast ...",
+      "image": "p07b-call",
+      "next": "p08b-not-us"
+    },
+    "p08b-not-us": {
+      "text": "... kamen die Waldvögel heraus! \"Wir nicht!\", piepsten die schokobraunen. \"Wir nicht!\", piepsten die roten. \"Wir nicht, wir nicht!\", piepsten die blauen. Flatter, flatter, frrr! Weg flogen sie. Und dann wurde es ganz still im Wald. Kein Rascheln. Kein Schwanz. Kein Schnurrhaar. Kein einziges Eichhörnchen antwortete. Pipa ließ die Öhrchen hängen. \"Mama?\", flüsterte sie.",
+      "image": "p08b-not-us",
+      "next": "p09-clearing"
+    },
+    "p09-clearing": {
+      "text": "Das hatte auch nicht geklappt. An einer sonnigen Stelle im Wald ließ sich Noelia ins Gras plumpsen. Sie war geflitzt und geflitzt und geflitzt. \"Ich kann es nicht finden\", seufzte sie besorgt. Pipa rollte sich müde neben ihr zusammen. Endlich kam Opa. Er setzte sich auf einen großen, flachen Baumstumpf und gab Noelia ein Stück Orange. Niemand sagte etwas. Zum ersten Mal an diesem Tag war Noelia ganz still. Und in der Stille hörte sie ...",
+      "image": "p09-clearing",
+      "next": "p10-chitter"
+    },
+    "p10-chitter": {
+      "text": "... tschiki-tschiki. Leise und weit weg, von irgendwo da oben. Tschiki-tschiki. Pipa stellte die Ohren auf. \"Mama!\", piepste sie. Noelia sprang auf. \"Auf die Plätze, fertig, WU...!\" Dann hielt sie inne. Rennende Füße waren laut, und das Tschiki-tschiki war so leise. Langsam setzte sie sich wieder hin. \"Pst\", flüsterte sie, einen Finger auf den Lippen. Sie konnte auf Zehenspitzen zu dem Geräusch schleichen, langsam wie eine Schnecke. Oder sie konnte still wie ein Stein bleiben und lauschen.",
+      "image": "p10-chitter",
+      "question": "Schleicht Noelia auf Zehenspitzen zu dem Geräusch oder bleibt sie still wie ein Stein und lauscht?",
+      "options": [
+        {
+          "label": "Auf Zehenspitzen schleichen",
+          "image": "p10-chitter-a",
+          "target": "p11a-tiptoe"
+        },
+        {
+          "label": "Still wie ein Stein",
+          "image": "p10-chitter-b",
+          "target": "p11b-still"
+        }
+      ]
+    },
+    "p11a-tiptoe": {
+      "text": "\"Auf die Plätze, fertig ... auf Zehenspitzen\", flüsterte Noelia. Langsame Füße, leise Füße, bis zur höchsten Kiefer. Zwischen ihren Wurzeln lagen angeknabberte Zapfen. Krümel von einem Eichhörnchen! Noelia schaute hoch, hoch, hoch. Ganz oben am Stamm war eine runde Kugel aus Zweigen und Blättern: das Nest der Eichhörnchen. Über den Rand schaute ein kleines Gesicht mit zwei Pinselohren. \"Mama!\", flüsterte Pipa. Noelia wollte Hallo sagen. Mit einem Flüstern? Oder so, wie Eichhörnchen Hallo sagen?",
+      "image": "p11a-tiptoe",
+      "question": "Flüstert Noelia Mama Eichhörnchen ein Hallo zu oder sagt sie Hallo wie die Eichhörnchen: tschiki-tschiki?",
+      "options": [
+        {
+          "label": "Hallo flüstern",
+          "image": "p11a-tiptoe-a",
+          "target": "e1-up-up-up"
+        },
+        {
+          "label": "Tschiki-tschiki machen",
+          "image": "p11a-tiptoe-b",
+          "target": "e2-chitter-chatter"
+        }
+      ]
+    },
+    "p11b-still": {
+      "text": "Noelia blieb still wie ein Stein. Pipa auch. Und Opa auch, und darin war er sehr gut. Tschiki-tschiki. Jetzt näher. Die höchste Kiefer herunter kam ein Eichhörnchen. Halt. Weiter. Halt. Weiter. Dann hüpfte es, Sprung für Sprung, über das Gras. Es war Mama Eichhörnchen! Pipa rannte zu ihr. Nase an Nase. Die Schwänze umeinander geringelt. Noelias Herz fühlte sich so groß an wie der Himmel. Sie konnte still bleiben und zuschauen. Oder sie konnte leise Tschüss flüstern.",
+      "image": "p11b-still",
+      "question": "Bleibt Noelia still wie ein Stein und schaut zu oder flüstert sie Pipa Tschüss zu?",
+      "options": [
+        {
+          "label": "Weiter zuschauen",
+          "image": "p11b-still-a",
+          "target": "e3-whole-wood"
+        },
+        {
+          "label": "Tschüss flüstern",
+          "image": "p11b-still-b",
+          "target": "e4-window"
+        }
+      ]
+    },
+    "e1-up-up-up": {
+      "text": "\"Hallo, Mama Eichhörnchen\", flüsterte Noelia. \"Wir haben Pipa gefunden.\" Mama Eichhörnchen machte ein leises Tschiki-tschiki und kam den Stamm halb herunter. \"Mein Zuhause ist oben!\", piepste Pipa. Und hoch, hoch, hoch kletterte sie, bis ins Nest. Mama wickelte Pipa in ihren großen, flauschigen Schwanz. Dann wedelte Pipa mit ihrem Schwänzchen, nur für Noelia, zum Abschied. \"Tschüss, Pipa\", flüsterte Noelia sanft. Sie ging mit Opa nach Hause, Hand in Hand, ganz langsam. \"Und morgen?\", fragte Noelia. Morgen würde sie wiederkommen. Aber diesmal auf Zehenspitzen.",
+      "image": "e1-up-up-up",
+      "ending": {
+        "kind": "happy",
+        "title": "Hoch, hoch, hoch!"
+      }
+    },
+    "e2-chitter-chatter": {
+      "text": "\"Tschiki-tschiki?\", sagte Noelia. Mama Eichhörnchen legte den Kopf schief. \"Tschiki-tschiki!\", antwortete sie. Aus dem Nest kamen Pipas kleiner Bruder und ihre kleine Schwester. \"Tschiki-tschiki-tschiki!\" Pipa kletterte hoch, hoch, hoch zu ihnen. Bald machten alle tschiki-tschiki, sogar Opa, und sein weißer Schnurrbart zitterte. Den ganzen Heimweg lang machten Noelia und Opa tschiki-tschiki. Und beim Abendessen, als Noelia um mehr Suppe bat, kam nur heraus ... \"Tschiki-tschiki!\" Genau wie bei ihrer Freundin Pipa, dem Eichhörnchen.",
+      "image": "e2-chitter-chatter",
+      "ending": {
+        "kind": "silly",
+        "title": "Tschiki-tschiki-tscha"
+      }
+    },
+    "e3-whole-wood": {
+      "text": "Noelia blieb still wie ein Stein. Mama und Pipa kletterten die Kiefer hinauf, hoch, hoch, hoch. Nach und nach kam der ganze Wald näher. Pipas kleine Geschwister schauten oben aus ihrem Blätternest heraus. Die Vögel hüpften heran. \"Schau mal, Opa\", flüsterte Noelia. \"Schau nur!\" Von da an gingen sie und Opa jedes Mal auf Zehenspitzen, wenn sie in den Wald kamen, und Pipa flitzte herunter, um Hallo zu sagen. Noelia hatte gelernt, dass es nicht immer am besten ist, alles schnell zu machen. Manchmal muss man anhalten, lauschen und auf Zehenspitzen gehen.",
+      "image": "e3-whole-wood",
+      "ending": {
+        "kind": "best",
+        "title": "Der ganze Wald sagt Hallo"
+      }
+    },
+    "e4-window": {
+      "text": "\"Tschüss, Pipa\", flüsterte Noelia. \"Mein Zuhause ist oben!\", piepste Pipa, und hoch, hoch, hoch kletterte sie mit Mama davon. Noelia und Opa gingen langsam durch den goldenen Wald zurück. An diesem Abend kniete Noelia auf einem Stuhl am Fenster. Opa brachte zwei Tassen warme Milch. Sie blieb ganz still. Und von weit her, leise, aus dem Zapfenwald, kam ein Geräusch. Tschiki-tschiki. Noelia lächelte. Sie war froh, im goldenen Wald eine neue Freundin gefunden zu haben, die ihr gezeigt hatte: Manchmal ist es viel besser, anzuhalten und zu lauschen, um zu finden, was man sucht.",
+      "image": "e4-window",
+      "ending": {
+        "kind": "cozy",
+        "title": "Tschiki-tschiki am Fenster"
+      }
+    }
+  }
+}

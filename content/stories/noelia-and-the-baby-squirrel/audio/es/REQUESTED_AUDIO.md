@@ -4,18 +4,18 @@
 
 Cada clip de narración que necesita *Noelia y la ardillita* en español latinoamericano, con su guion exacto y su indicación de voz. **En este proyecto no se genera audio: ni texto a voz ni modelos de voz, ni en el repositorio ni en el proceso.** Cada clip se graba o se produce fuera del repositorio y se deja en esta carpeta, con el nombre exacto que aparece aquí.
 
-Este archivo se genera solo. Para cambiar un pedido, edita el `story/es.json` de este cuento (las palabras), `translations/es.json` (nombres, estribillos, personalidades y ánimo de cada página en español latinoamericano), o `content/style/voice.json` (la voz), y luego ejecuta `cd tools && uv run story assets`. Vuelve a ejecutarlo después de entregar archivos y los ⬜ pasan a ✅. Las ilustraciones, las mismas en todos los idiomas, se piden en [REQUESTED_ASSETS.md](../../REQUESTED_ASSETS.md); todos los cuentos e idiomas están en el [índice](../../../../../REQUESTED_AUDIO.md).
+Este archivo se genera solo. Para cambiar un pedido, edita el `story/es.json` de este cuento (las palabras), `bible.json` (nombres y personalidades) o `shots.json` (el ánimo de cada página), o `content/style/voice.json` (la voz), y luego ejecuta `cd tools && uv run story assets`. Vuelve a ejecutarlo después de entregar archivos y los ⬜ pasan a ✅. Las ilustraciones, las mismas en todos los idiomas, se piden en [REQUESTED_ASSETS.md](../../REQUESTED_ASSETS.md); todos los cuentos e idiomas están en el [índice](../../../../../REQUESTED_AUDIO.md).
 
 | Título | Páginas | Preguntas | Opciones | Total |
 |---|---|---|---|---|
 | 1/1 | 20/20 | 5/5 | 10/10 | **36/36** |
 
-Noelia lo hace todo rápido. En un paseo por el Bosque de los Pinos con su abuelo, lento y sonriente, encuentra a Pipa, una ardillita bebé que bajó de su árbol persiguiendo una bellota y ahora solo sabe que su casa está "¡arriba, arriba, arriba!". Noelia corre zumbando de árbol en árbol para encontrarla, pero cada vez que se apura, el bosque se queda callado, hasta que se sienta quieta el tiempo suficiente para oír a la mamá de Pipa llamándola.
+Noelia does everything fast. On a walk in Pinecone Wood with her slow, smiling Abuelo, she finds Pipa, a baby squirrel who climbed down to chase an acorn and now only knows that home is "up, up, up!" Noelia zooms from tree to tree to find it, but every time she rushes, the wood goes quiet, until she sits still long enough to hear Pipa's mama calling.
 
 - **Carpeta:** `content/stories/noelia-and-the-baby-squirrel/audio/es/`
 - **Ritmo:** unas 145 palabras por minuto (de 6 a 8 años).
-- **Tono:** juguetón, acogedor.
-- **Guion:** 36 clips, 1558 palabras, 9293 caracteres, unos 11 min en total.
+- **Tono:** playful, cozy.
+- **Guion:** 36 clips, 1633 palabras, 9720 caracteres, unos 12 min en total.
 
 ## Voz: Voz cálida de cuentacuentos (propuesta, aún sin aprobar)
 
@@ -61,12 +61,12 @@ Una sola voz para todos los cuentos en español de la app: una persona adulta, c
 
 Primero los nombres, luego cómo las frases de cada personaje deben teñir la voz del narrador.
 
-- **Noelia**: Alegre, saltarina y buena, con una risa que se oye en todo el bosque. Lo hace todo rápido: corre rápido, habla rápido, hasta come su pan tostado rápido. Su defecto divertido: se apura, y por eso no ve las cosas pequeñas y calladas. Cuando aprende a ir despacio, su estribillo se vuelve "En sus marcas, listos... de puntitas". Estribillo, igual cada vez: "¡En sus marcas, listos, ZUUM!"
-- **Pipa**: Una ardillita bebé, curiosa e inquieta. Bajó de su árbol persiguiendo una bellota que rodaba, y ahora, desde abajo, todos los árboles se ven iguales. Habla como una niña muy chiquita, una o dos palabras a la vez. Su cola muestra cómo se siente: esponjada cuando se asusta, caída cuando está cansada, enroscada bien arriba cuando está feliz. Estribillo, igual cada vez: "¡Mi casa está arriba! ¡Arriba, arriba, arriba!"
-- **el abuelo ("Abuelo" cuando Noelia le habla)**: El abuelo de Noelia. Lento, tranquilo y sonriente; nunca tiene prisa, nunca se preocupa, nunca se enoja. Se detiene ante cada cosa pequeña del camino: un escarabajo, una pluma, una hoja muy interesante (la broma que se repite). Nunca le resuelve el problema a Noelia. Simplemente está ahí, siempre a la vista. Estribillo, igual cada vez: "¡Mira, mira! ¡Mira nada más!"
-- **Mamá Ardilla**: Dulce y paciente. Lleva toda la tarde llamando a Pipa con un chiqui-chiqui suave desde lo alto del pino más alto, demasiado suave para oírse entre el ruido y los pies que corren. Como todas las ardillas, se asusta con lo ruidoso y lo rápido. Nunca desesperada, nunca enojada.
-- **Toc** (se dice: TOC, como el toc-toc de una puerta): Un pájaro carpintero ocupado y mandón que refunfuña por el ruido y luego se ríe. Picotea mientras habla: "¡Toc-toc! ¡Qué ocupado, qué ocupado!"
-- **Nibs** (se dice: NIBS, como se escribe): Un ratoncito de campo pequeño y educado con mucho apetito, siempre a la mitad de un mordisco. Amable, y un poco quisquilloso con las migajas.
+- **Noelia** (se dice: noh-eh-LEE-ah): Bright, bouncy and kind, with a laugh you can hear across the wood. She does everything fast: runs fast, talks fast, even eats her toast fast. Her fun flaw: she rushes, so she misses the small, quiet things. Once she slows down, her refrain becomes "Ready, set... tiptoe." Estribillo, igual cada vez: "Ready, set, ZOOM!"
+- **Pipa** (se dice: PEE-pah): A baby squirrel, curious and wriggly. She climbed down her tree to chase a rolling acorn, and now every tree looks the same from the bottom. She talks like a toddler, one or two words at a time. Her tail shows how she feels: fluffed up when startled, drooping when tired, curled high when happy. Estribillo, igual cada vez: "Home is up! Up, up, up!"
+- **Abuelo** (se dice: ah-BWEH-loh ("Abuelo" means grandpa; his "mira" is MEE-rah, "look")): Noelia's grandfather. Slow, calm and smiling, never in a hurry, never worried, never cross. He stops for every small thing on the path: a beetle, a feather, a very interesting leaf (the running joke). He never solves the problem for Noelia. He's simply there, always in sight. Estribillo, igual cada vez: "Mira, mira! Look at that!"
+- **Mama Squirrel**: Gentle and patient. She has been calling for Pipa all afternoon with a soft chitter-chitter from high in the tall pine, too soft to hear over noise and running feet. Shy of loud, fast things, like all squirrels. Never frantic, never cross.
+- **Tock** (se dice: TOCK, as in "tick-tock"): A busy, bossy woodpecker who grumbles at the noise, then laughs. Taps while he talks: "Tap-tap! Busy, busy!"
+- **Nibs** (se dice: NIBS, rhymes with "ribs"): A small, polite wood mouse with a big appetite, always in the middle of a nibble. Friendly, and a little fussy about crumbs.
 
 ## Clips
 
@@ -84,7 +84,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p01-gate`: Página
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p01-gate.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: saltarín, juguetón.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: bouncy, playful.
 - **Duración:** 73 palabras, unos 31 s.
 - **Guion:**
 
@@ -93,16 +93,16 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p02-pipa`: Página
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p02-pipa.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: sorpresa, suave.
-- **Duración:** 79 palabras, unos 33 s.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: surprise, gentle.
+- **Duración:** 82 palabras, unos 35 s.
 - **Guion:**
 
-> ¡Iiic! Noelia frenó junto a un tronco con musgo. Arriba había una ardillita bebé, tan chiquita como la mano de Noelia. Noelia estiró la mano. La ardillita saltó hacia atrás, con la cola esponjada. "¡Uy, perdón!", dijo Noelia, y escondió las manos en la espalda. "¡Abuelo! ¡Ven a ver!" "Soy Pipa", chilló la ardillita. "¿Mamá?" Pipa había perseguido una bellota hasta el suelo. Ahora todos los árboles se veían iguales. "¡Mi casa está arriba!", dijo Pipa. "¡Arriba, arriba, arriba!"
+> ¡Iiic! Noelia frenó junto a un tronco con musgo. Arriba había una ardillita bebé, tan chiquita como la mano de Noelia. Noelia estiró la mano. La ardillita saltó hacia atrás, con la cola esponjada. "¡Uy, perdón!", dijo Noelia, y escondió las manos en la espalda. "¡Abuelo! ¡Ven a ver!" "Soy Pipa", chilló la ardillita. "¿Dónde está mi mamá?". Pipa había perseguido una bellota hasta el suelo. Ahora todos los árboles se veían iguales. "¡Mi casa está arriba!", dijo Pipa. "¡Arriba, arriba, arriba!"
 
 ### ✅ `p03-clues`: Página (antes de elegir)
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p03-clues.wav`
-- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: curioso, con mucho para elegir.
+- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: curious, lots to choose from.
 - **Duración:** 70 palabras, unos 30 s.
 - **Guion:**
 
@@ -138,7 +138,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p04a-oak`: Página
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p04a-oak.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: sin aliento, divertido.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: breathless, funny.
 - **Duración:** 59 palabras, unos 25 s.
 - **Guion:**
 
@@ -147,16 +147,16 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p05a-tock-home`: Página
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p05a-tock-home.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: divertido, un poco desinflado.
-- **Duración:** 73 palabras, unos 31 s.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: funny, a little deflated.
+- **Duración:** 79 palabras, unos 33 s.
 - **Guion:**
 
-> ...astillas. ¡Un montón de astillas y nada más! "¡Toc-toc! ¡Esa es MI casa!", graznó Toc. "La hice yo solito". Pipa bajó correteando. "No es mi casa", chilló. "¡Al siguiente árbol!", gritó Noelia, y salió zumbando. "¡Espera!", la llamó Toc. "Las ardillas viven en una cosa redonda..." Pero Noelia ya iba por la mitad de la colina, con Pipa saltando detrás. Toc sacudió la cabeza y se rio. Luego volvió a su trabajo. ¡Toc-toc-toc!
+> ...astillas. ¡Un montón de astillas y nada más! "¡Toc-toc! ¡Esa es MI casa!", graznó Toc, el pájaro carpintero. "La hice yo solito". Pipa bajó correteando. "No es mi casa", chilló. "¡Al siguiente árbol!", gritó Noelia, y salió zumbando. "¡Espera!", la llamó Toc. "Las ardillas viven en una cosa redonda..." Pero Noelia no lo escuchó, ya iba por la mitad de la colina, con Pipa saltando detrás. Toc sacudió la cabeza y se rió. Luego volvió a su trabajo. ¡Toc-toc-toc!
 
 ### ✅ `p04b-nutshells`: Página
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p04b-nutshells.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: atareado, curioso.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: busy, curious.
 - **Duración:** 77 palabras, unos 33 s.
 - **Guion:**
 
@@ -165,16 +165,16 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p05b-nibs`: Página
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p05b-nibs.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: sorprendido, con risitas.
-- **Duración:** 71 palabras, unos 30 s.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: surprised, giggly.
+- **Duración:** 76 palabras, unos 32 s.
 - **Guion:**
 
-> De ahí salió un ratoncito de orejas muy grandes y cachetes muy llenos. "¡Mmf! Soy Nibs", dijo, y tragó. "Esas son MIS migajas. ¡Ay, qué desorden!" Con la cola, barrió las cascaritas en un montoncito ordenado. "¿Ardillas? Viven por allá arriba, en algún lado. Yo soy un ratón de aquí abajo. ¡Nunca miro para arriba!" Noelia se rio. Luego Nibs se metió otra vez en su agujero, a terminar su almuerzo.
+> De ahí salió un ratoncito de orejas muy grandes y cachetes muy llenos. "¡Mmf! Soy Nibs", dijo, y tragó. "Esas son MIS migajas. ¡Ay, qué desorden!" Con la cola, barrió las cascaritas haciendo con ellas un montoncito ordenado. "¿Las ardillas? Viven por allá arriba, en algún lado. Yo soy un ratón de aquí abajo. ¡Nunca miro para arriba!" Noelia se rió. Luego Nibs, el ratoncito, se metió otra vez en su agujero, a terminar su almuerzo.
 
 ### ✅ `p06-path`: Página (antes de elegir)
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p06-path.wav`
-- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: saltarín, impaciente, dulce.
+- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: bouncy, impatient, sweet.
 - **Duración:** 79 palabras, unos 33 s.
 - **Guion:**
 
@@ -210,7 +210,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p07a-birches`: Página
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p07a-birches.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: emocionado, fuerte.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: excited, loud.
 - **Duración:** 70 palabras, unos 30 s.
 - **Guion:**
 
@@ -219,16 +219,16 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p08a-fluffballs`: Página
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p08a-fluffballs.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: sorprendido, divertido.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: surprised, funny.
 - **Duración:** 64 palabras, unos 27 s.
 - **Guion:**
 
-> ...¡uno, dos, tres, cuatro, cinco pajaritos pompón! Parecían bolitas de algodón con colas largas y delgaditas. "¡Tsi-tsi-tsi!" Los gritos no les gustaron nada. ¡Frrr! Se fueron volando a un árbol más tranquilo. Noelia abrió la boca en una O grande y redonda. "No es mi casa", dijo Pipa con una vocecita muy chiquita. Más abajo en el camino, el abuelo saludó con la mano.
+> ...¡uno, dos, tres, cuatro, cinco pajaritos pompón! Parecían bolitas de algodón con colas largas y delgaditas. "¡Tsi-tsi-tsi!" Los gritos no les gustaron nada. ¡Frrr! Se fueron volando a un árbol más tranquilo. Noelia abrió la boca en una O grande y redonda. "No es mi casa", dijo Pipa con una vocecita muy triste. Más abajo en el camino, el abuelo saludó con la mano.
 
 ### ✅ `p07b-call`: Página
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p07b-call.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: fuerte, divertido.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: loud, funny.
 - **Duración:** 67 palabras, unos 29 s.
 - **Guion:**
 
@@ -237,7 +237,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p08b-not-us`: Página
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p08b-not-us.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: alborotado, y luego en silencio.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: flustered, then hushed.
 - **Duración:** 56 palabras, unos 24 s.
 - **Guion:**
 
@@ -246,20 +246,20 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p09-clearing`: Página
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p09-clearing.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: cansado, callado, quieto.
-- **Duración:** 77 palabras, unos 33 s.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: tired, quiet, still.
+- **Duración:** 80 palabras, unos 34 s.
 - **Guion:**
 
-> Eso tampoco funcionó. En un claro lleno de sol, Noelia se dejó caer en el pasto. Había zumbado y zumbado y zumbado. "No la puedo encontrar", suspiró. Pipa se hizo bolita a su lado, cansada. Por fin llegó el abuelo. Se sentó en un tronco cortado, grande y plano, y le dio a Noelia un gajo de naranja. Nadie dijo nada. Por primera vez en todo el día, Noelia se quedó quieta. Y en el silencio, oyó...
+> Eso tampoco funcionó. En una parte del bosque llena de sol, Noelia se dejó caer en el pasto. Había zumbado y zumbado y zumbado. "No la puedo encontrar", suspiró preocupada. Pipa se hizo bolita a su lado, cansada. Por fin llegó el abuelo. Se sentó en un tronco cortado, grande y plano, y le dio a Noelia un gajo de naranja. Nadie dijo nada. Por primera vez en todo el día, Noelia se quedó quieta. Y en el silencio, oyó...
 
 ### ✅ `p10-chitter`: Página (antes de elegir)
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p10-chitter.wav`
-- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: en voz baja, atento.
-- **Duración:** 75 palabras, unos 32 s.
+- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: hushed, alert.
+- **Duración:** 77 palabras, unos 33 s.
 - **Guion:**
 
-> ...chiqui-chiqui. Suave y lejos, desde algún lugar allá arriba. Chiqui-chiqui. Pipa paró las orejas. "¡Mamá!", chilló. Noelia se levantó de un salto. "¡En sus marcas, listos, ZU...!" Y se detuvo. Los pies que corren hacen ruido, y el chiqui-chiqui era tan suave. Despacito, se volvió a sentar. "Shh", susurró, con un dedo en los labios. Podía ir de puntitas hacia el sonido, lenta como un caracol. O podía quedarse quieta como una piedra, y escuchar.
+> ...chiqui-chiqui. Suave y lejos, desde algún lugar allá arriba. Chiqui-chiqui. Pipa paró las orejas. "¡Mamá!", chilló. Noelia se levantó de un salto. "¡En sus marcas, listos, ZU...!" Y se detuvo. Los pies que corren hacen ruido, y el chiqui-chiqui era tan suave. Despacito, se volvió a sentar. "Shh", susurró, con un dedo en los labios. Podía ir en puntitas de pie hacia el sonido, lenta como un caracol. O podía quedarse quieta como una piedra, y escuchar.
 
 ### ✅ `p10-chitter-q`: Pregunta
 
@@ -291,7 +291,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p11a-tiptoe`: Página (antes de elegir)
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p11a-tiptoe.wav`
-- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: asombro en voz baja.
+- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: hushed wonder.
 - **Duración:** 77 palabras, unos 33 s.
 - **Guion:**
 
@@ -327,7 +327,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p11b-still`: Página (antes de elegir)
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/p11b-still.wav`
-- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: en voz baja, alegre.
+- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: hushed, joyful.
 - **Duración:** 75 palabras, unos 32 s.
 - **Guion:**
 
@@ -363,35 +363,35 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `e1-up-up-up`: Página (un final)
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/e1-up-up-up.wav`
-- **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: feliz, tierno, de despedida.
-- **Duración:** 73 palabras, unos 31 s.
+- **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: happy, tender, goodbye.
+- **Duración:** 84 palabras, unos 36 s.
 - **Guion:**
 
-> "Hola, Mamá Ardilla", susurró Noelia. "Encontramos a Pipa". Mamá Ardilla hizo un chiqui-chiqui suavecito y bajó hasta la mitad del tronco. "¡Mi casa está arriba!", chilló Pipa. Y arriba, arriba, arriba subió, hasta el nido. Mamá envolvió a Pipa en su cola grande y esponjosa. Entonces Pipa movió su colita, solo para Noelia. "Adiós, Pipa", susurró Noelia. Volvió a casa con el abuelo, de la mano, despacito. ¿Y mañana? Mañana volvería. De puntitas.
+> "Hola, Mamá Ardilla", susurró Noelia. "Encontramos a Pipa". Mamá Ardilla hizo un chiqui-chiqui suavecito y bajó hasta la mitad del tronco. "¡Mi casa está arriba!", chilló Pipa. Y arriba, arriba, arriba subió, hasta el nido. Mamá envolvió a Pipa en su cola grande y esponjosa. Entonces Pipa movió su colita, solo para Noelia, diciéndole adiós. "Adiós, Pipa", susurró dulcemente Noelia. Volvió a casa con el abuelo, de la mano, despacito. "¿Y mañana?", preguntó Noelia. Mañana volvería, pero esta vez, iría en puntitas de pie.
 
 ### ✅ `e2-chitter-chatter`: Página (un final)
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/e2-chitter-chatter.wav`
-- **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: chistoso, alegre.
-- **Duración:** 67 palabras, unos 29 s.
+- **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: silly, joyful.
+- **Duración:** 73 palabras, unos 31 s.
 - **Guion:**
 
-> "¿Chiqui-chiqui?", dijo Noelia. Mamá Ardilla ladeó la cabeza. "¡Chiqui-chiqui!", le contestó. Del nido salieron el hermanito y la hermanita de Pipa. "¡Chiqui-chiqui-chiqui!" Pipa subió, arriba, arriba, arriba, para estar con ellos. Al ratito todos hacían chiqui-chiqui, hasta el abuelo, con su bigote blanco temblando. Todo el camino a casa, Noelia y el abuelo hicieron chiqui-chiqui. Y en la cena, cuando Noelia pidió más sopa, le salió... "¡Chiqui-chiqui!"
+> "¿Chiqui-chiqui?", dijo Noelia. Mamá Ardilla ladeó la cabeza. "¡Chiqui-chiqui!", le contestó. Del nido salieron el hermanito y la hermanita de Pipa. "¡Chiqui-chiqui-chiqui!" Pipa subió, arriba, arriba, arriba, para estar con ellos. Al ratito todos hacían chiqui-chiqui, hasta el abuelo, con su bigote blanco temblando. Todo el camino a casa, Noelia y el abuelo hicieron chiqui-chiqui. Y en la cena, cuando Noelia pidió más sopa, le salió... "¡Chiqui-chiqui!", como su amiga Pipa, la ardilla.
 
 ### ✅ `e3-whole-wood`: Página (un final)
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/e3-whole-wood.wav`
-- **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: asombro, paz, el mejor día.
-- **Duración:** 80 palabras, unos 34 s.
+- **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: wonder, peace, the best day.
+- **Duración:** 100 palabras, unos 42 s.
 - **Guion:**
 
-> Noelia se quedó quieta como una piedra. Mamá y Pipa subieron por el pino, arriba, arriba, arriba. Poquito a poquito, todo el bosque se acercó. Los hermanitos de Pipa se asomaron de su nido de hojas, allá en lo alto. Los pájaros se acercaron a saltitos. "Mira, Abuelo", susurró Noelia. "¡Mira nada más!" Desde entonces, cada vez que ella y el abuelo volvían de puntitas al bosque, Pipa bajaba corriendo a saludar. Noelia lo hacía todo rápido. Bueno... casi todo.
+> Noelia se quedó quieta como una piedra. Mamá y Pipa subieron por el pino, arriba, arriba, arriba. Poquito a poquito, todo el bosque se acercó. Los hermanitos de Pipa se asomaron de su nido de hojas, allá en lo alto. Los pájaros se acercaron a saltitos. "Mira, Abuelo", susurró Noelia. "¡Mira nada más!" Desde entonces, cada vez que ella y el abuelo volvían al bosque, iban en puntitas de pie y Pipa bajaba corriendo a saludar. Noelia aprendió que no siempre es lo mejor hacer todo rápido. A veces, hay que saber parar, escuchar e ir en puntitas de pie.
 
 ### ✅ `e4-window`: Página (un final)
 
 - **Archivo:** `content/stories/noelia-and-the-baby-squirrel/audio/es/e4-window.wav`
-- **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: acogedor, tranquilo, contento.
-- **Duración:** 79 palabras, unos 33 s.
+- **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: cozy, calm, content.
+- **Duración:** 98 palabras, unos 41 s.
 - **Guion:**
 
-> "Adiós, Pipa", susurró Noelia. "¡Mi casa está arriba!", chilló Pipa, y arriba, arriba, arriba se fue con Mamá. Noelia y el abuelo volvieron por el bosque dorado, despacito. Esa noche, Noelia se arrodilló en una silla junto a la ventana del abuelo. El abuelo trajo dos tazas de leche tibia. Ella se quedó muy quieta. Y lejos y suave, desde el Bosque de los Pinos, llegó un sonido. Chiqui-chiqui. Noelia sonrió hasta la punta de sus zapatos de rayos.
+> "Adiós, Pipa", susurró Noelia. "¡Mi casa está arriba!", chilló Pipa, y arriba, arriba, arriba se fue con Mamá. Noelia y el abuelo volvieron por el bosque dorado, despacito. Esa noche, Noelia se arrodilló en una silla junto a la ventana. El abuelo trajo dos tazas de leche tibia. Ella se quedó muy quieta. Y lejos y suave, desde el Bosque de los Pinos, llegó un sonido. Chiqui-chiqui. Noelia sonrió, feliz por haber encontrado una nueva amiga en el bosque dorado que le enseñó que, a veces, es mucho mejor parar y escuchar, para poder encontrar lo que buscamos.

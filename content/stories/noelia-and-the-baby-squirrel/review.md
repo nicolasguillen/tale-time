@@ -1,4 +1,6 @@
-# Review: Noelia and the Baby Squirrel
+# Review: Noelia y la ardillita
+
+> **Since 2026-12-08 the story's first language is Spanish** (the user: "the new source of truth"), with the family's corrections applied. English and German are translated from it (the sections at the end). What follows down to the Spanish section is the first English draft's review, kept as it was.
 
 **Status:** v1 draft, English. The text is complete and passes `story check`. It's **waiting for your read-through**, the one gate that can't be skipped. Images are requested in [REQUESTED_ASSETS.md](REQUESTED_ASSETS.md), next to this file, and placeholders are in use until they arrive. [REQUESTED_AUDIO.md](REQUESTED_AUDIO.md), next to this file, already lists the narration clips, because it's generated from `story.json`. Don't record anything until you've approved the text: the clips regenerate whenever the words change.
 
@@ -71,9 +73,19 @@ It passes, and the bible's "never" list holds: nobody touches, feeds or carries 
 - [ ] Decide the five safety points above
 - [ ] Approve, or give notes in plain words ("make Tock funnier", "Pipa should talk more")
 
-## Translation: Latin American Spanish (es)
+## Latin American Spanish (es): the first language since 2026-12-08
 
-**Status:** draft, translated from English on 2026-11-24 (`translate@1`). Waiting for a native speaker to read every path in Spanish. The Spanish narration waits for that too, and `audio/es/REQUESTED_AUDIO.md` says so at the top.
+**Status:** translated from English on 2026-11-24 (`translate@1`), read and approved by the family, recorded and published. On 2026-12-08 it became the story's first language: `story/es.json` has no `translatedFrom`, and its sheet (`translations/es.json`) is gone, so its names and refrains below are the story's own.
+
+**The family's corrections (2026-12-05, applied 2026-12-08):** p02 ("¿Dónde está mi mamá?"), p05a (Toc, el pájaro carpintero; Noelia no lo escuchó), p05b (Nibs, el ratoncito), p08a (una vocecita muy triste), p09 (una parte del bosque llena de sol; suspiró preocupada), p10 (en puntitas de pie), e1, e2, e3 and e4 (new last lines). Only their punctuation was fixed after: the quotes around "¿Y mañana?" (e1), the closing quote after "¡Chiqui-chiqui!" (e2), a capital after a period (e3), a comma after "a veces" (e4). Now 56–100 words per page, 1,515 in all; e3 is at the top of the budget (100).
+
+**Worth knowing about the corrected text:**
+1. **e3 and e4 now end on the lesson**, said outright ("Noelia aprendió que no siempre es lo mejor hacer todo rápido…", "…que le enseñó que, a veces, es mucho mejor parar y escuchar…"). The craft guide wants an ending's last line to be a feeling or a picture, never a moral, and the bible says nobody tells Noelia the lesson. It's the family's choice, so the translations follow it.
+2. **e1, "pero esta vez, iría en puntitas de pie":** on the way to e1 she already tiptoed (p11a). It reads as "from the start next time", which works; the translations say the same.
+3. **"se rió"** (p05a, p05b), as the family wrote it. Since 2010 the RAE writes it "rio", without the accent; both are common in Latin America.
+4. The question and label on p10 and p11a still say "de puntitas"; the corrections say "en puntitas de pie" in the text. Both are fine side by side.
+
+**History, from the translation of 2026-11-24:**
 
 **The numbers:** 56–80 words per page (English: 54–78), 1,441 words in all (English: 1,352). Every page is inside the 4–7 budget. The best ending, e3, is right at the top (80).
 
@@ -103,3 +115,56 @@ It passes, and the bible's "never" list holds: nobody touches, feeds or carries 
 - [ ] Read two or three pages aloud for rhythm, p04a's one-breath question especially
 - [ ] Decide the six points above
 - [ ] Approve: set `"status": "approved"` in `translations/es.json` and run `uv run story assets`. Or give notes in plain words.
+
+## Translation: American English (en)
+
+**Status:** draft, translated from the corrected Spanish on 2026-12-08 (`translate@4`), replacing the first English text. Waiting for a native speaker to read every path in English. Its narration waits for that: the English clips on file are the retired Gemini voice (Sulafat), so every English clip is made again with Hope once this is approved.
+
+**The numbers:** 55–95 words per page, 1,439 in all (Spanish: 56–100, 1,515).
+
+**Names:** kept as in the first English: **Noelia**, **Pipa**, **Abuelo** (with his "Mira, mira! Look at that!"), **Mama Squirrel**, **Tock**, **Nibs**, the fluffball birds, the wood birds, Pinecone Wood. Title: ***Noelia and the Little Squirrel*** (was *…the Baby Squirrel*).
+
+**Refrains and sound words:** "Ready, set, ZOOM!" (cut off as "ZO…" on p10, "Ready, set… tiptoe" after), "Home is up! Up, up, up!", "Mira, mira! Look at that!", chitter-chitter, tap-tap, squeak, crunch, tsee-tsee, whirr, as before.
+
+**Judgment calls:**
+1. **Where the Spanish says what the first English said, its words stay** (p01, p04a, p04b, p07a, p07b, p10, p11b and the questions). Changed with the Spanish: p02, p05a, p05b, p08a, p09, e1–e4. Also changed: p03 "Super fast!" (¡Rapidísimo!), p06 "The little squirrel's tail drooped", p08b "the blue ones" (los azulitos).
+2. **"A little baby squirrel"** on p02, where the Spanish says "una ardillita bebé"; "the little squirrel" everywhere else, as in the title.
+3. **No more "drey":** the Spanish says "un nido de ardilla", so English says "a squirrel's nest", then "the nest" (p11a, e1, e2, e3).
+4. **e3 and e4 end on the lesson**, as the corrected Spanish does: "Noelia learned that it isn't always best to do everything fast. Sometimes you have to stop, listen and go on tiptoe." and "…a friend who taught her that sometimes it's much better to stop and listen, so you can find what you're looking for."
+5. **p09:** "a sunny spot in the wood", following the Spanish (it no longer says "clearing").
+
+**Your read-through (English):**
+- [ ] Read the 4 covering paths in English (`uv run story paths noelia-and-the-baby-squirrel --lang en`, from `tools/`), or on the studio
+- [ ] Decide the points above
+- [ ] Approve on the studio (recorded by `uv run story approvals apply`), or give notes in plain words
+
+## Translation: German (de)
+
+**Status:** draft, translated from the corrected Spanish on 2026-12-08 (`translate@4`). Waiting for a native speaker to read every path in German. Its narration (Lola) waits for that.
+
+**The numbers:** 54–94 words per page, 1,493 in all (Spanish: 56–100, 1,515). The longest words are *Eichhörnchen* (12 letters) and *Nussschalen*; *Eichhörnchenbaby* and *Eichhörnchennest* were avoided.
+
+**Names:**
+- Kept: **Noelia** (no-E-lja, never Nölia), **Pipa** (PI-pa), **Nibs** (said as written), **Tock** (his tapping is *tock-tock*).
+- Adapted: Abuelo → **Opa** (a role takes the language's own word; in German his Spanish wouldn't land). Mamá Ardilla → **Mama Eichhörnchen**. Los pajaritos pompón → **die Puschelvögel**. El Bosque de los Pinos → **der Zapfenwald**.
+- Title: ***Noelia und das kleine Eichhörnchen***.
+
+**Refrains and sound words:**
+- Noelia: **"Auf die Plätze, fertig, WUSCH!"**, cut off as "WU…!" on p10, and "Auf die Plätze, fertig … auf Zehenspitzen" after. Not "SAUS!": cut off, it would read "Sau…".
+- Pipa: **"Mein Zuhause ist oben! Hoch, hoch, hoch!"**, and "hoch, hoch, hoch" for every "arriba, arriba, arriba".
+- Opa: **"Schau mal, schau mal! Schau nur!"**, which Noelia says to him in e3.
+- chiqui-chiqui → ***tschiki-tschiki*** (e2's title: "Tschiki-tschiki-tscha"); cronch → *knusper*; ¡iiic! → *iiik*; tsi-tsi → *zi-zi*; shh → *pst*.
+- Ending titles: "Hoch, hoch, hoch!", "Tschiki-tschiki-tscha", "Der ganze Wald sagt Hallo", "Tschiki-tschiki am Fenster".
+
+**Judgment calls:**
+1. **Opa, not Abuelo.** If you'd like the family's Spanish to show through in German too, as English does ("Abuelo", "Mira, mira!"), say so.
+2. **Pinselohren** (p11a): the German word for a squirrel's tufted ears, for "dos mechoncitos en las orejas".
+3. **Marienkäfer** (p06) for the ladybug: German has no regional trouble with it, unlike Spanish.
+4. **Nibs** is "ein Mäuschen", then "er".
+5. **Tschüss** for "adiós" (p11b, e1, e4): what children say all over Germany.
+6. **e3 and e4 end on the lesson**, as the corrected Spanish does.
+
+**Your read-through (German):**
+- [ ] Read the 4 covering paths in German (`uv run story paths noelia-and-the-baby-squirrel --lang de`, from `tools/`), or on the studio
+- [ ] Decide the points above
+- [ ] Approve on the studio (recorded by `uv run story approvals apply`), or give notes in plain words

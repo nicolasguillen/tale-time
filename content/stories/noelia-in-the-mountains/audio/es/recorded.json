@@ -1,0 +1,88 @@
+{
+  "clips": {
+    "e1-watermelon": {
+      "sha256": "bf301b4f2e54f92f60192b7b0751ceca54dcab8ca8365f3466fe76228521b092",
+      "words": "Papá abre su mochila enorme y saca… ¡una sandía entera! \"¡Por eso resoplabas!\", se ríe Noelia. Sandía para todos y una galleta para Coco. ¿Y las cáscaras? \"¡A la mochila! No hay que dejar basura en la naturaleza.\" Coco vuelve a casa con una semilla en la oreja."
+    },
+    "e2-clouds": {
+      "sha256": "8604725c2324d1ec20f96cc843928be08903f90ccd40963889f9d2c8c911c3c1",
+      "words": "Papá, Noelia y Coco se sientan sobre el suave pasto verde. Abajo, las nubes son un mar de algodón dorado. Una pelusita blanca se posa en la cabeza de Coco. Papá dice, muy orgulloso: \"¿Ves? ¡Te dije que ya casi llegábamos! ¡Lo logramos!\""
+    },
+    "e3-binoculars": {
+      "sha256": "001d63ef809b2413b68ebff2834f690f6e620a666215220a710bbba73d732b7c",
+      "words": "\"¡Ojos abiertos!\", dice Lucía, y le presta sus binoculares. Allá abajo, Noelia ve el lago y el prado, ¡y hasta las vacas! \"¡Ahí empezamos!\" A lo lejos hay otra montaña… \"¿Vamos?\", pregunta Noelia. \"¡Como te ha gustado tanto, seguro iremos otro día!\", le responde feliz Papá."
+    },
+    "p01-castle": {
+      "sha256": "78bb4a39f8e64a79780179beb6fdf03640b9e71e141ad25e74cedd13961a1bd3",
+      "words": "¡Hoy Noelia sube su primera montaña, con Papá, Coco y Lucía, la guardaparques! Noelia mira la cima: \"¿Habrá un castillo? ¿Qué será? ¡Vamos a ver!\" Papá se pone su mochila enorme y dice: \"¡Ya casi llegamos!\" Lucía se ríe: \"¡Si todavía no empezamos!\""
+    },
+    "p02-sounds": {
+      "sha256": "51869cd72e24e20a42cff66c5397bfbbf4e1c72fcd2b0f798dbbae4eb607e3b4",
+      "words": "En el camino, atraviesan un prado de flores. Lucía se detiene. \"¡Ojos abiertos, oídos atentos!\" Noelia, Papá y Coco escuchan. De un lado: tolón, tolón… Del otro, entre las piedras: ¡fiiiu! \"¿Qué será?\", pregunta Noelia. \"¡Vamos a ver!\", dice Lucía."
+    },
+    "p02-sounds-a": {
+      "sha256": "64fe2192ed034331345cb818994f0178722e8bf56f709a38859422c14354d93b",
+      "words": "Seguir el tolón"
+    },
+    "p02-sounds-b": {
+      "sha256": "2fc1771a5600005bc8d3d0fdbe4d3fe3ca4135fd27284e247bc86bb69a3722a4",
+      "words": "Buscar el silbido"
+    },
+    "p02-sounds-q": {
+      "sha256": "934695d5bcb5483ddcd88f70ebf87b49751f172f62956dd086271ce349f9ebd0",
+      "words": "¿Qué sonido sigue Noelia: el tolón de las campanas, o el silbido entre las piedras?"
+    },
+    "p03a-bells": {
+      "sha256": "aab075e09f7526b49f9d17ee1a12b9353facbe302df18a6e4c60e653ecb0f74f",
+      "words": "Siguen el tolón hasta una cerca. ¡Vacas! Cada una lleva una campana. \"¿Son para bailar?\", pregunta Noelia. Lucía señala: vacas aquí, vacas allá, vacas lejísimos. Y Noelia entiende: \"¡Con la campana, el granjero oye dónde está cada vaca!\""
+    },
+    "p03b-whistle": {
+      "sha256": "30e0317d9565dbb6379ddc8e8d790bb83ec276fd0bd5913ff65e1ae4c7dbfb6e",
+      "words": "Siguen el silbido. Una marmota los ve: ¡fiiiu! ¡Pop, pop, pop! Las demás se esconden. Papá saluda: ¡FIIIU! ¡Pop!, se esconde la última. \"¡Uy! Perdón\", susurra Papá. Noelia entiende: \"¡El silbido quiere decir cuidado!\" Esperan quietitos… y las marmotas vuelven."
+    },
+    "p04-zigzag": {
+      "sha256": "1008eee52d5ad3aa0f8cd471cd466793e1fab21fad4cf7780cd9b9a449d4079a",
+      "words": "Más arriba, junto a un lago, el sendero sube en zigzag, porque la cuesta es empinada. \"Ya no puedo…\", suspira Noelia. \"Pasitos cortos y un sorbito de agua\", dice Lucía. Papá resopla: \"¡Ya… casi… llegamos!\" Noelia se ríe y sigue."
+    },
+    "p05-top": {
+      "sha256": "c17dcdbeb1ea23fc751eeb501024d6bc512792b752e50589834d1767f5facfc2",
+      "words": "Noelia, Papá, Coco y Lucía llegan a la cima, ¡sobre las nubes! Ahí hay una torre pequeña de piedras. \"¿Ese es el castillo?\", pregunta Noelia. Lucía sonríe: cada persona que sube pone una piedra. Noelia pone la suya: ¡un castillo de todos!"
+    },
+    "p05-top-a": {
+      "sha256": "bbb330a3b023581ac34f54c77d09c34b64287e95c206ea14938de3400d313193",
+      "words": "Explorar con la lupa"
+    },
+    "p05-top-b": {
+      "sha256": "35b015535f06a5530a404f9ef4c7961e98cc928be86608882dcb7acac71d56d3",
+      "words": "Merendar con Papá"
+    },
+    "p05-top-q": {
+      "sha256": "9c1d74813dd0eac16e89fd326f3991b2aa7a5b387ee709fa0f2936e7f92ce81a",
+      "words": "¿Qué hace Noelia ahora: explorar la cima con su lupa, o merendar con Papá?"
+    },
+    "p06-flowers": {
+      "sha256": "5b2fae36ce9da2f0c6426baab8db28705edd3bacaa210ddd756d4878912b0f1b",
+      "words": "Noelia saca su lupa. Entre las piedras hay flores rosadas chiquititas, pegaditas al suelo. Sopla un viento fresco… Y Noelia entiende: \"¡Crecen bajitas para esconderse del viento!\" Lucía asiente: \"Y así no pasan frío.\""
+    },
+    "p07-little-while": {
+      "sha256": "f4baf2abd5943f22dddff96cf177ae7d03ad7cc478d50a21aefdd841cb100ab6",
+      "words": "En la cima, el sol ya está más bajito. \"Pronto bajamos, para llegar a casa con luz\", dice Lucía. \"¡Un ratito más!\", pide Noelia. Lucía se ríe y le muestra sus binoculares. Papá y Coco miran las nubes, muy quietos."
+    },
+    "p07-little-while-a": {
+      "sha256": "4efc6a348f99cbfecdef38d224abba01919eb07df27c5ec4dad76d61dba8c386",
+      "words": "Usar los binoculares"
+    },
+    "p07-little-while-b": {
+      "sha256": "4e80b020fdc945a5b01c785f2f847aaa62d7420d56fc0dabaafe53f4c6facc68",
+      "words": "Mirar las nubes"
+    },
+    "p07-little-while-q": {
+      "sha256": "f39f777c877e693c142d85d352699cdab0331798801916a3259d89ff8609b992",
+      "words": "¿Qué hace Noelia en su ratito: mirar por los binoculares de Lucía, o mirar las nubes con Coco?"
+    },
+    "title": {
+      "sha256": "235034fc92db7a431fe323edb1802d2d8235f17b5b121283666a6171db5b7220",
+      "words": "En la montaña con Noelia"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "language": "de",
+  "from": "es",
+  "status": "draft",
+  "pitch": "Noelia macht alles schnell. Bei einem Spaziergang im Zapfenwald mit ihrem langsamen, lächelnden Opa findet sie Pipa, ein kleines Eichhörnchen, noch ein Baby, das einer Eichel hinterhergelaufen ist und jetzt nur noch eins weiß: \"Mein Zuhause ist oben! Hoch, hoch, hoch!\" Noelia flitzt von Baum zu Baum, um es zu finden, aber jedes Mal, wenn sie sich beeilt, wird der Wald still, bis sie lange genug ganz still sitzt, um Pipas Mama rufen zu hören.",
+  "tone": [
+    "verspielt",
+    "gemütlich"
+  ],
+  "cast": {
+    "noelia": {
+      "name": "Noelia",
+      "pronounce": "no-E-lja, drei Silben wie auf Spanisch, betont auf dem E; o und e getrennt, nie wie ö, also nie Nölia",
+      "personality": "Fröhlich, quirlig und lieb, mit einem Lachen, das man im ganzen Wald hört. Sie macht alles schnell: Sie rennt schnell, redet schnell, isst sogar ihren Toast schnell. Ihre lustige Schwäche: Sie hat es eilig, darum übersieht sie die kleinen, leisen Dinge. Als sie langsamer wird, heißt ihr Spruch \"Auf die Plätze, fertig ... auf Zehenspitzen\".",
+      "refrain": "Auf die Plätze, fertig, WUSCH!"
+    },
+    "pipa": {
+      "name": "Pipa",
+      "pronounce": "PI-pa, wie auf Spanisch: zwei kurze Silben, betont auf der ersten",
+      "personality": "Ein kleines Eichhörnchen, noch ein Baby, neugierig und zappelig. Sie ist von ihrem Baum heruntergeklettert, einer rollenden Eichel hinterher, und jetzt sehen von unten alle Bäume gleich aus. Sie spricht wie ein ganz kleines Kind, ein oder zwei Wörter auf einmal. Ihr Schwanz zeigt, wie es ihr geht: dick und buschig, wenn sie erschrickt, hängend, wenn sie müde ist, hoch geringelt, wenn sie froh ist.",
+      "refrain": "Mein Zuhause ist oben! Hoch, hoch, hoch!"
+    },
+    "abuelo": {
+      "name": "Opa",
+      "personality": "Noelias Opa. Langsam, ruhig und immer am Lächeln; er hat es nie eilig, macht sich nie Sorgen und wird nie böse. Er bleibt bei jeder Kleinigkeit am Weg stehen: einem Käfer, einem Marienkäfer, einem sehr interessanten Blatt (der Witz, der immer wiederkommt). Er löst Noelias Problem nie für sie. Er ist einfach da, immer in Sichtweite.",
+      "refrain": "Schau mal, schau mal! Schau nur!"
+    },
+    "mama-squirrel": {
+      "name": "Mama Eichhörnchen",
+      "personality": "Lieb und geduldig. Sie ruft Pipa schon den ganzen Nachmittag mit einem leisen Tschiki-tschiki von ganz oben aus der höchsten Kiefer, zu leise, um es bei Lärm und rennenden Füßen zu hören. Wie alle Eichhörnchen erschrickt sie vor Lautem und Schnellem. Nie aufgeregt, nie böse."
+    },
+    "tock": {
+      "name": "Tock",
+      "pronounce": "TOCK, wie das Klopfen: tock-tock",
+      "personality": "Ein fleißiger, rechthaberischer Specht, der über den Lärm schimpft und dann lacht. Er klopft, während er redet: \"Tock-tock! So viel zu tun, so viel zu tun!\""
+    },
+    "nibs": {
+      "name": "Nibs",
+      "pronounce": "NIPS, wie geschrieben, mit kurzem i",
+      "personality": "Ein kleines, höfliches Mäuschen mit großem Hunger, immer mitten in einem Bissen. Freundlich, und ein bisschen pingelig mit seinen Krümeln."
+    },
+    "squirrel-kits": {
+      "name": "Pipas kleiner Bruder und ihre kleine Schwester (Pipas kleine Geschwister)"
+    },
+    "fluffballs": {
+      "name": "die Puschelvögel"
+    },
+    "wood-birds": {
+      "name": "die Waldvögel"
+    }
+  },
+  "glossary": {
+    "el Bosque de los Pinos": "der Zapfenwald",
+    "el abuelo, Abuelo": "Opa",
+    "¡Mira, mira! ¡Mira nada más!": "Schau mal, schau mal! Schau nur!",
+    "¡En sus marcas, listos, ZUUM!": "Auf die Plätze, fertig, WUSCH!",
+    "En sus marcas, listos... de puntitas": "Auf die Plätze, fertig ... auf Zehenspitzen",
+    "salir zumbando": "flitzen (sie flitzte los)",
+    "de puntitas, en puntitas de pie": "auf Zehenspitzen",
+    "chiqui-chiqui": "tschiki-tschiki",
+    "¡Toc-toc!": "Tock-tock!",
+    "¡Mi casa está arriba! ¡Arriba, arriba, arriba!": "Mein Zuhause ist oben! Hoch, hoch, hoch!",
+    "arriba, arriba, arriba (subir, mirar)": "hoch, hoch, hoch",
+    "la ardillita": "das kleine Eichhörnchen",
+    "nido de ardilla": "das Nest der Eichhörnchen",
+    "cascaritas de nuez": "Nussschalen",
+    "el roble viejo": "die alte Eiche",
+    "los abedules": "die Birken",
+    "una parte del bosque llena de sol": "eine sonnige Stelle im Wald",
+    "el pino más alto": "die höchste Kiefer",
+    "quieta como una piedra": "still wie ein Stein",
+    "lenta como un caracol": "langsam wie eine Schnecke",
+    "los pajaritos pompón": "die Puschelvögel",
+    "los pájaros del bosque": "die Waldvögel",
+    "Mamá Ardilla": "Mama Eichhörnchen",
+    "Cronch": "Knusper",
+    "Adiós": "Tschüss"
+  },
+  "moods": {
+    "p01-gate": "quirlig, verspielt",
+    "p02-pipa": "Überraschung, sanft",
+    "p03-clues": "neugierig, viel zur Auswahl",
+    "p04a-oak": "atemlos, lustig",
+    "p05a-tock-home": "lustig, ein bisschen enttäuscht",
+    "p04b-nutshells": "eifrig, neugierig",
+    "p05b-nibs": "überrascht, kichernd",
+    "p06-path": "quirlig, ungeduldig, lieb",
+    "p07a-birches": "aufgeregt, laut",
+    "p08a-fluffballs": "überrascht, lustig",
+    "p07b-call": "laut, lustig",
+    "p08b-not-us": "aufgescheucht, dann ganz still",
+    "p09-clearing": "müde, leise, still",
+    "p10-chitter": "leise, aufmerksam",
+    "p11a-tiptoe": "leises Staunen",
+    "p11b-still": "leise, voller Freude",
+    "e1-up-up-up": "froh, zärtlich, Abschied",
+    "e2-chitter-chatter": "albern, fröhlich",
+    "e3-whole-wood": "Staunen, Frieden, ein wunderbarer Tag",
+    "e4-window": "gemütlich, ruhig, zufrieden"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "draft": "Bk50pA8Xj56SbRVFyJCl",
+  "steps": [
+    {
+      "step": "bible",
+      "prompt": "bible@7",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-08",
+      "notes": "From the studio idea Bk50pA8Xj56SbRVFyJCl by Sandra Marisa Bigé: 'Navidad en familia', Principiante, Noelia and Mamá get the house ready for Christmas Eve. Noelia, Coco and the magnifying glass from noelia-and-coco; Mamá, the family (extras), the box, the garland and the star are this story's own. One new place planned in content/characters/noelia/places.json (front-hall); style from noelia-and-the-baby-squirrel, like Noelia's other stories."
+    },
+    {
+      "step": "outline",
+      "prompt": "outline@8",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-08",
+      "notes": "From the studio idea Bk50pA8Xj56SbRVFyJCl by Sandra Marisa Bigé: her hand-drawn tree page for page (p1, the choice p2, then p3 and p5 on one side, p4 and p6 on the other), with no words of hers to keep (her first page's 'mmmmm' set aside, as the user asked). The beats are new: the box, a green garland that wraps Coco like a little tree, or a golden star in the window that the family sees. Ending kinds changed by rule: p5 silly to happy (Principiante), p6 happy to best (one best ending)."
+    },
+    {
+      "step": "text",
+      "prompt": "text@9",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-08",
+      "notes": "The whole story in Latin American Spanish (story/es.json), from the studio idea Bk50pA8Xj56SbRVFyJCl by Sandra Marisa Bigé: 6 pages of 14-19 words, 102 in all, 57 different words; Noelia's refrain on p02, echoed as '¿Quién será?' at the doorbell in both endings."
+    },
+    {
+      "step": "edit",
+      "prompt": "edit@6",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-08",
+      "notes": "Editor pass and review.md: p03b reordered so '¡La estrella brilla!' can't be heard as the lamp. Eight judgment calls listed (the length under Principiante's range, the tinsel and Coco, the new place, a second Christmas Eve story, the family without Papá). outline.md version 9: a single-fork story is the exception to 'never a pure binary tree'."
+    }
+  ]
+}
