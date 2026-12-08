@@ -36,6 +36,16 @@
         "paywall"
       ],
       "notes": "The paywall's picture (art/art.json), made by Codex (gpt-6.2-sol, codex exec) with its built-in image tool from the prompt in art/REQUESTED_ASSETS.md, with the style anchor and Noelia's sheet attached. Two candidates from the same prompt; the first kept (night-blue wall, calm floor along the bottom). Delivered unedited at 1254×1254, the size the tool returned. Uploaded by hand in RevenueCat's paywall editor."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-08",
+      "ids": [
+        "christmas-corner"
+      ],
+      "notes": "The Christmas corner's place plate, made by Codex (gpt-6.2-astra, medium reasoning, codex exec) with its built-in image tool from the prompt in REQUESTED_ASSETS.md, with the style anchor attached. Two takes from the same prompt; the first kept (the second added curtains and a bookshelf the place doesn't have). Returned at 1448×1086 and scaled proportionally to 1600×1200."
     }
   ]
 }

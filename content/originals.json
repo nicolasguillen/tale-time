@@ -409,6 +409,10 @@
       "bytes": 3206793,
       "sha256": "22721b9a64537ec4e74278c1e79587e3741f0a3a30845523a12d04b1c7ddfd8a"
     },
+    "characters/noelia/places/christmas-corner.png": {
+      "bytes": 3352086,
+      "sha256": "e3e7f4bd1af071d34cb0adc4d27a17b0a8af70c9fe67f635853131ddcb3d88ff"
+    },
     "characters/noelia/places/dune-boardwalk.png": {
       "bytes": 3232669,
       "sha256": "8e4cd4b9513ee3e8543159b6d8791f193502db20abfd7004055e13e03e2b7991"
@@ -1408,6 +1412,62 @@
     "stories/noelia-leaves-a-cookie-for-santa/audio/es/title.wav": {
       "bytes": 304392,
       "sha256": "d8300ea9efa214ecc05268795d4f5ad6e51d05c62d272f755c88a1818a233361"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/cover.png": {
+      "bytes": 3021082,
+      "sha256": "650b3f43e8cb07120631f8a94c2f210106ee5b36c4d860740611afd7305d99b1"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/e1-hoofprints.png": {
+      "bytes": 3502338,
+      "sha256": "f5e692716d96132e7008a09d750db1055fcbef8c79d25b1cf8db9abdd3e0001b"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/e2-bell.png": {
+      "bytes": 3490754,
+      "sha256": "59197e69679f82d29a3e95c5dea7bd62d257955a526a2a4f88740102c97f643a"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/p01-cookie.png": {
+      "bytes": 3443292,
+      "sha256": "640554096fdb35786da317ad5a91f6004d2c9e888c661a2e1fc14f6cd686ee87"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/p02-reindeer-a.png": {
+      "bytes": 2904453,
+      "sha256": "2481dc50b82f9ec8fd46f98552316ed95d5bbfced1512b21f695bce0c1c1cc2d"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/p02-reindeer-b.png": {
+      "bytes": 2787472,
+      "sha256": "b61c393c99be53c7f8afeadf26473294942cd50ad92adf28c235de3f045304ad"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/p02-reindeer.png": {
+      "bytes": 3366855,
+      "sha256": "0a5598aa64f745e2f2ed07d1a1523a5d63c1ef35444e0c4d83b5a3c56727e928"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/p03a-carrot.png": {
+      "bytes": 3090346,
+      "sha256": "31b2f772dc5e54f10c070087e3db3ece309751c8b2ddfaf5fc780297dd8e8734"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/p03b-apple.png": {
+      "bytes": 3305847,
+      "sha256": "2107e18e241a12ecff2769b2cce86b499e905039338273fb98f21a1fc2f4e5f6"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/p04-asleep.png": {
+      "bytes": 3398218,
+      "sha256": "29002eeaaf1179e4427c216cad1d7811a272093b5325a4888ad21411517c04c5"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/p05-crumbs.png": {
+      "bytes": 3452941,
+      "sha256": "b929b373a86545736d9cfaa2e8bcaf142e0854f8410727b34536bdd1379d1fbb"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/p06-look-a.png": {
+      "bytes": 2250980,
+      "sha256": "37c181a8e57ec9b48227cedb462649638d6438c24b7ca72c01311bc4bbfd4ff0"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/p06-look-b.png": {
+      "bytes": 2778203,
+      "sha256": "08b4f8372fec4ecc3c688ae2c2ddd9e0895a37e13ef8977b2e236607bd278542"
+    },
+    "stories/noelia-leaves-a-cookie-for-santa/images/p06-look.png": {
+      "bytes": 3254213,
+      "sha256": "9cd7d4e571eb99badf14fa8c1e3853b7795fbec6d408e457368e9fe39af3c54f"
     }
   }
 }

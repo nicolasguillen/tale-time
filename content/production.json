@@ -13,7 +13,7 @@
           "narration": true
         }
       },
-      "manifest": "e4c98d13f32ebcf24cc5fc883cadc4af20819e90d39f7b360bbac673e10ce675"
+      "manifest": "c7a6e8d29c8736d872f24ff0c1802960ee30a19d55169e404809ff207c92177b"
     },
     "noelia-and-the-baby-squirrel": {
       "languages": {
@@ -21,7 +21,7 @@
           "narration": true
         }
       },
-      "manifest": "5088b257c8ad62ee681927d61bd78d449115a61c8def3109eb94a34ea7ff3878"
+      "manifest": "6c529e5ce3df2be23ee9f207893f56f8a65359cd978622afd3f694959c9b363f"
     },
     "noelia-in-the-mountains": {
       "languages": {
@@ -29,7 +29,15 @@
           "narration": true
         }
       },
-      "manifest": "75a61e5489811955992684b47aba887c950de06aa2b4e568aa0dd841751fd968"
+      "manifest": "197b14784bd18ea236a9f36dffeeecc0592dcb2c82794374513e7ce2a009c7b7"
+    },
+    "noelia-leaves-a-cookie-for-santa": {
+      "languages": {
+        "es": {
+          "narration": true
+        }
+      },
+      "manifest": "449a54a2676db55f4daea6a65b170f9cbde68a43bb9ecb600eeb4f9c978958bd"
     }
   }
 }

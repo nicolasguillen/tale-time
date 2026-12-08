@@ -89,7 +89,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p02-reindeer`: Página (antes de elegir)
 
 - **Archivo:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/es/p02-reindeer.wav`
-- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: thoughtful, gentle.
+- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: thoughtful, funny, gentle.
 - **Duración:** 15 palabras, unos 8 s.
 - **Guion:**
 
@@ -125,7 +125,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p03a-carrot`: Página
 
 - **Archivo:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/es/p03a-carrot.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: playful, gentle, funny.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: playful, funny, gentle.
 - **Duración:** 28 palabras, unos 14 s.
 - **Guion:**
 
@@ -134,7 +134,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ✅ `p03b-apple`: Página
 
 - **Archivo:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/es/p03b-apple.wav`
-- **Indicación:** El texto de la página, tal como está escrito. Ánimo: playful, gentle, funny.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: playful, funny, gentle.
 - **Duración:** 33 palabras, unos 16 s.
 - **Guion:**
 

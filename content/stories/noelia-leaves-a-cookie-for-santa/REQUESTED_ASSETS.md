@@ -10,7 +10,7 @@ This file is generated. To change a request, edit this story's `bible.json`, `sh
 
 | Style anchor | Sheets | Cover | Pages | Endings | Cards | Total |
 |---|---|---|---|---|---|---|
-| shared | 0/0 | 0/1 | 0/7 | 0/2 | 0/4 | **0/14** |
+| shared | 0/0 | 1/1 | 7/7 | 2/2 | 4/4 | **14/14** |
 
 On Christmas Eve, Noelia prepares a plate of yummy chocolate cookies, and Coco would love one too, but they're for Santa. For his reindeer she brings three carrots from the kitchen or two red apples, sits on the sofa to wait for Santa, hears a little bell far away, tilín, tilín, and falls asleep. In the morning there are only crumbs: a giant rabbit? Hoof prints in the snow, or a little golden bell under the tree, say what every child already knows: he came.
 
@@ -29,7 +29,7 @@ This story uses the art style of `noelia-and-the-baby-squirrel`, as its `bible.j
 - `#6B4226` chocolate brown
 - `#2F3E73` night blue
 
-**Light across the story:** One Christmas Eve and the next morning, all in the Christmas corner. Christmas Eve evening for the cover and p01–p03b: the warm glow of the tree's little lights and a lamp inside, deep-blue dusk and pale snow in the window, the dusk a little deeper on p03a and p03b. Nightfall turning into night on p04: the room lit only by the tree's lights, a round moon and stars over the snowy garden, soft and cozy, never dark or scary. Christmas morning from p05 to the endings: bright, soft winter daylight through the big window, the snow outside sparkling white, the tree's little lights still glowing. The warm accents are Noelia's raspberry hoodie, the tree's red and gold, and the plate of chocolate cookies; at the end, the golden bell.
+**Light across the story:** One Christmas Eve and the next morning, in the Christmas corner of the living room and, on p03a and p03b, the kitchen. Christmas Eve evening for the cover and p01–p03b: the warm glow of the tree's little lights and a lamp inside, deep-blue dusk and pale snow in the window; the cover seen from the snowy garden, the window glowing gold in the dusk; p03a and p03b in the kitchen under its warm lamp, the dusk a little deeper. Nightfall turning into night on p04: the room lit only by the tree's lights, a round moon and stars over the snowy garden, soft and cozy, never dark or scary. Christmas morning from p05 to the endings: bright, soft winter daylight through the big window, the snow outside sparkling white, the tree's little lights still glowing. The warm accents are Noelia's raspberry hoodie, the tree's red and gold, and the plate of chocolate cookies; at the end, the golden bell.
 
 **Make these first** (after the style anchor): `cover`, `p01-cookie`, `p02-reindeer`, `p02-reindeer-a`, `p02-reindeer-b`. They set the look for the rest, and they're the set to make in each candidate style if you want to compare styles before committing.
 
@@ -59,9 +59,9 @@ This story's own characters and props: their sheets go in this story's `content/
 
 In the order to make them: reading order, a fork's two choice cards right after its page, and the cover last (it reuses the characters and places of the pages).
 
-### ⬜ `p01-cookie`: Page illustration
+### ✅ `p01-cookie`: Page illustration
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p01-cookie.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p01-cookie.png`
 - **Size:** 4:3 landscape, at least 1600×1200 px, ideally 2400×1800 px
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
@@ -105,10 +105,11 @@ Avoid here: Santa, reindeer or a sleigh, or any silhouette of them; presents; tr
 
 > ¡Es Nochebuena! Noelia está preparando un plato con ricas galletas de chocolate. Coco corre y quiere comer una. "¡No, Coco! ¡Son para Papá Noel!", le explica Noelia.
 
-### ⬜ `p02-reindeer`: Page illustration
+### ✅ `p02-reindeer`: Page illustration
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p02-reindeer.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p02-reindeer.png`
 - **Size:** 4:3 landscape, at least 1600×1200 px, ideally 2400×1800 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): Noelia shrugs when asking to Coco. Do not illustrate the reindeer, carrot or apples, just Noelia and Coco
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
   2. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
@@ -126,8 +127,6 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
-Santa's plate: A round white plate with a red rim and a sprig of green holly with red berries painted at one edge, big enough for four cookies.
-The chocolate cookies for Santa: Four round chocolate cookies, each about as big as Noelia's palm, cocoa-brown with big dark chocolate chips.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
@@ -135,16 +134,14 @@ Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures,
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A cozy corner of a living room with warm cream walls and a honey-colored wooden floor. On the left, a full, round Christmas fir tree, a little taller than a grown-up, on a round red-and-white checked tree skirt, decorated with shiny red and gold balls, small red felt hearts, a string of tiny warm-golden lights and a big golden star on top; in front of it, a low, round wooden side table, just the right height for a small child, on a soft round cream rug. On the right, a big window with a white wooden frame of four large panes and a deep, wide windowsill with a small potted red poinsettia; through the glass, a small front garden under a smooth blanket of fresh white snow, with a round snowy bush and a little snowy fir tree. Under the window, a small, squashy deep-green sofa with a red-and-white checked blanket and two round cushions, one mustard yellow and one red.
-Where exactly, and the view: close at the low table, at the height of the kneeling Noelia, looking toward the tree: the tree's lowest branches, its red and gold balls, felt hearts and warm little lights soft and close behind her, and the checked tree skirt.
-Scene: The plate of chocolate cookies sits on the low table, big in the front of the picture. Noelia kneels behind the table, one finger on her chin, turned to Coco as she asks him what to give the reindeer. Coco sits beside the table with his head tilted and one ear lifted, his nose just below the tabletop.
-- Noelia: kneeling behind the low table, the tabletop at her chest, one finger on her chin, turned to Coco, asking him
-- Coco: sitting beside the table, head tilted, one ear lifted, snow-white, his nose just below the tabletop
-- Santa's plate: on the low table, big in the front of the picture
-- The chocolate cookies for Santa: four on the plate
+Where exactly, and the view: on the rug in front of the Christmas tree, close, at the height of the kneeling Noelia: the tree's lowest branches, its red and gold balls, felt hearts and warm little lights soft behind them, and the checked tree skirt.
+Scene: Noelia, kneeling on the rug, turns to Coco with a big shrug, both palms up and her shoulders lifted, eyebrows raised, a puzzled little smile: what shall we give the reindeer? Coco sits facing her, head tilted, one ear lifted. Only the two of them.
+- Noelia: kneeling on the rug, turned to Coco, shrugging: both palms up, shoulders lifted, eyebrows raised, a puzzled little smile
+- Coco: sitting facing her, head tilted, one ear lifted, snow-white
 - Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
-Framing: medium-close. Light: Christmas Eve evening: the tree's little lights warm and close, a lamp's soft glow. Mood: thoughtful, gentle.
-Must show: the plate of chocolate cookies, big and clear; Noelia asking Coco, finger on her chin; only the cookies on the table.
-Avoid here: a carrot or an apple anywhere; reindeer, Santa or a sleigh; presents.
+Framing: medium-close. Light: Christmas Eve evening: the tree's little lights warm and close, a lamp's soft glow. Mood: thoughtful, funny, gentle.
+Must show: Noelia's big shrug, palms up, asking Coco; Coco's tilted head; only Noelia and Coco.
+Avoid here: a carrot or an apple anywhere; reindeer, Santa or a sleigh; the plate, the cookies or the low table; presents.
 ```
 
 - **Story moment** (the page text, for you, not part of the prompt):
@@ -153,87 +150,94 @@ Avoid here: a carrot or an apple anywhere; reindeer, Santa or a sleigh; presents
 >
 > *¿Qué les deja Noelia a los renos: zanahorias, o manzanas?*
 
-### ⬜ `p02-reindeer-a`: Choice card
+### ✅ `p02-reindeer-a`: Choice card
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p02-reindeer-a.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p02-reindeer-a.png`
 - **Size:** 1:1 square, at least 768×768 px, ideally 1024×1024 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): LAs dos palmas de la mano sosteniendo 3 zanahorias
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
+  2. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
 
 ```text
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
+Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, christmas red #C8343A, fir green #2E6B4A, chocolate brown #6B4226, night blue #2F3E73.
 
+Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 The carrots for the reindeer: Three long, bright-orange carrots, each with a bushy green top.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
-Subject: Three long, bright-orange carrots with bushy green tops, lying side by side across the card.
+Subject: Two small cupped hands, palms up, holding three long, bright-orange carrots with bushy green tops, the raspberry-pink cuffs of a hoodie at the bottom of the card.
 Background: plain, soft deep-blue, like the evening sky, with a faint warm glow.
-- The carrots for the reindeer: all three, alone, filling the card
-Must show: the three orange carrots as the one clear shape.
-Avoid here: a hand or anyone holding it; reindeer.
+- Noelia: only her two cupped hands, palms up, and the raspberry-pink cuffs of her hoodie sleeves, coming in from the bottom of the card
+- The carrots for the reindeer: all three, lying across her two open palms, filling the card
+Must show: the three orange carrots held in two small open palms, as the one clear shape.
+Avoid here: Noelia's face, or any more of her than her hands and cuffs; reindeer; apples.
 ```
 
 - **Story moment:** option A, "Zanahorias", for the question *¿Qué les deja Noelia a los renos: zanahorias, o manzanas?*
-- **The other card** (`p02-reindeer-b`, "Manzanas"): Two round, shiny red apples with short brown stems and green leaves, side by side in the middle of the card. The two must look clearly different in shape and main color, so a child who can't read tells them apart.
+- **The other card** (`p02-reindeer-b`, "Manzanas"): Two small cupped hands, palms up, holding two round, shiny red apples with short brown stems and green leaves, the raspberry-pink cuffs of a hoodie at the bottom of the card. The two must look clearly different in shape and main color, so a child who can't read tells them apart.
 
-### ⬜ `p02-reindeer-b`: Choice card
+### ✅ `p02-reindeer-b`: Choice card
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p02-reindeer-b.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p02-reindeer-b.png`
 - **Size:** 1:1 square, at least 768×768 px, ideally 1024×1024 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): LAs dos palmas de la mano sosteniendo 2 manzanas
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
+  2. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
 
 ```text
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
+Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, christmas red #C8343A, fir green #2E6B4A, chocolate brown #6B4226, night blue #2F3E73.
 
+Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 The apples for the reindeer: Two round, shiny red apples, each with a short brown stem and one green leaf.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
-Subject: Two round, shiny red apples with short brown stems and green leaves, side by side in the middle of the card.
+Subject: Two small cupped hands, palms up, holding two round, shiny red apples with short brown stems and green leaves, the raspberry-pink cuffs of a hoodie at the bottom of the card.
 Background: plain, soft warm cream, with a gentle golden glow.
-- The apples for the reindeer: both, alone, filling the card
-Must show: the two round red apples as the one clear shape.
-Avoid here: a hand or anyone holding it; reindeer.
+- Noelia: only her two cupped hands, palms up, and the raspberry-pink cuffs of her hoodie sleeves, coming in from the bottom of the card
+- The apples for the reindeer: both, side by side in her two open palms, in the middle of the card
+Must show: the two round red apples held in two small open palms, as the one clear shape.
+Avoid here: Noelia's face, or any more of her than her hands and cuffs; reindeer; carrots.
 ```
 
 - **Story moment:** option B, "Manzanas", for the question *¿Qué les deja Noelia a los renos: zanahorias, o manzanas?*
-- **The other card** (`p02-reindeer-a`, "Zanahorias"): Three long, bright-orange carrots with bushy green tops, lying side by side across the card. The two must look clearly different in shape and main color, so a child who can't read tells them apart.
+- **The other card** (`p02-reindeer-a`, "Zanahorias"): Two small cupped hands, palms up, holding three long, bright-orange carrots with bushy green tops, the raspberry-pink cuffs of a hoodie at the bottom of the card. The two must look clearly different in shape and main color, so a child who can't read tells them apart.
 
-### ⬜ `p03a-carrot`: Page illustration
+### ✅ `p03a-carrot`: Page illustration
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p03a-carrot.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p03a-carrot.png`
 - **Size:** 4:3 landscape, at least 1600×1200 px, ideally 2400×1800 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): Noelia levanta los brazos sosteniendo 3 zanahorias para que Coco no alcance. Coco esta sentado mirando a Noelia moviendo la cola de emocion. Detras de ella esta la nevera.
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
   2. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
   3. `content/stories/noelia-and-coco/characters/coco.png` (Coco)
-  4. `content/characters/noelia/places/christmas-corner.png` (place plate: christmas corner)
 
 ```text
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
-Image 4 is the location reference for the christmas corner: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, christmas red #C8343A, fir green #2E6B4A, chocolate brown #6B4226, night blue #2F3E73.
 
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
-Santa's plate: A round white plate with a red rim and a sprig of green holly with red berries painted at one edge, big enough for four cookies.
-The chocolate cookies for Santa: Four round chocolate cookies, each about as big as Noelia's palm, cocoa-brown with big dark chocolate chips.
 The carrots for the reindeer: Three long, bright-orange carrots, each with a bushy green top.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
@@ -241,39 +245,35 @@ Keep every character and prop exactly as its reference image and description sho
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
-Place: A cozy corner of a living room with warm cream walls and a honey-colored wooden floor. On the left, a full, round Christmas fir tree, a little taller than a grown-up, on a round red-and-white checked tree skirt, decorated with shiny red and gold balls, small red felt hearts, a string of tiny warm-golden lights and a big golden star on top; in front of it, a low, round wooden side table, just the right height for a small child, on a soft round cream rug. On the right, a big window with a white wooden frame of four large panes and a deep, wide windowsill with a small potted red poinsettia; through the glass, a small front garden under a smooth blanket of fresh white snow, with a round snowy bush and a little snowy fir tree. Under the window, a small, squashy deep-green sofa with a red-and-white checked blanket and two round cushions, one mustard yellow and one red.
-Where exactly, and the view: at the low table, seen from the tree's side and looking across the room: the green sofa and the big window behind them, its panes full of deep-blue dusk over the snowy garden.
-Scene: Noelia, back from the kitchen, kneels at the low table and lays three carrots beside the plate of cookies, laughing. Coco wags his tail and stretches his nose toward the carrots, sniffing with great interest, and Noelia turns to him: they're for the reindeer.
-- Noelia: kneeling at the low table, laying the three carrots down beside the plate, laughing, turned to Coco
-- Coco: beside the table, tail wagging, nose stretched toward the carrots, sniffing, snow-white; he doesn't touch them
-- Santa's plate: on the low table
-- The chocolate cookies for Santa: four on the plate
-- The carrots for the reindeer: all three on the low table beside the plate, their green tops hanging over the table's edge
+Place: Noelia's small, cozy kitchen, with the same warm cream walls and honey-colored wooden floor as the living room: close, looking straight at Noelia, the tall, plain white fridge with rounded corners right behind her, its door closed, and a pale wooden counter beside it.
+Scene: In the kitchen, in front of the fridge, Noelia holds the three carrots high above her head in both hands, laughing, so Coco can't reach them: they're for the reindeer. Coco sits at her feet looking up at her, his tail wagging hard with excitement.
+- Noelia: standing in front of the fridge, both arms raised high, holding the three carrots up above her head, out of Coco's reach, laughing, looking down at him
+- Coco: sitting at her feet, looking up at Noelia, tail wagging hard with excitement, snow-white; he doesn't jump up or touch the carrots
+- The carrots for the reindeer: all three held high in Noelia's two hands, above her head
 - Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
-Framing: medium-close. Light: Christmas Eve evening, a little later: the dusk deeper blue in the window, the tree's warm glow on the table. Mood: playful, gentle, funny.
-Must show: the three carrots beside the plate of cookies; Coco sniffing the carrots, tail wagging; Noelia laughing.
-Avoid here: Coco eating, licking or biting anything; apples; reindeer, Santa or a sleigh; presents.
+Framing: medium. Light: Christmas Eve evening, a little later: the kitchen's warm lamp light from overhead. Mood: playful, funny, gentle.
+Must show: the three carrots held high above Noelia's head; Coco sitting, looking up at her, tail wagging; the white fridge behind Noelia.
+Avoid here: magnets, notes, drawings, labels or anything written on the fridge; an open fridge; the plate or the cookies; apples; Coco jumping up, eating or licking anything; reindeer, Santa or a sleigh; presents.
 ```
 
 - **Story moment** (the page text, for you, not part of the prompt):
 
 > "¡Zanahorias!", exclama Noelia feliz, trayendo tres zanahorias de la nevera. Coco mueve su colita y las huele: snif, snif. "¡No, Coco! Son para los renos", le explica Noelia.
 
-### ⬜ `p03b-apple`: Page illustration
+### ✅ `p03b-apple`: Page illustration
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p03b-apple.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p03b-apple.png`
 - **Size:** 4:3 landscape, at least 1600×1200 px, ideally 2400×1800 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): Noelia levanta los brazos sosteniendo 2 manzanas para que Coco no alcance. Coco esta sentado mirando a Noelia moviendo la cola de emocion. Detras de ella esta la nevera.
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
   2. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
   3. `content/stories/noelia-and-coco/characters/coco.png` (Coco)
-  4. `content/characters/noelia/places/christmas-corner.png` (place plate: christmas corner)
 
 ```text
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
-Image 4 is the location reference for the christmas corner: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, christmas red #C8343A, fir green #2E6B4A, chocolate brown #6B4226, night blue #2F3E73.
@@ -281,36 +281,32 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
 The apples for the reindeer: Two round, shiny red apples, each with a short brown stem and one green leaf.
-Santa's plate: A round white plate with a red rim and a sprig of green holly with red berries painted at one edge, big enough for four cookies.
-The chocolate cookies for Santa: Four round chocolate cookies, each about as big as Noelia's palm, cocoa-brown with big dark chocolate chips.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
-Place: A cozy corner of a living room with warm cream walls and a honey-colored wooden floor. On the left, a full, round Christmas fir tree, a little taller than a grown-up, on a round red-and-white checked tree skirt, decorated with shiny red and gold balls, small red felt hearts, a string of tiny warm-golden lights and a big golden star on top; in front of it, a low, round wooden side table, just the right height for a small child, on a soft round cream rug. On the right, a big window with a white wooden frame of four large panes and a deep, wide windowsill with a small potted red poinsettia; through the glass, a small front garden under a smooth blanket of fresh white snow, with a round snowy bush and a little snowy fir tree. Under the window, a small, squashy deep-green sofa with a red-and-white checked blanket and two round cushions, one mustard yellow and one red.
-Where exactly, and the view: from beside the green sofa, low, looking back across the rug at the low table and the whole tree behind it: the sofa's arm and its red-and-white checked blanket at the near edge of the picture, the tree with its golden star and warm lights filling the back.
-Scene: Two shiny red apples now sit beside the plate of chocolate cookies on the low table. Coco, his front paws at the table's edge, touches one apple with the tip of his nose, and Noelia, kneeling at the table with one hand still on the other apple, smiles at him with one finger up: they're for the reindeer.
-- Noelia: kneeling at the low table, one hand still on an apple she just set down, smiling at Coco, one finger up
-- Coco: front paws at the table's edge, touching an apple with the tip of his nose, snow-white; he doesn't bite or lick it
-- The apples for the reindeer: both on the low table beside the plate, one touched by Coco's nose
-- Santa's plate: on the low table
-- The chocolate cookies for Santa: four on the plate
+Place: Noelia's small, cozy kitchen, with the same warm cream walls and honey-colored wooden floor as the living room: from the far side of the kitchen, low, past the corner of a little round wooden kitchen table at the near edge of the picture: Noelia and Coco in the middle, the tall, plain white fridge with rounded corners behind her, its door closed, and a small kitchen window full of deep-blue dusk beside it.
+Scene: In the kitchen, Noelia holds two shiny red apples high above her head, one in each hand, smiling, so Coco can't reach them: they're for the reindeer. Coco sits on the floor looking up at her, his tail wagging with excitement.
+- Noelia: standing, both arms raised high, one shiny red apple in each hand, held up out of Coco's reach, smiling down at him
+- Coco: sitting on the floor, looking up at Noelia, tail wagging with excitement, snow-white; he doesn't jump up or touch the apples
+- The apples for the reindeer: both held high, one in each of Noelia's hands
 - Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
-Framing: medium-close. Light: Christmas Eve evening, a little later: the tree's warm glow on the table and a lamp's soft light. Mood: playful, gentle, funny.
-Must show: the two red apples beside the plate of cookies; Coco's nose touching an apple; Noelia's raised finger and smile.
-Avoid here: Coco eating, licking or biting the apple; carrots; reindeer, Santa or a sleigh; presents.
+Framing: medium. Light: Christmas Eve evening, a little later: the kitchen's warm lamp light from overhead, deep-blue dusk in the kitchen window. Mood: playful, funny, gentle.
+Must show: the two red apples held high, one in each hand; Coco sitting, looking up at Noelia, tail wagging; the white fridge behind Noelia.
+Avoid here: magnets, notes, drawings, labels or anything written on the fridge; an open fridge; more than two apples; the plate or the cookies; carrots; Coco jumping up, eating or licking anything; reindeer, Santa or a sleigh; presents.
 ```
 
 - **Story moment** (the page text, for you, not part of the prompt):
 
 > ¡Manzanas! Corre Noelia a la mesa y escoge dos hermosas manzanas rojas. Las pone junto a las galletas. Coco las toca con su hocico. "¡No, Coco! Son para los renos", le explica Noelia.
 
-### ⬜ `p04-asleep`: Page illustration
+### ✅ `p04-asleep`: Page illustration
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p04-asleep.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p04-asleep.png`
 - **Size:** 4:3 landscape, at least 1600×1200 px, ideally 2400×1800 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): Noelia esta sentada durmiendose en el sillon. Coco en el piso tambien durmiendo. No esta ni papa noel ni una campana, solo Noelia y Coco
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
   2. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
@@ -335,41 +331,39 @@ Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures,
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A cozy corner of a living room with warm cream walls and a honey-colored wooden floor. On the left, a full, round Christmas fir tree, a little taller than a grown-up, on a round red-and-white checked tree skirt, decorated with shiny red and gold balls, small red felt hearts, a string of tiny warm-golden lights and a big golden star on top; in front of it, a low, round wooden side table, just the right height for a small child, on a soft round cream rug. On the right, a big window with a white wooden frame of four large panes and a deep, wide windowsill with a small potted red poinsettia; through the glass, a small front garden under a smooth blanket of fresh white snow, with a round snowy bush and a little snowy fir tree. Under the window, a small, squashy deep-green sofa with a red-and-white checked blanket and two round cushions, one mustard yellow and one red.
-Where exactly, and the view: from beside the tree, low, looking across the rug to the sofa under the window: Coco and the lowest lit branches in the near corner, Noelia on the sofa the main subject, the window with the moon above her.
-Scene: Noelia has fallen asleep on the green sofa under the checked blanket, curled up and smiling. Above her, in the big window, a round moon shines over the snowy garden. In the near corner, under the lowest branches of the tree, Coco sleeps curled into a fluffy ball on the checked tree skirt.
-- Noelia: fast asleep on the green sofa, curled up under the checked blanket, smiling
-- Coco: fast asleep, curled into a fluffy ball on the checked tree skirt under the lowest branches, snow-white, no tinsel
+Where exactly, and the view: from the middle of the rug, looking at the sofa under the big window: the sofa with Noelia in the center, the window with the moon and the snowy garden above her, the tree's warm little lights glowing at the left edge.
+Scene: Noelia sits on the green sofa under the checked blanket, dozing off: her head drooping onto a round cushion, eyes closed, a sleepy smile. On the floor at the foot of the sofa, Coco sleeps curled into a fluffy ball. Behind her, in the big window, a round moon shines over the snowy garden. Only the two of them.
+- Noelia: sitting on the green sofa, the checked blanket over her legs, dozing off: head drooping onto a round cushion, eyes closed, a sleepy smile
+- Coco: fast asleep on the floor at the foot of the sofa, curled into a fluffy ball, snow-white, no tinsel
 - Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
 Framing: medium. Light: nightfall turned to night: the room lit only by the tree's little warm-golden lights, a round silver moon and a few stars over the snowy garden in the window, soft and cozy, never dark or scary. Mood: sleepy, cozy, hushed.
-Must show: Noelia asleep and smiling on the sofa; the round moon in the window; Coco asleep under the tree.
-Avoid here: the low table, the plate or anything near it (cookies, carrots or apples); Santa, a sleigh or reindeer, or any silhouette or shadow of them, in the window or anywhere; the bell (it's only heard, far away); tinsel on Coco; tracks in the snow; dark, scary shadows; presents.
+Must show: Noelia sitting on the sofa, falling asleep, smiling; Coco asleep on the floor at the foot of the sofa; the round moon in the window.
+Avoid here: Santa, a sleigh or reindeer, or any silhouette or shadow of them, in the window or anywhere; the bell (it's only heard, far away); the low table, the plate or anything on it; tinsel on Coco; tracks in the snow; dark, scary shadows; presents.
 ```
 
 - **Story moment** (the page text, for you, not part of the prompt):
 
 > Va anocheciendo y Noelia se sienta en el sofá para esperar a Papá Noel. Espera, espera… Escucha una campanita a lo lejos… Tilín, tilín… y se duerme.
 
-### ⬜ `p05-crumbs`: Page illustration
+### ✅ `p05-crumbs`: Page illustration
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p05-crumbs.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p05-crumbs.png`
 - **Size:** 4:3 landscape, at least 1600×1200 px, ideally 2400×1800 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): El plato con galleta de chocolate tiene ahora solo migajas. Ese plato esta en primer plano, y noelia esta detras del plato sorprendida boca abierta con las manos en la cara. Coco no esta en escena
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
   2. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
-  3. `content/stories/noelia-and-coco/characters/coco.png` (Coco)
-  4. `content/characters/noelia/places/christmas-corner.png` (place plate: christmas corner)
+  3. `content/characters/noelia/places/christmas-corner.png` (place plate: christmas corner)
 
 ```text
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
-Image 3 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
-Image 4 is the location reference for the christmas corner: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
+Image 3 is the location reference for the christmas corner: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, christmas red #C8343A, fir green #2E6B4A, chocolate brown #6B4226, night blue #2F3E73.
 
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
-Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
 Santa's plate: A round white plate with a red rim and a sprig of green holly with red berries painted at one edge, big enough for four cookies.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
@@ -378,42 +372,42 @@ Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures,
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A cozy corner of a living room with warm cream walls and a honey-colored wooden floor. On the left, a full, round Christmas fir tree, a little taller than a grown-up, on a round red-and-white checked tree skirt, decorated with shiny red and gold balls, small red felt hearts, a string of tiny warm-golden lights and a big golden star on top; in front of it, a low, round wooden side table, just the right height for a small child, on a soft round cream rug. On the right, a big window with a white wooden frame of four large panes and a deep, wide windowsill with a small potted red poinsettia; through the glass, a small front garden under a smooth blanket of fresh white snow, with a round snowy bush and a little snowy fir tree. Under the window, a small, squashy deep-green sofa with a red-and-white checked blanket and two round cushions, one mustard yellow and one red.
-Where exactly, and the view: close on the low table from the side, at the height of the kneeling Noelia: the plate and its crumbs big in the front, the tree's lower branches and their red and gold balls soft behind them, morning light falling in from the right.
-Scene: Noelia has just run up to the low table and bends over Santa's plate: there's nothing on it but a scatter of big chocolate-cookie crumbs. Her hands are on her cheeks, her eyes wide, her mouth a small "o". Coco sniffs at the edge of the table, with a strand of gold tinsel on one ear.
-- Noelia: just run up to the low table, bending over the plate, hands on her cheeks, eyes wide, mouth a small "o"
-- Coco: beside her, front paws on the floor, nose at the table's edge, sniffing, a strand of shiny gold tinsel draped over one ear
-- Santa's plate: on the low table, empty but for a scatter of big chocolate-cookie crumbs
+Where exactly, and the view: close on the low table, at the height of the kneeling Noelia: the plate and its crumbs big in the front, Noelia right behind the table, the tree's lower branches and their red and gold balls soft behind her, morning light falling in from the right.
+Scene: Santa's plate, empty but for a scatter of big chocolate-cookie crumbs, sits big in the front of the picture on the low table. Right behind it, Noelia stares at it, amazed: both hands on her cheeks, eyes wide, mouth wide open in a round "o".
+- Noelia: right behind the low table, leaning toward the plate, both hands on her cheeks, eyes wide, mouth wide open in surprise
+- Santa's plate: big in the front of the picture on the low table, empty but for a scatter of big chocolate-cookie crumbs
 - Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
 Framing: close. Light: Christmas morning: bright, soft winter daylight from the window at the right, the tree's little lights still glowing. Mood: surprised, curious, bright.
-Must show: the empty plate with big, clear crumbs; Noelia's amazed face, hands on her cheeks; the gold tinsel on Coco's ear.
-Avoid here: cookies, carrots or apples; presents; Santa, reindeer or a sleigh; the bell.
+Must show: the empty plate with big, clear crumbs, in the front; Noelia's amazed face right behind it, hands on her cheeks, mouth open.
+Avoid here: Coco; cookies, carrots or apples; presents; Santa, reindeer or a sleigh; the bell.
 ```
 
 - **Story moment** (the page text, for you, not part of the prompt):
 
 > A la mañana siguiente: "¡Feliz Navidad!", dice Noelia feliz mientras va corriendo hacia el plato. "¡Sólo hay migas! ¿Quién las habrá comido? ¡Vamos a ver, Coco!"
 
-### ⬜ `p06-look`: Page illustration
+### ✅ `p06-look`: Page illustration
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p06-look.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p06-look.png`
 - **Size:** 4:3 landscape, at least 1600×1200 px, ideally 2400×1800 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): La ilustracion esta enfocada desde el suelo. Coco esta olfateando . Noelia por detras.
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
-  2. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
-  3. `content/stories/noelia-and-coco/characters/coco.png` (Coco)
+  2. `content/stories/noelia-and-coco/characters/coco.png` (Coco)
+  3. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
   4. `content/characters/noelia/places/christmas-corner.png` (place plate: christmas corner)
 
 ```text
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
-Image 2 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
-Image 3 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
+Image 2 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
+Image 3 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
 Image 4 is the location reference for the christmas corner: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, magnifying glass sunflower #F4C542, coco's shading blue-gray #DCE4EA, christmas red #C8343A, fir green #2E6B4A, chocolate brown #6B4226, night blue #2F3E73.
 
-Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
+Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Santa's plate: A round white plate with a red rim and a sprig of green holly with red berries painted at one edge, big enough for four cookies.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
@@ -422,14 +416,14 @@ Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures,
 Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action inside the middle 80%: the edges get cropped on some screens.
 
 Place: A cozy corner of a living room with warm cream walls and a honey-colored wooden floor. On the left, a full, round Christmas fir tree, a little taller than a grown-up, on a round red-and-white checked tree skirt, decorated with shiny red and gold balls, small red felt hearts, a string of tiny warm-golden lights and a big golden star on top; in front of it, a low, round wooden side table, just the right height for a small child, on a soft round cream rug. On the right, a big window with a white wooden frame of four large panes and a deep, wide windowsill with a small potted red poinsettia; through the glass, a small front garden under a smooth blanket of fresh white snow, with a round snowy bush and a little snowy fir tree. Under the window, a small, squashy deep-green sofa with a red-and-white checked blanket and two round cushions, one mustard yellow and one red.
-Where exactly, and the view: from low on the rug, close to them, looking up a little: the glowing tree at the left edge and the big white window full of morning snow at the right edge, the empty plate on the low table at one side.
-Scene: Noelia stands on the rug, finger on her chin, eyes up, grinning at her own big idea about who ate the cookies. Coco stands beside her with his nose high, sniffing the air, the gold tinsel on one ear. Behind them, the tree on one side and the big window on the other: the two places to look.
-- Noelia: standing on the rug, finger on her chin, eyes up, grinning at her own big idea
-- Coco: standing beside her, nose high, sniffing the air, tail up, a strand of gold tinsel on one ear
-- Santa's plate: on the low table at one side, empty but for crumbs
+Where exactly, and the view: from right down on the floor, at Coco's height, looking up a little: the glowing tree at the left edge and the big white window full of morning snow at the right edge, the low table with the empty plate small at one side behind them.
+Scene: Seen from down on the floor: Coco, big in the front, sniffs along the floor with his nose down, snif, snif, a strand of gold tinsel on one ear. Behind him, Noelia stands on the rug, finger on her chin, looking down at Coco and grinning at her own big idea about who ate the cookies.
+- Coco: big in the front, nose down to the floor, sniffing, tail up, a strand of shiny gold tinsel draped over one ear
+- Noelia: standing behind Coco on the rug, finger on her chin, looking down at Coco, grinning at her own big idea
+- Santa's plate: small, on the low table behind them, empty but for crumbs
 - Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
 Framing: medium. Light: Christmas morning: bright, soft winter daylight, the tree's little lights still glowing. Mood: funny, curious, wondering.
-Must show: Noelia's big thinking grin, finger on her chin; the tree on one side and the window on the other.
+Must show: Coco big in the front, sniffing, seen from the floor; Noelia behind him, finger on her chin, looking at Coco and grinning; the tree on one side and the window on the other.
 Avoid here: a rabbit, or any animal but Coco (the rabbit is only Noelia's guess); a thought bubble; hoof prints or tracks in the snow; the bell; presents.
 ```
 
@@ -439,10 +433,11 @@ Avoid here: a rabbit, or any animal but Coco (the rabbit is only Noelia's guess)
 >
 > *¿Dónde busca Noelia: por la ventana, o debajo del árbol?*
 
-### ⬜ `p06-look-a`: Choice card
+### ✅ `p06-look-a`: Choice card
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p06-look-a.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p06-look-a.png`
 - **Size:** 1:1 square, at least 768×768 px, ideally 1024×1024 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): ventana cerrada desde dentro la casa
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
 
@@ -456,19 +451,20 @@ Keep the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
-Subject: The big white wooden window of four large panes, full of bright morning snow: a smooth white garden with a round snowy bush and a little snowy fir tree.
+Subject: The big white wooden window of four large panes, closed, seen from inside the room, full of bright morning snow: a smooth white garden with a round snowy bush and a little snowy fir tree.
 Background: the warm cream wall around the window, plain.
-Must show: the white four-paned window and the white snow as the one clear shape.
-Avoid here: tracks or prints in the snow; anyone at the window; the poinsettia's red as a second subject.
+Must show: the closed white four-paned window and the white snow beyond it, seen from inside, as the one clear shape.
+Avoid here: tracks or prints in the snow; anyone at the window; an open window; the poinsettia's red as a second subject.
 ```
 
 - **Story moment:** option A, "Por la ventana", for the question *¿Dónde busca Noelia: por la ventana, o debajo del árbol?*
-- **The other card** (`p06-look-b`, "Debajo del árbol"): The lowest branches of the green Christmas fir, with shiny red and gold balls and tiny warm lights, spreading over the round red-and-white checked tree skirt. The two must look clearly different in shape and main color, so a child who can't read tells them apart.
+- **The other card** (`p06-look-b`, "Debajo del árbol"): The whole green Christmas fir, with shiny red and gold balls, small red felt hearts, tiny warm lights and a big golden star on top, standing on its round red-and-white checked tree skirt. The two must look clearly different in shape and main color, so a child who can't read tells them apart.
 
-### ⬜ `p06-look-b`: Choice card
+### ✅ `p06-look-b`: Choice card
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p06-look-b.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/p06-look-b.png`
 - **Size:** 1:1 square, at least 768×768 px, ideally 1024×1024 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): arbol de navidad
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
 
@@ -482,19 +478,20 @@ Keep the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 1:1 square. One clear subject on a simple, calm background, readable as a small thumbnail (about 160 pt wide on a phone).
 
-Subject: The lowest branches of the green Christmas fir, with shiny red and gold balls and tiny warm lights, spreading over the round red-and-white checked tree skirt.
-Background: soft, warm, glowing shadow under the branches, plain.
-Must show: the green branches over the red-and-white checked skirt as the one clear shape.
-Avoid here: the bell or anything lying on the skirt; presents.
+Subject: The whole green Christmas fir, with shiny red and gold balls, small red felt hearts, tiny warm lights and a big golden star on top, standing on its round red-and-white checked tree skirt.
+Background: plain, soft, warm golden glow.
+Must show: the whole green Christmas tree with its golden star, as the one clear shape.
+Avoid here: the bell or anything lying on the skirt; presents; the window.
 ```
 
 - **Story moment:** option B, "Debajo del árbol", for the question *¿Dónde busca Noelia: por la ventana, o debajo del árbol?*
-- **The other card** (`p06-look-a`, "Por la ventana"): The big white wooden window of four large panes, full of bright morning snow: a smooth white garden with a round snowy bush and a little snowy fir tree. The two must look clearly different in shape and main color, so a child who can't read tells them apart.
+- **The other card** (`p06-look-a`, "Por la ventana"): The big white wooden window of four large panes, closed, seen from inside the room, full of bright morning snow: a smooth white garden with a round snowy bush and a little snowy fir tree. The two must look clearly different in shape and main color, so a child who can't read tells them apart.
 
-### ⬜ `e1-hoofprints`: Ending illustration
+### ✅ `e1-hoofprints`: Ending illustration
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/e1-hoofprints.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/e1-hoofprints.png`
 - **Size:** 4:3 landscape, at least 1600×1200 px, ideally 2400×1800 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): ilustracion desde dentro de la casa. Noelia y Coco subidos al sofa miran por la ventana. Se ve por la ventana huellas de reno en la nieve
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
   2. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
@@ -512,21 +509,19 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
-Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
 Place: A cozy corner of a living room with warm cream walls and a honey-colored wooden floor. On the left, a full, round Christmas fir tree, a little taller than a grown-up, on a round red-and-white checked tree skirt, decorated with shiny red and gold balls, small red felt hearts, a string of tiny warm-golden lights and a big golden star on top; in front of it, a low, round wooden side table, just the right height for a small child, on a soft round cream rug. On the right, a big window with a white wooden frame of four large panes and a deep, wide windowsill with a small potted red poinsettia; through the glass, a small front garden under a smooth blanket of fresh white snow, with a round snowy bush and a little snowy fir tree. Under the window, a small, squashy deep-green sofa with a red-and-white checked blanket and two round cushions, one mustard yellow and one red.
-Where exactly, and the view: outside, in the front garden, looking back at the big window from a little way off: the trail of hoof prints big and clear in the snow in front, the round snowy bush and the little snowy fir to one side, the warm room and the glow of the tree behind the glass.
-Scene: Seen from the snowy garden: Noelia's beaming face and both hands pressed to the window glass, Coco's nose on the glass beside her, his tail wagging, the gold tinsel on his ear. In the fresh snow right under the window, a clear trail of big hoof prints, in pairs, sweeps across the garden and away. The window and their faces are in the center.
-- Noelia: kneeling on the sofa inside, both hands and her nose on the window glass, beaming, eyes wide with joy
-- Coco: up on the sofa beside her, nose on the glass, tail wagging, a strand of gold tinsel on one ear
-- Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
-Framing: medium-wide. Light: Christmas morning: bright winter daylight, the snow sparkling, the room's warm glow behind the glass. Mood: joyful, amazed, magical.
-Must show: the trail of big hoof prints in the fresh snow, big and clear; Noelia's and Coco's happy faces at the window, in the center; the window closed.
-Avoid here: Santa, a sleigh or reindeer, or any silhouette of them; boot prints or a person's footprints; the bell; presents; an open window.
+Where exactly, and the view: inside, from the rug a little behind the sofa and to one side, looking past Noelia and Coco through the big window: the window in the center, the trail of hoof prints big and clear in the snowy garden beyond the glass, the round snowy bush and the little snowy fir to one side.
+Scene: Inside the living room, Noelia and Coco are up on the green sofa, looking out through the big window. Through the glass, in the fresh snow right under the window, a clear trail of big hoof prints, in pairs, sweeps across the garden and away. Noelia's face is turned a little toward us, beaming; Coco wags his tail beside her, nose to the glass. The window and its hoof prints are in the center.
+- Noelia: kneeling on the sofa's seat, hands on the windowsill, looking out, her face in three-quarter view, beaming, eyes wide with joy
+- Coco: up on the sofa beside her, front paws on the windowsill, nose to the glass, tail wagging, a strand of gold tinsel on one ear
+Framing: medium-wide. Light: Christmas morning: bright winter daylight pouring in through the window, the snow outside sparkling, the tree's little lights still glowing in the room. Mood: joyful, amazed, magical.
+Must show: the trail of big hoof prints in the snow, clear through the window, in the center; Noelia and Coco up on the sofa looking out, Noelia's happy face; the window closed.
+Avoid here: Santa, a sleigh or reindeer, or any silhouette of them; boot prints or a person's footprints; climbing onto the sofa's back or the windowsill; the bell; presents; an open window.
 ```
 
 - **Ending:** "Huellas en la nieve" (happy)
@@ -534,10 +529,11 @@ Avoid here: Santa, a sleigh or reindeer, or any silhouette of them; boot prints 
 
 > Corren hacia la ventana. "¡Huellas en la nieve! ¿Son de conejo? ¡¡Nooo!! ¡¡¡Son de renos!!! ¡Vino Papá Noel! ¡Feliz Navidad, Coco!"
 
-### ⬜ `e2-bell`: Ending illustration
+### ✅ `e2-bell`: Ending illustration
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/e2-bell.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/e2-bell.png`
 - **Size:** 4:3 landscape, at least 1600×1200 px, ideally 2400×1800 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): El arbol de navidad tiene 5 regalos. Noelia esta al lado con una campanita dorada. Coco esta feliz con Noelia.
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
   2. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
@@ -563,15 +559,15 @@ Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures,
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
 Place: A cozy corner of a living room with warm cream walls and a honey-colored wooden floor. On the left, a full, round Christmas fir tree, a little taller than a grown-up, on a round red-and-white checked tree skirt, decorated with shiny red and gold balls, small red felt hearts, a string of tiny warm-golden lights and a big golden star on top; in front of it, a low, round wooden side table, just the right height for a small child, on a soft round cream rug. On the right, a big window with a white wooden frame of four large panes and a deep, wide windowsill with a small potted red poinsettia; through the glass, a small front garden under a smooth blanket of fresh white snow, with a round snowy bush and a little snowy fir tree. Under the window, a small, squashy deep-green sofa with a red-and-white checked blanket and two round cushions, one mustard yellow and one red.
-Where exactly, and the view: from under the lowest branches, looking out at them: green branches, red and gold balls and warm little lights framing the top of the picture, the bright morning room soft behind them.
-Scene: Under the tree, Noelia kneels on the checked tree skirt and holds up the little golden sleigh bell by its red ribbon, eyes squeezed shut with joy. Coco sits up beside her, ears lifted at the jingle, the gold tinsel on one ear. The bell is in the very center.
-- Noelia: kneeling on the tree skirt, holding the bell up by its red ribbon, eyes squeezed shut with joy, a huge smile
-- Coco: sitting up beside her, ears lifted at the jingle, tail wagging, a strand of gold tinsel on one ear
-- The sleigh bell: held up by its red ribbon in Noelia's hand, in the center of the picture, shining
+Where exactly, and the view: on the rug right beside the tree, at Noelia's height: the lower half of the tree and its warm little lights beside her, the five presents on the checked tree skirt below, the bright morning room soft behind them.
+Scene: Noelia stands right beside the Christmas tree and holds up the little golden sleigh bell by its red ribbon, beaming. Under the tree, on the checked tree skirt, lie five wrapped presents of different sizes, in red, green and gold paper with ribbon bows. Coco is at her side, happy, tail wagging, looking up at her and the bell. The bell is in the very center.
+- Noelia: standing beside the tree, holding the bell up by its red ribbon at the height of her face, beaming, eyes shining with joy
+- Coco: standing at her side, happy, tail wagging, looking up at Noelia and the bell, a strand of gold tinsel on one ear
+- The sleigh bell: held up by its red ribbon in Noelia's hand, in the very center of the picture, shining
 - Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
-Framing: close. Light: Christmas morning: soft daylight, the tree's little lights still glowing warm on Noelia's face and on the golden bell. Mood: joyful, magical, warm.
-Must show: the golden bell on its red ribbon, big and in the center; Noelia's joy, eyes squeezed shut; the tree's branches and lights around them.
-Avoid here: a box, wrapping paper or presents; Santa, a sleigh or reindeer; hoof prints; musical notes or sound lines.
+Framing: medium. Light: Christmas morning: soft daylight, the tree's little lights glowing warm on Noelia's face and on the golden bell. Mood: joyful, magical, warm.
+Must show: the golden bell on its red ribbon, big and in the center; Noelia's joy beside the tree, with Coco happy at her side; five wrapped presents under the tree.
+Avoid here: gift tags, labels or any writing on the presents; an opened present or torn paper; Santa, a sleigh or reindeer; hoof prints; musical notes or sound lines.
 ```
 
 - **Ending:** "La campanita" (best)
@@ -579,10 +575,11 @@ Avoid here: a box, wrapping paper or presents; Santa, a sleigh or reindeer; hoof
 
 > Van juntos para ver debajo del árbol. Miran, miran… ¡Una hermosa campanita dorada está bajo el árbol! Tilín, tilín, la hace sonar Noelia: "¡Es de Papá Noel! ¡Vino por sus galletas con sus renos! ¡Feliz Navidad, Coco!"
 
-### ⬜ `cover`: Cover
+### ✅ `cover`: Cover
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/cover.png` (or `.webp` / `.jpg`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/images/cover.png`
 - **Size:** 3:4 portrait, at least 1200×1600 px, ideally 1500×2000 px
+- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so check the picture against it): In the frame you can see Noelia and Coco looking through the window of her house. The picture is taken from outside, and i can see noelia and coco through the window with her hands holding the frame on the window, same coco.
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
   2. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
@@ -600,25 +597,19 @@ Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green
 
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
-Santa's plate: A round white plate with a red rim and a sprig of green holly with red berries painted at one edge, big enough for four cookies.
-The chocolate cookies for Santa: Four round chocolate cookies, each about as big as Noelia's palm, cocoa-brown with big dark chocolate chips.
-Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 
 Keep every character and prop exactly as its reference image and description show it: the same face, proportions, age, clothes, colors and markings, and the same height next to the others; and the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 3:4 portrait. No title and no text of any kind: the app draws the title over the bottom quarter, so keep that area calm (grass, water, sky). Main characters in the upper two thirds.
 
 Place: A cozy corner of a living room with warm cream walls and a honey-colored wooden floor. On the left, a full, round Christmas fir tree, a little taller than a grown-up, on a round red-and-white checked tree skirt, decorated with shiny red and gold balls, small red felt hearts, a string of tiny warm-golden lights and a big golden star on top; in front of it, a low, round wooden side table, just the right height for a small child, on a soft round cream rug. On the right, a big window with a white wooden frame of four large panes and a deep, wide windowsill with a small potted red poinsettia; through the glass, a small front garden under a smooth blanket of fresh white snow, with a round snowy bush and a little snowy fir tree. Under the window, a small, squashy deep-green sofa with a red-and-white checked blanket and two round cushions, one mustard yellow and one red.
-Where exactly, and the view: in front of the Christmas tree, close, at Noelia's height: the tree's warm lights and red and gold balls fill the background, soft.
-Scene: Noelia holds Santa's plate of chocolate cookies up in both hands in front of her, smiling at it with shining eyes, and Coco sits up at her feet, looking up at the cookies with his nose in the air. Behind them, the glowing Christmas tree, its golden star high above Noelia's head. The plate of cookies is the one bright shape everyone looks at.
-- Noelia: standing, holding the plate up in both hands in front of her chest, smiling at the cookies with shining eyes
-- Coco: sitting up at her feet, nose up toward the cookies, tail wagging, snow-white, his head about at Noelia's knee
-- Santa's plate: held up in Noelia's two hands, big and bright
-- The chocolate cookies for Santa: four on the plate
-- Noelia's magnifying glass: handle tucked into the front hoodie pocket, the round yellow rim visible above the pocket opening
-Framing: medium-close, portrait. Light: Christmas Eve evening: the warm golden glow of the tree's little lights on their faces. Mood: warm, magical, a little secret.
-Must show: Noelia, Coco and the plate of chocolate cookies large and clear in the upper two thirds; the glowing tree behind them; calm cream rug in the bottom quarter for the title.
-Avoid here: any title or lettering; Santa, reindeer or a sleigh, or any silhouette of them; presents; the bell or hoof prints.
+Where exactly, and the view: outside, in the snowy front garden, a few steps from the big window and looking straight at it, at its height: the window large in the upper two thirds, only its upper row of panes showing, its bottom frame and sill at Noelia's and Coco's chests, the house's cream wall below it down to the snow; the warm room and the glowing Christmas tree soft behind them through the glass, the round snowy bush and the little snowy fir at the sides; smooth, untouched snow across the bottom quarter.
+Scene: Seen from outside, in the snowy front garden: Noelia and Coco look out through the big window, waiting for Santa. Only the window's upper row of panes shows, its bottom frame at their chests, so we see them from the chest up. Inside, behind the glass, Noelia's fingers rest on the window's bottom frame and Coco's front paws beside them, as she looks out and up at the evening sky with shining, hopeful eyes. The glowing window, with the two of them in it, is the one bright shape.
+- Noelia: inside, seen through the glass from the chest up, her fingers resting on the inside of the window's bottom frame, behind the glass, looking out and up at the sky with shining, hopeful eyes and a small smile
+- Coco: inside beside her, seen through the glass from the chest up, both front paws on the inside of the window's bottom frame, behind the glass, looking out, snow-white, his head a little below Noelia's chin
+Framing: medium, portrait. Light: Christmas Eve evening: deep-blue dusk and pale snow outside, the window glowing warm gold from the tree's little lights and a lamp inside, lighting their faces. Mood: eager, magical, waiting.
+Must show: Noelia and Coco looking out through the glowing window, large in the upper two thirds, from the chest up; Noelia's fingers and Coco's front paws on the window's bottom frame, inside, behind the glass; calm, smooth snow in the bottom quarter for the title.
+Avoid here: any title or lettering; the window's lower panes, or Noelia's and Coco's lower halves; hands or paws in front of the glass or on the outside of the frame; Santa, reindeer or a sleigh, or any silhouette of them, in the sky or anywhere; hoof prints or any tracks in the snow; an open window; presents; the bell; the plate or the cookies.
 ```
 
 - **Story** (for you, not part of the prompt): *Esperando a Papá Noel*. On Christmas Eve, Noelia prepares a plate of yummy chocolate cookies, and Coco would love one too, but they're for Santa. For his reindeer she brings three carrots from the kitchen or two red apples, sits on the sofa to wait for Santa, hears a little bell far away, tilín, tilín, and falls asleep. In the morning there are only crumbs: a giant rabbit? Hoof prints in the snow, or a little golden bell under the tree, say what every child already knows: he came.

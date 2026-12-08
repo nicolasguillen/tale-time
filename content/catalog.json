@@ -2,6 +2,7 @@
   "stories": [
     { "id": "noelia-and-coco", "access": "free", "approved": ["es", "de", "en"] },
     { "id": "noelia-and-the-baby-squirrel", "access": "free", "approved": ["es"] },
-    { "id": "noelia-in-the-mountains", "access": "free", "approved": ["es"] }
+    { "id": "noelia-in-the-mountains", "access": "free", "approved": ["es"] },
+    { "id": "noelia-leaves-a-cookie-for-santa", "access": "free", "approved": ["es"] }
   ]
 }

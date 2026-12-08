@@ -18,9 +18,9 @@ This file is generated. To change a place, edit `content/characters/noelia/place
 | *Viajando al espacio con Noelia* (`noelia-goes-to-space`) | Inside the rocket, On the Moon, Among the planets | 3/3 |
 | *Noelia y los animales del mar* (`noelia-and-the-sea-animals`) | The little harbor, Out at sea, The window in the floor | 3/3 |
 | *Noelia descubre animales que vuelan* (`noelia-and-the-flying-animals`) | The sunflower field, The pond, The windy hill | 3/3 |
-| *Esperando a Papá Noel* (`noelia-leaves-a-cookie-for-santa`) | The Christmas corner of the living room | 0/1 |
+| *Esperando a Papá Noel* (`noelia-leaves-a-cookie-for-santa`) | The Christmas corner of the living room | 1/1 |
 | *Navidad en familia* (`noelia-family-christmas`) | The front hall | 0/1 |
-| **Total** | | **19/21** |
+| **Total** | | **20/21** |
 
 ## Rules
 
@@ -516,9 +516,9 @@ Story `noelia-leaves-a-cookie-for-santa`. One Christmas Eve evening and the next
 
 **Palette accents:** christmas red `#C8343A`, fir green `#2E6B4A`, tinsel gold `#E8B83A`, cookie gold `#E3B05C`, snow white `#F7FAFC`, night blue `#2F3E73`.
 
-### ⬜ `christmas-corner`: Place plate, The Christmas corner of the living room
+### ✅ `christmas-corner`: Place plate, The Christmas corner of the living room
 
-- **File:** `content/characters/noelia/places/christmas-corner.png` (or `.webp` / `.jpg`)
+- **File:** `content/characters/noelia/places/christmas-corner.png`
 - **Size:** 4:3 landscape, at least 1600×1200 px, ideally 2400×1800 px
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
