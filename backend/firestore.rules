@@ -1,12 +1,14 @@
 rules_version = '2';
 
-// Tale Time Studio's corrections, notes, ideas and approvals (docs/studio.md), on the family's private website. A
-// correction suggests a change to a page's words; `uv run story corrections approve` writes the pending ones into
+// Tale Time Studio's corrections, notes, picture briefs, ideas and approvals (docs/studio.md), on the family's private
+// website. A correction suggests a change to a page's words; `uv run story corrections approve` writes the pending ones into
 // content/stories/<id>/story/<lang>.json (the master text). A note is anything else to change on a page (`uv run story
 // notes` lists them). An idea (collection `drafts`) is a story being imagined: Claude proposes trees for it (`uv run
 // story drafts propose`), the family picks one and can change it; `uv run story drafts` reads it for the pipeline. An
 // approval is the family's go-ahead for a stage (a story's text, publishing it); `uv run story approvals apply` records
-// it in the repo. The commands use the owner's gcloud login, which these rules don't apply to. Nothing else lives here.
+// it in the repo. A brief is the family's own description of a picture; `uv run story briefs apply` records it in the
+// story's shots.json. The commands use the owner's gcloud login, which these rules don't apply to. Nothing else lives
+// here.
 service cloud.firestore {
   match /databases/{database}/documents {
     // The studio's readers, the same accounts as backend/storage.rules (tools/tests/test_studio.py keeps both lists the
@@ -70,6 +72,27 @@ service cloud.firestore {
         && isText(request.resource.data.story, 100)
         && isText(request.resource.data.node, 100)
         && isText(request.resource.data.text, 5000) && request.resource.data.text.size() > 0
+        && (!('lang' in request.resource.data) || isText(request.resource.data.lang, 10))
+        && (!('authorName' in request.resource.data) || isText(request.resource.data.authorName, 200));
+      allow delete: if isStudioReader();
+    }
+
+    // A picture's description in the family's own words (one per picture of a story: `<story>~<image>`), waiting for
+    // Claude to follow it in the story's shots; `uv run story briefs apply` records it in shots.json and deletes it. An
+    // empty text takes the recorded one away. Either account writes it (saving again replaces it) and can take it back.
+    match /briefs/{id} {
+      allow read: if isStudioReader();
+      allow create, update: if isStudioReader()
+        && request.resource.data.keys().hasAll(['story', 'image', 'text', 'author', 'created'])
+        && request.resource.data.keys().hasOnly(['story', 'image', 'node', 'lang', 'text', 'author', 'authorName',
+                                                 'created'])
+        && id == request.resource.data.story + '~' + request.resource.data.image
+        && request.resource.data.author == request.auth.token.email
+        && request.resource.data.created == request.time
+        && isText(request.resource.data.story, 100)
+        && isText(request.resource.data.image, 100)
+        && isText(request.resource.data.text, 5000)
+        && (!('node' in request.resource.data) || isText(request.resource.data.node, 100))
         && (!('lang' in request.resource.data) || isText(request.resource.data.lang, 10))
         && (!('authorName' in request.resource.data) || isText(request.resource.data.authorName, 200));
       allow delete: if isStudioReader();

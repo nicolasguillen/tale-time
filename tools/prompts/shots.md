@@ -1,6 +1,6 @@
 # Step 5: Shot list → asset requests
 
-version: 3
+version: 4
 
 Write `content/stories/<id>/shots.json`: what every image of the story shows. `uv run story assets` turns it into the story's own `REQUESTED_ASSETS.md` (next to `shots.json`), the requests a person works from to make the images.
 
@@ -10,6 +10,7 @@ Each request is a prompt to paste into an image tool, with the images to attach.
 
 ## Input
 - `bible.json` (looks of the cast, extras, props and places; the palette), `outline.json` (the visual state of every page), `story/<lang>.json` in the first language (the approved text; the pictures are the same in every language).
+- **The family's descriptions of pictures** (`uv run story briefs <id>`, written on the studio; docs/studio.md, "Picture briefs"), and the `brief` already recorded in a shot. A picture with one shows what it says, not only what the page's words say (below).
 - `style/style.json`: the story's own art style (or the one its bible shares with `styleFrom`). Don't repeat it in every shot: the story's `REQUESTED_ASSETS.md` prints it once, and every prompt pastes its style block.
 - Example: `content/archive/fox-and-the-lantern/shots.json`.
 
@@ -19,6 +20,9 @@ Each request is a prompt to paste into an image tool, with the images to attach.
 Top level:
 - `lightArc`: the light across the story in one or two sentences, page ranges included.
 - `firstBatch`: the reference sheets of the main cast, plus 2–3 pages and one card pair that together show the look. These get made first.
+
+### A picture the family described
+Some pictures have the family's own description: pending on the studio, or recorded in the shot as `brief`. **It wins over the page's words**: the shot shows what it says. Write the scene (a card's subject and background), the setting, the cast's states, `mustShow` and `avoid` so they say the same thing in this step's terms, and keep every other rule here (the middle 80%, the calm bottom quarter of a cover, the cards told apart, every page somewhere new). Don't copy the description into the scene: translate it into what happens, in English. Two things it can't change: a character's, prop's or place's look (the bible's, the same in every picture; say so and ask) and the story itself (what happens on the page; that's a note on the text). Never drop or rewrite a recorded `brief` when revising a shot: it's the family's words, and only `uv run story briefs apply` changes it. After writing the shots, `uv run story briefs apply <id>` records the pending ones.
 
 ### Pages, endings and the cover
 - `scene` (required): the moment, in 2–4 sentences. Who's where, doing what, and what the eye goes to first. Pick the moment the text is about, not a summary of the whole page.
@@ -46,7 +50,7 @@ Top level:
 - No symbols: no musical notes, arrows, question marks or letters.
 
 ## Before you save
-- [ ] Does every picture match the text of its page, and the visual state on merge pages?
+- [ ] Does every picture match the text of its page, and the visual state on merge pages? Does every picture with a family description (`brief`, or pending on the studio) show what it says?
 - [ ] Is each card pair easy to tell apart at thumbnail size?
 - [ ] Is the cast's state consistent from page to page (time of day, clothes, what they carry)?
 - [ ] Does every page's `setting` name a spot and a view that differ from the page before, and from the other page of its fork? On a journey, does the background show how far they've come?

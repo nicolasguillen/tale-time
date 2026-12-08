@@ -1,4 +1,5 @@
 """Where things live in the repository."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -121,6 +122,23 @@ def find_image(folder: Path, image_id: str) -> Path | None:
         if path.is_file():
             return path
     return None
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def to_remake(images: Path, image_id: str, shot: dict | None) -> bool:
+    """A delivered picture to make again: its shot's `remakeOf` is still the delivered file. `story briefs apply` sets it
+    when the family's brief for a picture arrives after the picture (docs/studio.md, "Picture briefs"); any new
+    delivery, a different file, is the new picture."""
+    old = (shot or {}).get("remakeOf")
+    found = find_image(images, image_id) if old else None
+    return found is not None and sha256(found) == old
 
 
 def find_audio(folder: Path, clip_id: str) -> Path | None:

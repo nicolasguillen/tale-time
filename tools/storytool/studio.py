@@ -32,7 +32,7 @@ from .package import BUILD, CARD_BOX, COVER_BOX, Encoder, HASH_CHARS, PAGE_BOX, 
 from .publish import BUCKET, _gcloud, _remote
 from .recorded import out_of_date
 from .repo import (CATALOG, CONTENT, ROOT, characters_dir, find_audio, find_image, load_json, load_story,
-                   style_dir, style_home, translation_file)
+                   style_dir, style_home, to_remake, translation_file)
 
 FORMAT = 1
 FOLDER = "studio"  # in the bucket, and in content/.build/
@@ -145,7 +145,8 @@ class Studio:
         doc["references"] = self._references(folder, bible, style)
         doc["stats"] = _stats(story)
         doc["assets"] = {
-            "images": [sum(1 for i in wanted if find_image(images, i)), len(wanted)],
+            "images": [sum(1 for i in wanted if find_image(images, i) and not to_remake(images, i, shots.get(i))),
+                       len(wanted)],
             "audio": {lang: [sum(1 for c in clips if find_audio(folder / "audio" / lang, c)), len(clips)]
                       for lang in langs},
         }
@@ -163,8 +164,11 @@ class Studio:
         for image_id, (kind, node) in where.items():
             box = COVER_BOX if kind == "cover" else CARD_BOX if kind == "card" else PAGE_BOX
             stem = f"{sid}-cover" if kind == "cover" else f"{sid}-{image_id}"  # the cover: the same file as doc["cover"]
+            shot = shots.get(image_id) or {}
             entry = {"id": image_id, "kind": kind, "node": node,
-                     "file": self._image(stem, find_image(images, image_id), box), "asked": _asked(shots.get(image_id))}
+                     "file": self._image(stem, find_image(images, image_id), box), "asked": _asked(shot),
+                     # the family's own description of it (`story briefs`), and whether it's asked for again after it
+                     "brief": shot.get("brief"), "remake": to_remake(images, image_id, shot) or None}
             pictures.append({k: v for k, v in entry.items() if v is not None or k == "file"})
         return pictures
 

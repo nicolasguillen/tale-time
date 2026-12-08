@@ -27,7 +27,8 @@ content/
     story/<lang>.json                step 3: the published format (below), the whole story in one language, one
                                      file per language (step 6 adds the others). Same structure as the outline
     review.md                        step 4: editor notes and the read-through checklist
-    shots.json                       step 5: what every image shows, the source of the story's REQUESTED_ASSETS.md
+    shots.json                       step 5: what every image shows, the source of the story's REQUESTED_ASSETS.md,
+                                     with the family's own descriptions of pictures from the studio (`brief`)
     translations/<lang>.json         step 6: one per language after the first: names, refrains, moods in that language
     REQUESTED_ASSETS.md              generated: every image the story still needs, with its prompt (the same in every
                                      language)

@@ -25,7 +25,7 @@ from pathlib import Path
 from .check import audio_clips, image_ids
 from .recorded import out_of_date
 from .repo import (CATALOG, CONTENT, PRODUCTION, VOICE, characters_dir, find_audio, find_image, load_json, load_story,
-                   style_dir, translation_file)
+                   style_dir, to_remake, translation_file)
 
 FIRST = "es"  # the first row: every story's first language
 STAGES = ("idea", "story", "images", "audio", "publish")
@@ -102,14 +102,19 @@ def approved_text(folder: Path, lang: str, first: str) -> bool:
 
 
 def pictures(folder: Path, bible: dict, first: dict) -> tuple[int, int]:
-    """Delivered and wanted: every image the story shows, its own reference sheets and its own style's anchor."""
-    wanted = [(folder / "images", i) for i in sorted(set(image_ids(first)))]
+    """Delivered and wanted: every image the story shows, its own reference sheets and its own style's anchor. A picture
+    asked for again (the family's brief came after it: `remakeOf`, `story briefs`) isn't delivered yet."""
+    images = folder / "images"
+    shots = {s["id"]: s for s in (_load(folder / "shots.json") or {}).get("images", [])}
+    wanted = [(images, i) for i in sorted(set(image_ids(first)))]
     wanted += [(characters_dir(folder), m["id"]) for m in bible.get("cast", []) + bible.get("props", [])
                if m.get("sheet") and not m.get("from")]
     style = _load(style_dir(folder) / "style.json")
     if not bible.get("styleFrom") and style and style.get("anchor", {}).get("id"):
         wanted.append((style_dir(folder), style["anchor"]["id"]))
-    return sum(find_image(where, i) is not None for where, i in wanted), len(wanted)
+    done = sum(find_image(where, i) is not None and not (where == images and to_remake(images, i, shots.get(i)))
+               for where, i in wanted)
+    return done, len(wanted)
 
 
 def clips(folder: Path, lang: str, doc: dict, outdated: dict[str, list[str]]) -> tuple[int, int, int]:

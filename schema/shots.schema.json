@@ -39,7 +39,9 @@
           }
         },
         "mustShow": { "$ref": "#/$defs/strings" },
-        "avoid": { "$ref": "#/$defs/strings" }
+        "avoid": { "$ref": "#/$defs/strings" },
+        "brief": { "type": "string", "minLength": 1, "maxLength": 5000, "description": "The family's own description of this picture, word for word as they wrote it on Tale Time Studio (any language), recorded by `story briefs apply`. The shot follows it over the page's text. Shown in the request next to the prompt." },
+        "remakeOf": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "The SHA-256 of the delivered picture the brief came after: while that file is still the one delivered, the picture is requested again (🔁). Set by `story briefs apply`." }
       }
     }
   }

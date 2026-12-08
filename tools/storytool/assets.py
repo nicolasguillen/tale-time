@@ -28,7 +28,8 @@ from pathlib import Path
 from . import graph
 from .check import image_ids
 from .repo import (APP, APP_ASSETS, APP_STYLE, CHARACTERS, PLACEHOLDERS, REQUESTED_ASSETS, ROOT, STORIES, characters_dir,
-                   find_image, has_story, load_json, load_story, places_file, plates_dir, story_ids, style_dir, style_home)
+                   find_image, has_story, load_json, load_story, places_file, plates_dir, story_ids, style_dir, style_home,
+                   to_remake)
 
 # A picture with this many named characters (the bible's cast, not extras or props) is built in layers.
 CROWDED = 4
@@ -299,6 +300,13 @@ class Story:
         home = self.who[cast_id].get("from")
         return characters_dir(self.folder.parent / home if home else self.folder)
 
+    def remake(self, image_id: str) -> bool:
+        """A delivered picture asked for again: the family's brief came after it (`remakeOf`, `story briefs`)."""
+        return to_remake(self.images, image_id, self.shot.get(image_id))
+
+    def done(self, image_id: str) -> bool:
+        return find_image(self.images, image_id) is not None and not self.remake(image_id)
+
     def anchor_done(self) -> bool:
         return find_image(self.style.folder, self.style.doc["anchor"]["id"]) is not None
 
@@ -524,7 +532,7 @@ def _counts(s: Story) -> dict[str, list[int]]:
     for image_id in s.ordered_images():
         k = s.kind(image_id)
         counts[k][1] += 1
-        counts[k][0] += find_image(s.images, image_id) is not None
+        counts[k][0] += s.done(image_id)
     return counts
 
 
@@ -678,7 +686,8 @@ def render_story(s: Story) -> str:
         "",
         "This file is generated. To change a request, edit this story's `bible.json`, `shots.json` or "
         "`style/style.json`, then run `cd tools && uv run story assets`. Run it again after delivering files, and the "
-        "⬜ entries turn ✅. These pictures are the same in every language. The narration is requested per language, "
+        "⬜ entries turn ✅ (a 🔁 entry was made already and is asked for again: the family's brief came after it). "
+        "These pictures are the same in every language. The narration is requested per language, "
         f"in {_audio_links(s)}.",
         "",
         f"| {COLUMN_LABELS} | Total |",
@@ -831,12 +840,19 @@ def _render_image(s: Story, image_id: str) -> list[str]:
     k = s.kind(image_id)
     spec = SPECS[k]
     shot = s.shot.get(image_id)
-    done = find_image(s.images, image_id) is not None
-    out = [f"### {_mark(done)} `{image_id}`: {spec.label}", ""]
+    remake = s.remake(image_id)
+    out = [f"### {'🔁' if remake else _mark(s.done(image_id))} `{image_id}`: {spec.label}", ""]
     out.append(f"- **File:** {_file(s.images, image_id)}")
     out.append(f"- **Size:** {_size(spec)}")
     if shot is None:
         return out + ["- **Missing from shots.json.** Add a shot, then run `story assets` again.", ""]
+
+    if remake:
+        out.append("- **Make it again:** the family described this picture after it was made, and the shot now "
+                   "follows their brief. Deliver the new picture under the same name, replacing the old one.")
+    if shot.get("brief"):
+        out.append(f"- **The family's brief** (written on Tale Time Studio, in their words; the prompt follows it, so "
+                   f"check the picture against it): {shot['brief']}")
 
     if shot.get("editFrom"):
         out.append(f"- **Edit from:** `{shot['editFrom']}`. Same place, light and framing, so edit that picture "

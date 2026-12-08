@@ -5,6 +5,7 @@ from storytool.approvals import record_step
 from test_package import EN, approve, content, deliver_clips, deliver_images  # noqa: F401 (content is a fixture)
 
 from storytool.check import audio_clips, image_ids
+from storytool.repo import sha256
 
 
 def setup(content, narrators=("en", "es")):
@@ -64,6 +65,12 @@ def test_once_the_text_is_approved_the_pictures_and_the_narration_are_asked_for(
     total = len(set(image_ids(EN)))
     assert (images.state, images.done, images.total, images.note) == ("doing", 2, total, "requested")
     assert ("en", "codex", "images", total - 2) in todo(found)
+    # A picture the family described after it was made is to make again, until a new one is delivered.
+    p1 = folder / "images" / "p1.png"
+    (folder / "shots.json").write_text(json.dumps({"images": [{"id": "p1", "scene": "x", "remakeOf": sha256(p1)}]}))
+    assert of(content).tracks[0].steps["images"].done == 1
+    p1.write_bytes(b"the new p1")
+    assert of(content).tracks[0].steps["images"].done == 2
 
 
 def test_a_finished_story_approved_for_production_is_published_then_done(content):

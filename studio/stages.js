@@ -1,7 +1,7 @@
 // The stages of the making (docs/studio.md, "Stages"; tools/storytool/stages.py): where each story is, per language,
 // and what's left to do. data.json brings each story's tracks and tasks from the repo; this adds what only Firestore
 // knows: the ideas (and their proposed trees), the approvals given on the website and not recorded yet, the pending
-// corrections and the notes. Pure functions on plain objects.
+// corrections, the notes and the pictures' descriptions waiting for Claude. Pure functions on plain objects.
 
 export const STAGES = ["idea", "story", "images", "audio", "publish"];
 export const WHO = ["you", "claude", "codex"];
@@ -61,7 +61,7 @@ export function board(stories, ideas, approvals, only = "") {
 
 // Every task (only those in one language, if given): the repo's (data.json), then what Firestore adds; a task the
 // family already approved on the website becomes Claude's, recording it. Sorted by who does it, then by stage.
-export function tasks(stories, ideas, approvals, corrections, notes, only = "") {
+export function tasks(stories, ideas, approvals, corrections, notes, only = "", briefs = []) {
   const written = writtenFrom(stories);
   const out = [];
   approvals = (approvals || []).filter((a) => inLang(only, a.lang));
@@ -89,6 +89,13 @@ export function tasks(stories, ideas, approvals, corrections, notes, only = "") 
   for (const [sid, count] of noted) {
     const story = stories.find((s) => s.id === sid);
     if (story) out.push({ who: "claude", what: "notes", stage: "story", story, count });
+  }
+  // A picture's description (the same in every language) waits for Claude to follow it in the story's shots.
+  const described = new Map();
+  for (const b of briefs || []) described.set(b.story, (described.get(b.story) || 0) + 1);
+  for (const [sid, count] of described) {
+    const story = stories.find((s) => s.id === sid);
+    if (story) out.push({ who: "claude", what: "briefs", stage: "images", story, count });
   }
   const rank = (t) => WHO.indexOf(t.who) * 10 + STAGES.indexOf(t.stage);
   return out.map((t, i) => ({ ...t, i })).sort((a, b) => rank(a) - rank(b) || a.i - b.i);

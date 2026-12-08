@@ -3,7 +3,7 @@ import re
 import shutil
 
 from storytool import studio
-from storytool.repo import ROOT
+from storytool.repo import ROOT, sha256
 from test_package import FakeEncoder, content, deliver_clips, deliver_images  # noqa: F401 (content is a fixture)
 
 BIBLE = {
@@ -94,6 +94,24 @@ def test_every_picture_comes_in_reading_order_at_the_apps_sizes_with_what_was_as
     sizes = {i: (result.root / pictures[i]["file"]).read_bytes().split(b" ")[1] for i in ("cover", "p1", "f1-a")}
     assert sizes == {"cover": b"900x1200", "p1": b"1600x1200", "f1-a": b"768x768"}
     assert pictures["f1"]["file"] is None and pictures["f1-b"]["file"] is None
+    assert "brief" not in pictures["p1"] and "remake" not in pictures["p1"]
+
+
+def test_a_picture_comes_with_the_familys_brief_and_whether_it_is_made_again(content, tmp_path):
+    stage(content)
+    story = content / "stories" / "tiny"
+    deliver_images(content, ["cover", "p1"])
+    (story / "shots.json").write_text(json.dumps({"images": [
+        {"id": "p1", "scene": "Pip wakes up.", "brief": "Pip bajo la cama.", "remakeOf": sha256(story / "images" / "p1.png")},
+        {"id": "f1-a", "subject": "A red door.", "brief": "Una puerta roja."},
+    ]}))
+    _, data = build(content, tmp_path)
+    (doc,) = data["stories"]
+    pictures = {p["id"]: p for p in doc["pictures"]}
+    assert (pictures["p1"]["brief"], pictures["p1"]["remake"]) == ("Pip bajo la cama.", True)
+    assert pictures["p1"]["file"]  # the old picture still shows until the new one comes
+    assert pictures["f1-a"]["brief"] == "Una puerta roja." and "remake" not in pictures["f1-a"]
+    assert doc["assets"]["images"][0] == 1  # the cover; p1 is to make again
 
 
 def test_the_references_are_the_style_anchor_and_the_sheets_another_story_lends_too(content, tmp_path):

@@ -9,7 +9,7 @@ import sys
 
 from pathlib import Path
 
-from . import (approvals, assets, audio, corrections, drafts, graph, icons, notes, originals, package, publish, recorded,
+from . import (approvals, assets, audio, briefs, corrections, drafts, graph, icons, notes, originals, package, publish, recorded,
                screenshots, stages, studio, walkthrough)
 from .check import (ERROR, REQUEST, STAGES, WARNING, Issue, check_app_assets, check_app_narration, check_catalog,
                     check_folder, check_places, check_style, check_voice)
@@ -333,6 +333,18 @@ def cmd_approvals(args) -> int:
     return max(done, _publish_studio(args, "after `story approvals apply`"))  # a conflict still records the rest
 
 
+def cmd_briefs(args) -> int:
+    words = list(args.words)
+    action = words.pop(0) if words[:1] in (["list"], ["apply"]) else "list"
+    if args.dry_run and action != "apply":
+        raise SystemExit("--dry-run goes with `story briefs apply`.")
+    done, changed = briefs.run(action, words, dry_run=args.dry_run)
+    if not changed:
+        return done
+    # A shot changed: its request (and the studio) follow.
+    return max(done, cmd_assets(argparse.Namespace(check=False, no_studio=args.no_studio)))
+
+
 def cmd_notes(args) -> int:
     return notes.run(args.stories)
 
@@ -448,6 +460,16 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--dry-run", action="store_true", help="show what would change, change nothing")
     _no_studio(p)
     p.set_defaults(func=cmd_approvals)
+
+    p = sub.add_parser("briefs", help="the family's own descriptions of pictures, written on the studio website: list "
+                       "the pending ones, or record them in shots.json (after the shots follow them) and write the "
+                       "requests again")
+    p.add_argument("words", nargs="*", metavar="[list] <story id>… | apply [<story or brief id>…]",
+                   help="list (the default): the pending briefs, of these stories only if given; apply: record them "
+                   "(every pending one, or these stories' or briefs')")
+    p.add_argument("--dry-run", action="store_true", help="with apply: show what would be recorded, change nothing")
+    _no_studio(p)
+    p.set_defaults(func=cmd_briefs)
 
     p = sub.add_parser("notes", help="the notes left on the studio website's pages (anything to change in a picture, a "
                        "choice or the words), per story and page")

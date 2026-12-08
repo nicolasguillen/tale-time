@@ -1,6 +1,6 @@
 ---
 name: new-story
-description: Write, translate or revise a picture-book story with the content pipeline (seeds, bible, outline, text, editor pass, shot list, translation, asset requests), stopping at every review gate for the user's approval or notes. Use when the user wants a new story ("a story about a shy dragon, for Avanzado"), to propose trees for an idea on Tale Time Studio or write the story from one ("Propón árboles para la idea …", "Escribe la historia de la idea …"), to record the studio's approvals, to continue a story, to translate one ("the fox story in Spanish"), or to change one ("make page 7 funnier", "Gertie should be a swan"). Runs inside Claude Code with no API key, and never generates images or audio.
+description: Write, translate or revise a picture-book story with the content pipeline (seeds, bible, outline, text, editor pass, shot list, translation, asset requests), stopping at every review gate for the user's approval or notes. Use when the user wants a new story ("a story about a shy dragon, for Avanzado"), to propose trees for an idea on Tale Time Studio or write the story from one ("Propón árboles para la idea …", "Escribe la historia de la idea …"), to record the studio's approvals or follow its picture descriptions ("Sigue las descripciones de ilustración de …"), to continue a story, to translate one ("the fox story in Spanish"), or to change one ("make page 7 funnier", "Gertie should be a swan"). Runs inside Claude Code with no API key, and never generates images or audio.
 ---
 
 # /new-story
@@ -41,6 +41,13 @@ You are the pipeline's writer and editor. The user is the editor-in-chief and ar
   `content/catalog.json`) and marks them recorded (and publishes the studio, so the website shows it); `--dry-run` shows first. Show the user
   `git diff content`. Recording an approval for production doesn't publish:
   `story publish production` still waits for the user to ask.
+- **The studio's picture descriptions** ("Sigue las descripciones de ilustración de “…”"): the family describes a
+  picture in their own words (the cover, a page, a decision's card) when the page's words aren't what they see.
+  `uv run story briefs <id>` lists the pending ones, each with its page's words and its shot now. Rewrite each
+  picture's shot in `shots.json` to show it (`shots.md`, "A picture the family described"), run `uv run story check
+  <id>`, then `uv run story briefs apply <id>`: it records each description word for word in its shot, asks again
+  (🔁) for a picture delivered before it, writes the requests and publishes the studio. A story without `shots.json`
+  keeps them pending: step 5 follows them. Show the user `git diff content`, and list the pictures to make again.
 - **An existing story:** run `uv run story status <id>`. It shows which steps are done, the story's stages in each language (idea, story, images, audio, publish; docs/studio.md, "Stages") and what's left to do, and by whom.
 - **A new language for a story:** step 6, once the story's first language is approved (step 4). Spanish means Latin American Spanish. The app speaks English and Spanish; another language also needs a narrator in `content/style/voice.json`, its closing lines in `content/app/narration.json` ("The End" and the lines after it, recorded once for every story), its wording in `tools/storytool/audio_text.py`, and the app's strings (`shared/.../i18n/`): say so before starting.
 

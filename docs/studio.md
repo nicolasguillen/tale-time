@@ -13,7 +13,8 @@ does.
   en la app" when it's live without its narration). Under them, **Pendiente**: every task left, grouped by who does
   it: **Tú** (the family, here on the website), **Claude** (in Claude Code) and **Codex** (the pictures). Each of
   Claude's and Codex's tasks has the request to give them, ready to copy ("Propón árboles para la idea “…”"). The
-  approvals given here and the corrections waiting to be applied are Claude's tasks too, and so are the notes.
+  approvals given here and the corrections waiting to be applied are Claude's tasks too, and so are the notes and the
+  pictures' descriptions.
   **＋ Nueva idea** starts an idea. **Idioma** above the columns shows one language (Spanish when the page opens), or
   **Todos**; the counts, the cards and the tasks follow it.
 - **Historias / Stories:** the ideas not written yet (below), then every story that has started the pipeline, the
@@ -33,8 +34,9 @@ does.
     story);
   - its **pictures** (Ilustraciones), to review them together: the cover, then every page, ending and choice card in
     reading order, each with its words and what its request asked for (the shot's scene, what it must show and what to
-    avoid, in English), "Pendiente" while it isn't delivered; then the **references** every prompt attaches, the style
-    anchor and the reference sheets. Tapping a picture opens it full screen over the page (a tap or Escape closes it), at the size the app shows it. Pictures are
+    avoid, in English), "Pendiente" while it isn't delivered, and the family's own **description** of it (🎨, below,
+    "Picture briefs"; "Por rehacer" 🔁 while a picture made before its description is made again); then the
+    **references** every prompt attaches, the style anchor and the reference sheets. Tapping a picture opens it full screen over the page (a tap or Escape closes it), at the size the app shows it. Pictures are
     downloaded as they come near the screen;
   - its **details**: shelf (free or subscription), languages and approvals, structure, paths, words, pictures and narration delivered,
     craft, art style and palette, the bible's places, rules and "never" list, and how each step was made.
@@ -52,8 +54,8 @@ The page opens in Spanish; the button at the top switches to English and remembe
 | The pages (plain HTML, CSS and JavaScript modules, no build step; Firebase's SDK from gstatic) | `studio/` |
 | What they show: `data.json` and `media/` (every delivered picture as WebP at the app's sizes, style anchors and sheets too, every delivered clip as AAC, the placeholders) | built by `uv run story studio` into `content/.build/studio/`, uploaded by `uv run story studio publish` to `studio/` in the bucket (below, "When it's published") |
 | Who can read it | `backend/storage.rules` (`studio/`) |
-| The corrections, the notes, the ideas and the approvals | Firestore, collections `corrections`, `notes`, `drafts` (the ideas) and `approvals`; `backend/firestore.rules` |
-| Where each story is, and its tasks | `tools/storytool/stages.py`, from the repo, into `data.json` (each story's `tracks` and `tasks`); `studio/stages.js` adds what only Firestore knows (the ideas, the approvals not recorded yet, the corrections, the notes) |
+| The corrections, the notes, the pictures' descriptions, the ideas and the approvals | Firestore, collections `corrections`, `notes`, `briefs`, `drafts` (the ideas) and `approvals`; `backend/firestore.rules` |
+| Where each story is, and its tasks | `tools/storytool/stages.py`, from the repo, into `data.json` (each story's `tracks` and `tasks`); `studio/stages.js` adds what only Firestore knows (the ideas, the approvals not recorded yet, the corrections, the notes, the pictures' descriptions) |
 | An idea's tree (pure functions: adding, joining, deleting pages, the measures, the ＋ nodes, picking a proposal) | `studio/draft.js`; drawn by `studio/tree.js`, like a story's |
 | The site | Firebase Hosting, site `tale-time-studio` (target `studio` in `.firebaserc`), with its own Content-Security-Policy in `firebase.json` |
 | Sign-in | Firebase Authentication, Google only; the web app "Tale Time Studio" (`studio/config.js`, not secret) |
@@ -101,6 +103,41 @@ right of its picture, each with who wrote it, when, and the language being read;
 the story a count. Both accounts can delete any note (🗑, once it's confirmed), when it's been dealt with. Notes are
 never applied by themselves: ask Claude to look at them. `uv run story notes [<story id>…]` lists them, story by story
 and page by page, with names only.
+
+## Picture briefs
+
+A picture is asked for from its page's words (the shot list, step 5, `tools/prompts/shots.md`). When the family sees
+it differently, they **describe it in their own words**: every picture of a story has a **🎨 Describir la
+ilustración** in **Ilustraciones** (the cover, each page and ending, and each decision's two cards, **Describir la
+tarjeta**), and each page has a 🎨 in **Texto completo** and in the tree's panel that goes there. A description says
+what the picture should show: who's there, where, doing what, what we see. Saving it leaves it **Por aplicar** (in
+Firestore, `briefs`, one per picture, `<story>~<image>`); either account can change it or withdraw it until then.
+Saving it empty asks for the recorded one to go, and the picture follows the page's words again. The story shows a
+🎨 count, and Claude gets a task on Inicio ("Sigue las descripciones de ilustración de “…”").
+
+Claude follows them, from `tools/`:
+
+```
+uv run story briefs [<story id>…]                 the pending ones, per story in reading order: each with its page's
+                                                  words, its shot as it is, and whether its picture is delivered
+uv run story briefs apply [<story or brief id>…]  record them (--dry-run: show only)
+```
+
+1. **Rewrite the shot** so it shows what the description asks (`shots.json`: the scene, or a card's subject and
+   background; the setting, the cast's states, `mustShow`, `avoid`), following `tools/prompts/shots.md`. The
+   description is the family's, and wins over the page's words. It can't change a character's or a place's look,
+   though: those are the bible's, the same in every picture; when it asks for that, say so and ask the user.
+2. **`story briefs apply`** records each description word for word in its shot (`brief`), deletes it from Firestore
+   (only if it hasn't changed on the website meanwhile), writes the requests again and publishes the studio. The
+   picture's entry in `REQUESTED_ASSETS.md` shows the description next to its prompt, to check the picture against.
+3. **A picture made before its description is made again.** `apply` keeps the delivered file's SHA-256 in the shot
+   (`remakeOf`): its request turns 🔁, it counts as not delivered (Codex gets the task), and the app keeps showing the
+   old picture until the new one is delivered under the same name. When the delivered picture already shows what the
+   description says, take `remakeOf` out by hand. The old picture stays in the bucket's originals, and a live story
+   gets the new one when it's published again, only when the user asks.
+
+A description for a story without its shot list waits: step 5 follows it, then `apply` records it. Like the notes,
+nothing on the website changes the requests by itself, and only names reach the repo, never an email.
 
 ## Stages
 
@@ -209,6 +246,7 @@ uv run story studio                  build what the website shows (content/.buil
 uv run story studio publish          build it and upload it (studio/ in the bucket), deleting what it no longer uses
 uv run story corrections …           the corrections (above): list, approve, reject
 uv run story notes [<story id>…]     the notes (above), per story and page
+uv run story briefs …                the pictures' descriptions (above): list, apply
 uv run story approvals …             the approvals (above): list, apply, reject
 uv run story drafts                  the ideas, the last changed first, with where each one is
 uv run story drafts show <idea>      one idea as Markdown (its code, the start of it, or its title): its proposals and its tree

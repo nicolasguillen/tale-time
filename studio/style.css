@@ -641,3 +641,25 @@ progress::-moz-progress-bar { background: var(--green); border-radius: 999px; }
 .proposal-card p { margin: 0 0 0.6rem; }
 .pick-row { margin: 0.75rem 0 0 !important; }
 .next-card .ask { margin: 0.25rem 0 0.75rem; }
+
+/* A picture's description, in the family's words (`briefs`): recorded, or waiting for Claude. */
+.brief { margin-top: 0.5rem; padding: 0.5rem 0.65rem; background: #f4f0fb; border: 1px solid #ddd3ee; border-radius: 8px; font-size: 0.88rem; }
+.brief.waiting { background: #fff8e8; border: 1px dashed var(--amber); }
+.brief-text { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
+.brief-head { margin: 0; font-weight: 700; color: var(--brown); }
+.brief-by { display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem; margin: 0.3rem 0 0; font-size: 0.78rem; color: var(--ink-soft); }
+.brief .brief-by { justify-content: flex-end; }
+.brief .brief-by > span:not(.tag) { margin-right: auto; }
+figcaption > .brief-by { margin-top: 0.5rem; }
+.brief-form { display: grid; gap: 0.45rem; }
+.brief-form textarea { font: inherit; font-size: 0.95rem; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 0.45rem 0.6rem; width: 100%; resize: vertical; }
+.brief-form textarea:focus { outline: 2px solid var(--night); outline-offset: 1px; border-color: var(--night); }
+.brief-form .btn:disabled { opacity: 0.6; cursor: progress; }
+.brief-form .error, .brief-form .muted { margin: 0 !important; }
+.brief-line { display: flex; align-items: baseline; gap: 0.4rem; margin: 0.4rem 0 0; font-size: 0.88rem; color: var(--ink-soft); }
+.brief-line .link { text-decoration: none; }
+.brief-line span:not(.tag) { white-space: pre-line; overflow-wrap: anywhere; }
+.options .brief-line { flex-basis: 100%; }
+.tag.brief-pending { background: #fff1cc; color: var(--brown); white-space: nowrap; }
+.tag.remake { background: #fde4d8; color: var(--brown); }
+.chip.briefed { background: #f4f0fb; }

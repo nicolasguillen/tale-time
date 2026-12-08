@@ -5,7 +5,7 @@ import shutil
 
 from storytool.assets import Story, outputs, render, render_story
 from storytool.check import check_folder
-from storytool.repo import ARCHIVE, REQUESTED_ASSETS, STORIES, find_image, load_json
+from storytool.repo import ARCHIVE, REQUESTED_ASSETS, STORIES, find_image, load_json, sha256
 
 # The archived fox story is the richest shot list (layers, edits, places), so it stays the fixture here.
 FOX = Story("fox-and-the-lantern", stories=ARCHIVE)
@@ -141,6 +141,25 @@ def test_each_story_has_its_own_file_with_a_prompt_per_image():
     assert "(../../../REQUESTED_ASSETS.md)" in doc  # back to the shared file for the style anchor
     delivered = find_image(FOX.folder / "images", "p01-meadow") is not None
     assert f"### {'✅' if delivered else '⬜'} `p01-meadow`: Page illustration" in doc
+
+
+def test_the_familys_brief_shows_next_to_its_prompt_and_a_picture_it_came_after_is_asked_for_again(tmp_path):
+    folder = _copy(tmp_path, FOX.folder, "fox")
+    doc = load_json(folder / "shots.json")
+    shot = next(s for s in doc["images"] if s["id"] == "p01-meadow")
+    shot["brief"] = "El zorro mirando las luciérnagas, de noche."
+    (folder / "images").mkdir()
+    (folder / "images" / "p01-meadow.png").write_bytes(b"the first meadow")
+    shot["remakeOf"] = sha256(folder / "images" / "p01-meadow.png")
+    (folder / "shots.json").write_text(json.dumps(doc))
+    story = Story("fox", stories=tmp_path)
+    out = render_story(story)
+    assert "### 🔁 `p01-meadow`: Page illustration" in out and "- **Make it again:**" in out
+    assert "check the picture against it): El zorro mirando las luciérnagas, de noche." in out
+    assert "luciérnagas" not in "\n".join(story.prompt("p01-meadow"))  # the shot follows it; the prompt stays the shot's
+    assert not story.done("p01-meadow")
+    (folder / "images" / "p01-meadow.png").write_bytes(b"the new meadow")
+    assert story.done("p01-meadow") and "### ✅ `p01-meadow`" in render_story(story)
 
 
 # A recurring character's places -----------------------------------------------------------------------------------------

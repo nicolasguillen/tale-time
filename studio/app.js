@@ -5,7 +5,9 @@
 // `uv run story corrections approve` writes them into the master text. "+ Nueva idea" starts an idea, kept in Firestore
 // (`drafts`, draft.js) and never published: Claude proposes trees for it, the family picks one and can change it, and
 // `uv run story drafts` reads it. The family approves a story's text and its publishing here (`approvals`), and
-// `uv run story approvals apply` records it in the repo. The site itself keeps only the language picked.
+// `uv run story approvals apply` records it in the repo. Each picture can have the family's own description (`briefs`),
+// which Claude follows and `uv run story briefs apply` records in the story's shots.json. The site itself keeps only
+// the language picked.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
 import {
   GoogleAuthProvider, connectAuthEmulator, getAuth, onAuthStateChanged, signInWithCredential, signInWithPopup, signOut,
@@ -13,7 +15,7 @@ import {
 import { connectStorageEmulator, getBlob, getStorage, ref } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-storage.js";
 import {
   addDoc, collection, connectFirestoreEmulator, deleteDoc, doc as docRef, getDoc, getDocs, getFirestore, query, runTransaction,
-  serverTimestamp, where,
+  serverTimestamp, setDoc, where,
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore-lite.js";
 import { DATA_FOLDER, firebaseConfig } from "./config.js";
 import {
@@ -103,6 +105,14 @@ const STRINGS = {
     noteEmpty: "Escribe algo primero.", noteFailed: "No se pudo guardar la nota.",
     deleteNote: "Borrar la nota", deleteNoteConfirm: "¿Borrar esta nota? No se puede deshacer.",
     deleteNoteFailed: "No se pudo borrar la nota.",
+    brief: "Ilustración", describe: "Describir la ilustración", describeCard: "Describir la tarjeta", changeBrief: "Cambiar",
+    briefPlaceholder: "Qué tiene que mostrar esta ilustración, con tus palabras: quién está, dónde, qué hace, qué se ve…",
+    briefHint: "Claude pide la ilustración con esta descripción, no solo con el texto de la página. Si ya está hecha, se vuelve a hacer. Déjala vacía para volver al texto.",
+    briefPending: "Por aplicar", briefPendingHint: "Claude la sigue cuando se lo pidas.",
+    briefRemove: "Sin descripción: la ilustración vuelve a seguir el texto de la página.",
+    saveBrief: "Guardar descripción", withdrawBrief: "Retirar", briefFailed: "No se pudo guardar la descripción.",
+    briefsN: (n) => `${n} ${n === 1 ? "descripción por aplicar" : "descripciones por aplicar"}`,
+    remake: "Por rehacer", remakeHint: "Ya estaba hecha: se vuelve a hacer con su descripción.",
     books: "Libros", creating: "Creando…", untitled: "Historia sin título",
     editedBy: (who, when) => `Editado${who ? ` por ${who}` : ""}${when ? ` el ${when}` : ""}`,
     titlePlaceholder: "Título de la historia", category: "Categoría", character: "Personaje", noCharacter: "Sin elegir",
@@ -183,6 +193,7 @@ const STRINGS = {
       approvals: (t, l, n) => `Registrar ${n === 1 ? "una aprobación" : `${n} aprobaciones`} del estudio`,
       corrections: (t, l, n) => `Pasar ${n === 1 ? "una corrección" : `${n} correcciones`} al texto`,
       notes: (t, l, n) => `Mirar ${n === 1 ? "la nota" : `las ${n} notas`} de «${t}»`,
+      briefs: (t, l, n) => `Seguir ${n === 1 ? "una descripción" : `${n} descripciones`} de ilustración de «${t}»`,
     },
     ask: {
       propose: (t) => `Propón árboles para la idea “${t}”`,
@@ -198,6 +209,7 @@ const STRINGS = {
       approvals: () => "Registra las aprobaciones del estudio",
       corrections: () => "Aprueba las correcciones",
       notes: (t) => `Mira las notas de “${t}”`,
+      briefs: (t) => `Sigue las descripciones de ilustración de “${t}”`,
     },
     copy: "Copiar", copied: "Copiado",
     langIn: { es: "español", en: "inglés", de: "alemán" },
@@ -290,6 +302,14 @@ const STRINGS = {
     noteEmpty: "Write something first.", noteFailed: "The note couldn't be saved.",
     deleteNote: "Delete the note", deleteNoteConfirm: "Delete this note? It can't be undone.",
     deleteNoteFailed: "The note couldn't be deleted.",
+    brief: "Picture", describe: "Describe the picture", describeCard: "Describe the card", changeBrief: "Change",
+    briefPlaceholder: "What this picture should show, in your words: who's there, where, doing what, what we see…",
+    briefHint: "Claude asks for the picture with this description, not only with the page's words. If it's made already, it's made again. Leave it empty to go back to the words.",
+    briefPending: "To apply", briefPendingHint: "Claude follows it when you ask.",
+    briefRemove: "No description: the picture follows the page's words again.",
+    saveBrief: "Save description", withdrawBrief: "Withdraw", briefFailed: "The description couldn't be saved.",
+    briefsN: (n) => `${n} ${n === 1 ? "description" : "descriptions"} to apply`,
+    remake: "To make again", remakeHint: "It was made already: it's made again from its description.",
     books: "Books", creating: "Creating…", untitled: "Untitled story",
     editedBy: (who, when) => `Edited${who ? ` by ${who}` : ""}${when ? ` on ${when}` : ""}`,
     titlePlaceholder: "The story's title", category: "Category", character: "Character", noCharacter: "Not chosen yet",
@@ -370,6 +390,7 @@ const STRINGS = {
       approvals: (t, l, n) => `Record ${n === 1 ? "an approval" : `${n} approvals`} from the studio`,
       corrections: (t, l, n) => `Put ${n === 1 ? "a correction" : `${n} corrections`} into the text`,
       notes: (t, l, n) => `Look at ${n === 1 ? "the note" : `the ${n} notes`} on “${t}”`,
+      briefs: (t, l, n) => `Follow ${n === 1 ? "a picture description" : `${n} picture descriptions`} on “${t}”`,
     },
     ask: {
       propose: (t) => `Propose trees for the idea “${t}”`,
@@ -385,6 +406,7 @@ const STRINGS = {
       approvals: () => "Record the studio's approvals",
       corrections: () => "Approve the corrections",
       notes: (t) => `Look at the notes on “${t}”`,
+      briefs: (t) => `Follow the picture descriptions on “${t}”`,
     },
     copy: "Copy", copied: "Copied",
     langIn: { es: "Spanish", en: "English", de: "German" },
@@ -438,10 +460,12 @@ const state = {
   editing: null, // { story, node, lang } while a page is being corrected
   notes: {}, // story id -> the notes on its pages
   noting: null, // { story, node } while a note is being written
+  briefs: {}, // story id -> image id -> its pending brief (Firestore `briefs`)
+  briefing: null, // { story, image } while a picture's description is being written
   drafts: null, // the ideas (Firestore `drafts`), newest first, once loaded
   draft: null, // the idea on screen: { id, ...its document }, or { id, missing } / { id, failed }
   approvals: null, // every approval given here and not recorded yet (Firestore `approvals`), once loaded
-  waiting: null, // for the home page: { corrections, notes }, every pending correction and every note, once loaded
+  waiting: null, // for the home page: { corrections, notes, briefs }, every pending correction, note and brief, once loaded
   proposalTab: {}, // idea id -> the proposal shown
   homeLang: "es", // the language the home page shows ("" for every language): Spanish when it opens
   approving: null, // "<story>:<what>:<lang>" while an approval is being saved
@@ -736,6 +760,84 @@ async function deleteNote(noteId) {
     return;
   }
   await loadNotes(current.story.id);
+}
+
+// Picture briefs (Firestore `briefs`, one per picture, `<story>~<image>`): the family's own description of what a
+// picture shows, when the page's words aren't the whole of it. It waits, pending, until Claude follows it and `uv run
+// story briefs apply` records it in the story's shots.json; then it comes back in data.json, as the picture's `brief`.
+// An empty one takes the recorded one away.
+async function loadBriefs(storyId) {
+  state.briefs[storyId] ||= {};
+  try {
+    const found = await getDocs(query(collection(db, "briefs"), where("story", "==", storyId)));
+    state.briefs[storyId] = Object.fromEntries(found.docs.map((d) => [d.data().image, { id: d.id, ...d.data() }]));
+  } catch (e) {
+    console.warn("Couldn't load the picture descriptions:", e?.code || e);
+    return;
+  }
+  if (current?.story.id === storyId) render();
+}
+
+function pendingBrief(story, image) {
+  return state.briefs[story.id]?.[image];
+}
+
+function briefsWaiting(story) {
+  return Object.keys(state.briefs[story.id] || {}).length;
+}
+
+async function saveBrief(form) {
+  if (!current || !state.briefing) return;
+  const { story } = current;
+  const { image } = state.briefing;
+  const picture = pictureOf(story, image);
+  const text = form.elements.text.value.trim();
+  const error = form.querySelector("[data-brief-error]");
+  const button = form.querySelector("button[type=submit]");
+  const id = `${story.id}~${image}`;
+  button.disabled = true;
+  button.textContent = t().saving;
+  try {
+    if (text === (picture?.brief || "")) {
+      // Back to what's recorded: nothing left to apply.
+      if (pendingBrief(story, image)) await deleteDoc(docRef(db, "briefs", id));
+    } else {
+      await setDoc(docRef(db, "briefs", id), {
+        story: story.id, image, ...(picture?.node ? { node: picture.node } : {}), lang: state.lang, text,
+        author: state.user.email, ...(state.user.displayName ? { authorName: state.user.displayName } : {}),
+        created: serverTimestamp(),
+      });
+    }
+  } catch (e) {
+    error.textContent = `${t().briefFailed} (${e?.code || e})`;
+    error.hidden = false;
+    button.disabled = false;
+    button.textContent = t().saveBrief;
+    return;
+  }
+  state.briefing = null;
+  await loadBriefs(story.id);
+}
+
+async function withdrawBrief(image) {
+  if (!current) return;
+  try {
+    await deleteDoc(docRef(db, "briefs", `${current.story.id}~${image}`));
+  } catch (e) {
+    alert(`${t().briefFailed} (${e?.code || e})`);
+    return;
+  }
+  await loadBriefs(current.story.id);
+}
+
+// Opens a picture's description to write it, in the pictures section, and goes there.
+function openBrief(image) {
+  if (!current) return;
+  state.briefing = { story: current.story.id, image };
+  render();
+  const figure = document.getElementById(`pic-${image}`);
+  figure?.scrollIntoView({ behavior: "smooth", block: "center" });
+  figure?.querySelector(".brief-form textarea")?.focus({ preventScroll: true });
 }
 
 async function signIn() {
@@ -1092,19 +1194,21 @@ async function withdrawApproval(id) {
   render();
 }
 
-// For the home page's list: every pending correction and every note (they're Claude's to deal with, when asked).
+// For the home page's list: every pending correction, note and picture description (Claude's to deal with, when asked).
 async function loadWaiting() {
   try {
-    const [fixes, notes] = await Promise.all([
+    const [fixes, notes, briefs] = await Promise.all([
       getDocs(query(collection(db, "corrections"), where("status", "==", "pending"))),
       getDocs(collection(db, "notes")),
+      getDocs(collection(db, "briefs")),
     ]);
     state.waiting = {
       corrections: fixes.docs.map((d) => ({ id: d.id, ...d.data() })),
       notes: notes.docs.map((d) => ({ id: d.id, ...d.data() })),
+      briefs: briefs.docs.map((d) => ({ id: d.id, ...d.data() })),
     };
   } catch (e) {
-    console.warn("Couldn't load the corrections and notes:", e?.code || e);
+    console.warn("Couldn't load the corrections, notes and picture descriptions:", e?.code || e);
     return;
   }
   if (route().view === "home") render();
@@ -1128,7 +1232,8 @@ function homeView() {
       <p class="col-hint">${esc(T.stageHints[stage])}</p>
       <div class="scards">${columns[stage].map(boardCard).join("") || `<p class="empty">${T.emptyColumn}</p>`}</div>
     </section>`).join("");
-  const list = allTasks(d.stories, ideas, state.approvals, state.waiting?.corrections, state.waiting?.notes, only);
+  const list = allTasks(d.stories, ideas, state.approvals, state.waiting?.corrections, state.waiting?.notes, only,
+    state.waiting?.briefs);
   return `<section class="intro with-action"><div><h1>${T.home}</h1><p class="lead">${esc(T.homeLead(...counts))}</p></div>
       <button type="button" class="btn" data-action="new-draft">＋ ${T.newIdea}</button></section>
     ${homeLangPick()}
@@ -1221,7 +1326,7 @@ function storyView(r) {
         <h1>${esc(storyTitle(story))}${doc ? playButton(story, lang, "title", t().listenTitle) : ""}</h1>
         ${otherTitles ? `<p class="alt-titles">${otherTitles}</p>` : ""}
         <p class="pitch">${esc(pick(story.pitch, state.lang, first))}</p>
-        <div class="chips">${story.ageBand ? chip(t().ages(story.ageBand)) : ""}${shelfChip(story)}${s ? chip(t().endingsN(s.endings)) + (s.paths ? chip(t().pathsN(s.paths)) : "") : ""}${(state.corrections[story.id] || []).length ? chip(`✎ ${t().pendingN(state.corrections[story.id].length)}`, "fixes") : ""}${(state.notes[story.id] || []).length ? chip(`📝 ${t().notesN(state.notes[story.id].length)}`, "noted") : ""}</div>
+        <div class="chips">${story.ageBand ? chip(t().ages(story.ageBand)) : ""}${shelfChip(story)}${s ? chip(t().endingsN(s.endings)) + (s.paths ? chip(t().pathsN(s.paths)) : "") : ""}${(state.corrections[story.id] || []).length ? chip(`✎ ${t().pendingN(state.corrections[story.id].length)}`, "fixes") : ""}${(state.notes[story.id] || []).length ? chip(`📝 ${t().notesN(state.notes[story.id].length)}`, "noted") : ""}${briefsWaiting(story) ? chip(`🎨 ${t().briefsN(briefsWaiting(story))}`, "briefed") : ""}</div>
         ${story.languages.length ? `<div class="langpick"><span>${t().readIn}</span>${langPick}</div>` : ""}
         ${stagesBox(story)}
         <nav class="jump">${doc ? `<button type="button" data-jump="tree">${t().tree}</button><button type="button" data-jump="text">${t().fullText}</button>` : ""}${story.pictures?.length ? `<button type="button" data-jump="pictures">${t().pictures}</button>` : ""}<button type="button" data-jump="meta">${t().metadata}</button></nav>
@@ -1265,18 +1370,20 @@ function picturesSection(story, doc) {
       ${a.scene ? `<p>${esc(a.scene)}</p>` : ""}
       ${a.mustShow?.length ? `<p><b>${t().mustShow}:</b> ${esc(a.mustShow.join("; "))}</p>` : ""}
       ${a.avoid?.length ? `<p><b>${t().avoid}:</b> ${esc(a.avoid.join("; "))}</p>` : ""}</details>` : "";
-  const card = (p, head, text, label) => `<figure class="pic">
+  const card = (p, head, text, label, brief = "") => `<figure class="pic"${brief ? ` id="pic-${esc(p.id)}"` : ""}>
       <div class="pic-img r-${esc(placeholderFor(p.kind))}">${zoomable(p.file, placeholderFor(p.kind), label)}</div>
       <figcaption>
-        <p class="pic-head">${head}${p.file ? "" : `<span class="tag todo">${t().toCome}</span>`}</p>
-        ${text ? `<p class="pic-words">${esc(text)}</p>` : ""}${asked(p.asked)}
+        <p class="pic-head">${head}${p.file ? "" : `<span class="tag todo">${t().toCome}</span>`}${p.remake
+          ? `<span class="tag remake" title="${esc(t().remakeHint)}">🔁 ${t().remake}</span>` : ""}</p>
+        ${text ? `<p class="pic-words">${esc(text)}</p>` : ""}${brief}${asked(p.asked)}
       </figcaption></figure>`;
   const noted = (p) => {
     const n = p.node && p.kind !== "card" ? notesFor(story, p.node).length : 0;
     return n ? `<span class="chip noted small" title="${esc(t().notesN(n))}">📝 ${n}</span>` : "";
   };
   const pics = pictures.map((p) => card(p, `<code>${esc(p.id)}</code>${tag(p)}${noted(p)}${p.node
-    ? `<button type="button" class="link small" data-goto="${esc(p.node)}">${t().seeInText}</button>` : ""}`, words(p), p.id)).join("");
+    ? `<button type="button" class="link small" data-goto="${esc(p.node)}">${t().seeInText}</button>` : ""}`, words(p), p.id,
+    briefHtml(story, p))).join("");
   const refs = (story.references || []).map((r) => {
     const member = r.kind === "sheet" && state.data.characters.find((c) => c.key === r.key);
     const lender = r.story !== story.id && state.data.stories.find((s) => s.id === r.story);
@@ -1291,6 +1398,45 @@ function picturesSection(story, doc) {
       <div class="pics">${pics}</div>
       ${refs ? `<h3 class="pics-group">${t().references}</h3><p class="hint">${t().referencesHint}</p><div class="pics">${refs}</div>` : ""}
     </section>`;
+}
+
+// A picture's description, in the family's words: the one recorded in its shot, or the one waiting for Claude, and the
+// form to write it.
+function briefHtml(story, p) {
+  const T = t();
+  const pending = pendingBrief(story, p.id);
+  if (state.briefing?.story === story.id && state.briefing.image === p.id) {
+    const text = pending ? pending.text : p.brief || "";
+    return `<form class="brief brief-form" data-brief-form="${esc(p.id)}" data-keep="brief:${esc(story.id)}:${esc(p.id)}">
+        <p class="brief-head">🎨 ${T.brief}</p>
+        <textarea name="text" rows="4" maxlength="5000" placeholder="${esc(T.briefPlaceholder)}" aria-label="${esc(T.describe)}">${esc(text)}</textarea>
+        <p class="muted small">${T.briefHint}</p>
+        <p class="error small" data-brief-error hidden></p>
+        <div class="edit-actions"><button type="submit" class="btn small">${T.saveBrief}</button>
+          <button type="button" class="link" data-cancel-brief="1">${T.cancel}</button></div>
+      </form>`;
+  }
+  const change = `<button type="button" class="link small" data-brief="${esc(p.id)}">✎ ${T.changeBrief}</button>`;
+  if (pending) {
+    const when = pending.created?.toDate ? fmtDate(pending.created.toDate().toISOString()) : "";
+    return `<div class="brief waiting">
+        <p class="brief-text">${pending.text ? `🎨 ${esc(pending.text)}` : esc(T.briefRemove)}</p>
+        <p class="brief-by"><span class="tag brief-pending" title="${esc(T.briefPendingHint)}">⏳ ${T.briefPending}</span>
+          <span>${esc([pending.authorName, when].filter(Boolean).join(" · "))}</span>${change}
+          <button type="button" class="link small" data-withdraw-brief="${esc(p.id)}">${T.withdrawBrief}</button></p>
+      </div>`;
+  }
+  if (p.brief) return `<div class="brief"><p class="brief-text">🎨 ${esc(p.brief)}</p><p class="brief-by">${change}</p></div>`;
+  return `<p class="brief-by"><button type="button" class="link small" data-brief="${esc(p.id)}">🎨 ${p.kind === "card" ? T.describeCard : T.describe}</button></p>`;
+}
+
+// A page's description, in its text: what's recorded or waiting for its picture.
+function briefLine(story, image) {
+  const pending = pendingBrief(story, image);
+  const text = pending ? pending.text : pictureOf(story, image)?.brief;
+  if (!pending && !text) return "";
+  return `<p class="brief-line"><button type="button" class="link" data-brief="${esc(image)}">🎨</button>
+      <span>${text ? esc(text) : esc(t().briefRemove)}</span>${pending ? ` <span class="tag brief-pending">⏳ ${t().briefPending}</span>` : ""}</p>`;
 }
 
 function kindTag(doc, id) {
@@ -1385,7 +1531,8 @@ function nodeArticle(story, lang, doc, id) {
   if (node.options) {
     after = said(playButton(story, lang, `${id}-q`), `<p class="question">${esc(node.question)}</p>`) +
       `<ul class="options">${node.options.map((o, i) =>
-        `<li>${playButton(story, lang, `${id}-${"ab"[i]}`)}${cardThumb(story, o)}<b>${"AB"[i]}</b> ${esc(o.label)} <button type="button" class="link" data-goto="${esc(o.target)}">→ ${esc(o.target)}</button></li>`).join("")}</ul>`;
+        `<li>${playButton(story, lang, `${id}-${"ab"[i]}`)}${cardThumb(story, o)}<b>${"AB"[i]}</b> ${esc(o.label)} <button type="button" class="link" data-goto="${esc(o.target)}">→ ${esc(o.target)}</button>
+          <button type="button" class="link small" data-brief="${esc(o.image)}" title="${esc(t().describeCard)}">🎨</button>${briefLine(story, o.image)}</li>`).join("")}</ul>`;
   } else if (node.ending) {
     after = `<p class="ending-title">★ ${esc(node.ending.title)}</p>`;
   } else {
@@ -1393,14 +1540,15 @@ function nodeArticle(story, lang, doc, id) {
   }
   const noting = state.noting?.story === story.id && state.noting.node === id;
   const tools = (editing ? "" : `<button type="button" class="link small" data-edit="${esc(id)}">✎ ${t().fix}</button>`) +
-    (noting ? "" : `<button type="button" class="link small" data-add-note="${esc(id)}">＋ ${t().addNote}</button>`);
+    (noting ? "" : `<button type="button" class="link small" data-add-note="${esc(id)}">＋ ${t().addNote}</button>`) +
+    `<button type="button" class="link small" data-brief="${esc(node.image)}">🎨 ${t().brief}</button>`;
   const picture = pictureOf(story, node.image)?.file;
   return `<article class="node${editing ? " editing" : ""}" id="n-${esc(id)}">
       <header><code>${esc(id)}</code>${kindTag(doc, id)}${id === doc.start ? `<span class="tag start">${t().start}</span>` : ""}
         <span class="tools">${tools}<button type="button" class="link small" data-select="${esc(id)}" data-scroll="tree">${t().seeInTree}</button></span></header>
       <div class="node-body">
         <div class="node-main">${editing ? said(playButton(story, lang, id), editorHtml(lang, node, id))
-          : said(playButton(story, lang, id), `<p class="story-text">${esc(node.text)}</p>`) + after}${fixesHtml(story, id)}</div>
+          : said(playButton(story, lang, id), `<p class="story-text">${esc(node.text)}</p>`) + briefLine(story, node.image) + after}${fixesHtml(story, id)}</div>
         ${picture ? `<figure class="node-pic">${zoomable(picture, "page", node.image)}</figure>` : ""}
         ${notesHtml(story, id, noting)}
       </div></article>`;
@@ -1455,7 +1603,8 @@ function readerHtml(doc, lay, id) {
     ${from.length ? `<p class="from">${t().comesFrom}: ${from.map((p) => `<button type="button" class="link" data-select="${esc(p)}">${esc(p)}</button>`).join(" · ")}</p>` : ""}
     <p class="from"><button type="button" class="link" data-goto="${esc(id)}">${t().seeInText} ↓</button> ·
       <button type="button" class="link" data-edit="${esc(id)}">✎ ${t().fix}</button> ·
-      <button type="button" class="link" data-add-note="${esc(id)}">＋ ${t().addNote}</button></p>
+      <button type="button" class="link" data-add-note="${esc(id)}">＋ ${t().addNote}</button> ·
+      <button type="button" class="link" data-brief="${esc(node.image)}">🎨 ${t().brief}</button></p>
     ${current && pendingFor(current.story, id).length ? `<p class="from">✎ ${t().pendingN(pendingFor(current.story, id).length)}</p>` : ""}
     ${current && notesFor(current.story, id).length ? `<p class="from"><button type="button" class="link" data-goto="${esc(id)}">📝 ${t().notesN(notesFor(current.story, id).length)}</button></p>` : ""}`;
 }
@@ -1467,6 +1616,7 @@ function mountStory(r) {
   const { story, doc } = current;
   if (!(story.id in state.corrections)) loadCorrections(story.id);
   if (!(story.id in state.notes)) loadNotes(story.id);
+  if (!(story.id in state.briefs)) loadBriefs(story.id);
   for (const c of state.corrections[story.id] || []) root.querySelector(`.tn[data-node="${CSS.escape(c.node)}"]`)?.classList.add("has-fix");
   for (const n of state.notes[story.id] || []) root.querySelector(`.tn[data-node="${CSS.escape(n.node)}"]`)?.classList.add("has-note");
   const id = (r.node && doc.nodes[r.node]) ? r.node : (state.selected[story.id] && doc.nodes[state.selected[story.id]] ? state.selected[story.id] : doc.start);
@@ -2311,7 +2461,7 @@ function characterView(r) {
 // Events -----------------------------------------------------------------------------------------------------------------
 
 document.addEventListener("click", (ev) => {
-  const el = ev.target.closest("[data-action],[data-select],[data-node],[data-ghost],[data-d],[data-goto],[data-textlang],[data-jump],[data-edit],[data-cancel-edit],[data-withdraw],[data-add-note],[data-cancel-note],[data-delete-note],[data-clip],[data-zoom],[data-copy],[data-approve],[data-withdraw-approval],[data-proposal],[data-pick],[data-pnode],[data-home-lang]");
+  const el = ev.target.closest("[data-action],[data-select],[data-node],[data-ghost],[data-d],[data-goto],[data-textlang],[data-jump],[data-edit],[data-cancel-edit],[data-withdraw],[data-add-note],[data-cancel-note],[data-delete-note],[data-clip],[data-zoom],[data-copy],[data-approve],[data-withdraw-approval],[data-proposal],[data-pick],[data-pnode],[data-home-lang],[data-brief],[data-cancel-brief],[data-withdraw-brief]");
   if (!el) return;
   if (el.dataset.homeLang !== undefined) {
     state.homeLang = el.dataset.homeLang;
@@ -2320,6 +2470,19 @@ document.addEventListener("click", (ev) => {
   }
   if (el.dataset.copy) {
     copyAsk(el);
+    return;
+  }
+  if (el.dataset.brief) {
+    openBrief(el.dataset.brief);
+    return;
+  }
+  if (el.dataset.cancelBrief) {
+    state.briefing = null;
+    render();
+    return;
+  }
+  if (el.dataset.withdrawBrief) {
+    withdrawBrief(el.dataset.withdrawBrief);
     return;
   }
   if (el.dataset.approve) {
@@ -2424,10 +2587,11 @@ document.addEventListener("click", (ev) => {
 });
 
 document.addEventListener("submit", (ev) => {
-  const form = ev.target.closest("form[data-editor], form[data-note-form]");
+  const form = ev.target.closest("form[data-editor], form[data-note-form], form[data-brief-form]");
   if (!form) return;
   ev.preventDefault();
-  if (form.dataset.noteForm) saveNote(form);
+  if (form.dataset.briefForm) saveBrief(form);
+  else if (form.dataset.noteForm) saveNote(form);
   else saveCorrection(form);
 });
 

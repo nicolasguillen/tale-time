@@ -82,6 +82,7 @@ Every story of a recurring character has **its own places**, never another story
 
 - The character matches their sheet: colors, proportions, the signature item.
 - Everyone's height next to the others is what the bible says, the same in every picture.
+- The picture shows what the family's brief says, when its entry has one ("The family's brief").
 - The background is the shot's own spot and view ("Where exactly, and the view"), not a copy of the place plate or of the page before. On a journey, it shows how far they've come.
 - Water reflects what stands over it (trees, people), or nothing.
 - The right characters are there, nothing extra, nobody missing; no extra or missing fingers, limbs, ears or tails.
@@ -100,7 +101,7 @@ Every story of a recurring character has **its own places**, never another story
 5. Run `uv run story originals push`: delivered pictures aren't in git, and until then the file exists only on this computer.
 6. Only if you ask, `uv run story publish draft`, to see them in a debug build.
 
-Keep delivered originals read-only during packaging. A requested correction is a new delivery under the same asset ID. Packaging only scales them down and converts them to WebP (cover 900×1200, pages 1600×1200, cards 768×768 at most). The intro stories' pictures are packaged into the app too, so they must be final before the app build that ships them.
+Keep delivered originals read-only during packaging. A requested correction is a new delivery under the same asset ID. So is a 🔁 entry: the family described the picture after it was made ([studio.md](studio.md), "Picture briefs"), and the entry turns ✅ once a different file is delivered. Packaging only scales them down and converts them to WebP (cover 900×1200, pages 1600×1200, cards 768×768 at most). The intro stories' pictures are packaged into the app too, so they must be final before the app build that ships them.
 
 ## Volume and time
 
