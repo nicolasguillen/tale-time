@@ -240,6 +240,39 @@ with Instruments too ("Time Profiler", `xcrun xctrace record --device <id> --all
 only a few seconds on an older iPad). `PageTurnPerformanceTests` (iosAppUITests) still drives the corner with a finger
 (drags let go, flicks); it marks "Corner up" in its log when to attach.
 
+**The app's counter sees only the main thread.** On iOS Compose records each frame on the main thread and a second
+thread draws it (`parallelRendering`, the default); when that thread or the GPU is late, the frame waiting is replaced
+and nobody is told. So "0 missed" from the app means the main thread kept up, not that the screen did. What the
+screen showed is in an "Animation Hitches" recording, in its `display-surface-swap` table (the gaps between swaps):
+`xcrun xctrace record --template "Animation Hitches" --device <id> --attach TaleTime` (or `--launch --
+com.nicolasguillen.taletime <switches>` for a first open; with `--all-processes` the iPad 7 keeps a tenth of a
+second). Measured this way on 2026-12-08, the iPad 7 misses frames only on the way into a book and out of it
+(app.md, "Into a book"); the page turns there haven't been measured on the display yet. In a Time Profiler
+recording, `GrSWMaskHelper` and `SkScalerContext_Mac::generateImage` on the render thread are Skia drawing a clip's
+mask or letters on the CPU: a round clip that isn't one radius or is turned in 3D, and text under a scale that
+changes every frame (the camera into a book, the flap's mirrored page).
+
+**On an iPhone 18 Pro the freezes are first times** (2026-12-08, the display's swaps at 120 Hz, a fresh launch going
+shelf, cover, pages and back by itself). The first time each move runs after a launch, the screen stops for 100 to
+190 ms, several times (about 110 frames late in the first 9 s); from the second time on, the worst is 42 ms once a
+round, and a frame late here and there. No thread is busy during those stops: the render thread is waiting for
+Metal to build a pipeline Skia hasn't used yet in this launch (`GrMtlResourceProvider::findOrCreateCompatiblePipelineState`,
+`newRenderPipelineState`, `newLibraryWithSource` at exactly those moments in a Time Profiler recording). The book's
+corners changed nothing there.
+
+So the app draws those moves once, unseen, just after it starts (`feature/Warmup`, iOS only,
+`platform/buildsPipelinesEveryLaunch`): 0.4 s after the shelf has its books, and for 1.5 s, the shelf closing in on a
+book, the cover screen coming in and closing in, the cover opening over a page, and a page with its words coming and
+its corner lifted partway through a turn, all from the real screens, under a copy of the shelf that works like the
+shelf (a tap on a book ends the warm-up). The waits happen then, while nothing moves. Measured the same way with it:
+the first round has one stop of 50 ms where it had fourteen of up to 192 ms (62 frames late in the first 10 s
+instead of 112, most of them during the warm-up itself). Two things it has to get right, both measured: it draws
+straight to the screen, since a pipeline built inside a layer of its own (a faint one was tried first) isn't the
+one the screen needs, and that left most of the stops; and none of its screens covers the whole window, each
+stopping a pixel or two short on the right, because Skia turns a plain rectangle over the whole window into a clear
+and drops everything drawn before it. A new kind of move or drawing (a fork's cards, an ending) isn't in the warm-up
+until it's added there; what's left after it is a 40 to 50 ms stop once a round, the same on every round.
+
 **Judge smoothness on a Release build.** A debug build's Kotlin is unoptimized: on the iPad 7 most of its main thread
 goes to debug-only checks and wrappers. Measured there on 2026-11-27, 65 s of pages turning by themselves (the fox
 story, tap turns and riffles):

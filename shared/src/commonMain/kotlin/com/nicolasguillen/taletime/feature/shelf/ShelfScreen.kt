@@ -47,6 +47,7 @@ import com.nicolasguillen.taletime.designsystem.TaleIcons
 import com.nicolasguillen.taletime.designsystem.squish
 import com.nicolasguillen.taletime.domain.Book
 import com.nicolasguillen.taletime.feature.ShelfCamera
+import com.nicolasguillen.taletime.feature.Warmup
 import com.nicolasguillen.taletime.feature.parents.ParentalGate
 import com.nicolasguillen.taletime.i18n.LocalLanguage
 import com.nicolasguillen.taletime.i18n.LocalStrings
@@ -66,6 +67,7 @@ fun ShelfRoute(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     ShelfScreen(state, viewModel::onEvent, onOpenBook, onOpenParents, camera)
+    Warmup(state, viewModel::onEvent, onOpenBook, onOpenParents)
 }
 
 /** What the parental gate stands in front of. */

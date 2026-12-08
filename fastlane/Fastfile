@@ -6,6 +6,7 @@
 #   fastlane ios submit_review [build:N] [auto_release:true]   # attach a TestFlight build and submit it for App Review
 #   fastlane ios screenshots              # both stores' screenshots on the iPhone and iPad simulators, laid out, no upload
 #   fastlane ios listing                  # the App Store listing (text, screenshots) of the version in project.yml, no build
+#   fastlane ios walkthrough              # the App Review walkthrough video, recorded on an iPhone simulator, no upload
 #
 #   fastlane android build [version_code:N]   # signed release .aab, no upload
 #   fastlane android beta [status:draft]      # build, then upload to the internal testing track
@@ -56,6 +57,24 @@ def newest_simulator(name)
                    .max_by { |runtime, _| Gem::Version.new(runtime[/iOS-([\d-]+)/, 1].tr("-", ".")) }
   UI.user_error!("No #{name} simulator: add one in Xcode (Window > Devices and Simulators)") unless list
   list.find { |d| d["name"] == name }
+end
+
+# The simulator kept for the App Review walkthrough: an iPhone 17 Pro on the newest iOS that has one, made on first use,
+# so its Home Screen has only Apple's apps. Its udid, iOS version and whether it's booted.
+WALKTHROUGH_SIMULATOR = "Tale Time Walkthrough"
+
+def walkthrough_simulator
+  require "json"
+  devices = JSON.parse(`xcrun simctl list devices available -j`)["devices"]
+  runtime, list = devices.select { |r, ds| r.include?(".iOS-") && ds.any? { |d| d["name"] == "iPhone 17 Pro" } }
+                         .max_by { |r, _| Gem::Version.new(r[/iOS-([\d-]+)/, 1].tr("-", ".")) }
+  UI.user_error!("No iPhone 17 Pro simulator: add one in Xcode (Window > Devices and Simulators)") unless runtime
+  os = runtime[/iOS-([\d-]+)/, 1].tr("-", ".")
+  kept = list.find { |d| d["name"] == WALKTHROUGH_SIMULATOR }
+  return [kept["udid"], os, kept["state"] == "Booted"] if kept
+  udid = `xcrun simctl create #{WALKTHROUGH_SIMULATOR.shellescape} com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro #{runtime}`.strip
+  UI.user_error!("Couldn't create the #{WALKTHROUGH_SIMULATOR} simulator") if udid.empty?
+  [udid, os, false]
 end
 
 ASC_KEY_ID = ENV.fetch("ASC_KEY_ID", "C78CP77HT2")
@@ -163,6 +182,61 @@ platform :ios do
       sh("xcrun simctl shutdown #{udid}") unless booted
     end
     sh("cd #{ROOT}/tools && uv run story screenshots")
+  end
+
+  # The App Review walkthrough video (docs/releases.md, "The App Review walkthrough"): the Release build (production's
+  # stories, as the App Store has it), installed afresh on the simulator kept for it, walked by
+  # iosAppUITests/ReviewWalkthrough.swift in English while the screen and the app's log are recorded, then laid out by
+  # `story walkthrough` into iosApp/build/walkthrough/TaleTime-walkthrough.mp4. Nothing is uploaded.
+  desc "Record the App Review walkthrough on an iPhone simulator and lay it out (no upload)"
+  lane :walkthrough do
+    require "json"
+    out = File.join(ROOT, "iosApp/build/walkthrough")
+    derived = File.join(ROOT, "iosApp/build/DerivedData-Walkthrough")
+    bundle = "com.nicolasguillen.taletime"
+    sh("cd #{ROOT}/iosApp && env -u TALETIME_PURCHASES xcodegen generate")
+    sh("xcodebuild build-for-testing -project #{IOS_PROJECT.shellescape} -scheme iosApp -configuration Release " \
+       "-destination 'generic/platform=iOS Simulator' -derivedDataPath #{derived.shellescape} -quiet")
+    udid, os, booted = walkthrough_simulator
+    sh("xcrun simctl boot #{udid}") unless booted
+    sh("xcrun simctl bootstatus #{udid} -b > /dev/null")
+    sh("xcrun simctl status_bar #{udid} override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 " \
+       "--cellularMode active --cellularBars 4 --batteryState charged --batteryLevel 100")
+    # A fresh install: the first launch asks which language to read in, and no ending is found yet.
+    sh("xcrun simctl uninstall #{udid} #{bundle} || true")
+    sh("xcrun simctl install #{udid} #{File.join(derived, "Build/Products/Release-iphonesimulator/TaleTime.app").shellescape}")
+    # Safari's first run, over before recording: the walk opens the privacy policy in it.
+    sh("xcrun simctl openurl #{udid} https://tale-time-b537d.web.app/privacy")
+    sleep(10)
+    sh("xcrun simctl terminate #{udid} com.apple.mobilesafari || true")
+    FileUtils.rm_rf(out)
+    FileUtils.mkdir_p(File.join(out, "clips"))
+    # The app's log tells when each narration clip played: a simulator's recording has no sound. Only the audio
+    # queue's lines, which `story walkthrough` reads: the whole debug log of a walk is about a gigabyte.
+    log = Process.spawn("xcrun", "simctl", "spawn", udid, "log", "stream", "--level", "debug", "--style", "ndjson",
+                        "--predicate", 'process == "TaleTime" AND eventMessage CONTAINS "AudioQueue"',
+                        out: File.join(out, "app-log.ndjson"), err: File::NULL)
+    record = Process.spawn("xcrun", "simctl", "io", udid, "recordVideo", "--codec=h264", "--force",
+                           File.join(out, "recording.mp4"), err: File.join(out, "record.err"))
+    sleep(0.02) until File.read(File.join(out, "record.err")).include?("Recording started")
+    File.write(File.join(out, "started.txt"), format("%.3f\n", Time.now.to_f))
+    begin
+      xctestrun = Dir[File.join(derived, "Build/Products/*.xctestrun")].first
+      sh("TEST_RUNNER_WALKTHROUGH_DIR=#{out.shellescape} xcodebuild test-without-building " \
+         "-xctestrun #{xctestrun.shellescape} -destination id=#{udid} " \
+         "-only-testing:iosAppUITests/ReviewWalkthrough -quiet")
+    ensure
+      Process.kill("INT", record)
+      Process.wait(record)
+      Process.kill("TERM", log)
+      Process.wait(log)
+    end
+    data = `xcrun simctl get_app_container #{udid} #{bundle} data`.strip
+    Dir[File.join(data, "Library/Application Support/library/**/*.m4a")].each { |f| FileUtils.cp(f, File.join(out, "clips")) }
+    File.write(File.join(out, "device.json"),
+               JSON.generate(name: "iPhone 17 Pro", os: os, version: marketing_version, language: "en"))
+    sh("cd #{ROOT}/tools && uv run story walkthrough")
+    sh("xcrun simctl shutdown #{udid}")
   end
 
   # The App Store listing, from the repo (docs/releases.md, "The App Store listing"): the text in

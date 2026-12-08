@@ -9,3 +9,10 @@ import androidx.compose.ui.graphics.ImageBitmap
  * fifth of the app's time. Android keeps a picture on the GPU until it changes anyway.
  */
 expect fun ImageBitmap.immutable(): ImageBitmap
+
+/**
+ * The renderer builds its GPU pipelines again in every launch, the first time each is needed, while the screen waits
+ * (feature/Warmup). True on iOS, where Skia compiles them with Metal as it goes. Android keeps its compiled shaders on
+ * the device from one launch to the next.
+ */
+expect val buildsPipelinesEveryLaunch: Boolean

@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 from . import (approvals, assets, audio, corrections, drafts, graph, icons, notes, originals, package, publish, recorded,
-               screenshots, stages, studio)
+               screenshots, stages, studio, walkthrough)
 from .check import (ERROR, REQUEST, STAGES, WARNING, Issue, check_app_assets, check_app_narration, check_catalog,
                     check_folder, check_places, check_style, check_voice)
 from .repo import (APP, APP_ASSETS, APP_NARRATION, APP_STYLE, CATALOG, CHARACTERS, PRODUCTION, ROOT, STORIES, VOICE,
@@ -232,6 +232,16 @@ def cmd_screenshots(args) -> int:
     return 0
 
 
+def cmd_walkthrough(args) -> int:
+    if not (args.folder / "recording.mp4").is_file():
+        print(f"No recording in {args.folder}: `fastlane ios walkthrough` makes it (docs/releases.md, \"The App Review "
+              "walkthrough\")")
+        return 1
+    out = walkthrough.make(args.folder)
+    print(f"App Review walkthrough: wrote {out}")
+    return 0
+
+
 def cmd_icons(args) -> int:
     result = icons.sync(check_only=args.check)
     names = ", ".join(p.relative_to(ROOT).as_posix() for p in result.changed)
@@ -377,6 +387,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--captures", type=Path, default=screenshots.CAPTURES,
                    help="where the captures are, <device>/<lang>/<shot>.png (default: iosApp/build/screenshots)")
     p.set_defaults(func=cmd_screenshots)
+
+    p = sub.add_parser("walkthrough", help="lay out the App Review walkthrough video from the recording `fastlane ios "
+                       "walkthrough` takes before it runs this: captions, taps, title and end cards, narration")
+    p.add_argument("--folder", type=Path, default=walkthrough.FOLDER,
+                   help="where the recording is (default: iosApp/build/walkthrough)")
+    p.set_defaults(func=cmd_walkthrough)
 
     p = sub.add_parser("package", help="build what the app downloads (the catalog, and per story its manifest, pictures "
                        "as WebP, texts and clips as AAC) into content/.build/stories/<channel>/")

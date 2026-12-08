@@ -91,6 +91,16 @@ Since 2026-12-06 both stores' screenshots are made by one command, `fastlane ios
 
 Take them again when the screens change. A new language needs its headlines in `captions.json` and its name on the first launch's question in `StoreScreenshots.swift`.
 
+## The App Review walkthrough
+
+A video of the app in use, for App Review's notes, made like Nim's (2026-12-08, for the first submission): `fastlane ios walkthrough` (about 12 minutes once built: half recording, half layout; nothing uploaded) writes `iosApp/build/walkthrough/TaleTime-walkthrough.mp4`, 1920×1080, about five minutes.
+
+1. **Recording.** The lane builds the Release build (production's stories, as the App Store has it, and as smooth as it gets), installs it afresh on a simulator kept for this, "Tale Time Walkthrough" (an iPhone 17 Pro on the newest iOS, made on first use so its Home Screen has only Apple's apps; before the video's first frame, the test takes the test runner's icon off the Home Screen, into the App Library, and opens Tale Time's page), sets its status bar to 9:41 and records its screen (`simctl io recordVideo`) while `iosAppUITests/ReviewWalkthrough.swift` walks the app in English: the Home Screen and the icon, the first launch's question, the shelf, *Noelia and Coco*'s cover, the story read aloud to its first ending, a "?" badge back to the fork and on to the other ending, back to the shelf, the parental gate, the parents area and its privacy policy in Safari, then Spanish and its shelf. The test waits for each page to be read, as a child would, and writes when each step starts and where each tap lands (`timeline.jsonl`).
+2. **Sound.** A simulator's recording has none, and the Mac has no loopback to record it. So the lane also streams the app's log (only its AudioQueue lines): AVAudioPlayer leaves an AudioQueue start and an immediate stop there for every clip, and `story walkthrough` lays each clip back in where it played, from the app's own files (copied from its data container), picking the clip by its length.
+3. **Layout.** `cd tools && uv run story walkthrough` (`storytool/walkthrough.py`, with ffmpeg) puts it together like the store screenshots: the first page's picture blurred and washed in cream, the screen in a phone on the left, each step's number and caption on the right, a dot where each tap lands, a title card before and an end card after (nothing to buy, no account, no ads, no tracking; the support and privacy pages), and the footer says it was recorded in the Simulator. The words are in `fastlane/walkthrough.json`: edit them there and run `story walkthrough` again, without recording.
+
+Where it goes: App Store Connect → the version → App Review Information → Notes, as a link anyone can open without signing in, or attached there, with the notes that say what the app is, how to use it and what it connects to. **Apple may ask for a recording "captured on a physical device, running the latest operating system"** (guideline 2.1, Information Needed; it asked Nim, 2026-11-21): this one is the Simulator's. For that, run the same test on a physical iPhone while it records its own screen (Control Center's Screen Recording, which keeps the narration) and send that recording as it is. Make the video again when the screens or the stories in production change.
+
 ## What still needs the stores' consoles
 
 - **Families / Kids:** Play's target audience (children: the app falls under the Families policy and the Teacher Approved program is optional) and App Store's Kids category with its age band. Both forbid third-party analytics and ads, which the app doesn't have.
@@ -98,6 +108,16 @@ Take them again when the screens change. A new language needs its headlines in `
 - **Listing:** in the repo and uploaded by the `listing` lanes ("The Play listing", "The App Store listing"), but the App Store's copyright, which is set in App Store Connect.
 - **The subscription:** not in v1, which sells nothing: don't add the plans to the App Store version's submission, deactivate them on Play, and declare the Kids category ([purchases.md](purchases.md), "Off in v1"). From the version that turns it on, the app sells every story two ways through RevenueCat: a monthly subscription or lifetime, a non-consumable paid once (built 2026-12-04, instead of a one-time purchase per story). The steps on both stores are in [purchases.md](purchases.md), "The plans on the stores". The first subscription and in-app purchase go to App Review with an app version, App Store Connect needs the Terms of Use (EULA) in the description or its EULA field, and Play lets you create subscriptions and one-time products only after a build with RevenueCat is on a track.
 - **Production access on Play:** a personal developer account created after November 2023 needs a closed test with at least 12 testers opted in for 14 days in a row before it can apply for production. Granted for Tale Time (2026-12-06).
+
+### App Store Connect's answers for v1
+
+Set on 2026-12-08 for version 1.0, with build 1.0 (6) attached and nothing submitted (most through the App Store Connect API, which the personal key can write):
+
+- **App information**: categories Books, then Education. Content rights: no third-party content. Age rating 4+, every question "none" or "no" but parental controls (the gate) and age assurance; **Made for Kids**, age band **5 and under**, which puts it in the Kids category (the stories are for 2 to 8: *Noelia and Coco* 2–5, the mountain 4–5, the squirrel 6–8).
+- **Pricing and availability**: free (base country United States), in all 175 countries and regions and new ones as they're added, as Nim.
+- **Version**: copyright "2026 Nico Guillén"; released automatically once approved.
+- **App Review information**: no sign-in; the contact is the developer, with tale-time-admin@proton.me; the notes are `fastlane/review_notes.txt` (what the app is and for whom, how to use it, its services, regions, third-party material: what guideline 2.1 asks); the attachment is the walkthrough video ("The App Review walkthrough" above). Update both in App Store Connect when the app or production's stories change.
+- **App Privacy**: "Data Not Collected". The API has no way to set or read it: it's done on the website, App Privacy → Get Started → "No, we do not collect data from this app" → Publish.
 
 ### Google Play Console's answers for v1
 

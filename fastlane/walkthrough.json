@@ -1,0 +1,32 @@
+{
+  "_comment": "The words of the App Review walkthrough video (docs/releases.md, \"The App Review walkthrough\"): `story walkthrough` puts each step's caption on screen from the moment iosAppUITests/ReviewWalkthrough.swift marks that step until the next one. Keep them true to what the recording shows and to production.",
+  "title": "Tale Time",
+  "subtitle": "App walkthrough",
+  "intro": {
+    "heading": "Tale Time",
+    "lines": ["App walkthrough for App Review", "Picture-book stories read aloud, where the child picks what happens next"]
+  },
+  "steps": {
+    "1": "Tale Time opens from the Home Screen. No account, no sign-up, no login.",
+    "2": "The first launch asks which language to read in: English, Spanish or German.",
+    "3": "The shelf. Every book in this version is free, and the shelf shows the books in the app's language.",
+    "4": "Tap a book: its cover shows the ages, the endings, the languages and the price. The narrator reads the title.",
+    "5": "Read: the book opens, and a narrator reads each page aloud while its words appear.",
+    "6": "Once a page is read, its corner folds up: tap it or drag it to turn the page.",
+    "7": "At a fork the child picks what happens next. The question and both choices are read aloud.",
+    "8": "The End. Each ending found turns from a “?” into its picture.",
+    "9": "Tapping a “?” goes back to the fork, where a gold arrow points the way to that ending.",
+    "10": "Every ending found: a button takes the child back to the shelf.",
+    "11": "“For grown-ups” opens a parental gate: a multiplication written in words.",
+    "12": "The grown-ups' area: the language, the text size, the progress and the downloaded stories.",
+    "13": "About Tale Time: how the stories are made, privacy, and the privacy policy, which opens in Safari.",
+    "14": "Switching to Spanish changes the app's words and the shelf: three stories are published in Spanish."
+  },
+  "outro": {
+    "heading": "Nothing to buy. No account, no ads, no tracking.",
+    "lines": [
+      "Every story in this version is free. Progress and settings stay on the device.",
+      "Support: tale-time-b537d.web.app/support  ·  Privacy: tale-time-b537d.web.app/privacy"
+    ]
+  }
+}

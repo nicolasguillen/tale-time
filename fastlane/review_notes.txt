@@ -1,0 +1,23 @@
+A walkthrough video is attached: this version's Release build, recorded in the iOS Simulator (iPhone 17 Pro, iOS 26.5), from the Home Screen through every feature below.
+
+No account or login is needed, and nothing is sold in this version: every story is free. There is no demo account.
+
+1. PURPOSE AND AUDIENCE
+Tale Time is a shelf of interactive picture books for children aged about 2 to 8. A narrator reads each page aloud while its words appear, and on some pages the child picks one of two picture cards to choose what happens next, so each book has several endings to find. It gives young children, including those who can't read yet, calm screen time that is read to them, with no ads, no purchases and nothing collected about them.
+
+2. HOW TO USE IT
+- First launch: pick the language to read in (English, Spanish or German).
+- Shelf: tap a book, then Read. Once a page is read, its corner folds up: tap it to turn the page. At a fork, tap a card. At the end, tap a "?" badge to go back toward an ending not found yet. The house button returns to the shelf.
+- "For grown-ups" (on the shelf) is behind a parental gate: a multiplication written in words (for example "four times six": type 24). Behind it: the language, text size, reset progress, delete downloaded stories, and About, with the privacy policy, which opens in Safari. Leaving the app happens only there.
+- Stories in this version: English has one ("Noelia and Coco"), German one, Spanish three. Pick Español in "For grown-ups" to see the Spanish shelf. "Noelia and Coco" is inside the app and works offline; the others download when opened. "En la montaña con Noelia" has no narration yet: its words appear at a reading pace.
+
+3. EXTERNAL SERVICES
+- Firebase Storage (Google): hosts the story catalog and the story files (text, pictures, narration), downloaded over HTTPS with no account, identifier or personal data.
+- Firebase Hosting (Google): the website with the privacy policy and the support page.
+The app has no analytics, advertising, tracking, crash reporting, login, payment or AI service, and no third-party analytics or advertising SDK: nothing about the child is collected or sent anywhere, as the Kids category requires. The stories, pictures and narration were made ahead of time with AI tools and reviewed by a person; nothing is generated in the app.
+
+4. REGIONS
+The app works the same in every region.
+
+5. REGULATED OR THIRD-PARTY MATERIAL
+Not applicable. The stories, characters, illustrations and narration are original to Tale Time. The Andika font is under the SIL Open Font License, included in the app.

@@ -246,6 +246,7 @@ fun OpeningCover(
                 },
             withTitle = opening.book.cover == null,
             crossfade = false,
+            swinging = true,
         )
     }
 }
