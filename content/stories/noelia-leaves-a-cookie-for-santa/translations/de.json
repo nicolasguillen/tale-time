@@ -1,0 +1,70 @@
+{
+  "language": "de",
+  "from": "es",
+  "status": "draft",
+  "pitch": "An Heiligabend macht Noelia einen Teller mit leckeren Schokokeksen fertig, und Coco hätte so gern auch einen, aber die sind für den Weihnachtsmann. Für die Rentiere holt sie drei Karotten aus dem Kühlschrank oder zwei rote Äpfel, setzt sich aufs Sofa und wartet auf den Weihnachtsmann, hört ganz weit weg ein Glöckchen, klingeling, klingeling, und schläft ein. Am Morgen sind nur noch Krümel da: ein Riesenhase? Spuren im Schnee oder ein goldenes Glöckchen unter dem Baum sagen, was jedes Kind schon weiß: Er war da.",
+  "tone": [
+    "sanft",
+    "zauberhaft"
+  ],
+  "cast": {
+    "noelia": {
+      "name": "Noelia",
+      "pronounce": "no-E-lja, drei Silben wie auf Spanisch, betont auf dem E; o und e getrennt, nie wie ö, also nie Nölia",
+      "personality": "Fröhlich, lieb und neugierig auf alles. Ihre lustige Schwäche: Ihre Fantasie ist schneller als sie. Bevor sie richtig hingeschaut hat, ist sie sich einer großen Antwort sicher (ein Riesenhase hat sie gegessen!), und die echte Antwort ist kleiner und noch wunderbarer. Heute Abend hätte sie auch gern einen Schokokeks, aber die sind für den Weihnachtsmann, und sie kann es kaum erwarten, bis er kommt.",
+      "refrain": "Komm, wir sehen nach, Coco!"
+    },
+    "coco": {
+      "name": "Coco",
+      "pronounce": "KO-ko, wie auf Spanisch: betont auf dem ersten o",
+      "personality": "Noelias kleiner weißer Hund, ein Junge, immer dicht hinter ihr: Noelia schaut, Coco schnuppert. Er spricht nicht: Er sagt alles mit einem \"Wau!\", einem \"schnüffel, schnüffel\", mit den Ohren und mit dem Schwanz. Er hätte so gern einen Schokokeks und schnuppert ganz neugierig an den Karotten oder Äpfeln für die Rentiere, aber er frisst nichts davon: \"Nein, Coco!\", sagt Noelia jedes Mal. Am Abend ist er schneeweiß, und am Morgen wacht er mit einem Stück Goldlametta am Ohr auf.",
+      "refrain": "Wau!"
+    },
+    "magnifying-glass": {
+      "name": "Noelias Lupe"
+    },
+    "cookie": {
+      "name": "die Schokokekse"
+    },
+    "plate": {
+      "name": "der Teller"
+    },
+    "carrot": {
+      "name": "die Karotten"
+    },
+    "apple": {
+      "name": "die Äpfel"
+    },
+    "bell": {
+      "name": "das Glöckchen"
+    }
+  },
+  "glossary": {
+    "Papá Noel": "der Weihnachtsmann",
+    "Nochebuena": "Heiligabend",
+    "¡Feliz Navidad!": "Frohe Weihnachten!",
+    "los renos": "die Rentiere",
+    "las galletas de chocolate": "die Schokokekse, dann: die Kekse",
+    "la nevera": "der Kühlschrank",
+    "el sofá": "das Sofa",
+    "la campanita": "das Glöckchen",
+    "tilín, tilín": "klingeling, klingeling",
+    "snif, snif": "schnüffel, schnüffel",
+    "las migas": "die Krümel",
+    "las huellas": "die Spuren",
+    "un conejo gigante": "ein Riesenhase",
+    "¡No, Coco!": "Nein, Coco!",
+    "¡Vamos a ver, Coco!": "Komm, wir sehen nach, Coco! (und: \"Coco\", sagt Noelia, \"komm, wir sehen nach!\")"
+  },
+  "moods": {
+    "p01-cookie": "gemütlich, verlockend, lustig",
+    "p02-reindeer": "nachdenklich, lustig, sanft",
+    "p03a-carrot": "verspielt, lustig, sanft",
+    "p03b-apple": "verspielt, lustig, sanft",
+    "p04-asleep": "schläfrig, gemütlich, leise",
+    "p05-crumbs": "überrascht, neugierig, hell",
+    "p06-look": "lustig, neugierig, staunend",
+    "e1-hoofprints": "fröhlich, staunend, zauberhaft",
+    "e2-bell": "fröhlich, zauberhaft, warm"
+  }
+}

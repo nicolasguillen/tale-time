@@ -1,0 +1,87 @@
+{
+  "id": "noelia-leaves-a-cookie-for-santa",
+  "version": 1,
+  "ageBand": "4-5",
+  "language": "en",
+  "translatedFrom": "es",
+  "title": "Waiting for Santa",
+  "cover": "cover",
+  "start": "p01-cookie",
+  "nodes": {
+    "p01-cookie": {
+      "text": "It's Christmas Eve! Noelia is getting a plate of yummy chocolate cookies ready. Coco runs over and wants to eat one. \"No, Coco! They're for Santa!\" Noelia tells him.",
+      "image": "p01-cookie",
+      "next": "p02-reindeer"
+    },
+    "p02-reindeer": {
+      "text": "Noelia asks Coco, \"What about the reindeer? What should we leave for them? Carrots or apples?\"",
+      "image": "p02-reindeer",
+      "question": "What does Noelia leave for the reindeer: carrots, or apples?",
+      "options": [
+        {
+          "label": "Carrots",
+          "image": "p02-reindeer-a",
+          "target": "p03a-carrot"
+        },
+        {
+          "label": "Apples",
+          "image": "p02-reindeer-b",
+          "target": "p03b-apple"
+        }
+      ]
+    },
+    "p03a-carrot": {
+      "text": "\"Carrots!\" Noelia shouts happily, bringing three carrots from the fridge. Coco wags his little tail and sniffs them: sniff, sniff. \"No, Coco! They're for the reindeer,\" Noelia tells him.",
+      "image": "p03a-carrot",
+      "next": "p04-asleep"
+    },
+    "p03b-apple": {
+      "text": "Apples! Noelia runs to the table and picks two beautiful red apples. She puts them next to the cookies. Coco touches them with his nose. \"No, Coco! They're for the reindeer,\" Noelia tells him.",
+      "image": "p03b-apple",
+      "next": "p04-asleep"
+    },
+    "p04-asleep": {
+      "text": "Night is falling, and Noelia sits on the sofa to wait for Santa. She waits and waits… She hears a little bell far away… Jingle, jingle… and she falls asleep.",
+      "image": "p04-asleep",
+      "next": "p05-crumbs"
+    },
+    "p05-crumbs": {
+      "text": "The next morning, Noelia runs to the plate. \"Merry Christmas!\" she says happily. \"There are only crumbs! Who could have eaten the cookies? Let's find out, Coco!\"",
+      "image": "p05-crumbs",
+      "next": "p06-look"
+    },
+    "p06-look": {
+      "text": "\"Did a giant rabbit eat the cookies?\" Noelia wonders. Coco sniffs: sniff, sniff. \"Coco,\" says Noelia, \"let's find out! Which way should we go? To the window? To the tree?\"",
+      "image": "p06-look",
+      "question": "Where does Noelia look: out the window, or under the tree?",
+      "options": [
+        {
+          "label": "Out the window",
+          "image": "p06-look-a",
+          "target": "e1-hoofprints"
+        },
+        {
+          "label": "Under the tree",
+          "image": "p06-look-b",
+          "target": "e2-bell"
+        }
+      ]
+    },
+    "e1-hoofprints": {
+      "text": "They run to the window. \"Footprints in the snow! Are they rabbit prints? Nooo!! They're reindeer prints!!! Santa came! Merry Christmas, Coco!\"",
+      "image": "e1-hoofprints",
+      "ending": {
+        "kind": "happy",
+        "title": "Footprints in the Snow"
+      }
+    },
+    "e2-bell": {
+      "text": "Together they go to look under the tree. They look and look… There's a beautiful little golden bell under the tree! Jingle, jingle, Noelia rings it: \"It's Santa's! He came for his cookies with his reindeer! Merry Christmas, Coco!\"",
+      "image": "e2-bell",
+      "ending": {
+        "kind": "best",
+        "title": "The Little Bell"
+      }
+    }
+  }
+}

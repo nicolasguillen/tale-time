@@ -1,0 +1,87 @@
+{
+  "id": "noelia-leaves-a-cookie-for-santa",
+  "version": 1,
+  "ageBand": "4-5",
+  "language": "de",
+  "translatedFrom": "es",
+  "title": "Warten auf den Weihnachtsmann",
+  "cover": "cover",
+  "start": "p01-cookie",
+  "nodes": {
+    "p01-cookie": {
+      "text": "Heute ist Heiligabend! Noelia macht einen Teller mit leckeren Schokokeksen fertig. Coco kommt angelaufen und will einen essen. \"Nein, Coco! Die sind für den Weihnachtsmann!\", sagt Noelia.",
+      "image": "p01-cookie",
+      "next": "p02-reindeer"
+    },
+    "p02-reindeer": {
+      "text": "Noelia fragt Coco: \"Und die Rentiere? Was legen wir für sie hin? Karotten oder Äpfel?\"",
+      "image": "p02-reindeer",
+      "question": "Was legt Noelia für die Rentiere hin: Karotten oder Äpfel?",
+      "options": [
+        {
+          "label": "Karotten",
+          "image": "p02-reindeer-a",
+          "target": "p03a-carrot"
+        },
+        {
+          "label": "Äpfel",
+          "image": "p02-reindeer-b",
+          "target": "p03b-apple"
+        }
+      ]
+    },
+    "p03a-carrot": {
+      "text": "\"Karotten!\", ruft Noelia fröhlich und bringt drei Karotten aus dem Kühlschrank. Coco wedelt mit dem Schwänzchen und schnuppert daran: schnüffel, schnüffel. \"Nein, Coco! Die sind für die Rentiere\", sagt Noelia.",
+      "image": "p03a-carrot",
+      "next": "p04-asleep"
+    },
+    "p03b-apple": {
+      "text": "Äpfel! Noelia läuft zum Tisch und sucht zwei schöne rote Äpfel aus. Sie legt sie neben die Kekse. Coco stupst sie mit der Nase an. \"Nein, Coco! Die sind für die Rentiere\", sagt Noelia.",
+      "image": "p03b-apple",
+      "next": "p04-asleep"
+    },
+    "p04-asleep": {
+      "text": "Es wird dunkel, und Noelia setzt sich aufs Sofa und wartet auf den Weihnachtsmann. Sie wartet und wartet… Da hört sie ein Glöckchen, ganz weit weg… Klingeling, klingeling… und sie schläft ein.",
+      "image": "p04-asleep",
+      "next": "p05-crumbs"
+    },
+    "p05-crumbs": {
+      "text": "Am nächsten Morgen: \"Frohe Weihnachten!\", ruft Noelia fröhlich und läuft zum Teller. \"Da sind nur noch Krümel! Wer hat die Kekse wohl aufgegessen? Komm, wir sehen nach, Coco!\"",
+      "image": "p05-crumbs",
+      "next": "p06-look"
+    },
+    "p06-look": {
+      "text": "\"Hat ein Riesenhase die Kekse gegessen?\", denkt Noelia. Coco schnuppert: schnüffel, schnüffel. \"Coco\", sagt Noelia, \"komm, wir sehen nach! Wohin gehen wir? Zum Fenster? Zum Baum?\"",
+      "image": "p06-look",
+      "question": "Wo schaut Noelia nach: aus dem Fenster oder unter dem Baum?",
+      "options": [
+        {
+          "label": "Aus dem Fenster",
+          "image": "p06-look-a",
+          "target": "e1-hoofprints"
+        },
+        {
+          "label": "Unter dem Baum",
+          "image": "p06-look-b",
+          "target": "e2-bell"
+        }
+      ]
+    },
+    "e1-hoofprints": {
+      "text": "Sie laufen zum Fenster. \"Spuren im Schnee! Sind die von einem Hasen? Neeein!! Die sind von Rentieren!!! Der Weihnachtsmann war da! Frohe Weihnachten, Coco!\"",
+      "image": "e1-hoofprints",
+      "ending": {
+        "kind": "happy",
+        "title": "Spuren im Schnee"
+      }
+    },
+    "e2-bell": {
+      "text": "Zusammen schauen sie unter dem Baum nach. Sie schauen und schauen… Da liegt ja ein schönes goldenes Glöckchen! Noelia lässt es klingen: klingeling, klingeling! \"Das ist vom Weihnachtsmann! Er ist mit seinen Rentieren gekommen und hat seine Kekse geholt! Frohe Weihnachten, Coco!\"",
+      "image": "e2-bell",
+      "ending": {
+        "kind": "best",
+        "title": "Das Glöckchen"
+      }
+    }
+  }
+}

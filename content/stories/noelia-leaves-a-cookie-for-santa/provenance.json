@@ -189,6 +189,32 @@
         "p06-look-a"
       ],
       "notes": "Corrections the user asked for, each a narrow edit of the delivered take by Codex (gpt-6.2-astra, medium reasoning) with its built-in image tool, two takes each: cover, the window's lower panes removed so Noelia and Coco show from the chest up, her fingers and his paws on the inside of the bottom frame, behind the glass (shot updated); p03a-carrot, her arm on the left joined to the hand holding the carrots (a second try: both arms straight up, the sleeves unbroken to the cuffs at the wrists); p06-look, Noelia looking down at Coco (shot updated); p06-look-a, the bushes floating in the upper panes removed, only sky there. Scaled proportionally as before."
+    },
+    {
+      "step": "translate",
+      "prompt": "translate@4",
+      "craft": [
+        "values@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-08",
+      "language": "en",
+      "notes": "The user asked for the story in English, from the approved Spanish: story/en.json, the bible's title 'Waiting for Santa', translations/en.json (draft). Papá Noel is Santa; Noelia's refrain 'Let's find out, Coco!' as in Noelia and Coco; tilín, tilín → jingle, jingle. Native read-through pending."
+    },
+    {
+      "step": "translate",
+      "prompt": "translate@4",
+      "craft": [
+        "values@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-08",
+      "language": "de",
+      "notes": "The user asked for the story in German, from the approved Spanish: story/de.json, the bible's title 'Warten auf den Weihnachtsmann', translations/de.json (draft). Papá Noel is der Weihnachtsmann; Noelia's refrain 'Komm, wir sehen nach, Coco!' as in Noelia und Coco; tilín, tilín → klingeling. Native read-through pending."
     }
   ]
 }

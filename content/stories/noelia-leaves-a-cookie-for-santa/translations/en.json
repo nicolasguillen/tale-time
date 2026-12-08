@@ -1,0 +1,70 @@
+{
+  "language": "en",
+  "from": "es",
+  "status": "draft",
+  "pitch": "On Christmas Eve, Noelia gets a plate of yummy chocolate cookies ready, and Coco would love one too, but they're for Santa. For the reindeer she brings three carrots from the fridge or two red apples, sits on the sofa to wait for Santa, hears a little bell far away, jingle, jingle, and falls asleep. In the morning there are only crumbs: a giant rabbit? Footprints in the snow, or a little golden bell under the tree, say what every child already knows: he came.",
+  "tone": [
+    "gentle",
+    "magical"
+  ],
+  "cast": {
+    "noelia": {
+      "name": "Noelia",
+      "pronounce": "noh-EH-lyah: three syllables, the Spanish way, stressed on EH; never noh-eh-LEE-ah",
+      "personality": "Cheerful, kind and curious about everything. Her funny flaw: her imagination runs ahead of her, so she's sure of a big answer before she's looked properly (a giant rabbit ate them!), and the real answer is smaller and more wonderful. Tonight she'd love a chocolate cookie too, but they're for Santa, and she can hardly wait for him.",
+      "refrain": "Let's find out, Coco!"
+    },
+    "coco": {
+      "name": "Coco",
+      "pronounce": "KOH-koh, the Spanish way: two short, round o's, stressed on the first",
+      "personality": "Noelia's little white dog, a boy, always at her heels: Noelia looks, Coco sniffs. He doesn't talk: he says everything with a \"Woof!\", a \"sniff, sniff\", his ears and his tail. He'd love a chocolate cookie, and he sniffs the reindeer's carrots or apples with great interest, but he eats nothing: \"No, Coco!\" Noelia tells him every time. He starts the evening snow-white and wakes up with a strand of gold tinsel on one ear.",
+      "refrain": "Woof!"
+    },
+    "magnifying-glass": {
+      "name": "Noelia's magnifying glass"
+    },
+    "cookie": {
+      "name": "the chocolate cookies"
+    },
+    "plate": {
+      "name": "the plate"
+    },
+    "carrot": {
+      "name": "the carrots"
+    },
+    "apple": {
+      "name": "the apples"
+    },
+    "bell": {
+      "name": "the little bell"
+    }
+  },
+  "glossary": {
+    "Papá Noel": "Santa",
+    "Nochebuena": "Christmas Eve",
+    "¡Feliz Navidad!": "Merry Christmas!",
+    "los renos": "the reindeer",
+    "las galletas de chocolate": "the chocolate cookies, then: the cookies",
+    "la nevera": "the fridge",
+    "el sofá": "the sofa",
+    "la campanita": "the little bell",
+    "tilín, tilín": "jingle, jingle",
+    "snif, snif": "sniff, sniff",
+    "las migas": "crumbs",
+    "las huellas": "footprints; rabbit prints, reindeer prints",
+    "un conejo gigante": "a giant rabbit",
+    "¡No, Coco!": "No, Coco!",
+    "¡Vamos a ver, Coco!": "Let's find out, Coco! (and \"Coco,\" says Noelia, \"let's find out!\")"
+  },
+  "moods": {
+    "p01-cookie": "cozy, tempting, funny",
+    "p02-reindeer": "thoughtful, funny, gentle",
+    "p03a-carrot": "playful, funny, gentle",
+    "p03b-apple": "playful, funny, gentle",
+    "p04-asleep": "sleepy, cozy, hushed",
+    "p05-crumbs": "surprised, curious, bright",
+    "p06-look": "funny, curious, wondering",
+    "e1-hoofprints": "joyful, amazed, magical",
+    "e2-bell": "joyful, magical, warm"
+  }
+}

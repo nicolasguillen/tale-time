@@ -73,3 +73,59 @@ Added to `outline.md` (version 8), and to `story check`:
 - [ ] Decide the seven points above.
 - [ ] Look at the image requests (`content/stories/noelia-leaves-a-cookie-for-santa/REQUESTED_ASSETS.md`): chocolate cookies, three carrots, two apples.
 - [ ] Then approve on the studio, and I'll translate it into English and German (step 6).
+
+## Translation: American English (en)
+
+**Status:** draft, translated from the approved Spanish on 2026-12-08 (`translate@4`). Waiting for a native speaker to read every path in English. Its narration waits for that.
+
+**The numbers:** 16–39 words per page, 256 in all (Spanish: 15–37, 243). p02 is 16 words, under Avanzado's 20, like the Spanish (a warning only).
+
+**Names:**
+- Kept: **Noelia** (noh-EH-lyah, never noh-eh-LEE-ah) and **Coco** (KOH-koh), with the same pronunciation hints as *Noelia and Coco*.
+- Adapted: Papá Noel → **Santa**, the word American children use (a role takes the language's own word).
+- Title: ***Waiting for Santa***. Ending titles: *Footprints in the Snow*, *The Little Bell*.
+
+**Refrains and sound words:**
+- Noelia: **"Let's find out, Coco!"** (p05), and on p06 "Coco," says Noelia, "let's find out!". It's how she says "¡Vamos a ver!" in *Noelia and Coco*'s English.
+- The running joke: **"No, Coco!"** on p01, p03a and p03b, the same each time ("No, Coco! They're for the reindeer").
+- tilín, tilín → ***jingle, jingle*** (p04, e2); snif, snif → *sniff, sniff*; ¡¡Nooo!! → *Nooo!!*, with Sandra's doubled and tripled marks kept.
+
+**Judgment calls:**
+1. **p02 puts Noelia's question in quotes.** The Spanish has none ("Noelia le pregunta a Coco. ¿Y para los renos?…"); in English it read like the narrator asking.
+2. **"Who could have eaten the cookies?"** (p05). The Spanish "las" is clear, but "them" right after "only crumbs" sounded like the crumbs. p06 then asks "Did a giant rabbit eat the cookies?": the repeat is on purpose.
+3. **"Footprints… rabbit prints… reindeer prints"** (e1) for "huellas… de conejo… de renos".
+4. **"Noelia shouts happily"** (p03a) for "exclama Noelia feliz": "cries" could sound like crying.
+
+**Your read-through (English):**
+- [ ] Read the 2 covering paths in English (`uv run story paths noelia-leaves-a-cookie-for-santa --lang en`, from `tools/`), or on the studio
+- [ ] Decide the points above
+- [ ] Approve on the studio (recorded by `uv run story approvals apply`), or give notes in plain words
+
+## Translation: German (de)
+
+**Status:** draft, translated from the approved Spanish on 2026-12-08 (`translate@4`). Waiting for a native speaker to read every path in German. Its narration waits for that.
+
+**The numbers:** 15–42 words per page, 258 in all (Spanish: 15–37, 243). p02 is 15 words, like the Spanish (a warning only). The longest words are *Weihnachtsmann* (14 letters) and *Heiligabend*; *Schokoladenkekse* became *Schokokekse*.
+
+**Names:**
+- Kept: **Noelia** (no-E-lja, never Nölia) and **Coco** (KO-ko), with the same pronunciation hints as *Noelia und Coco*.
+- Adapted: Papá Noel → **der Weihnachtsmann**, the one with the reindeer and the sleigh.
+- Title: ***Warten auf den Weihnachtsmann***. Ending titles: *Spuren im Schnee*, *Das Glöckchen*.
+
+**Refrains and sound words:**
+- Noelia: **"Komm, wir sehen nach, Coco!"** (p05), and on p06 "Coco", sagt Noelia, "komm, wir sehen nach!". It's her "Komm, wir sehen nach!" from *Noelia und Coco*.
+- The running joke: **"Nein, Coco!"** on p01, p03a and p03b ("Nein, Coco! Die sind für die Rentiere").
+- tilín, tilín → ***klingeling, klingeling*** (p04, e2); snif, snif → *schnüffel, schnüffel*; ¡¡Nooo!! → *Neeein!!*.
+
+**Judgment calls:**
+1. **Weihnachtsmann, not Christkind.** In many German families, the south above all, the Christkind brings the presents, but it has no reindeer and eats no cookies; the Weihnachtsmann is known all over Germany.
+2. **Cookies left out for him** aren't a German custom. The story shows it plainly, so I kept it as it is.
+3. **Christmas morning.** German children usually get their presents on Heiligabend evening (the Bescherung). Here everything happens overnight and is found on the morning of the 25th, "Frohe Weihnachten!" included, as in the Spanish.
+4. **Riesenhase** (p06) and **Hase** (e1) for "conejo": what children say, rather than *Kaninchen*.
+5. **Karotten**, not *Möhren*: both are understood everywhere, and *Karotten* is the more common word across Germany.
+6. **p02 puts Noelia's question in quotes**, and **p05 names the cookies** ("Wer hat die Kekse wohl aufgegessen?"), as in English.
+
+**Your read-through (German):**
+- [ ] Read the 2 covering paths in German (`uv run story paths noelia-leaves-a-cookie-for-santa --lang de`, from `tools/`), or on the studio
+- [ ] Decide the points above
+- [ ] Approve on the studio (recorded by `uv run story approvals apply`), or give notes in plain words
