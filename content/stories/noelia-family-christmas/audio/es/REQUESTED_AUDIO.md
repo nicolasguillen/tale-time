@@ -15,7 +15,7 @@ It's Christmas Eve, and tonight the whole family is coming, so Noelia, Mamá and
 - **Carpeta:** `content/stories/noelia-family-christmas/audio/es/`
 - **Ritmo:** unas 110 palabras por minuto (de 2 a 3 años).
 - **Tono:** warm, playful.
-- **Guion:** 10 clips, 119 palabras, 691 caracteres, unos 73 s en total.
+- **Guion:** 10 clips, 167 palabras, 964 caracteres, unos 2 min en total.
 
 ## Voz: Voz cálida de cuentacuentos (propuesta, aún sin aprobar)
 
@@ -82,33 +82,33 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/p01-christmas-eve.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito.
-- **Duración:** 14 palabras, unos 8 s.
+- **Duración:** 16 palabras, unos 10 s.
 - **Guion:**
 
-> ¡Es Nochebuena! Esta noche viene la familia. Noelia, Mamá y Coco preparan la casa.
+> ¡Es Nochebuena! Esta noche viene la familia a cenar. Noelia, Mamá y Coco preparan la casa.
 
 ### ⬜ `p02-box`: Página (antes de elegir)
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente.
-- **Duración:** 18 palabras, unos 11 s.
+- **Duración:** 24 palabras, unos 14 s.
 - **Guion:**
 
-> Mamá trae una caja. "¿Qué será? ¡Vamos a ver!", dice Noelia. ¡Una guirnalda verde y una estrella dorada!
+> Mamá trae una caja con adornos navideños. "¿Qué habrá? ¡Vamos a ver, Coco!", dice Noelia. "¡Mira, Coco: una guirnalda verde y una estrella dorada!"
 
 ### ⬜ `p02-box-q`: Pregunta
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box-q.wav` (o `.flac` / `.m4a`)
 - **Indicación:** Una pregunta de verdad, abierta, para el niño o la niña: cálida y curiosa. No te inclines por ninguna de las dos opciones. Las dos opciones: "Guirnalda verde" o "Estrella dorada".
-- **Duración:** 10 palabras, unos 6 s.
+- **Duración:** 7 palabras, unos 5 s.
 - **Guion:**
 
-> ¿Qué pone Noelia: la guirnalda verde, o la estrella dorada?
+> ¿Qué ponemos: la guirnalda o la estrella?
 
 ### ⬜ `p02-box-a`: Opción
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box-a.wav` (o `.flac` / `.m4a`)
-- **Indicación:** La etiqueta de una tarjeta de opción, como si leyeras un botón en voz alta: corta y luminosa. Lee las dos etiquetas de una misma pregunta de la misma manera. Opción A de *¿Qué pone Noelia: la guirnalda verde, o la estrella dorada?* La otra opción: "Estrella dorada".
+- **Indicación:** La etiqueta de una tarjeta de opción, como si leyeras un botón en voz alta: corta y luminosa. Lee las dos etiquetas de una misma pregunta de la misma manera. Opción A de *¿Qué ponemos: la guirnalda o la estrella?* La otra opción: "Estrella dorada".
 - **Duración:** 2 palabras, unos 2 s.
 - **Guion:**
 
@@ -117,7 +117,7 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 ### ⬜ `p02-box-b`: Opción
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box-b.wav` (o `.flac` / `.m4a`)
-- **Indicación:** La etiqueta de una tarjeta de opción, como si leyeras un botón en voz alta: corta y luminosa. Lee las dos etiquetas de una misma pregunta de la misma manera. Opción B de *¿Qué pone Noelia: la guirnalda verde, o la estrella dorada?* La otra opción: "Guirnalda verde".
+- **Indicación:** La etiqueta de una tarjeta de opción, como si leyeras un botón en voz alta: corta y luminosa. Lee las dos etiquetas de una misma pregunta de la misma manera. Opción B de *¿Qué ponemos: la guirnalda o la estrella?* La otra opción: "Guirnalda verde".
 - **Duración:** 2 palabras, unos 2 s.
 - **Guion:**
 
@@ -127,34 +127,34 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/p03a-garland.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito.
-- **Duración:** 16 palabras, unos 10 s.
+- **Duración:** 19 palabras, unos 11 s.
 - **Guion:**
 
-> Noelia y Mamá cuelgan la guirnalda. ¡Guau! Coco quiere jugar. Da vueltas, y vueltas, y vueltas…
+> Noelia y Mamá cuelgan la guirnalda. ¡Guau! Coco quiere jugar con la guirnalda. Da vueltas, y vueltas, y vueltas…
 
 ### ⬜ `p03b-star`: Página
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/p03b-star.wav` (o `.flac` / `.m4a`)
 - **Indicación:** El texto de la página, tal como está escrito.
-- **Duración:** 19 palabras, unos 11 s.
+- **Duración:** 20 palabras, unos 12 s.
 - **Guion:**
 
-> Ya es de noche. Noelia pone la estrella en la ventana. Mamá prende la luz: ¡clic! ¡La estrella brilla!
+> Ya es de noche. Noelia pone la estrella dorada en la ventana. Mamá prende la luz: ¡clic! ¡La estrella brilla!
 
 ### ⬜ `e1-little-tree`: Página (un final)
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/e1-little-tree.wav` (o `.flac` / `.m4a`)
 - **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta.
-- **Duración:** 18 palabras, unos 11 s.
+- **Duración:** 35 palabras, unos 20 s.
 - **Guion:**
 
-> ¡Coco es un arbolito de Navidad! ¡Din, don! ¿Quién será? ¡Es la familia! Todos se ríen con Coco.
+> "Mira, Mamá: ¡Coco es un arbolito de Navidad!", se ríe Noelia. Suena el timbre: ¡din, don! ¿Quién será? ¡Es la familia! ¡Todos entran y se ríen al ver a Coco hecho un arbolito de Navidad!
 
 ### ⬜ `e2-star`: Página (un final)
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/e2-star.wav` (o `.flac` / `.m4a`)
 - **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta.
-- **Duración:** 17 palabras, unos 10 s.
+- **Duración:** 39 palabras, unos 22 s.
 - **Guion:**
 
-> ¡Din, don! ¿Quién será? ¡Es la familia! "¡Vimos tu estrella!", dice la abuela. ¡Un abrazo grande, grande!
+> ¡Din, don!, escucha Noelia. "¿Quién será? ¡Es la familia!", dice. "¡Vimos tu hermosa estrella de Navidad!", sonríe la abuela, feliz. ¡Noelia corre y le da un enorme abrazo a su abuela! ¡Qué noche especial van a pasar todos juntos!

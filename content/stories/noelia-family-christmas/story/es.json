@@ -8,14 +8,14 @@
   "start": "p01-christmas-eve",
   "nodes": {
     "p01-christmas-eve": {
-      "text": "¡Es Nochebuena! Esta noche viene la familia. Noelia, Mamá y Coco preparan la casa.",
+      "text": "¡Es Nochebuena! Esta noche viene la familia a cenar. Noelia, Mamá y Coco preparan la casa.",
       "image": "p01-christmas-eve",
       "next": "p02-box"
     },
     "p02-box": {
-      "text": "Mamá trae una caja. \"¿Qué será? ¡Vamos a ver!\", dice Noelia. ¡Una guirnalda verde y una estrella dorada!",
+      "text": "Mamá trae una caja con adornos navideños. \"¿Qué habrá? ¡Vamos a ver, Coco!\", dice Noelia. \"¡Mira, Coco: una guirnalda verde y una estrella dorada!\"",
       "image": "p02-box",
-      "question": "¿Qué pone Noelia: la guirnalda verde, o la estrella dorada?",
+      "question": "¿Qué ponemos: la guirnalda o la estrella?",
       "options": [
         {
           "label": "Guirnalda verde",
@@ -30,17 +30,17 @@
       ]
     },
     "p03a-garland": {
-      "text": "Noelia y Mamá cuelgan la guirnalda. ¡Guau! Coco quiere jugar. Da vueltas, y vueltas, y vueltas…",
+      "text": "Noelia y Mamá cuelgan la guirnalda. ¡Guau! Coco quiere jugar con la guirnalda. Da vueltas, y vueltas, y vueltas…",
       "image": "p03a-garland",
       "next": "e1-little-tree"
     },
     "p03b-star": {
-      "text": "Ya es de noche. Noelia pone la estrella en la ventana. Mamá prende la luz: ¡clic! ¡La estrella brilla!",
+      "text": "Ya es de noche. Noelia pone la estrella dorada en la ventana. Mamá prende la luz: ¡clic! ¡La estrella brilla!",
       "image": "p03b-star",
       "next": "e2-star"
     },
     "e1-little-tree": {
-      "text": "¡Coco es un arbolito de Navidad! ¡Din, don! ¿Quién será? ¡Es la familia! Todos se ríen con Coco.",
+      "text": "\"Mira, Mamá: ¡Coco es un arbolito de Navidad!\", se ríe Noelia. Suena el timbre: ¡din, don! ¿Quién será? ¡Es la familia! ¡Todos entran y se ríen al ver a Coco hecho un arbolito de Navidad!",
       "image": "e1-little-tree",
       "ending": {
         "kind": "happy",
@@ -48,7 +48,7 @@
       }
     },
     "e2-star": {
-      "text": "¡Din, don! ¿Quién será? ¡Es la familia! \"¡Vimos tu estrella!\", dice la abuela. ¡Un abrazo grande, grande!",
+      "text": "¡Din, don!, escucha Noelia. \"¿Quién será? ¡Es la familia!\", dice. \"¡Vimos tu hermosa estrella de Navidad!\", sonríe la abuela, feliz. ¡Noelia corre y le da un enorme abrazo a su abuela! ¡Qué noche especial van a pasar todos juntos!",
       "image": "e2-star",
       "ending": {
         "kind": "best",

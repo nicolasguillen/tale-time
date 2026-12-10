@@ -1,10 +1,10 @@
 {
   "story": "noelia-family-christmas",
   "start": "p01-christmas-eve",
-  "note": "Del árbol que dibujó Sandra en el estudio (la idea Navidad en familia): 6 páginas, una elección y dos finales, Principiante. Un querer-intentar-conseguir corto, todo en la entrada de la casa: es Nochebuena, esta noche viene la familia y Noelia, Mamá y Coco preparan la casa. Mamá trae una caja (\"¿Qué será? ¡Vamos a ver!\"): una guirnalda verde o una estrella dorada. Con la guirnalda, Coco quiere jugar, da vueltas y vueltas y queda envuelto como un arbolito de Navidad: llega la familia y todos se ríen con él (feliz). Con la estrella, Noelia la pone en la ventana, Mamá prende la luz y la estrella brilla en la noche: la familia la vio desde afuera, y llega un abrazo grande (el mejor). Los dos finales empiezan igual: \"¡Din, don! ¿Quién será? ¡Es la familia!\". Sin uniones: con una sola elección y dos finales no hay dónde juntar los caminos. La luz va de la tarde dorada al anochecer y a la noche estrellada, siempre dentro de casa.",
+  "note": "Del árbol que dibujó Sandra en el estudio (la idea Navidad en familia): 6 páginas, una elección y dos finales, Principiante. Un querer-intentar-conseguir corto, todo en la entrada de la casa: es Nochebuena, esta noche viene la familia y Noelia, Mamá y Coco preparan la casa. Mamá trae una caja con adornos navideños (\"¿Qué habrá? ¡Vamos a ver, Coco!\"): una guirnalda verde o una estrella dorada. Con la guirnalda, Coco quiere jugar, da vueltas y vueltas y queda envuelto como un arbolito de Navidad: llega la familia y todos se ríen con él (feliz). Con la estrella, Noelia la pone en la ventana, Mamá prende la luz y la estrella brilla en la noche: la familia la vio desde afuera, y llega un abrazo grande (el mejor). Los dos finales llegan al timbre igual: \"¡Din, don! ¿Quién será? ¡Es la familia!\". Sin uniones: con una sola elección y dos finales no hay dónde juntar los caminos. La luz va de la tarde dorada al anochecer y a la noche estrellada, siempre dentro de casa.",
   "nodes": {
     "p01-christmas-eve": {
-      "beat": "Gancho: ¡es Nochebuena! Esta noche viene la familia, y Noelia, Mamá y Coco preparan la casa.",
+      "beat": "Gancho: ¡es Nochebuena! Esta noche viene la familia a cenar, y Noelia, Mamá y Coco preparan la casa.",
       "next": "p02-box",
       "visual": {
         "time": "Christmas Eve afternoon: warm golden sunlight through the tall window, falling in soft squares on the tiles",
@@ -22,8 +22,8 @@
       }
     },
     "p02-box": {
-      "beat": "Mamá trae una caja. —¿Qué será? ¡Vamos a ver!, dice Noelia. Dentro: una guirnalda verde y una estrella dorada. ¿Cuál pone?",
-      "question": "¿Qué pone Noelia: la guirnalda verde, o la estrella dorada?",
+      "beat": "Mamá trae una caja con adornos navideños. —¿Qué habrá? ¡Vamos a ver, Coco!, dice Noelia. Dentro: una guirnalda verde y una estrella dorada. ¿Qué ponen?",
+      "question": "¿Qué ponemos: la guirnalda o la estrella?",
       "options": [
         {
           "label": "Guirnalda verde",
@@ -54,7 +54,7 @@
       }
     },
     "p03a-garland": {
-      "beat": "Noelia y Mamá cuelgan la guirnalda en la puerta. ¡Guau! Coco quiere jugar: da vueltas, y vueltas, y vueltas… (vuelta de página).",
+      "beat": "Noelia y Mamá cuelgan la guirnalda en la puerta. ¡Guau! Coco quiere jugar con la guirnalda: da vueltas, y vueltas, y vueltas… (vuelta de página).",
       "next": "e1-little-tree",
       "visual": {
         "time": "dusk: the sky deep blue-violet in the window, the wall lamp glowing warm",
@@ -74,7 +74,7 @@
       }
     },
     "p03b-star": {
-      "beat": "Ya es de noche. Noelia pone la estrella en la ventana, Mamá prende la luz: ¡clic! ¡La estrella brilla!",
+      "beat": "Ya es de noche. Noelia pone la estrella dorada en la ventana, Mamá prende la luz: ¡clic! ¡La estrella brilla!",
       "next": "e2-star",
       "visual": {
         "time": "nightfall: deep-blue sky and the first stars in the window; the wall lamp just switched on, warm light filling the hall",
@@ -94,7 +94,7 @@
       }
     },
     "e1-little-tree": {
-      "beat": "¡Coco es un arbolito de Navidad! ¡Din, don! ¿Quién será? ¡Es la familia! Celebración: todos se ríen con Coco.",
+      "beat": "—Mira, Mamá: ¡Coco es un arbolito de Navidad!, se ríe Noelia. Suena el timbre: ¡din, don! ¿Quién será? ¡Es la familia! Celebración: todos entran y se ríen al ver a Coco.",
       "ending": {
         "kind": "happy",
         "title": "Coco, el arbolito"
@@ -117,7 +117,7 @@
       }
     },
     "e2-star": {
-      "beat": "¡Din, don! ¿Quién será? ¡Es la familia! —¡Vimos tu estrella!, dice la abuela. Celebración y círculo: un abrazo grande, grande.",
+      "beat": "¡Din, don! ¿Quién será? ¡Es la familia! —¡Vimos tu hermosa estrella de Navidad!, sonríe la abuela. Celebración y círculo: Noelia corre a darle un enorme abrazo, y qué noche especial van a pasar todos juntos.",
       "ending": {
         "kind": "best",
         "title": "La estrella en la ventana"

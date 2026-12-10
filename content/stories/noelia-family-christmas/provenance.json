@@ -52,6 +52,19 @@
       "via": "claude-code",
       "date": "2026-12-08",
       "notes": "Editor pass and review.md: p03b reordered so '¡La estrella brilla!' can't be heard as the lamp. Eight judgment calls listed (the length under Principiante's range, the tinsel and Coco, the new place, a second Christmas Eve story, the family without Papá). outline.md version 9: a single-fork story is the exception to 'never a pure binary tree'."
+    },
+    {
+      "step": "text",
+      "prompt": "text@9",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@5"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-10",
+      "notes": "Revision: the user asked to act on Sandra Marisa Bigé's six studio notes (2026-12-09), her own words for every page. Applied word for word with the punctuation fixed; e2's second 'Noelia' dropped ('dice'), and 'primero' left out of the question (each path puts up only one decoration). p02, e1 and e2 went over Principiante's 20 words a page: the user kept the category and raised its limit to 5-45 (budgets.py, ages.md version 5). Outline beats and the bible's refrain rule follow the text; structure unchanged; review.md updated."
     }
   ]
 }

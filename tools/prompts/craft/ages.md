@@ -1,6 +1,6 @@
 # Age guidelines
 
-version: 4
+version: 5
 
 What children in each category can follow, feel and enjoy. Used by every writing step. The size budgets themselves (words per page, pages, forks, endings) live in `tools/storytool/budgets.py` and docs/story-format.md, and `story check` enforces them.
 
@@ -16,8 +16,8 @@ Adapted from the kids-book-writer skill ([jamesrochabrun/skills](https://github.
 | | Principiante (2–3) | Avanzado (4–5) | Muy avanzado (6–8) |
 |---|---|---|---|
 | Listens like (the skill's ages) | 2–3 | 3–4 and 4–5 | 5–6, 6–7 and 7–8 |
-| Words per page (budget) | 5–20 | 20–50 | 50–100 |
-| Words per play-through (from the budget) | about 25–140 | about 120–500 | about 400–1,400 |
+| Words per page (budget) | 5–45 | 20–50 | 50–100 |
+| Words per play-through (from the budget) | about 25–315 | about 120–500 | about 400–1,400 |
 | Different words in the whole story | 40–120 | 100–300 | 300–600 |
 | Words per sentence | 3–6, one idea each | 3–10, one idea each | 5–14, about 9 on average, a few longer |
 | Characters talking on one page | 1 | 1–2 | 2–3 |
@@ -42,7 +42,7 @@ These numbers fit together. The skill's word counts per book match the budgets p
 
 ## 2–3: Principiante
 
-**What it's for.** The youngest category: a short story of about two or three minutes. Budget: 5–20 words per page, 5–7 pages per play-through (8–12 pages in all), one or two forks, **two endings**. The narrator reads it at 110 words a minute.
+**What it's for.** The youngest category: a short story of about two or three minutes. Budget: 5–45 words per page (raised from 5–20 on 2026-12-10 for the family's words in *Navidad en familia*; still aim for about 15–25), 5–7 pages per play-through (8–12 pages in all), one or two forks, **two endings**. The narrator reads it at 110 words a minute.
 
 **Who's listening.** Two- and three-year-olds, some barely talking yet, on a grown-up's lap. They know their home, their family, their pet and their routines, love saying a sound or a refrain along, and love knowing the answer before the hero does. They can't follow jumps in time the pictures don't show, or more than two characters.
 
