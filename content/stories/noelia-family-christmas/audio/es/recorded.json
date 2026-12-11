@@ -1,0 +1,44 @@
+{
+  "clips": {
+    "e1-little-tree": {
+      "sha256": "70692064e56d981bb51b4c0f7920b981d65ec6b798828f21a86cea39cf07cf21",
+      "words": "¡Coco es un arbolito de Navidad! ¡Din, don! ¿Quién será? ¡Es la familia! Todos se ríen con Coco."
+    },
+    "e2-star": {
+      "sha256": "4cff090468c13d5b19d9884f722447aa69fa032bf7daf3068339254d0e68b47a",
+      "words": "¡Din, don! ¿Quién será? ¡Es la familia! \"¡Vimos tu estrella!\", dice la abuela. ¡Un abrazo grande, grande!"
+    },
+    "p01-christmas-eve": {
+      "sha256": "74f08d1fb10262c692477e1193f3997b81b9345fc7003d7bb11873dea2cc3391",
+      "words": "¡Es Nochebuena! Esta noche viene la familia. Noelia, Mamá y Coco preparan la casa."
+    },
+    "p02-box": {
+      "sha256": "652e75587684ab1b8c89b04b8ca7cf70087b18ae19372719818419bd21ecabe2",
+      "words": "Mamá trae una caja. \"¿Qué será? ¡Vamos a ver!\", dice Noelia. ¡Una guirnalda verde y una estrella dorada!"
+    },
+    "p02-box-a": {
+      "sha256": "7ab93da8eff2a02d4fcf4d3bb8a5f2235960276734a9bf5f578d5f6729b6b925",
+      "words": "Guirnalda verde"
+    },
+    "p02-box-b": {
+      "sha256": "0c49a254a542a586bde61409f7f1a8f8c4f13c72350a8209191812608e28b0bb",
+      "words": "Estrella dorada"
+    },
+    "p02-box-q": {
+      "sha256": "f9715c370a45ba45c43466a1994192dc1d11d1104f90815b71c2e3431562c302",
+      "words": "¿Qué pone Noelia: la guirnalda verde, o la estrella dorada?"
+    },
+    "p03a-garland": {
+      "sha256": "76f973fdcfa6e222f83bdecd144bffd1ab84c3bde876abffb739195fd0d0b5e1",
+      "words": "Noelia y Mamá cuelgan la guirnalda. ¡Guau! Coco quiere jugar. Da vueltas, y vueltas, y vueltas…"
+    },
+    "p03b-star": {
+      "sha256": "4c2a136045c10dc9b7b759ab821e10a55446b6b65b7fb10777b259d50827f6a7",
+      "words": "Ya es de noche. Noelia pone la estrella en la ventana. Mamá prende la luz: ¡clic! ¡La estrella brilla!"
+    },
+    "title": {
+      "sha256": "d0e1ff5941eb7aebda07dfd8ec0b382e3ec08ffd3b9a1c1488808f7dd8e45275",
+      "words": "Navidad en familia"
+    }
+  }
+}

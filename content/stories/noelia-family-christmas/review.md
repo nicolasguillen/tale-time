@@ -69,7 +69,7 @@ Judgment calls for you:
 3. **Coco and the tinsel garland.** Real tinsel is bad for dogs if they eat it. In the story he never chews it or holds it in his mouth: it only drapes over him ("never" list). A felt or paper garland would avoid the question.
 4. **A new place, the front hall,** added to Noelia's `places.json` (proposed, not yet approved): a cobalt-blue front door, a tall window beside it, a terracotta floor, a bench. It has no tree, no sofa and no snow, so it doesn't look like the Christmas corner of *Esperando a Papá Noel*. It needs its place plate.
 5. **Noelia's second Nochebuena.** This is her second Christmas Eve story. It shares nothing with the first: a different room, no Santa, no cookies, no tree, and a different last line (that one ends "¡Feliz Navidad, Coco!").
-6. **The family:** the grandmother, the grandfather and a little cousin, drawn as a group (bible `extras`). Only "la abuela" speaks. Papá isn't in the story. Families vary, but if you want him, he could arrive with them or be at the door with Mamá.
+6. **The family:** Abuela, with her own sheet, and Abuelo, shared from *Noelia and the Baby Squirrel* with his sheet (the user asked on 2026-12-11, and dropped the little cousin). Only "la abuela" speaks. Papá isn't in the story. Families vary, but if you want him, he could arrive with them or be at the door with Mamá.
 7. **No snow.** Outside is a clear, starry night, true at Christmas from Mexico to Argentina.
 8. **The magnifying glass** is only in the pictures: Noelia peers into the box with it on p02.
 9. **e2's last line looks ahead** ("¡Qué noche especial van a pasar todos juntos!"). It's warm and settled, not a question, so it's kept; the text rule only asks that the last line not sum up the value.

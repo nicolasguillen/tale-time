@@ -7,12 +7,12 @@
       "beat": "Gancho: ¡es Nochebuena! Esta noche viene la familia a cenar, y Noelia, Mamá y Coco preparan la casa.",
       "next": "p02-box",
       "visual": {
-        "time": "Christmas Eve afternoon: warm golden sunlight through the tall window, falling in soft squares on the tiles",
+        "time": "Christmas Eve afternoon: warm golden sunlight through the tall window, falling in soft squares on the wooden floor",
         "present": [
-          "noelia (at the tall window, both hands on the deep sill, looking out at the garden path, turned back toward Mamá with a big excited smile)",
-          "mama (in the middle of the hall, sleeves pushed up, smiling at Noelia, hands on her hips, ready to start)",
-          "coco (snow white, between them, tail wagging, looking up at Noelia)",
-          "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
+          "mama (sweeping the floor with a long wooden broom with a straw head, sleeves pushed up, smiling at Noelia)",
+          "noelia (standing at the bench, setting the second of two plump square cushions, one cobalt blue and one berry red, on its seat, patting it into place, smiling)",
+          "coco (lying curled up in a little round, soft dog bed in berry red on the floor by the bench, chin on its rim, watching them, tail thumping, snow white)",
+          "magnifying-glass (handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket)"
         ],
         "mustNot": [
           "the family (they come tonight)",
@@ -28,7 +28,7 @@
         {
           "label": "Guirnalda verde",
           "target": "p03a-garland",
-          "why": "A playful welcome: a fluffy garland on the door, for everyone to see as they come in."
+          "why": "A playful welcome: a fluffy garland around the Christmas tree, for everyone to see as they come in."
         },
         {
           "label": "Estrella dorada",
@@ -37,15 +37,15 @@
         }
       ],
       "visual": {
-        "time": "Christmas Eve, later in the afternoon: golden light through the window",
+        "time": "Christmas Eve, later in the afternoon: low golden light through the tall window, on Mamá's hands and the two decorations",
         "present": [
-          "noelia (kneeling on the rug by the open box, peering in through her magnifying glass, one eye huge behind the lens)",
-          "mama (kneeling on the other side of the box, holding its flaps open, smiling)",
-          "coco (front paws on the edge of the box, nose in, sniffing, tail up)",
-          "box (open on the rug, between them)",
-          "garland (spilling out of the box, fluffy and green)",
-          "star (half out of the box, glittering gold)",
-          "magnifying-glass (in Noelia's hand)"
+          "mama (kneeling behind the open box, holding the green garland up in her left hand and the golden star up in her right, smiling at Noelia)",
+          "noelia (standing beside the box, hands on her cheeks, a small \"o\" mouth, eyes wide, looking at the garland and the star)",
+          "box (open on the rug between them, its four flaps folded out, empty)",
+          "garland (held up in Mamá's left hand, hanging down in a long fluffy loop, its gold threads sparkling)",
+          "star (held up in Mamá's right hand, glittering in the sunlight, not lit)",
+          "christmas-tree (only the edge of its branches, at the right edge of the picture, with its ornaments, no garland and no star)",
+          "magnifying-glass (handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket)"
         ],
         "mustNot": [
           "the family",
@@ -54,17 +54,17 @@
       }
     },
     "p03a-garland": {
-      "beat": "Noelia y Mamá cuelgan la guirnalda en la puerta. ¡Guau! Coco quiere jugar con la guirnalda: da vueltas, y vueltas, y vueltas… (vuelta de página).",
+      "beat": "Noelia y Mamá cuelgan la guirnalda alrededor del árbol. ¡Guau! Coco quiere jugar con la guirnalda: da vueltas, y vueltas, y vueltas… (vuelta de página).",
       "next": "e1-little-tree",
       "visual": {
-        "time": "dusk: the sky deep blue-violet in the window, the wall lamp glowing warm",
+        "time": "dusk: the sky deep blue-violet in the window, the wall lamp glowing warm and lighting the tree and the hall",
         "present": [
-          "mama (by the front door, holding one end of the garland up at the top of the door frame, laughing)",
-          "noelia (holding the other end low, laughing, eyes squeezed shut)",
-          "coco (in the middle, spinning in a circle after the garland's drooping loop, the garland starting to swirl around him, ears flying)",
-          "garland (from Mamá's hand at the top of the door, drooping down and around Coco, to Noelia's hands)",
-          "box (on the bench, flaps folded shut)",
-          "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
+          "mama (standing on the far side of the tree, winding the garland around its top branches, laughing)",
+          "noelia (standing on the near side of the tree, winding the garland around its low branches at her own height, laughing, eyes squeezed shut)",
+          "coco (running around the foot of the tree after the garland's loose end, ears flying, mouth open in a happy bark, snow white)",
+          "christmas-tree (in the middle, upright and steady in its pot, with its ornaments, the garland going around it twice)",
+          "garland (wound twice around the tree, from Mamá's hands at the top to Noelia's hands at the bottom branches, its loose end trailing on the floor right in front of Coco's nose)",
+          "magnifying-glass (handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket)"
         ],
         "mustNot": [
           "the star (it stays in the box on this path)",
@@ -77,14 +77,14 @@
       "beat": "Ya es de noche. Noelia pone la estrella dorada en la ventana, Mamá prende la luz: ¡clic! ¡La estrella brilla!",
       "next": "e2-star",
       "visual": {
-        "time": "nightfall: deep-blue sky and the first stars in the window; the wall lamp just switched on, warm light filling the hall",
+        "time": "nightfall: the wall lamp off and the hall dim and cozy in soft deep blues, never black; the star on the sill is the only light, glowing warm gold on Noelia's face, Coco, the window frame and Mamá's hand; deep-blue sky and the first stars in the window",
         "present": [
-          "noelia (at the window, both hands just letting go of the star on the sill, face lit gold, amazed, a small \"o\" mouth)",
-          "mama (by the front door, one finger on the light switch, smiling at the star)",
+          "mama (by the front door, one finger on the round light switch, smiling across at the star, softly lit by its glow)",
+          "noelia (standing at the window beside the star, both hands just letting go of it, face lit gold, amazed, a small \"o\" mouth)",
           "coco (beside Noelia, nose up toward the star, tail wagging, a fleck of gold glitter on his nose)",
-          "star (standing on the deep windowsill, leaning against the glass, glittering gold in the lamplight)",
-          "box (on the bench, flaps folded shut)",
-          "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
+          "star (standing on the deep windowsill, leaning against the glass, switched on and glowing warm gold, the brightest thing in the picture)",
+          "christmas-tree (dim in the corner to the right of the window, softly touched by the star's glow, with its ornaments, no garland and no star)",
+          "magnifying-glass (handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket)"
         ],
         "mustNot": [
           "the garland (it stays in the box on this path)",
@@ -100,18 +100,20 @@
         "title": "Coco, el arbolito"
       },
       "visual": {
-        "time": "early night: the front door open on a deep-blue starry night, the hall warm with lamplight",
+        "time": "early night: the wall lamp glowing warm and filling the hall, the open front door full of deep-blue starry sky",
         "present": [
-          "coco (sitting proudly in the middle of the rug, wrapped loosely in the green garland from his neck to his tail like a little Christmas tree, only his white head and his tail poking out, very pleased with himself)",
-          "noelia (beside Coco, laughing, eyes squeezed shut)",
+          "coco (sitting proudly in the very center of the rug, wrapped loosely in the whole green garland from his neck to his tail like a little cone-shaped Christmas tree, his white head and plumed tail poking out, chin up, very pleased with himself)",
+          "noelia (standing beside Coco, laughing, eyes squeezed shut, one hand pointing at him)",
           "mama (holding the front door open, laughing, one hand over her mouth)",
-          "family (in the open doorway in their coats, laughing and pointing at Coco)",
-          "garland (wrapped loosely around Coco)",
-          "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
+          "abuela (in the open doorway in her coat, laughing at Coco, hands clasped)",
+          "abuelo (in the open doorway beside Abuela, chuckling at Coco, one hand on his tummy)",
+          "garland (wrapped loosely around Coco from his neck to his tail, none of it left on the tree)",
+          "christmas-tree (standing in the corner on the right, upright in its pot, with its ornaments and no garland: Coco next to it like its little twin)",
+          "magnifying-glass (handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket)"
         ],
         "mustNot": [
           "the star",
-          "presents, Santa or a Christmas tree",
+          "presents or Santa",
           "snow"
         ]
       }
@@ -123,18 +125,19 @@
         "title": "La estrella en la ventana"
       },
       "visual": {
-        "time": "night: the front door open on a deep-blue starry night, the star glowing gold in the window, the hall warm with lamplight",
+        "time": "night: the star glowing warm gold in the window and lighting the hall softly; the open door full of deep-blue sky with stars",
         "present": [
-          "noelia (in the doorway, in a big hug with the grandmother, eyes closed and beaming)",
-          "family (the grandmother bending down to hug Noelia, smiling; the grandfather and the little cousin just behind her in the doorway, smiling)",
-          "mama (holding the front door open, welcoming, one arm wide)",
+          "mama (pulling the front door open with her hand on the brass knob, smiling, seen in three-quarter view)",
+          "noelia (beside Mamá at the open door, one hand on the door next to Mamá's, beaming at Abuela, seen in three-quarter view)",
+          "abuela (on the doorstep, facing us, waving hello with one hand raised, a big smile)",
+          "abuelo (just behind her on the garden path, smiling and waving)",
           "coco (sitting at Noelia's feet inside the door, tail wagging, a fleck of gold glitter on his nose)",
-          "star (on the windowsill beside the door, glowing gold)",
-          "magnifying-glass (in Noelia's hoodie pocket, handle sticking out)"
+          "star (on the deep windowsill to the right of the door, glowing warm gold)",
+          "magnifying-glass (handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket)"
         ],
         "mustNot": [
           "the garland",
-          "presents, Santa or a Christmas tree",
+          "presents or Santa",
           "snow"
         ]
       }

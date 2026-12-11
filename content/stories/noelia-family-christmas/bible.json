@@ -3,7 +3,7 @@
   "title": {
     "es": "Navidad en familia"
   },
-  "pitch": "It's Christmas Eve, and tonight the whole family is coming, so Noelia, Mamá and Coco get the front hall ready. Mamá brings a box, and what could be in it? A fluffy green garland for the door, which Coco wants to play with until he spins himself into a little Christmas tree, or a big golden star for the window, which shines out into the night so the family sees it as they arrive.",
+  "pitch": "It's Christmas Eve, and tonight the whole family is coming, so Noelia, Mamá and Coco get the front hall ready. Mamá brings a box, and what could be in it? A fluffy green garland for the Christmas tree, which Coco wants to play with until he runs round and round himself into a little Christmas tree, or a big golden star for the window, which lights up in the night so the family sees it as they arrive.",
   "ageBand": "2-3",
   "theme": "Getting the house ready together is how Noelia says welcome to the people she loves.",
   "craft": {
@@ -43,7 +43,7 @@
       "from": "noelia-and-coco",
       "name": "Coco",
       "role": "friend: Noelia's dog",
-      "personality": "Noelia's little white dog, a boy, always at her heels. He doesn't talk: he says everything with a \"¡Guau!\", his ears and his tail. He'd love to help, and to him a fluffy garland is a toy: he spins round and round after its end until it's wrapped all over him, like a little Christmas tree, and he's very pleased with himself. He starts the day snow white; on the star's path he ends it with a fleck of gold glitter on his nose.",
+      "personality": "Noelia's little white dog, a boy, always at her heels. He doesn't talk: he says everything with a \"¡Guau!\", his ears and his tail. He'd love to help, and to him a fluffy garland is a toy: he runs round and round the Christmas tree after its loose end until it's wrapped all over him, like a little Christmas tree, and he's very pleased with himself. He starts the day snow white; on the star's path he ends it with a fleck of gold glitter on his nose.",
       "refrain": "¡Guau!",
       "look": "Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.",
       "sheet": true,
@@ -57,7 +57,7 @@
       "id": "mama",
       "name": "Mamá",
       "role": "Noelia's mother",
-      "personality": "Warm, cheerful and unhurried. She loves Christmas Eve and getting the house ready with Noelia: she brings the box, lets Noelia choose, does whatever is high, switches on the light, and opens the door to the family. When Coco plays with the garland she laughs; she never scolds.",
+      "personality": "Warm, cheerful and unhurried. She loves Christmas Eve and getting the house ready with Noelia: she brings the box, lets Noelia choose, does whatever is high, switches on the star at the wall, and opens the door to the family with Noelia. When Coco plays with the garland she laughs; she never scolds.",
       "look": "Noelia's mother, a woman in her thirties of medium height, with fair skin with a warm peach tone, rosy cheeks, chestnut-brown eyes and thick, wavy chestnut-brown hair pinned up in a loose bun. A soft, mustard-yellow cable-knit sweater with the sleeves pushed up, dark-blue jeans and fluffy red slippers. Small round gold earrings.",
       "sheet": true,
       "expressions": [
@@ -65,13 +65,33 @@
         "laughing, one hand over her mouth",
         "welcoming, arms wide open at the door"
       ]
-    }
-  ],
-  "extras": [
+    },
     {
-      "id": "family",
-      "name": "La familia: la abuela, el abuelo y el primo",
-      "look": "Noelia's family arriving for Christmas Eve, in their coats. The grandmother: short and round, warm light-brown skin, short curly silver-gray hair, round red glasses, a long emerald-green coat. The grandfather: tall and thin, warm light-brown skin, bald on top with a short, neat gray beard, a navy-blue wool coat and a long red-and-white striped scarf. The little cousin: a boy of about three, warm light-brown skin, black curly hair, a bright orange puffy jacket and a green knitted hat with a pompom."
+      "id": "abuela",
+      "name": "Abuela",
+      "role": "Noelia's grandmother",
+      "personality": "Warm, cheerful and a little loud with joy. She comes for Christmas Eve with Abuelo, waves hello from the doorstep before she's even in, and she's the one who says \"¡Vimos tu estrella!\". She laughs the loudest at Coco.",
+      "look": "Noelia's grandmother: short and round, about as tall as Abuelo, with warm light-brown skin, short curly silver-gray hair, rosy cheeks and round red glasses. A long emerald-green wool coat with big round buttons, a cream knitted scarf and brown ankle boots.",
+      "sheet": true,
+      "expressions": [
+        "waving hello with a big smile",
+        "laughing, hands clasped",
+        "hugging, eyes closed and beaming"
+      ]
+    },
+    {
+      "id": "abuelo",
+      "from": "noelia-and-the-baby-squirrel",
+      "name": "Abuelo",
+      "pronounce": "ah-BWEH-loh (\"Abuelo\" means grandpa; his \"mira\" is MEE-rah, \"look\")",
+      "role": "Noelia's grandfather",
+      "personality": "Slow, calm and smiling. He comes for Christmas Eve with Abuela, waves from the garden path behind her, and chuckles at Coco the little tree.",
+      "look": "Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.",
+      "sheet": true,
+      "expressions": [
+        "waving hello",
+        "chuckling"
+      ]
     }
   ],
   "props": [
@@ -94,34 +114,39 @@
     {
       "id": "star",
       "name": "The golden star",
-      "look": "A big star with five rounded points, cut from thick, glittery gold card, about as big as Noelia's head."
+      "look": "A big star with five rounded points, of glittery gold, about as big as Noelia's head, that lights up from inside: switched on, it glows with a warm golden light."
+    },
+    {
+      "id": "christmas-tree",
+      "name": "The Christmas tree",
+      "look": "A real fir tree in a round terracotta pot, a little taller than Mamá, full and round and deep fir green, hung with a few big round paper-ball ornaments in mustard yellow and berry red. No lights and no star on top."
     }
   ],
   "places": [
     {
       "id": "front-hall",
       "character": "noelia",
-      "look": "The front hall of a small, cozy house, seen from inside, with warm white walls, a floor of square terracotta tiles and a round woven rug striped in mustard and berry red. The front wall faces us: on its left, the front door, solid wood painted cobalt blue, with a round brass knob, and beside the door a round white light switch and a wall lamp with a round frosted-glass shade; on its right, a tall window with a white wooden frame of six square panes and a deep, wide windowsill at the height of a small child's chest. Through the glass, a short garden path of flat stones leads to a low white wooden gate, with a round green bush and the sky. Along the left side wall, a low wooden bench with a woven basket under it and a row of three wooden coat pegs above it."
+      "look": "The front hall of a small, cozy house, seen from inside, with warm white walls, a honey-colored wooden floor and a round woven rug striped in mustard and berry red. The front wall faces us: on its left, the front door, solid wood painted cobalt blue, with a round brass knob, and beside the door a round white light switch and a wall lamp with a round frosted-glass shade; on its right, a tall window with a white wooden frame of six square panes and a deep, wide windowsill at the height of a small child's chest. Through the glass, a short garden path of flat stones leads to a low white wooden gate, with a round green bush and the sky. Along the left side wall, a low wooden bench with a woven basket under it and a row of three wooden coat pegs above it."
     }
   ],
   "worldRules": [
-    "One Christmas Eve, from the afternoon to nightfall, all in the front hall of the house: the cobalt-blue front door, the tall window beside it, the bench. Nobody goes outside: the family comes in through the door.",
+    "One Christmas Eve, from the afternoon to nightfall, all in the front hall of the house: the cobalt-blue front door, the tall window beside it, the bench, and the Christmas tree standing in the corner to the right of the window. Nobody goes outside: the family comes in through the door.",
     "Mamá is with Noelia on every page. She does anything high and anything with the light (the wall switch); Noelia works at her own height.",
-    "The box holds two decorations: a fluffy green garland and a big golden star. Each path puts up one of them: the garland on the front door, the star on the deep windowsill, leaning against the glass. The other one stays in the box, unseen.",
-    "The family (the grandmother, the grandfather and the little cousin) arrives at nightfall: the doorbell rings, \"¡Din, don!\", and Mamá opens the door. The grandmother is the one who speaks.",
-    "The star is glittery gold card: when the hall lamp is on, it shines in the window and can be seen from the garden path outside.",
+    "The box holds two decorations: a fluffy green garland and a big golden star. Each path puts up one of them: the garland wound around the Christmas tree, the star on the deep windowsill, leaning against the glass. The other one stays in the box, unseen.",
+    "The family, Abuela and Abuelo, arrives at nightfall: the doorbell rings, \"¡Din, don!\", and Mamá opens the door. Abuela is the one who speaks.",
+    "The star lights up: when Mamá presses the switch by the door, ¡clic!, it glows warm gold in the window, the only light in the dark hall, and can be seen from the garden path outside.",
     "Noelia's refrain comes when Mamá brings the box, said to Coco: \"¿Qué habrá? ¡Vamos a ver, Coco!\". At the doorbell both endings echo it: \"¿Quién será?\".",
-    "Coco doesn't talk: \"¡Guau!\", his ears and his tail. He starts snow white. On the garland's path he spins until the garland drapes all over him, loosely, like a little Christmas tree; on the star's path he gets a fleck of gold glitter on his nose."
+    "Coco doesn't talk: \"¡Guau!\", his ears and his tail. He starts snow white. On the garland's path he runs round and round the tree after the garland's loose end until it drapes all over him, loosely, like a little Christmas tree; on the star's path he gets a fleck of gold glitter on his nose."
   ],
   "never": [
     "Nobody is cross or scolds: when Coco plays with the garland, Mamá and Noelia laugh, and nothing breaks or falls on anyone.",
     "Coco never chews, eats or carries the garland in his mouth, and he's never tangled or stuck: it lies loosely over his back and he can step out of it.",
     "Noelia never climbs (no chair, stool, bench or windowsill) and never reaches up high: Mamá does that.",
-    "Nobody touches plugs, cables or electric lights, and there are no string lights: Mamá switches the lamp on at the wall.",
+    "Nobody touches plugs or cables, and there are no string lights: Mamá switches the star on at the wall switch, and no cable shows.",
     "No fireplace, chimney, candles or open flames.",
-    "Noelia never opens the front door or goes outside: Mamá opens it, with Noelia beside her. Coco stays inside at Noelia's feet when the door opens, and never runs out or jumps up on anyone.",
+    "Noelia never opens the front door alone or goes outside: she opens it together with Mamá, Mamá's hand on the knob. Coco stays inside at Noelia's feet when the door opens, and never runs out or jumps up on anyone.",
     "The night is cozy, never scary: the lamp glows warm inside, and outside is a deep-blue sky with stars.",
-    "No presents, no Santa and no Christmas tree in the text or the pictures: the story is about the welcome.",
+    "No presents and no Santa in the text or the pictures: the story is about the welcome. The Christmas tree is in the pictures only, with nothing under it, and it never tips or falls.",
     "Nothing the story needs is a small detail: the box, the garland, the star and Coco are big and clear in the picture.",
     "No sales pitch: the story never mentions other books or how to use the app.",
     "No text, letters, numbers or labels anywhere in the pictures."

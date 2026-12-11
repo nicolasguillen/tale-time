@@ -215,6 +215,51 @@
       "date": "2026-12-08",
       "language": "de",
       "notes": "The user asked for the story in German, from the approved Spanish: story/de.json, the bible's title 'Warten auf den Weihnachtsmann', translations/de.json (draft). Papá Noel is der Weihnachtsmann; Noelia's refrain 'Komm, wir sehen nach, Coco!' as in Noelia und Coco; tilín, tilín → klingeling. Native read-through pending."
+    },
+    {
+      "step": "approval",
+      "what": "text",
+      "lang": "en",
+      "by": "Nico Guillén",
+      "via": "studio",
+      "date": "2026-12-08",
+      "notes": "Every path read and the text approved in en by Nico Guillén, on the studio."
+    },
+    {
+      "step": "narration",
+      "language": "en",
+      "via": "elevenlabs",
+      "model": "eleven_v4",
+      "voice": "cVd39cx0VtXNC13y5Y7z (Hope - Vibrant, Warm and Innocent, ElevenLabs voice library, the user's pick)",
+      "date": "2026-12-08",
+      "clips": [
+        "title",
+        "p01-cookie",
+        "p02-reindeer",
+        "p02-reindeer-q",
+        "p02-reindeer-a",
+        "p02-reindeer-b",
+        "p03a-carrot",
+        "p03b-apple",
+        "p04-asleep",
+        "p05-crumbs",
+        "p06-look",
+        "p06-look-q",
+        "p06-look-a",
+        "p06-look-b",
+        "e1-hoofprints",
+        "e2-bell"
+      ],
+      "notes": "The user approved the English text on the studio and asked for its narration and production right away. Each script sent exactly as in audio/en/REQUESTED_AUDIO.md, with a [warmly] tag (plus [curious] on the two questions); Noelia and Coco as written, as in Noelia and Coco. One take per clip, 1,838 credits. Checked before delivery: every word of each script in the take's word timings; pages 120-152 wpm, the questions 142 and 156; no cut-off endings (e2-bell's take ends on a small step after the voice has died away, under the fade); no pause over 0.58 s (the ellipses of p04 and e2); noise floor -68 dBFS or lower on the pages. Delivered as WAV mono 24-bit 44.1 kHz from the 128 kbps MP3s: a 10 ms fade on each take's last 10 ms, silence padded to about 0.3 s before and 0.5 s after, gain to -16.0 to -16.4 LUFS with a fast peak limiter (true peak -1.5 dBTP or lower). ElevenLabs flows: title n5CJbbQWU6rLRfAe87tG, p01-cookie aK1AvTLsbFdmoF9IGIA3, p02-reindeer QH7oy5o5skKHWhaB9AS2, p02-reindeer-q 8Qdc2irXWzXq47FzkVSX, p02-reindeer-a 2YwruWLTbQs9seUKYPOt, p02-reindeer-b ihyZJ9Pq9lFiQk8K6hCg, p03a-carrot FU22gIPThAqNme3UosEV, p03b-apple utt4o2Fo8Vr6ybyMwZkQ, p04-asleep 2xOuiZ9pkknS5O3i8NmT, p05-crumbs 3NoTsrJDEaHXCL7DGW2z, p06-look UY67rH78rJknw9WBWw1e, p06-look-q DScetRqUqm28Rl4mreSa, p06-look-a k3rknEpS9CUo7HO6tCa6, p06-look-b KtRghM9jtwKkHw0pJUmQ, e1-hoofprints CstHm2MSK9WNuCdeA2jk, e2-bell 70eMyf3HxIMcIWz88AQa."
+    },
+    {
+      "step": "approval",
+      "what": "publish",
+      "lang": "en",
+      "by": "Nico Guillén",
+      "via": "claude-code",
+      "date": "2026-12-08",
+      "notes": "Approved for production in en by Nico Guillén, in the chat with Claude rather than on the studio (\"the story is approved in english. Generate the audio in English and publish it right away\"), free."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "published": "2026-12-08",
+  "published": "2026-12-11",
   "stories": {
     "noelia-and-coco": {
       "languages": {
@@ -19,9 +19,12 @@
       "languages": {
         "es": {
           "narration": true
+        },
+        "de": {
+          "narration": true
         }
       },
-      "manifest": "6c529e5ce3df2be23ee9f207893f56f8a65359cd978622afd3f694959c9b363f"
+      "manifest": "41b903924c1a62cf6d7d009dc1d3bcf10fe92b2d994c6ac01a7c2feeda1d0f5e"
     },
     "noelia-in-the-mountains": {
       "languages": {
@@ -29,15 +32,26 @@
           "narration": true
         }
       },
-      "manifest": "197b14784bd18ea236a9f36dffeeecc0592dcb2c82794374513e7ce2a009c7b7"
+      "manifest": "68f83612f83db683d786347f9ec562d6cb368bc5634a74fea1bb2bbc6990c830"
     },
     "noelia-leaves-a-cookie-for-santa": {
       "languages": {
         "es": {
           "narration": true
+        },
+        "en": {
+          "narration": true
         }
       },
-      "manifest": "449a54a2676db55f4daea6a65b170f9cbde68a43bb9ecb600eeb4f9c978958bd"
+      "manifest": "6abfb3fa764092a7a2fedbae2e75fec951a4a28f01488900ed610bde4455184d"
+    },
+    "noelia-family-christmas": {
+      "languages": {
+        "es": {
+          "narration": true
+        }
+      },
+      "manifest": "72e7250a4a63875015338321183a9f2775e7431173187a06387207603f7f1342"
     }
   }
 }

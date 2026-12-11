@@ -46,6 +46,26 @@
         "christmas-corner"
       ],
       "notes": "The Christmas corner's place plate, made by Codex (gpt-6.2-astra, medium reasoning, codex exec) with its built-in image tool from the prompt in REQUESTED_ASSETS.md, with the style anchor attached. Two takes from the same prompt; the first kept (the second added curtains and a bookshelf the place doesn't have). Returned at 1448×1086 and scaled proportionally to 1600×1200."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "front-hall"
+      ],
+      "notes": "The front hall's place plate (Navidad en familia), made by Codex (gpt-6.2-astra, medium reasoning, codex exec) with its built-in image tool from the prompt in REQUESTED_ASSETS.md, with the style anchor attached. Two takes from the same prompt; the first kept (the second had leaves hanging inside the room and an arched door). Returned at 1448×1086 and scaled proportionally to 1600×1200."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "front-hall"
+      ],
+      "notes": "Correction the user asked for: the floor of the front hall is the same honey-colored wood as the Christmas corner (Noelia's same house). A narrow edit of the delivered plate by Codex (gpt-6.2-astra, medium reasoning) with christmas-corner.png attached as the floor's reference; take 1 of 2 kept, scaled to 1600×1200."
     }
   ]
 }

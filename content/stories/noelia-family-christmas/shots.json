@@ -1,0 +1,388 @@
+{
+  "story": "noelia-family-christmas",
+  "lightArc": "One Christmas Eve, all in the front hall. The cover, p01 and p02: Christmas Eve afternoon, warm golden sunlight through the tall window, the wooden floor evenly lit, with no patches of sunlight on it. The garland's path: dusk on p03a, the sky deep blue-violet in the window and the wall lamp glowing warm; early night on e1, the door open on a deep-blue starry sky, the hall warm with lamplight. The star's path: nightfall on p03b, the hall dim and cozy in soft deep blues with the lamp off, the star the only light, glowing warm gold in the window; night on e2, the star still glowing in the window and lighting the hall, the open door full of deep-blue starry sky. The warm accents are Noelia's raspberry hoodie, Mamá's mustard sweater, the cobalt door, the green garland and the golden star.",
+  "firstBatch": [
+    "mama",
+    "cover",
+    "p02-box",
+    "p02-box-a",
+    "p02-box-b"
+  ],
+  "images": [
+    {
+      "id": "cover",
+      "place": "front-hall",
+      "framing": "medium, portrait",
+      "light": "Christmas Eve afternoon: warm golden sunlight through the tall window, on their faces and on the tree",
+      "mood": "warm, loving, festive",
+      "scene": "Noelia and Mamá hug in the front hall: Mamá kneels on the rug to Noelia's height and wraps her arms around her, and Noelia hugs her back, both eyes closed and beaming. Behind them stands the Christmas tree with its paper-ball ornaments. The hug is the one clear shape, in the upper two thirds.",
+      "setting": "the round woven rug in the middle of the hall, looking toward the corner to the right of the tall window: the Christmas tree in its pot right behind them, a slice of the window's golden afternoon light at the left edge, the warm white walls; the rug and the honey-colored wooden floor calm across the bottom quarter",
+      "cast": [
+        {
+          "id": "noelia",
+          "state": "standing, both arms around Mamá's neck, cheek to cheek, eyes closed and beaming"
+        },
+        {
+          "id": "mama",
+          "state": "kneeling on the rug at Noelia's height, both arms wrapped around her, eyes closed, smiling"
+        },
+        {
+          "id": "christmas-tree",
+          "state": "standing right behind them in the corner, upright in its pot, with its ornaments and nothing else: no garland and no star"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket"
+        }
+      ],
+      "mustShow": [
+        "Noelia and Mamá hugging, large in the upper two thirds, both beaming",
+        "the Christmas tree right behind them",
+        "a calm rug and tiles in the bottom quarter for the title"
+      ],
+      "avoid": [
+        "any title or lettering",
+        "Coco or any animal",
+        "presents under the tree",
+        "lights or a star on the tree",
+        "the garland, the star or the box",
+        "the family",
+        "snow",
+        "any patches, squares or stripes of sunlight on the wall under the window or on the floor, or a reflection of the window: no light on the floor or the walls that the window couldn't cast (the user, 2026-12-11); the floor and walls evenly lit"
+      ],
+      "brief": "Noelia esta con su mama abrazadas. Atras se ve el arbol de navidad"
+    },
+    {
+      "id": "p01-christmas-eve",
+      "place": "front-hall",
+      "framing": "wide",
+      "light": "Christmas Eve afternoon: warm, soft daylight filling the hall and the glow of the wall lamp, the wooden floor evenly lit",
+      "mood": "busy, cozy, cheerful",
+      "scene": "The house is getting ready. Mamá sweeps the wooden floor with a broom, smiling. Noelia sets two plump cushions on the low bench, patting one into place. Coco lies curled up in his little round dog bed by the bench, chin on its rim, watching them with his tail thumping. The eye goes first to Noelia at the bench, then to Mamá's broom.",
+      "setting": "inside the hall, looking at the left side wall: the low wooden bench with its woven basket under it and the three wooden coat pegs above it, the cobalt-blue front door at the right edge; Mamá sweeping in the foreground",
+      "cast": [
+        {
+          "id": "mama",
+          "state": "sweeping the floor with a long wooden broom with a straw head, sleeves pushed up, smiling at Noelia"
+        },
+        {
+          "id": "noelia",
+          "state": "standing at the bench, setting the second of two plump square cushions, one cobalt blue and one berry red, on its seat, patting it into place, smiling"
+        },
+        {
+          "id": "coco",
+          "state": "lying curled up in a little round, soft dog bed in berry red on the floor by the bench, chin on its rim, watching them, tail thumping, snow white"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket"
+        }
+      ],
+      "mustShow": [
+        "Mamá sweeping with the broom",
+        "Noelia putting the cushions on the bench",
+        "Coco lying in his little dog bed"
+      ],
+      "avoid": [
+        "the box, the garland or the star (they come on the next page)",
+        "the Christmas tree",
+        "the family",
+        "dust clouds or a mess",
+        "snow",
+        "any patches, squares or stripes of sunlight on the floor, or a reflection of a window on the floorboards: no light on the floor that a window in the picture couldn't cast (the user, 2026-12-11); the floor is evenly lit wood"
+      ],
+      "brief": "Escena en la casa de Noelia. Mama esta barriendo. Noelia esta acomodando almohadones, y Coco acostado en su camita."
+    },
+    {
+      "id": "p02-box",
+      "place": "front-hall",
+      "framing": "medium",
+      "light": "Christmas Eve, later in the afternoon: low golden light through the tall window, on Mamá's hands and the two decorations",
+      "mood": "curious, amazed, sparkly",
+      "scene": "Mamá kneels behind the big open Christmas box and lifts out the two decorations at once: the fluffy green garland in one hand and the golden star in the other, holding them up for Noelia to see. Noelia stands beside the box, looking from one to the other, amazed. The garland and the star, held up side by side, are what the eye goes to first.",
+      "setting": "on the rug in front of the tall window, seen from a little to one side: the six-paned window behind Mamá full of golden afternoon light and the garden path, the edge of the Christmas tree's branches at the right edge of the picture; the open box on the rug in the foreground",
+      "cast": [
+        {
+          "id": "mama",
+          "state": "kneeling behind the open box, holding the green garland up in her left hand and the golden star up in her right, smiling at Noelia"
+        },
+        {
+          "id": "noelia",
+          "state": "standing beside the box, hands on her cheeks, a small \"o\" mouth, eyes wide, looking at the garland and the star"
+        },
+        {
+          "id": "box",
+          "state": "open on the rug between them, its four flaps folded out, empty"
+        },
+        {
+          "id": "garland",
+          "state": "held up in Mamá's left hand, hanging down in a long fluffy loop, its gold threads sparkling"
+        },
+        {
+          "id": "star",
+          "state": "held up in Mamá's right hand, glittering in the sunlight, not lit"
+        },
+        {
+          "id": "christmas-tree",
+          "state": "only the edge of its branches, at the right edge of the picture, with its ornaments, no garland and no star"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket"
+        }
+      ],
+      "mustShow": [
+        "Mamá holding up the green garland in one hand and the golden star in the other",
+        "Noelia looking at them, amazed",
+        "the big open box"
+      ],
+      "avoid": [
+        "Coco: he isn't in this picture",
+        "the family",
+        "anything else in the box",
+        "snow",
+        "any patches, squares or stripes of sunlight on the floor, or a reflection of a window on the floorboards: no light on the floor that a window in the picture couldn't cast (the user, 2026-12-11); the floor is evenly lit wood"
+      ],
+      "brief": "Mama saca de una caja grande, con una mano una guirnalda verde, y otra mano una estrella dorada. Noelia mira esos elementos. Coco no esta en escena"
+    },
+    {
+      "id": "p02-box-a",
+      "subject": "The long, fluffy fir-green tinsel garland, curled into one big loose loop, its gold threads sparkling.",
+      "background": "plain warm white paper with a soft mustard glow",
+      "mustShow": [
+        "the fluffy green garland as the one clear shape"
+      ],
+      "avoid": [
+        "the star or anything gold-colored as a second subject",
+        "a tree",
+        "hands or anyone"
+      ]
+    },
+    {
+      "id": "p02-box-b",
+      "subject": "The big golden star with five rounded points, glowing with its warm golden light.",
+      "background": "plain, deep night blue, with a few tiny soft stars",
+      "mustShow": [
+        "the glowing golden star as the one clear shape"
+      ],
+      "avoid": [
+        "the garland or anything green",
+        "a window frame",
+        "hands or anyone"
+      ]
+    },
+    {
+      "id": "p03a-garland",
+      "place": "front-hall",
+      "framing": "medium-wide",
+      "light": "dusk: the sky deep blue-violet in the window, the wall lamp glowing warm and lighting the tree and the hall",
+      "mood": "playful, funny, warm",
+      "scene": "Noelia and Mamá wind the green garland around the Christmas tree: Mamá loops it around the top branches, Noelia around the low ones. The loose end of the garland trails on the floor, and Coco runs round and round the tree after it, ears flying, barking happily. Noelia and Mamá laugh. The tree with its green garland and Coco running around it are in the middle.",
+      "setting": "the corner to the right of the tall window, seen from close to the tree: the Christmas tree in the middle, the window at the left edge full of blue-violet dusk, the warm white walls glowing in the lamplight",
+      "cast": [
+        {
+          "id": "mama",
+          "state": "standing on the far side of the tree, winding the garland around its top branches, laughing"
+        },
+        {
+          "id": "noelia",
+          "state": "standing on the near side of the tree, winding the garland around its low branches at her own height, laughing, eyes squeezed shut"
+        },
+        {
+          "id": "coco",
+          "state": "running around the foot of the tree after the garland's loose end, ears flying, mouth open in a happy bark, snow white"
+        },
+        {
+          "id": "christmas-tree",
+          "state": "in the middle, upright and steady in its pot, with its ornaments, the garland going around it twice"
+        },
+        {
+          "id": "garland",
+          "state": "wound twice around the tree, from Mamá's hands at the top to Noelia's hands at the bottom branches, its loose end trailing on the floor right in front of Coco's nose"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket"
+        }
+      ],
+      "mustShow": [
+        "Noelia and Mamá putting the green garland around the Christmas tree",
+        "Coco running around the tree after the garland's loose end",
+        "Noelia and Mamá laughing"
+      ],
+      "avoid": [
+        "the star (it stays in the box on this path)",
+        "the tree tilting or falling",
+        "the garland in Coco's mouth, or Coco tangled",
+        "Noelia reaching up high or standing on anything",
+        "lights on the tree",
+        "the family",
+        "snow",
+        "a sunlit garden in the window: it is dusk, the garden dim in evening blues and violets, no bright yellow or orange leaves or flowers"
+      ],
+      "brief": "noelia y mama ponen la guirnalda verde alrededor del arbol. Coco esta corriendo alrededor del arbol"
+    },
+    {
+      "id": "p03b-star",
+      "place": "front-hall",
+      "framing": "medium-wide",
+      "light": "nightfall: the wall lamp off and the hall dim and cozy in soft deep blues, never black; the star on the sill is the only light, glowing warm gold on Noelia's face, Coco, the window frame and Mamá's hand; deep-blue sky and the first stars in the window",
+      "mood": "hushed, magical, glowing",
+      "scene": "Ya es de noche: the hall is dark. Mamá presses the round light switch by the door, ¡clic!, and the golden star Noelia has stood on the windowsill lights up: it glows warm gold, the only light in the house. Noelia, right beside it, looks at it amazed, her face lit gold. The glowing star is what the eye goes to first.",
+      "setting": "from the middle of the dark hall, looking at the whole front wall: the cobalt-blue front door on the left with Mamá beside it at the light switch, the tall window on the right with the glowing star on its deep sill, the Christmas tree a dim, soft shape in the corner beyond the window",
+      "cast": [
+        {
+          "id": "mama",
+          "state": "by the front door, one finger on the round light switch, smiling across at the star, softly lit by its glow"
+        },
+        {
+          "id": "noelia",
+          "state": "standing at the window beside the star, both hands just letting go of it, face lit gold, amazed, a small \"o\" mouth"
+        },
+        {
+          "id": "coco",
+          "state": "beside Noelia, nose up toward the star, tail wagging, a fleck of gold glitter on his nose"
+        },
+        {
+          "id": "star",
+          "state": "standing on the deep windowsill, leaning against the glass, switched on and glowing warm gold, the brightest thing in the picture"
+        },
+        {
+          "id": "christmas-tree",
+          "state": "dim in the corner to the right of the window, softly touched by the star's glow, with its ornaments, no garland and no star"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket"
+        }
+      ],
+      "mustShow": [
+        "the star glowing gold in the window, the only light",
+        "Mamá's finger on the light switch by the door",
+        "Noelia beside the star, her face lit gold"
+      ],
+      "avoid": [
+        "the wall lamp lit, or any other lamp or light",
+        "a cable, a plug or string lights",
+        "the garland (it stays in the box on this path)",
+        "black shadows or a scary dark",
+        "the family",
+        "snow"
+      ],
+      "brief": "Mama enciende la estrella que esta en la ventana. Es la unica luz en la casa"
+    },
+    {
+      "id": "e1-little-tree",
+      "place": "front-hall",
+      "framing": "wide",
+      "light": "early night: the wall lamp glowing warm and filling the hall, the open front door full of deep-blue starry sky",
+      "mood": "funny, joyful, welcoming",
+      "scene": "Coco sits proudly on the rug in the middle of the hall, wrapped from his neck to his tail in the green garland, like a little Christmas tree, only his white head and his plumed tail poking out, very pleased with himself. Beside him stands the big Christmas tree, its garland gone. Mamá has opened the front door, and Abuela and Abuelo stand in the doorway, laughing at Coco; Noelia laughs beside him. Coco is in the very center.",
+      "setting": "from the back of the hall, looking at the whole front wall: the open cobalt-blue door on the left with Abuela and Abuelo in the doorway and the deep-blue starry night and the garden path behind them, the big Christmas tree in the corner on the right, Coco on the rug between them in the middle",
+      "cast": [
+        {
+          "id": "coco",
+          "state": "sitting proudly in the very center of the rug, wrapped loosely in the whole green garland from his neck to his tail like a little cone-shaped Christmas tree, his white head and plumed tail poking out, chin up, very pleased with himself"
+        },
+        {
+          "id": "noelia",
+          "state": "standing beside Coco, laughing, eyes squeezed shut, one hand pointing at him"
+        },
+        {
+          "id": "mama",
+          "state": "holding the front door open, laughing, one hand over her mouth"
+        },
+        {
+          "id": "abuela",
+          "state": "in the open doorway in her coat, laughing at Coco, hands clasped"
+        },
+        {
+          "id": "abuelo",
+          "state": "outside on the doorstep, just behind Abuela's shoulder, all of him inside the door opening, both hands included, nothing of him across the door frame, chuckling at Coco, one hand on his tummy"
+        },
+        {
+          "id": "garland",
+          "state": "wrapped loosely around Coco from his neck to his tail, none of it left on the tree"
+        },
+        {
+          "id": "christmas-tree",
+          "state": "standing in the corner on the right, upright in its pot, with its ornaments and no garland: Coco next to it like its little twin"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket"
+        }
+      ],
+      "mustShow": [
+        "Coco wrapped in the green garland like a little Christmas tree, in the very center",
+        "the big Christmas tree beside him",
+        "Abuela and Abuelo in the open doorway, everyone laughing"
+      ],
+      "avoid": [
+        "the star (it stays in the box on this path)",
+        "Coco tangled, or the garland in his mouth",
+        "Coco running out of the door or jumping up",
+        "anyone else at the door: only Abuela and Abuelo",
+        "presents or Santa",
+        "snow",
+        "anyone half in the doorway and half in front of the wall: each person whole, either inside the door opening or in the hall",
+        "any daylight: a sunlit garden in the window or through the door, bright green or orange leaves, yellow flowers, or squares of sunlight on the floor (it is night: the window and the open door show the same dark night garden under the starry sky)",
+        "a second door knob or a stray hand on the door: Mamá holds the one knob"
+      ]
+    },
+    {
+      "id": "e2-star",
+      "place": "front-hall",
+      "framing": "medium-wide",
+      "light": "night: the star glowing warm gold in the window and lighting the hall softly; the open door full of deep-blue sky with stars",
+      "mood": "joyful, warm, welcoming",
+      "scene": "Noelia and Mamá open the front door together, and there is Abuela on the doorstep, waving hello with a big smile. Abuelo smiles and waves just behind her on the garden path. Coco sits at Noelia's feet, inside, wagging his tail. Abuela waving in the open doorway is in the very center.",
+      "setting": "inside the hall, beside Noelia and Mamá, looking out through the open front door: Abuela on the doorstep in the middle, the garden path, the low white gate and the deep-blue starry night behind them, the tall window on the right of the door with the star glowing on its sill",
+      "cast": [
+        {
+          "id": "mama",
+          "state": "pulling the front door open with her hand on the brass knob, smiling, seen in three-quarter view"
+        },
+        {
+          "id": "noelia",
+          "state": "beside Mamá at the open door, one hand on the door next to Mamá's, beaming at Abuela, seen in three-quarter view"
+        },
+        {
+          "id": "abuela",
+          "state": "on the doorstep, facing us, waving hello with one hand raised, a big smile"
+        },
+        {
+          "id": "abuelo",
+          "state": "just behind her on the garden path, smiling and waving"
+        },
+        {
+          "id": "coco",
+          "state": "sitting at Noelia's feet inside the door, tail wagging, a fleck of gold glitter on his nose"
+        },
+        {
+          "id": "star",
+          "state": "on the deep windowsill to the right of the door, glowing warm gold"
+        },
+        {
+          "id": "magnifying-glass",
+          "state": "handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket"
+        }
+      ],
+      "mustShow": [
+        "Noelia and Mamá opening the front door together",
+        "Abuela on the doorstep, waving, in the very center",
+        "the star glowing in the window beside the door"
+      ],
+      "avoid": [
+        "Noelia stepping outside",
+        "Coco running out or jumping up on anyone",
+        "anyone else at the door: only Abuela and Abuelo",
+        "the garland (it stays in the box on this path)",
+        "presents or Santa",
+        "snow",
+        "any daylight: a sunlit garden in the window or through the door, bright green or orange leaves, yellow flowers, or squares of sunlight on the floor (it is night: the window and the open door show the same dark night garden under the starry sky)"
+      ],
+      "brief": "Noelia y Mama abren la puerta de su casa, y esta la abuela saludando."
+    }
+  ]
+}

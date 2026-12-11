@@ -4,20 +4,18 @@
 
 Jeder Erzähl-Clip, den *Noelia und das kleine Eichhörnchen* auf Deutsch braucht, mit seinem genauen Skript und der Regieanweisung. **In diesem Projekt wird kein Audio erzeugt: Weder Text-zu-Sprache noch Stimmmodelle laufen im Repository oder in der Pipeline.** Jeder Clip wird außerhalb des Repositorys aufgenommen oder produziert und in diesen Ordner gelegt, genau so benannt wie hier angegeben.
 
-**Der Text auf Deutsch ist ein Entwurf:** Eine Muttersprachlerin oder ein Muttersprachler muss noch jeden Weg lesen (das `review.md` der Geschichte). Nimm ihn auf, sobald die Übersetzung freigegeben ist (`"status": "approved"` in `translations/de.json`), damit kein Clip zweimal gemacht werden muss.
-
 Diese Datei wird erzeugt. Um eine Anfrage zu ändern, bearbeite das `story/de.json` dieser Geschichte (die Wörter), `translations/de.json` (Namen, Refrains, Persönlichkeiten und die Stimmung jeder Seite auf Deutsch) oder `content/style/voice.json` (die Stimme) und führe dann `cd tools && uv run story assets` aus. Führe es nach dem Abliefern von Dateien noch einmal aus, und die ⬜ werden zu ✅. Die Bilder, in allen Sprachen dieselben, werden in [REQUESTED_ASSETS.md](../../REQUESTED_ASSETS.md) angefragt; alle Geschichten und Sprachen stehen im [Verzeichnis](../../../../../REQUESTED_AUDIO.md).
 
 | Titel | Seiten | Fragen | Auswahlkarten | Gesamt |
 |---|---|---|---|---|
-| 0/1 | 0/20 | 0/5 | 0/10 | **0/36** |
+| 1/1 | 20/20 | 5/5 | 10/10 | **36/36** |
 
 Noelia macht alles schnell. Bei einem Spaziergang im Zapfenwald mit ihrem langsamen, lächelnden Opa findet sie Pipa, ein kleines Eichhörnchen, noch ein Baby, das einer Eichel hinterhergelaufen ist und jetzt nur noch eins weiß: "Mein Zuhause ist oben! Hoch, hoch, hoch!" Noelia flitzt von Baum zu Baum, um es zu finden, aber jedes Mal, wenn sie sich beeilt, wird der Wald still, bis sie lange genug ganz still sitzt, um Pipas Mama rufen zu hören.
 
 - **Ordner:** `content/stories/noelia-and-the-baby-squirrel/audio/de/`
 - **Tempo:** etwa 145 Wörter pro Minute (6 bis 8 Jahre).
 - **Ton:** verspielt, gemütlich.
-- **Skript:** 36 Clips, 1.587 Wörter, 10.075 Zeichen, etwa 11 min insgesamt.
+- **Skript:** 36 Clips, 1.591 Wörter, 10.090 Zeichen, etwa 11 min insgesamt.
 
 ## Stimme: Warme Erzählstimme (vorgeschlagen, noch nicht freigegeben)
 
@@ -74,324 +72,324 @@ Zuerst die Namen, dann wie die Sätze jeder Figur die Erzählstimme färben soll
 
 In Lesereihenfolge. Die Frage einer Seite mit Auswahl und ihre zwei Auswahlkarten folgen nach der Seite.
 
-### ⬜ `title`: Titel
+### ✅ `title`: Titel
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/title.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/title.wav`
 - **Regie:** Der Titel der Geschichte, wie du ihn vom Buchdeckel vorlesen würdest: langsam, mit ein bisschen Staunen. Nur der Titel.
 - **Länge:** 5 Wörter, etwa 3 s.
 - **Skript:**
 
 > Noelia und das kleine Eichhörnchen
 
-### ⬜ `p01-gate`: Seite
+### ✅ `p01-gate`: Seite
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p01-gate.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p01-gate.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: quirlig, verspielt.
-- **Länge:** 72 Wörter, etwa 31 s.
+- **Länge:** 73 Wörter, etwa 31 s.
 - **Skript:**
 
-> Noelia machte alles schnell. Sie aß ihren Toast schnell. Sie putzte sich schnell die Zähne. Sie nieste sogar schnell! An einem sonnigen Nachmittag stand sie am kleinen grünen Tor ganz hinten in Opas Garten. "Auf die Plätze, fertig, WUSCH!" Und schon flitzte sie los, den Weg entlang in den Zapfenwald. Hinter ihr blieb Opa stehen. Er bückte sich, ganz langsam. "Schau mal, schau mal! Schau nur!" Es war ein glänzender grüner Käfer.
+> Noelia machte alles schnell. Sie aß ihren Toast schnell. Sie putzte sich schnell die Zähne. Sie musste sogar schnell niesen! An einem sonnigen Nachmittag stand sie am kleinen grünen Tor ganz hinten in Opas Garten. "Auf die Plätze, fertig, WUSCH!" Und schon flitzte sie los, den Weg entlang in den Wald. Hinter ihr blieb Opa stehen. Er bückte sich, ganz langsam. "Schau mal, schau mal! Schau nur!" Es war ein glänzender grüner Käfer.
 
-### ⬜ `p02-pipa`: Seite
+### ✅ `p02-pipa`: Seite
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p02-pipa.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p02-pipa.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: Überraschung, sanft.
-- **Länge:** 91 Wörter, etwa 38 s.
+- **Länge:** 92 Wörter, etwa 39 s.
 - **Skript:**
 
-> Iiik! Noelia bremste an einem moosigen Baumstamm. Oben drauf saß ein kleines Eichhörnchen, noch ein Baby, so klein wie Noelias Hand. Noelia streckte die Hand aus. Das kleine Eichhörnchen sprang zurück, der Schwanz ganz dick und buschig. "Oh, tut mir leid!", sagte Noelia und versteckte die Hände hinter dem Rücken. "Opa! Komm, schau mal!" "Ich bin Pipa", piepste das kleine Eichhörnchen. "Wo ist meine Mama?" Pipa war einer Eichel nachgelaufen, bis ganz hinunter auf den Boden. Jetzt sahen alle Bäume gleich aus. "Mein Zuhause ist oben!", sagte Pipa. "Hoch, hoch, hoch!"
+> Iiik! Noelia bremste an einem moosigen Baumstamm. Oben drauf saß ein kleines Eichhörnchen, noch ein Baby, so klein wie Noelias Hand. Noelia streckte die Hand aus. Das kleine Eichhörnchen sprang zurück, sein Schwanz war ganz dick und buschig. "Oh, tut mir leid!", sagte Noelia und versteckte die Hände hinter dem Rücken. "Opa! Komm, schau mal!" "Ich bin Pipa", piepste das kleine Eichhörnchen. "Wo ist meine Mama?" Pipa war einer Eichel nachgelaufen, bis ganz hinunter auf den Boden. Jetzt sahen alle Bäume gleich aus. "Mein Zuhause ist oben!", sagte Pipa. "Hoch, hoch, hoch!"
 
-### ⬜ `p03-clues`: Seite (vor einer Auswahl)
+### ✅ `p03-clues`: Seite (vor einer Auswahl)
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p03-clues.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p03-clues.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Die Frage danach ist ein eigener Clip: Beende diesen als Aussage und hör dann auf. Stimmung: neugierig, viel zur Auswahl.
 - **Länge:** 60 Wörter, etwa 26 s.
 - **Skript:**
 
 > Noelia schaute nach oben. Der Zapfenwald war voller Bäume. Hohe Bäume, dünne Bäume, alte Bäume, junge Bäume. Welcher war Pipas Baum? "Keine Sorge, Pipa", sagte Noelia. "Ich finde dein Zuhause. Superschnell!" Opa kam langsam den Weg entlang und lächelte. Tock-tock-tock! Oben am Hügel klopfte ein Specht an der alten Eiche. Und vor Noelias Füßen lag eine kleine Spur aus Nussschalen.
 
-### ⬜ `p03-clues-q`: Frage
+### ✅ `p03-clues-q`: Frage
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p03-clues-q.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p03-clues-q.wav`
 - **Regie:** Eine echte, offene Frage an das Kind, warm und neugierig. Bevorzuge keine der beiden Möglichkeiten. Die zwei Möglichkeiten: "Den Specht fragen" oder "Nussschalen folgen".
 - **Länge:** 20 Wörter, etwa 9 s.
 - **Skript:**
 
 > Fragt Noelia den Specht, der oben am Hügel tock-tock macht, oder folgt sie der Spur aus Nussschalen auf dem Boden?
 
-### ⬜ `p03-clues-a`: Auswahlkarte
+### ✅ `p03-clues-a`: Auswahlkarte
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p03-clues-a.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p03-clues-a.wav`
 - **Regie:** Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich. Karte A zu *Fragt Noelia den Specht, der oben am Hügel tock-tock macht, oder folgt sie der Spur aus Nussschalen auf dem Boden?* Die andere Karte: "Nussschalen folgen".
 - **Länge:** 3 Wörter, etwa 2 s.
 - **Skript:**
 
 > Den Specht fragen
 
-### ⬜ `p03-clues-b`: Auswahlkarte
+### ✅ `p03-clues-b`: Auswahlkarte
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p03-clues-b.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p03-clues-b.wav`
 - **Regie:** Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich. Karte B zu *Fragt Noelia den Specht, der oben am Hügel tock-tock macht, oder folgt sie der Spur aus Nussschalen auf dem Boden?* Die andere Karte: "Den Specht fragen".
 - **Länge:** 2 Wörter, etwa 2 s.
 - **Skript:**
 
 > Nussschalen folgen
 
-### ⬜ `p04a-oak`: Seite
+### ✅ `p04a-oak`: Seite
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p04a-oak.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p04a-oak.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: atemlos, lustig.
-- **Länge:** 62 Wörter, etwa 26 s.
+- **Länge:** 61 Wörter, etwa 26 s.
 - **Skript:**
 
-> "Auf die Plätze, fertig, WUSCH!" Noelia flitzte hinauf zur alten Eiche, und Pipa huschte hinterher. "Hallo-ich-bin-Noelia-das-ist-Pipa-wo-wohnen-Eichhörnchen?", fragte sie, ohne Luft zu holen. Der Specht hörte auf zu klopfen. "Tock-tock! Ich bin Tock. Eichhörnchen? Na, die wohnen da oben, in einem runden ..." "RUND! DA OBEN!", rief Noelia. Im Stamm war ein kleines rundes Loch. Pipa kletterte hinauf und schaute hinein. Und drinnen war ...
+> "Auf die Plätze, fertig, WUSCH!" Noelia flitzte zur alten Eiche, und Pipa huschte hinterher. "Hallo-ich-bin-Noelia-das-ist-Pipa-wo-wohnen-Eichhörnchen?", fragte sie, ohne Luft zu holen. Der Specht hörte auf zu klopfen. "Tock-tock! Ich bin Tock. Eichhörnchen? Na, die wohnen da oben, in einem runden ..." "RUND! DA OBEN!", rief Noelia. Im Stamm war ein kleines rundes Loch. Pipa kletterte hinauf und schaute hinein. Und drinnen war ...
 
-### ⬜ `p05a-tock-home`: Seite
+### ✅ `p05a-tock-home`: Seite
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p05a-tock-home.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p05a-tock-home.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: lustig, ein bisschen enttäuscht.
 - **Länge:** 77 Wörter, etwa 33 s.
 - **Skript:**
 
 > ... Holzspäne. Nur ein Haufen Holzspäne! "Tock-tock! Das ist MEIN Haus!", krächzte Tock, der Specht. "Das hab ich selbst gebaut." Pipa huschte wieder herunter. "Nicht mein Zuhause", piepste sie. "Zum nächsten Baum!", rief Noelia und flitzte los. "Warte!", rief Tock ihr nach. "Eichhörnchen wohnen in einem runden ..." Aber Noelia hörte ihn nicht. Sie war schon halb den Hügel hinunter, und Pipa hüpfte hinterher. Tock schüttelte den Kopf und lachte. Dann machte er sich wieder an die Arbeit. Tock-tock-tock!
 
-### ⬜ `p04b-nutshells`: Seite
+### ✅ `p04b-nutshells`: Seite
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p04b-nutshells.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p04b-nutshells.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: eifrig, neugierig.
 - **Länge:** 77 Wörter, etwa 33 s.
 - **Skript:**
 
 > "Eine Spur!", sagte Noelia. "Auf die Plätze, fertig, WUSCH!" Sie flitzte den Nussschalen hinterher, die Nase fast am Boden. Sie war so schnell, dass sie kein einziges Mal nach oben schaute. Die Spur führte an den Farnen vorbei und hörte an einer großen, krummen Wurzel auf. Darunter war ein kleines rundes Loch. "Rund!", sagte Noelia. "Ist es hier, Pipa?" Pipa schüttelte den Kopf. "Mein Zuhause ist OBEN!" Da kam aus dem Loch ein Geräusch. Knusper. Knusper, knusper ...
 
-### ⬜ `p05b-nibs`: Seite
+### ✅ `p05b-nibs`: Seite
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p05b-nibs.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p05b-nibs.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: überrascht, kichernd.
 - **Länge:** 75 Wörter, etwa 32 s.
 - **Skript:**
 
 > Heraus kam ein Mäuschen mit sehr großen Ohren und sehr vollen Backen. "Mmf! Ich bin Nibs", sagte er und schluckte. "Das sind MEINE Krümel. Oje, was für eine Unordnung!" Mit dem Schwanz fegte er die Nussschalen zu einem ordentlichen Häufchen zusammen. "Die Eichhörnchen? Die wohnen irgendwo da oben. Ich bin eine Maus von hier unten. Ich schaue nie nach oben!" Noelia lachte. Dann verschwand Nibs, das Mäuschen, wieder in seinem Loch, um sein Mittagessen aufzuessen.
 
-### ⬜ `p06-path`: Seite (vor einer Auswahl)
+### ✅ `p06-path`: Seite (vor einer Auswahl)
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p06-path.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p06-path.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Die Frage danach ist ein eigener Clip: Beende diesen als Aussage und hör dann auf. Stimmung: quirlig, ungeduldig, lieb.
 - **Länge:** 74 Wörter, etwa 31 s.
 - **Skript:**
 
 > Dieses runde Loch war nicht Pipas Zuhause. Das kleine Eichhörnchen ließ traurig den Schwanz hängen. Da kam Opa und lächelte. Er blieb stehen und bückte sich, ganz langsam. "Schau mal, schau mal! Schau nur!" Ein kleiner Marienkäfer krabbelte ein Blatt hinauf. "Keine Zeit, Opa!", rief Noelia und wippte ungeduldig auf und ab. "Wir brauchen eine neue Idee!" Vielleicht konnte sie oben nach einem runden Zuhause suchen. Oder vielleicht konnte sie nach Pipas Mama rufen!
 
-### ⬜ `p06-path-q`: Frage
+### ✅ `p06-path-q`: Frage
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p06-path-q.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p06-path-q.wav`
 - **Regie:** Eine echte, offene Frage an das Kind, warm und neugierig. Bevorzuge keine der beiden Möglichkeiten. Die zwei Möglichkeiten: "Oben suchen" oder "Nach Mama rufen".
 - **Länge:** 14 Wörter, etwa 7 s.
 - **Skript:**
 
 > Sucht Noelia oben nach einem runden Zuhause oder ruft sie laut nach Pipas Mama?
 
-### ⬜ `p06-path-a`: Auswahlkarte
+### ✅ `p06-path-a`: Auswahlkarte
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p06-path-a.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p06-path-a.wav`
 - **Regie:** Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich. Karte A zu *Sucht Noelia oben nach einem runden Zuhause oder ruft sie laut nach Pipas Mama?* Die andere Karte: "Nach Mama rufen".
 - **Länge:** 2 Wörter, etwa 2 s.
 - **Skript:**
 
 > Oben suchen
 
-### ⬜ `p06-path-b`: Auswahlkarte
+### ✅ `p06-path-b`: Auswahlkarte
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p06-path-b.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p06-path-b.wav`
 - **Regie:** Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich. Karte B zu *Sucht Noelia oben nach einem runden Zuhause oder ruft sie laut nach Pipas Mama?* Die andere Karte: "Oben suchen".
 - **Länge:** 3 Wörter, etwa 2 s.
 - **Skript:**
 
 > Nach Mama rufen
 
-### ⬜ `p07a-birches`: Seite
+### ✅ `p07a-birches`: Seite
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p07a-birches.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p07a-birches.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: aufgeregt, laut.
-- **Länge:** 69 Wörter, etwa 29 s.
+- **Länge:** 70 Wörter, etwa 30 s.
 - **Skript:**
 
-> "Auf die Plätze, fertig, WUSCH!" Noelia flitzte zwischen die Birken, weiß und dünn, mit glitzernden gelben Blättchen. Den Kopf im Nacken, schaute sie hoch, hoch, hoch. Und da sah sie es: ganz oben in einer Birke ein Nest, rund wie ein Ball! "DA!", rief sie und hüpfte. "Rund! Da oben! Pipa, das ist dein Zuhause!" Pipa blinzelte nach oben. Das Nest wackelte. Und aus seiner kleinen runden Tür kamen ...
+> "Auf die Plätze, fertig, WUSCH!" Noelia flitzte zwischen den Birken durch, weiß und dünn, mit glitzernden gelben Blättern. Den Kopf im Nacken, schaute sie hoch, hoch, hoch. Und da sah sie es: ganz oben in einer Birke ein Nest, rund wie ein Ball! "DA!", rief sie und hüpfte. "Rund! Da oben! Pipa, das ist dein Zuhause!" Pipa blinzelte nach oben. Das Nest wackelte. Und aus seiner kleinen runden Tür kamen ...
 
-### ⬜ `p08a-fluffballs`: Seite
+### ✅ `p08a-fluffballs`: Seite
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p08a-fluffballs.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p08a-fluffballs.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: überrascht, lustig.
 - **Länge:** 54 Wörter, etwa 23 s.
 - **Skript:**
 
 > ... eins, zwei, drei, vier, fünf Puschelvögel! Sie sahen aus wie Wattebällchen mit langen, dünnen Schwänzchen. "Zi-zi-zi!" Das Geschrei gefiel ihnen gar nicht. Frrr! Sie flogen davon, zu einem ruhigeren Baum. Noelias Mund wurde zu einem großen, runden O. "Nicht mein Zuhause", sagte Pipa mit einem ganz traurigen Stimmchen. Weiter unten am Weg winkte Opa.
 
-### ⬜ `p07b-call`: Seite
+### ✅ `p07b-call`: Seite
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p07b-call.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p07b-call.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: laut, lustig.
 - **Länge:** 71 Wörter, etwa 30 s.
 - **Skript:**
 
 > Noelia legte die Hände um den Mund. Sie holte Luft, ganz viel Luft, alle Luft der Welt. "MAMA EICHHÖRNCHEN!", rief sie. "WO BIST DU?" Ihre Stimme hallte zwischen den Bäumen: bist du ... bist du ... bist du ... Es war so laut, dass Pipa sich mit den Pfötchen die Ohren zuhielt. Es war so laut, dass Opas gelbe Kappe ihm fast vom Kopf hüpfte. Und dann, aus jedem Busch und von jedem Ast ...
 
-### ⬜ `p08b-not-us`: Seite
+### ✅ `p08b-not-us`: Seite
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p08b-not-us.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p08b-not-us.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: aufgescheucht, dann ganz still.
 - **Länge:** 53 Wörter, etwa 23 s.
 - **Skript:**
 
 > ... kamen die Waldvögel heraus! "Wir nicht!", piepsten die schokobraunen. "Wir nicht!", piepsten die roten. "Wir nicht, wir nicht!", piepsten die blauen. Flatter, flatter, frrr! Weg flogen sie. Und dann wurde es ganz still im Wald. Kein Rascheln. Kein Schwanz. Kein Schnurrhaar. Kein einziges Eichhörnchen antwortete. Pipa ließ die Öhrchen hängen. "Mama?", flüsterte sie.
 
-### ⬜ `p09-clearing`: Seite
+### ✅ `p09-clearing`: Seite
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p09-clearing.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p09-clearing.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Stimmung: müde, leise, still.
 - **Länge:** 75 Wörter, etwa 32 s.
 - **Skript:**
 
 > Das hatte auch nicht geklappt. An einer sonnigen Stelle im Wald ließ sich Noelia ins Gras plumpsen. Sie war geflitzt und geflitzt und geflitzt. "Ich kann es nicht finden", seufzte sie besorgt. Pipa rollte sich müde neben ihr zusammen. Endlich kam Opa. Er setzte sich auf einen großen, flachen Baumstumpf und gab Noelia ein Stück Orange. Niemand sagte etwas. Zum ersten Mal an diesem Tag war Noelia ganz still. Und in der Stille hörte sie ...
 
-### ⬜ `p10-chitter`: Seite (vor einer Auswahl)
+### ✅ `p10-chitter`: Seite (vor einer Auswahl)
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p10-chitter.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p10-chitter.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Die Frage danach ist ein eigener Clip: Beende diesen als Aussage und hör dann auf. Stimmung: leise, aufmerksam.
 - **Länge:** 76 Wörter, etwa 32 s.
 - **Skript:**
 
 > ... tschiki-tschiki. Leise und weit weg, von irgendwo da oben. Tschiki-tschiki. Pipa stellte die Ohren auf. "Mama!", piepste sie. Noelia sprang auf. "Auf die Plätze, fertig, WU...!" Dann hielt sie inne. Rennende Füße waren laut, und das Tschiki-tschiki war so leise. Langsam setzte sie sich wieder hin. "Pst", flüsterte sie, einen Finger auf den Lippen. Sie konnte auf Zehenspitzen zu dem Geräusch schleichen, langsam wie eine Schnecke. Oder sie konnte still wie ein Stein bleiben und lauschen.
 
-### ⬜ `p10-chitter-q`: Frage
+### ✅ `p10-chitter-q`: Frage
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p10-chitter-q.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p10-chitter-q.wav`
 - **Regie:** Eine echte, offene Frage an das Kind, warm und neugierig. Bevorzuge keine der beiden Möglichkeiten. Die zwei Möglichkeiten: "Auf Zehenspitzen schleichen" oder "Still wie ein Stein".
 - **Länge:** 16 Wörter, etwa 7 s.
 - **Skript:**
 
 > Schleicht Noelia auf Zehenspitzen zu dem Geräusch oder bleibt sie still wie ein Stein und lauscht?
 
-### ⬜ `p10-chitter-a`: Auswahlkarte
+### ✅ `p10-chitter-a`: Auswahlkarte
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p10-chitter-a.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p10-chitter-a.wav`
 - **Regie:** Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich. Karte A zu *Schleicht Noelia auf Zehenspitzen zu dem Geräusch oder bleibt sie still wie ein Stein und lauscht?* Die andere Karte: "Still wie ein Stein".
 - **Länge:** 3 Wörter, etwa 2 s.
 - **Skript:**
 
 > Auf Zehenspitzen schleichen
 
-### ⬜ `p10-chitter-b`: Auswahlkarte
+### ✅ `p10-chitter-b`: Auswahlkarte
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p10-chitter-b.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p10-chitter-b.wav`
 - **Regie:** Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich. Karte B zu *Schleicht Noelia auf Zehenspitzen zu dem Geräusch oder bleibt sie still wie ein Stein und lauscht?* Die andere Karte: "Auf Zehenspitzen schleichen".
 - **Länge:** 4 Wörter, etwa 2 s.
 - **Skript:**
 
 > Still wie ein Stein
 
-### ⬜ `p11a-tiptoe`: Seite (vor einer Auswahl)
+### ✅ `p11a-tiptoe`: Seite (vor einer Auswahl)
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11a-tiptoe.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11a-tiptoe.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Die Frage danach ist ein eigener Clip: Beende diesen als Aussage und hör dann auf. Stimmung: leises Staunen.
 - **Länge:** 73 Wörter, etwa 31 s.
 - **Skript:**
 
 > "Auf die Plätze, fertig ... auf Zehenspitzen", flüsterte Noelia. Langsame Füße, leise Füße, bis zur höchsten Kiefer. Zwischen ihren Wurzeln lagen angeknabberte Zapfen. Krümel von einem Eichhörnchen! Noelia schaute hoch, hoch, hoch. Ganz oben am Stamm war eine runde Kugel aus Zweigen und Blättern: das Nest der Eichhörnchen. Über den Rand schaute ein kleines Gesicht mit zwei Pinselohren. "Mama!", flüsterte Pipa. Noelia wollte Hallo sagen. Mit einem Flüstern? Oder so, wie Eichhörnchen Hallo sagen?
 
-### ⬜ `p11a-tiptoe-q`: Frage
+### ✅ `p11a-tiptoe-q`: Frage
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11a-tiptoe-q.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11a-tiptoe-q.wav`
 - **Regie:** Eine echte, offene Frage an das Kind, warm und neugierig. Bevorzuge keine der beiden Möglichkeiten. Die zwei Möglichkeiten: "Hallo flüstern" oder "Tschiki-tschiki machen".
 - **Länge:** 15 Wörter, etwa 7 s.
 - **Skript:**
 
 > Flüstert Noelia Mama Eichhörnchen ein Hallo zu oder sagt sie Hallo wie die Eichhörnchen: tschiki-tschiki?
 
-### ⬜ `p11a-tiptoe-a`: Auswahlkarte
+### ✅ `p11a-tiptoe-a`: Auswahlkarte
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11a-tiptoe-a.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11a-tiptoe-a.wav`
 - **Regie:** Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich. Karte A zu *Flüstert Noelia Mama Eichhörnchen ein Hallo zu oder sagt sie Hallo wie die Eichhörnchen: tschiki-tschiki?* Die andere Karte: "Tschiki-tschiki machen".
 - **Länge:** 2 Wörter, etwa 2 s.
 - **Skript:**
 
 > Hallo flüstern
 
-### ⬜ `p11a-tiptoe-b`: Auswahlkarte
+### ✅ `p11a-tiptoe-b`: Auswahlkarte
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11a-tiptoe-b.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11a-tiptoe-b.wav`
 - **Regie:** Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich. Karte B zu *Flüstert Noelia Mama Eichhörnchen ein Hallo zu oder sagt sie Hallo wie die Eichhörnchen: tschiki-tschiki?* Die andere Karte: "Hallo flüstern".
 - **Länge:** 2 Wörter, etwa 2 s.
 - **Skript:**
 
 > Tschiki-tschiki machen
 
-### ⬜ `p11b-still`: Seite (vor einer Auswahl)
+### ✅ `p11b-still`: Seite (vor einer Auswahl)
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11b-still.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11b-still.wav`
 - **Regie:** Der Text der Seite, genau wie er dasteht. Die Frage danach ist ein eigener Clip: Beende diesen als Aussage und hör dann auf. Stimmung: leise, voller Freude.
 - **Länge:** 77 Wörter, etwa 33 s.
 - **Skript:**
 
 > Noelia blieb still wie ein Stein. Pipa auch. Und Opa auch, und darin war er sehr gut. Tschiki-tschiki. Jetzt näher. Die höchste Kiefer herunter kam ein Eichhörnchen. Halt. Weiter. Halt. Weiter. Dann hüpfte es, Sprung für Sprung, über das Gras. Es war Mama Eichhörnchen! Pipa rannte zu ihr. Nase an Nase. Die Schwänze umeinander geringelt. Noelias Herz fühlte sich so groß an wie der Himmel. Sie konnte still bleiben und zuschauen. Oder sie konnte leise Tschüss flüstern.
 
-### ⬜ `p11b-still-q`: Frage
+### ✅ `p11b-still-q`: Frage
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11b-still-q.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11b-still-q.wav`
 - **Regie:** Eine echte, offene Frage an das Kind, warm und neugierig. Bevorzuge keine der beiden Möglichkeiten. Die zwei Möglichkeiten: "Weiter zuschauen" oder "Tschüss flüstern".
 - **Länge:** 15 Wörter, etwa 7 s.
 - **Skript:**
 
 > Bleibt Noelia still wie ein Stein und schaut zu oder flüstert sie Pipa Tschüss zu?
 
-### ⬜ `p11b-still-a`: Auswahlkarte
+### ✅ `p11b-still-a`: Auswahlkarte
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11b-still-a.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11b-still-a.wav`
 - **Regie:** Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich. Karte A zu *Bleibt Noelia still wie ein Stein und schaut zu oder flüstert sie Pipa Tschüss zu?* Die andere Karte: "Tschüss flüstern".
 - **Länge:** 2 Wörter, etwa 2 s.
 - **Skript:**
 
 > Weiter zuschauen
 
-### ⬜ `p11b-still-b`: Auswahlkarte
+### ✅ `p11b-still-b`: Auswahlkarte
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11b-still-b.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/p11b-still-b.wav`
 - **Regie:** Die Beschriftung einer Auswahlkarte, wie wenn du einen Knopf vorliest: kurz und hell. Lies die beiden Karten einer Frage gleich. Karte B zu *Bleibt Noelia still wie ein Stein und schaut zu oder flüstert sie Pipa Tschüss zu?* Die andere Karte: "Weiter zuschauen".
 - **Länge:** 2 Wörter, etwa 2 s.
 - **Skript:**
 
 > Tschüss flüstern
 
-### ⬜ `e1-up-up-up`: Seite (ein Ende)
+### ✅ `e1-up-up-up`: Seite (ein Ende)
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/e1-up-up-up.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/e1-up-up-up.wav`
 - **Regie:** Die letzte Seite eines Weges und die letzten Worte der Geschichte: Gleich danach spielt die App "Ende!", und kein Titel folgt. Lies sie wie die letzte Seite eines Gutenachtbuchs: ruhig, im letzten Satz langsamer, und ende auf einem tiefen, warmen, abschließenden Ton, nie nach oben oder wie eine Frage. Stimmung: froh, zärtlich, Abschied.
 - **Länge:** 83 Wörter, etwa 35 s.
 - **Skript:**
 
 > "Hallo, Mama Eichhörnchen", flüsterte Noelia. "Wir haben Pipa gefunden." Mama Eichhörnchen machte ein leises Tschiki-tschiki und kam den Stamm halb herunter. "Mein Zuhause ist oben!", piepste Pipa. Und hoch, hoch, hoch kletterte sie, bis ins Nest. Mama wickelte Pipa in ihren großen, flauschigen Schwanz. Dann wedelte Pipa mit ihrem Schwänzchen, nur für Noelia, zum Abschied. "Tschüss, Pipa", flüsterte Noelia sanft. Sie ging mit Opa nach Hause, Hand in Hand, ganz langsam. "Und morgen?", fragte Noelia. Morgen würde sie wiederkommen. Aber diesmal auf Zehenspitzen.
 
-### ⬜ `e2-chitter-chatter`: Seite (ein Ende)
+### ✅ `e2-chitter-chatter`: Seite (ein Ende)
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/e2-chitter-chatter.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/e2-chitter-chatter.wav`
 - **Regie:** Die letzte Seite eines Weges und die letzten Worte der Geschichte: Gleich danach spielt die App "Ende!", und kein Titel folgt. Lies sie wie die letzte Seite eines Gutenachtbuchs: ruhig, im letzten Satz langsamer, und ende auf einem tiefen, warmen, abschließenden Ton, nie nach oben oder wie eine Frage. Stimmung: albern, fröhlich.
-- **Länge:** 72 Wörter, etwa 31 s.
+- **Länge:** 74 Wörter, etwa 31 s.
 - **Skript:**
 
-> "Tschiki-tschiki?", sagte Noelia. Mama Eichhörnchen legte den Kopf schief. "Tschiki-tschiki!", antwortete sie. Aus dem Nest kamen Pipas kleiner Bruder und ihre kleine Schwester. "Tschiki-tschiki-tschiki!" Pipa kletterte hoch, hoch, hoch zu ihnen. Bald machten alle tschiki-tschiki, sogar Opa, und sein weißer Schnurrbart zitterte. Den ganzen Heimweg lang machten Noelia und Opa tschiki-tschiki. Und beim Abendessen, als Noelia um mehr Suppe bat, kam nur heraus ... "Tschiki-tschiki!" Genau wie bei ihrer Freundin Pipa, dem Eichhörnchen.
+> "Tschiki-tschiki?", sagte Noelia. Mama Eichhörnchen legte den Kopf schief. "Tschiki-tschiki!", antwortete sie. Aus dem Nest kamen Pipas kleiner Bruder und ihre kleine Schwester. "Tschiki-tschiki-tschiki!" Pipa kletterte hoch, hoch, hoch zu ihnen. Bald machten alle tschiki-tschiki, sogar Opa, und sein weißer Schnurrbart zitterte vor Lachen. Den ganzen Heimweg lang machten Noelia und Opa tschiki-tschiki. Und beim Abendessen, als Noelia um mehr Suppe bat, kam nur heraus ... "Tschiki-tschiki!" Genau wie bei ihrer Freundin Pipa, dem Eichhörnchen.
 
-### ⬜ `e3-whole-wood`: Seite (ein Ende)
+### ✅ `e3-whole-wood`: Seite (ein Ende)
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/e3-whole-wood.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/e3-whole-wood.wav`
 - **Regie:** Die letzte Seite eines Weges und die letzten Worte der Geschichte: Gleich danach spielt die App "Ende!", und kein Titel folgt. Lies sie wie die letzte Seite eines Gutenachtbuchs: ruhig, im letzten Satz langsamer, und ende auf einem tiefen, warmen, abschließenden Ton, nie nach oben oder wie eine Frage. Stimmung: Staunen, Frieden, ein wunderbarer Tag.
 - **Länge:** 92 Wörter, etwa 39 s.
 - **Skript:**
 
 > Noelia blieb still wie ein Stein. Mama und Pipa kletterten die Kiefer hinauf, hoch, hoch, hoch. Nach und nach kam der ganze Wald näher. Pipas kleine Geschwister schauten oben aus ihrem Blätternest heraus. Die Vögel hüpften heran. "Schau mal, Opa", flüsterte Noelia. "Schau nur!" Von da an gingen sie und Opa jedes Mal auf Zehenspitzen, wenn sie in den Wald kamen, und Pipa flitzte herunter, um Hallo zu sagen. Noelia hatte gelernt, dass es nicht immer am besten ist, alles schnell zu machen. Manchmal muss man anhalten, lauschen und auf Zehenspitzen gehen.
 
-### ⬜ `e4-window`: Seite (ein Ende)
+### ✅ `e4-window`: Seite (ein Ende)
 
-- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/e4-window.wav` (oder `.flac` / `.m4a`)
+- **Datei:** `content/stories/noelia-and-the-baby-squirrel/audio/de/e4-window.wav`
 - **Regie:** Die letzte Seite eines Weges und die letzten Worte der Geschichte: Gleich danach spielt die App "Ende!", und kein Titel folgt. Lies sie wie die letzte Seite eines Gutenachtbuchs: ruhig, im letzten Satz langsamer, und ende auf einem tiefen, warmen, abschließenden Ton, nie nach oben oder wie eine Frage. Stimmung: gemütlich, ruhig, zufrieden.
 - **Länge:** 94 Wörter, etwa 40 s.
 - **Skript:**

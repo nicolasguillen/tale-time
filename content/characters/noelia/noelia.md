@@ -4,7 +4,7 @@
 >
 > **Redefined on 2026-11-30 (proposed, to approve after the new sheets are sketched):** she's no longer the girl who does everything fast. She's **curious**, and she has a dog, **Coco**. The sections below describe the new Noelia; what the first story says about the fast one is kept under "Her first story". The last section lists what's still missing before she can be a recurring character under the launch plan (plan.md §3).
 >
-> **Every story is unique (decided 2026-12-05):** only Noelia and Coco come back. Every other character, grown-ups included (Abuelo, Papá, Mamá…), every place and every mystery belongs to one story, and no story refers to another one. Abuelo, Pipa and Pinecone Wood belong to *Noelia and the Baby Squirrel* only.
+> **Every story is unique (decided 2026-12-05):** only Noelia and Coco come back. Every other character, grown-ups included (Abuelo, Papá, Mamá…), every place and every mystery belongs to one story, and no story refers to another one. Abuelo, Pipa and Pinecone Wood belong to *Noelia and the Baby Squirrel* only. **One exception (the user, 2026-12-11):** Abuelo comes back in *Navidad en familia*, shared with his sheet (`from`), with an Abuela of that story's own.
 >
 > Sources: the first story's `bible.json` (cast, places, world rules, "never" list, palette), `style/style.json` (art style), `characters/noelia.png` (reference sheet), `translations/es.json` (Spanish names and refrains), `story/en.json` (the text), `review.md` (the editor pass) and `content/catalog.json`.
 
@@ -165,9 +165,12 @@ The one who needed help.
 | `noelia-goes-to-space` | `rocket-cabin`, `moon`, `planets` |
 | `noelia-and-the-sea-animals` | `harbor`, `open-sea`, `glass-floor` |
 | `noelia-and-the-flying-animals` | `sunflower-field`, `pond`, `windy-hill` |
-| `noelia-leaves-a-cookie-for-santa` | `christmas-corner` (planned 2026-12-05, not delivered yet) |
+| `noelia-leaves-a-cookie-for-santa` | `christmas-corner` |
+| `noelia-family-christmas` | `front-hall` |
 
 When one of these stories is written, every page set in a place attaches its plate as the location reference (the story's REQUESTED_ASSETS.md lists it).
+
+**Noelia's own house** (the user, 2026-12-11): every room of it, in any story, has the same **honey-colored wooden floor** as the Christmas corner of *Esperando a Papá Noel*. A new place in her house copies those words into its look, and its plate is made with `christmas-corner.png` at hand as the floor's reference.
 
 **Abuelo's house:** a small yellow house with a red-tiled roof, up the garden. At the bottom of the garden, a low green wooden gate in a hedge, with a wooden bench beside it, opens onto a sandy path into the wood.
 

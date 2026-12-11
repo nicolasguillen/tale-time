@@ -125,6 +125,19 @@ def test_every_text_in_every_language_has_words():
     assert found == [("f1", "text-empty", "question is empty in story/es.json")]
 
 
+def test_german_is_spelled_as_germany_writes_it_today():
+    de = tiny("en")
+    de.update(language="de", translatedFrom="es")
+    de["nodes"]["f1"]["question"] = "Ist der Baum gross? Er weiß, dass sie mußte."
+    found = [(i.node, i.code, i.message.split(": ")[1]) for i in issues(tiny("es"), de) if i.code == "de-spelling"]
+    assert found == [("f1", "de-spelling", "Germany writes 'groß' (ß after a long vowel or a diphthong, ss after a "
+                                           "short one"),
+                     ("f1", "de-spelling", "Germany writes 'musste' (ß after a long vowel or a diphthong, ss after a "
+                                           "short one")]
+    de["nodes"]["f1"]["question"] = "Groß und weiß, und dass sie musste: Strasse."
+    assert [i.message.split("'")[3] for i in issues(tiny("es"), de) if i.code == "de-spelling"] == ["Straße"]
+
+
 def test_budgets_of_the_age_band():
     # Less than the band's range only warns: a category follows the length, not the shape (the user, 2026-12-08).
     found = {i.code for i in issues(tiny(), budget=BANDS["6-8"]) if i.level == WARNING}

@@ -9,12 +9,12 @@
   "start": "p01-gate",
   "nodes": {
     "p01-gate": {
-      "text": "Noelia machte alles schnell. Sie aß ihren Toast schnell. Sie putzte sich schnell die Zähne. Sie nieste sogar schnell! An einem sonnigen Nachmittag stand sie am kleinen grünen Tor ganz hinten in Opas Garten. \"Auf die Plätze, fertig, WUSCH!\" Und schon flitzte sie los, den Weg entlang in den Zapfenwald. Hinter ihr blieb Opa stehen. Er bückte sich, ganz langsam. \"Schau mal, schau mal! Schau nur!\" Es war ein glänzender grüner Käfer.",
+      "text": "Noelia machte alles schnell. Sie aß ihren Toast schnell. Sie putzte sich schnell die Zähne. Sie musste sogar schnell niesen! An einem sonnigen Nachmittag stand sie am kleinen grünen Tor ganz hinten in Opas Garten. \"Auf die Plätze, fertig, WUSCH!\" Und schon flitzte sie los, den Weg entlang in den Wald. Hinter ihr blieb Opa stehen. Er bückte sich, ganz langsam. \"Schau mal, schau mal! Schau nur!\" Es war ein glänzender grüner Käfer.",
       "image": "p01-gate",
       "next": "p02-pipa"
     },
     "p02-pipa": {
-      "text": "Iiik! Noelia bremste an einem moosigen Baumstamm. Oben drauf saß ein kleines Eichhörnchen, noch ein Baby, so klein wie Noelias Hand. Noelia streckte die Hand aus. Das kleine Eichhörnchen sprang zurück, der Schwanz ganz dick und buschig. \"Oh, tut mir leid!\", sagte Noelia und versteckte die Hände hinter dem Rücken. \"Opa! Komm, schau mal!\" \"Ich bin Pipa\", piepste das kleine Eichhörnchen. \"Wo ist meine Mama?\" Pipa war einer Eichel nachgelaufen, bis ganz hinunter auf den Boden. Jetzt sahen alle Bäume gleich aus. \"Mein Zuhause ist oben!\", sagte Pipa. \"Hoch, hoch, hoch!\"",
+      "text": "Iiik! Noelia bremste an einem moosigen Baumstamm. Oben drauf saß ein kleines Eichhörnchen, noch ein Baby, so klein wie Noelias Hand. Noelia streckte die Hand aus. Das kleine Eichhörnchen sprang zurück, sein Schwanz war ganz dick und buschig. \"Oh, tut mir leid!\", sagte Noelia und versteckte die Hände hinter dem Rücken. \"Opa! Komm, schau mal!\" \"Ich bin Pipa\", piepste das kleine Eichhörnchen. \"Wo ist meine Mama?\" Pipa war einer Eichel nachgelaufen, bis ganz hinunter auf den Boden. Jetzt sahen alle Bäume gleich aus. \"Mein Zuhause ist oben!\", sagte Pipa. \"Hoch, hoch, hoch!\"",
       "image": "p02-pipa",
       "next": "p03-clues"
     },
@@ -36,7 +36,7 @@
       ]
     },
     "p04a-oak": {
-      "text": "\"Auf die Plätze, fertig, WUSCH!\" Noelia flitzte hinauf zur alten Eiche, und Pipa huschte hinterher. \"Hallo-ich-bin-Noelia-das-ist-Pipa-wo-wohnen-Eichhörnchen?\", fragte sie, ohne Luft zu holen. Der Specht hörte auf zu klopfen. \"Tock-tock! Ich bin Tock. Eichhörnchen? Na, die wohnen da oben, in einem runden ...\" \"RUND! DA OBEN!\", rief Noelia. Im Stamm war ein kleines rundes Loch. Pipa kletterte hinauf und schaute hinein. Und drinnen war ...",
+      "text": "\"Auf die Plätze, fertig, WUSCH!\" Noelia flitzte zur alten Eiche, und Pipa huschte hinterher. \"Hallo-ich-bin-Noelia-das-ist-Pipa-wo-wohnen-Eichhörnchen?\", fragte sie, ohne Luft zu holen. Der Specht hörte auf zu klopfen. \"Tock-tock! Ich bin Tock. Eichhörnchen? Na, die wohnen da oben, in einem runden ...\" \"RUND! DA OBEN!\", rief Noelia. Im Stamm war ein kleines rundes Loch. Pipa kletterte hinauf und schaute hinein. Und drinnen war ...",
       "image": "p04a-oak",
       "next": "p05a-tock-home"
     },
@@ -73,7 +73,7 @@
       ]
     },
     "p07a-birches": {
-      "text": "\"Auf die Plätze, fertig, WUSCH!\" Noelia flitzte zwischen die Birken, weiß und dünn, mit glitzernden gelben Blättchen. Den Kopf im Nacken, schaute sie hoch, hoch, hoch. Und da sah sie es: ganz oben in einer Birke ein Nest, rund wie ein Ball! \"DA!\", rief sie und hüpfte. \"Rund! Da oben! Pipa, das ist dein Zuhause!\" Pipa blinzelte nach oben. Das Nest wackelte. Und aus seiner kleinen runden Tür kamen ...",
+      "text": "\"Auf die Plätze, fertig, WUSCH!\" Noelia flitzte zwischen den Birken durch, weiß und dünn, mit glitzernden gelben Blättern. Den Kopf im Nacken, schaute sie hoch, hoch, hoch. Und da sah sie es: ganz oben in einer Birke ein Nest, rund wie ein Ball! \"DA!\", rief sie und hüpfte. \"Rund! Da oben! Pipa, das ist dein Zuhause!\" Pipa blinzelte nach oben. Das Nest wackelte. Und aus seiner kleinen runden Tür kamen ...",
       "image": "p07a-birches",
       "next": "p08a-fluffballs"
     },
@@ -157,7 +157,7 @@
       }
     },
     "e2-chitter-chatter": {
-      "text": "\"Tschiki-tschiki?\", sagte Noelia. Mama Eichhörnchen legte den Kopf schief. \"Tschiki-tschiki!\", antwortete sie. Aus dem Nest kamen Pipas kleiner Bruder und ihre kleine Schwester. \"Tschiki-tschiki-tschiki!\" Pipa kletterte hoch, hoch, hoch zu ihnen. Bald machten alle tschiki-tschiki, sogar Opa, und sein weißer Schnurrbart zitterte. Den ganzen Heimweg lang machten Noelia und Opa tschiki-tschiki. Und beim Abendessen, als Noelia um mehr Suppe bat, kam nur heraus ... \"Tschiki-tschiki!\" Genau wie bei ihrer Freundin Pipa, dem Eichhörnchen.",
+      "text": "\"Tschiki-tschiki?\", sagte Noelia. Mama Eichhörnchen legte den Kopf schief. \"Tschiki-tschiki!\", antwortete sie. Aus dem Nest kamen Pipas kleiner Bruder und ihre kleine Schwester. \"Tschiki-tschiki-tschiki!\" Pipa kletterte hoch, hoch, hoch zu ihnen. Bald machten alle tschiki-tschiki, sogar Opa, und sein weißer Schnurrbart zitterte vor Lachen. Den ganzen Heimweg lang machten Noelia und Opa tschiki-tschiki. Und beim Abendessen, als Noelia um mehr Suppe bat, kam nur heraus ... \"Tschiki-tschiki!\" Genau wie bei ihrer Freundin Pipa, dem Eichhörnchen.",
       "image": "e2-chitter-chatter",
       "ending": {
         "kind": "silly",

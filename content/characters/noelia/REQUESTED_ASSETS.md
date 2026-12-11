@@ -19,8 +19,8 @@ This file is generated. To change a place, edit `content/characters/noelia/place
 | *Noelia y los animales del mar* (`noelia-and-the-sea-animals`) | The little harbor, Out at sea, The window in the floor | 3/3 |
 | *Noelia descubre animales que vuelan* (`noelia-and-the-flying-animals`) | The sunflower field, The pond, The windy hill | 3/3 |
 | *Esperando a Papá Noel* (`noelia-leaves-a-cookie-for-santa`) | The Christmas corner of the living room | 1/1 |
-| *Navidad en familia* (`noelia-family-christmas`) | The front hall | 0/1 |
-| **Total** | | **20/21** |
+| *Navidad en familia* (`noelia-family-christmas`) | The front hall | 1/1 |
+| **Total** | | **21/21** |
 
 ## Rules
 
@@ -541,13 +541,13 @@ Avoid here: a fireplace, candles or open flames; presents; footprints or tracks 
 
 ## Navidad en familia
 
-Story `noelia-family-christmas`. One Christmas Eve, from the afternoon to nightfall, all in the front hall of Noelia's house: the front door the family will come in by, and the tall window beside it, where a star can shine out into the night. Noelia and Mamá get it ready for the family. A Principiante story in one place, planned 2026-12-08 from the studio idea Navidad en familia. A different room from the Christmas corner: no Christmas tree, no sofa and no snow, and a clear, starry night outside.
+Story `noelia-family-christmas`. One Christmas Eve, from the afternoon to nightfall, all in the front hall of Noelia's house: the front door the family will come in by, and the tall window beside it, where a star can shine out into the night. Noelia and Mamá get it ready for the family. A Principiante story in one place, planned 2026-12-08 from the studio idea Navidad en familia. A different room from the Christmas corner: no sofa and no snow, a clear, starry night outside, and its own potted tree, added in the pictures (the family asked for one on 2026-12-11), never in the plate. Its floor is the honey-colored wood of the Christmas corner: the same house (the user, 2026-12-11).
 
-**Palette accents:** door cobalt `#3557A8`, terracotta tile `#C8673F`, warm white wall `#FBF3E4`, garland green `#3C8A4A`, star gold `#F2C14E`, lamp glow `#FFD98A`, night blue `#26346B`.
+**Palette accents:** door cobalt `#3557A8`, honey floor `#D9A15A`, warm white wall `#FBF3E4`, garland green `#3C8A4A`, star gold `#F2C14E`, lamp glow `#FFD98A`, night blue `#26346B`.
 
-### ⬜ `front-hall`: Place plate, The front hall
+### ✅ `front-hall`: Place plate, The front hall
 
-- **File:** `content/characters/noelia/places/front-hall.png` (or `.webp` / `.jpg`)
+- **File:** `content/characters/noelia/places/front-hall.png`
 - **Size:** 4:3 landscape, at least 1600×1200 px, ideally 2400×1800 px
 - **Attach, in this order:**
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
@@ -556,13 +556,13 @@ Story `noelia-family-christmas`. One Christmas Eve, from the afternoon to nightf
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
-Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: door cobalt #3557A8, terracotta tile #C8673F, warm white wall #FBF3E4, garland green #3C8A4A, star gold #F2C14E, lamp glow #FFD98A, night blue #26346B.
+Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: door cobalt #3557A8, honey floor #D9A15A, warm white wall #FBF3E4, garland green #3C8A4A, star gold #F2C14E, lamp glow #FFD98A, night blue #26346B.
 
 Keep the brush texture, paper grain, edges and palette of the style reference.
 Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures, musical notes; photorealism, 3D renders, glossy plastic or clay looks; black outlines, comic halftones, anime styling; pure black shadows, horror lighting, menacing silhouettes; sharp teeth, claws on display, angry or scary faces; extra or missing fingers, limbs, ears or tails; melted or merged shapes; real brands, real people, existing characters; copying the look of a named illustrator, an existing book or a studio.
 Format: 4:3 landscape. Full bleed, no border or vignette. Only the place and its light: no people, animals or characters. It's the location reference for every picture set here: show the whole place clearly, with its landmarks inside the middle 80% and open ground in the middle where characters will stand.
 
-Place: The front hall of a small, cozy house, seen from inside, with warm white walls, a floor of square terracotta tiles and a round woven rug striped in mustard and berry red. The front wall faces us: on its left, the front door, solid wood painted cobalt blue, with a round brass knob, and beside the door a round white light switch and a wall lamp with a round frosted-glass shade; on its right, a tall window with a white wooden frame of six square panes and a deep, wide windowsill at the height of a small child's chest. Through the glass, a short garden path of flat stones leads to a low white wooden gate, with a round green bush and the sky. Along the left side wall, a low wooden bench with a woven basket under it and a row of three wooden coat pegs above it.
+Place: The front hall of a small, cozy house, seen from inside, with warm white walls, a honey-colored wooden floor and a round woven rug striped in mustard and berry red. The front wall faces us: on its left, the front door, solid wood painted cobalt blue, with a round brass knob, and beside the door a round white light switch and a wall lamp with a round frosted-glass shade; on its right, a tall window with a white wooden frame of six square panes and a deep, wide windowsill at the height of a small child's chest. Through the glass, a short garden path of flat stones leads to a low white wooden gate, with a round green bush and the sky. Along the left side wall, a low wooden bench with a woven basket under it and a row of three wooden coat pegs above it.
 Light: Christmas Eve afternoon: warm golden sunlight through the window, falling in soft squares on the tiles. Mood: cozy and expectant: a house getting ready for visitors.
 Must show: the cobalt-blue front door with its brass knob; the tall six-paned window with its deep sill, beside the door on the same wall; the wall lamp and the light switch by the door; the garden path and the little gate through the window.
 Avoid here: snow; a Christmas tree, a fireplace, candles or open flames; decorations: they're added in each picture; a house number, letters or words anywhere; people or animals.

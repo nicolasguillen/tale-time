@@ -1,0 +1,68 @@
+{
+  "clips": {
+    "e1-hoofprints": {
+      "sha256": "194468ca35ce877f6ce8ba8d3639f2be4e6480b308c823ea0cb1b01dc3918ba3",
+      "words": "They run to the window. \"Footprints in the snow! Are they rabbit prints? Nooo!! They're reindeer prints!!! Santa came! Merry Christmas, Coco!\""
+    },
+    "e2-bell": {
+      "sha256": "8fe844a2320d85e0e3d7c53fa459518aa76a981eb55e790c1a9de96fcbc84c67",
+      "words": "Together they go to look under the tree. They look and look… There's a beautiful little golden bell under the tree! Jingle, jingle, Noelia rings it: \"It's Santa's! He came for his cookies with his reindeer! Merry Christmas, Coco!\""
+    },
+    "p01-cookie": {
+      "sha256": "efef1d28550caf40edbb4f2c32cfbf45f163e4e9f47cac0330cc7622eb0f20d3",
+      "words": "It's Christmas Eve! Noelia is getting a plate of yummy chocolate cookies ready. Coco runs over and wants to eat one. \"No, Coco! They're for Santa!\" Noelia tells him."
+    },
+    "p02-reindeer": {
+      "sha256": "2a170213644d32293593ff945247fa9cb1cf2258a0015a8223387fb04ae2a8c1",
+      "words": "Noelia asks Coco, \"What about the reindeer? What should we leave for them? Carrots or apples?\""
+    },
+    "p02-reindeer-a": {
+      "sha256": "e5c46bd6a73c1d2136e3a828809434d70ad199d2bf2d45337e7ab3bb419864cf",
+      "words": "Carrots"
+    },
+    "p02-reindeer-b": {
+      "sha256": "451b385d3965f4ff170a9adafe511ae716c34d654f36d3584d6fb4b162023e37",
+      "words": "Apples"
+    },
+    "p02-reindeer-q": {
+      "sha256": "5a55613487b7db9f9a4a611bec9779f6d8882a519eb25dcec32fea78cee6ddb1",
+      "words": "What does Noelia leave for the reindeer: carrots, or apples?"
+    },
+    "p03a-carrot": {
+      "sha256": "3d8b1dc367908dde3382eceb587481f3f337709d0aaaa62edaef38e83d13bb9a",
+      "words": "\"Carrots!\" Noelia shouts happily, bringing three carrots from the fridge. Coco wags his little tail and sniffs them: sniff, sniff. \"No, Coco! They're for the reindeer,\" Noelia tells him."
+    },
+    "p03b-apple": {
+      "sha256": "f9b6253a7c0b293573cb470c18ba58f27f0eaaad2aa39d7496841dcf7c218698",
+      "words": "Apples! Noelia runs to the table and picks two beautiful red apples. She puts them next to the cookies. Coco touches them with his nose. \"No, Coco! They're for the reindeer,\" Noelia tells him."
+    },
+    "p04-asleep": {
+      "sha256": "46257e25e25918432c5495eb89fff1a8618ab5a019c29317d9633e4bef37eecb",
+      "words": "Night is falling, and Noelia sits on the sofa to wait for Santa. She waits and waits… She hears a little bell far away… Jingle, jingle… and she falls asleep."
+    },
+    "p05-crumbs": {
+      "sha256": "c32eb316deec546cae02df8a8268e83ba3cb2f506e63ddefeebbecf2d164cb36",
+      "words": "The next morning, Noelia runs to the plate. \"Merry Christmas!\" she says happily. \"There are only crumbs! Who could have eaten the cookies? Let's find out, Coco!\""
+    },
+    "p06-look": {
+      "sha256": "889c83e8230c071c51aa3d840b1d5cf723f64b32fbedc36e3c5884edd3ae94ce",
+      "words": "\"Did a giant rabbit eat the cookies?\" Noelia wonders. Coco sniffs: sniff, sniff. \"Coco,\" says Noelia, \"let's find out! Which way should we go? To the window? To the tree?\""
+    },
+    "p06-look-a": {
+      "sha256": "ba52372ec00db09187d62bcae18e02abc221b03104b205e2a90db286839fbfd7",
+      "words": "Out the window"
+    },
+    "p06-look-b": {
+      "sha256": "048b8742a7902488de38162c4cc62f7c36007e7d1f97bd4f8b646f2f87e2e907",
+      "words": "Under the tree"
+    },
+    "p06-look-q": {
+      "sha256": "e5d0a8a18713de2185c75fb2b5133a7cffd27db69ca0fb1a7153189256eb9066",
+      "words": "Where does Noelia look: out the window, or under the tree?"
+    },
+    "title": {
+      "sha256": "927fd7aa19a5ec0ab89798461b5ff508e3bc55a52c1488af000e4a35c8abff6b",
+      "words": "Waiting for Santa"
+    }
+  }
+}

@@ -93,6 +93,36 @@ def texts(story: dict):
             yield nid, "ending title", node["ending"]["title"]
 
 
+# German as Germany writes it today (tools/prompts/translate.md, "Spelling"): ß after a long vowel or a diphthong, ss
+# after a short one. These are the Swiss forms (ss everywhere) and the pre-1996 ones (ß after a short vowel) that a
+# translation slips into, each with the spelling it should have.
+GERMAN_SPELLING = {
+    **{w: w.replace("ss", "ß") for w in (
+        "gross grosse grossen grosser grosses grossem grösser grösste grössten weiss weisse weissen weisser weisses "
+        "weissem heiss heisse heissen heisser heisst draussen strasse strassen fuss füsse füssen süss süsse süssen "
+        "süsser spass ausser ausserdem schliesslich bloss gruss grüsse grüssen giessen giesst fliessen fliesst "
+        "beissen beisst reissen reisst schliessen schliesst liess liessen sass sassen fleissig fleissige fleissiger "
+        "fleissigen kloss klösse sosse").split()},
+    **{w: w.replace("ß", "ss") for w in (
+        "daß muß mußt mußte mußten wußte wußten läßt ißt faßt paßt vergißt küßt bißchen fluß kuß schluß nuß naß "
+        "schloß biß").split()},
+}
+
+
+def german_spelling(doc: dict) -> list[Issue]:
+    """Every word of one German story file that Germany spells otherwise today: a Swiss ss, or an old ß."""
+    issues = []
+    for nid, field, text in texts(doc):
+        for word in re.findall(r"[A-Za-zÄÖÜäöüß]+", text):
+            fix = GERMAN_SPELLING.get(word.lower())
+            if fix:
+                fix = fix[0].upper() + fix[1:] if word[0].isupper() else fix
+                issues.append(Issue(ERROR, "de-spelling", f"{field} in story/de.json says '{word}': Germany writes "
+                                                          f"'{fix}' (ß after a long vowel or a diphthong, ss after a "
+                                                          "short one: tools/prompts/translate.md)", nid))
+    return issues
+
+
 # Bible --------------------------------------------------------------------------------------------------------------
 
 def check_bible(bible: dict) -> list[Issue]:
@@ -364,6 +394,8 @@ def check_story(story: dict[str, dict], folder: Path | None = None, budget: Budg
         for nid, field, text in texts(doc):
             if not text.strip():
                 issues.append(Issue(ERROR, "text-empty", f"{field} is empty in story/{lang}.json", nid))
+        if lang == "de":
+            issues += german_spelling(doc)
         for nid, node in doc["nodes"].items():
             words = word_count(node["text"])
             if not lo <= words <= hi:

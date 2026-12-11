@@ -14,14 +14,13 @@ This file is generated. To change a request, edit the story's `bible.json`, `sho
 |---|---|---|---|---|---|---|---|---|
 | [Noelia y Coco](content/stories/noelia-and-coco/REQUESTED_ASSETS.md) | shared from `noelia-and-the-baby-squirrel` | shared | 2/2 | 1/1 | 7/7 | 2/2 | 2/2 | **14/14** |
 | [Noelia y la ardillita](content/stories/noelia-and-the-baby-squirrel/REQUESTED_ASSETS.md) | Cut-paper collage (proposed, not yet approved) | 1/1 | 4/4 | 1/1 | 16/16 | 4/4 | 10/10 | **36/36** |
+| [Navidad en familia](content/stories/noelia-family-christmas/REQUESTED_ASSETS.md) | shared from `noelia-and-the-baby-squirrel` | shared | 2/2 | 1/1 | 4/4 | 2/2 | 2/2 | **11/11** |
 | [En la montaña con Noelia](content/stories/noelia-in-the-mountains/REQUESTED_ASSETS.md) | shared from `noelia-and-the-baby-squirrel` | shared | 2/2 | 1/1 | 8/8 | 3/3 | 6/6 | **20/20** |
 | [Esperando a Papá Noel](content/stories/noelia-leaves-a-cookie-for-santa/REQUESTED_ASSETS.md) | shared from `noelia-and-the-baby-squirrel` | shared | 0/0 | 1/1 | 7/7 | 2/2 | 4/4 | **14/14** |
 
-Not requested yet, waiting for a shot list and an art style: *Navidad en familia*.
-
 **Recurring characters' places:** each place planned for a character's stories is drawn once with nobody in it, as a place plate, and requested in the character's own file:
 
-- [Noelia's places](content/characters/noelia/REQUESTED_ASSETS.md): **20/21** place plates (proposed 2026-12-04, not yet approved)
+- [Noelia's places](content/characters/noelia/REQUESTED_ASSETS.md): **21/21** place plates (proposed 2026-12-04, not yet approved)
 - [Noelia's art](content/characters/noelia/art/REQUESTED_ASSETS.md) (the paywall's picture): **1/1**
 
 App images (icon): **4/4**

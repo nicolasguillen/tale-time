@@ -1,6 +1,6 @@
 # Step 6: Translation
 
-version: 4
+version: 5
 
 Translate a story the user has approved into one more language: the whole story into its own file, `content/stories/<id>/story/<lang>.json`, the bible's title, and the story's **translation sheet**, `content/stories/<id>/translations/<lang>.json`. The sheet keeps the translation consistent and gives that language's narrator what the bible and `shots.json` give the first one. Then hand over to a native speaker's read-through, the gate for this step.
 
@@ -50,7 +50,7 @@ One Spanish for every Latin American country: what a child in Mexico, Colombia, 
 ## German (`de`)
 German as Germany writes it, the one German (the user's call, 2026-12-06: a Swiss Standard German version was tried and dropped).
 - **Du** to the child and between characters, *ihr* for more than one.
-- **Spelling.** *ß* where the spelling rules want it (*groß, weiß*). Words a child understands all over Germany: *Matsch, fegen, Hausschuh, Leckerli, Schokolade, Mama, Papa, Opa*. Avoid words only one region says (*gucken*, *Feudel*); *anschauen* and *nachsehen* work everywhere.
+- **Spelling: ß, never the Swiss ss** (the user, 2026-12-11, after the family corrected *Noelia y la ardillita*). Today's spelling, as German schools teach it: **ß after a long vowel or a diphthong** (*groß, weiß, heißt, Fuß, Füße, Straße, draußen, süß, Spaß, aß, saß, ließ, bloß, schließlich*), **ss after a short one** (*dass, musste, muss, essen, nass, Nuss, bisschen, Tschüss*). Never the old *daß* or *mußte*, and never *gross, weiss, Strasse* (Swiss). Before saving, search the German text for every *ss* and check each one. Words a child understands all over Germany: *Matsch, fegen, Hausschuh, Leckerli, Schokolade, Mama, Papa, Opa*. Avoid words only one region says (*gucken*, *Feudel*); *anschauen* and *nachsehen* work everywhere.
 - **Punctuation.** Straight double quotes, like every language: `"Los, Coco!", sagt Noelia.` The comma goes after the closing quote. A quoted exclamation or question that ends the sentence takes no period after its closing quote: `Erstes Kunststück: "Coco, Sitz!"`. No comma before *oder* in a question with two choices.
 - **What families really say.** Dog commands are *Sitz!* and *Platz!*, praise is *Gut gemacht!*, the dog says *Wau, wau!*, eating is *Mjam, mjam!*, a splash is *Platsch!*, a woops is *Hoppla!*.
 - **Long words.** The budgets count words, and German has fewer, longer ones, so they hold; but a compound of more than about 14 letters is hard on a narrow phone and for a child following the highlight. Prefer two short words where one long one isn't the word families say (*Cocos Hundehütte* is fine; *Schokoladenhund* became *Schokohund*).

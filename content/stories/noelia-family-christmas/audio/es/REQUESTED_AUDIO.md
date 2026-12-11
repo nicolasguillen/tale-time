@@ -8,9 +8,9 @@ Este archivo se genera solo. Para cambiar un pedido, edita el `story/es.json` de
 
 | Título | Páginas | Preguntas | Opciones | Total |
 |---|---|---|---|---|
-| 0/1 | 0/6 | 0/1 | 0/2 | **0/10** |
+| 1/1 | 0/6 | 0/1 | 2/2 | **3/10** |
 
-It's Christmas Eve, and tonight the whole family is coming, so Noelia, Mamá and Coco get the front hall ready. Mamá brings a box, and what could be in it? A fluffy green garland for the door, which Coco wants to play with until he spins himself into a little Christmas tree, or a big golden star for the window, which shines out into the night so the family sees it as they arrive.
+It's Christmas Eve, and tonight the whole family is coming, so Noelia, Mamá and Coco get the front hall ready. Mamá brings a box, and what could be in it? A fluffy green garland for the Christmas tree, which Coco wants to play with until he runs round and round himself into a little Christmas tree, or a big golden star for the window, which lights up in the night so the family sees it as they arrive.
 
 - **Carpeta:** `content/stories/noelia-family-christmas/audio/es/`
 - **Ritmo:** unas 110 palabras por minuto (de 2 a 3 años).
@@ -62,98 +62,107 @@ Una sola voz para todos los cuentos en español de la app: una persona adulta, c
 Primero los nombres, luego cómo las frases de cada personaje deben teñir la voz del narrador.
 
 - **Noelia**: Cheerful, kind and curious about everything. Her fun flaw: her imagination runs ahead of her, so she's sure of a big answer before she's looked properly. Tonight the whole family is coming, and she wants the house to be ready for them: she peers into Mamá's box with her magnifying glass, chooses a decoration and puts it up at her own height, while Mamá does anything high. Estribillo, igual cada vez: "¿Qué será? ¡Vamos a ver!"
-- **Coco**: Noelia's little white dog, a boy, always at her heels. He doesn't talk: he says everything with a "¡Guau!", his ears and his tail. He'd love to help, and to him a fluffy garland is a toy: he spins round and round after its end until it's wrapped all over him, like a little Christmas tree, and he's very pleased with himself. He starts the day snow white; on the star's path he ends it with a fleck of gold glitter on his nose. Estribillo, igual cada vez: "¡Guau!"
-- **Mamá**: Warm, cheerful and unhurried. She loves Christmas Eve and getting the house ready with Noelia: she brings the box, lets Noelia choose, does whatever is high, switches on the light, and opens the door to the family. When Coco plays with the garland she laughs; she never scolds.
+- **Coco**: Noelia's little white dog, a boy, always at her heels. He doesn't talk: he says everything with a "¡Guau!", his ears and his tail. He'd love to help, and to him a fluffy garland is a toy: he runs round and round the Christmas tree after its loose end until it's wrapped all over him, like a little Christmas tree, and he's very pleased with himself. He starts the day snow white; on the star's path he ends it with a fleck of gold glitter on his nose. Estribillo, igual cada vez: "¡Guau!"
+- **Mamá**: Warm, cheerful and unhurried. She loves Christmas Eve and getting the house ready with Noelia: she brings the box, lets Noelia choose, does whatever is high, switches on the star at the wall, and opens the door to the family with Noelia. When Coco plays with the garland she laughs; she never scolds.
+- **Abuela**: Warm, cheerful and a little loud with joy. She comes for Christmas Eve with Abuelo, waves hello from the doorstep before she's even in, and she's the one who says "¡Vimos tu estrella!". She laughs the loudest at Coco.
+- **Abuelo** (se dice: ah-BWEH-loh ("Abuelo" means grandpa; his "mira" is MEE-rah, "look")): Slow, calm and smiling. He comes for Christmas Eve with Abuela, waves from the garden path behind her, and chuckles at Coco the little tree.
 
 ## Clips
 
 En orden de lectura. La pregunta de una página con opciones y sus dos opciones van después de la página.
 
-### ⬜ `title`: Título
+### ✅ `title`: Título
 
-- **Archivo:** `content/stories/noelia-family-christmas/audio/es/title.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-family-christmas/audio/es/title.wav`
 - **Indicación:** El título del cuento, como lo leerías en la portada de un libro: despacio, con un poco de asombro. Solo el título.
 - **Duración:** 3 palabras, unos 2 s.
 - **Guion:**
 
 > Navidad en familia
 
-### ⬜ `p01-christmas-eve`: Página
+### 🔁 `p01-christmas-eve`: Página
 
-- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p01-christmas-eve.wav` (o `.flac` / `.m4a`)
-- **Indicación:** El texto de la página, tal como está escrito.
+- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p01-christmas-eve.wav`
+- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: busy, cozy, cheerful.
 - **Duración:** 16 palabras, unos 10 s.
 - **Guion:**
 
 > ¡Es Nochebuena! Esta noche viene la familia a cenar. Noelia, Mamá y Coco preparan la casa.
 
-### ⬜ `p02-box`: Página (antes de elegir)
+### 🔁 `p02-box`: Página (antes de elegir)
 
-- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box.wav` (o `.flac` / `.m4a`)
-- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente.
+- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box.wav`
+- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
+- **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: curious, amazed, sparkly.
 - **Duración:** 24 palabras, unos 14 s.
 - **Guion:**
 
 > Mamá trae una caja con adornos navideños. "¿Qué habrá? ¡Vamos a ver, Coco!", dice Noelia. "¡Mira, Coco: una guirnalda verde y una estrella dorada!"
 
-### ⬜ `p02-box-q`: Pregunta
+### 🔁 `p02-box-q`: Pregunta
 
-- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box-q.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box-q.wav`
+- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
 - **Indicación:** Una pregunta de verdad, abierta, para el niño o la niña: cálida y curiosa. No te inclines por ninguna de las dos opciones. Las dos opciones: "Guirnalda verde" o "Estrella dorada".
 - **Duración:** 7 palabras, unos 5 s.
 - **Guion:**
 
 > ¿Qué ponemos: la guirnalda o la estrella?
 
-### ⬜ `p02-box-a`: Opción
+### ✅ `p02-box-a`: Opción
 
-- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box-a.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box-a.wav`
 - **Indicación:** La etiqueta de una tarjeta de opción, como si leyeras un botón en voz alta: corta y luminosa. Lee las dos etiquetas de una misma pregunta de la misma manera. Opción A de *¿Qué ponemos: la guirnalda o la estrella?* La otra opción: "Estrella dorada".
 - **Duración:** 2 palabras, unos 2 s.
 - **Guion:**
 
 > Guirnalda verde
 
-### ⬜ `p02-box-b`: Opción
+### ✅ `p02-box-b`: Opción
 
-- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box-b.wav` (o `.flac` / `.m4a`)
+- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box-b.wav`
 - **Indicación:** La etiqueta de una tarjeta de opción, como si leyeras un botón en voz alta: corta y luminosa. Lee las dos etiquetas de una misma pregunta de la misma manera. Opción B de *¿Qué ponemos: la guirnalda o la estrella?* La otra opción: "Guirnalda verde".
 - **Duración:** 2 palabras, unos 2 s.
 - **Guion:**
 
 > Estrella dorada
 
-### ⬜ `p03a-garland`: Página
+### 🔁 `p03a-garland`: Página
 
-- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p03a-garland.wav` (o `.flac` / `.m4a`)
-- **Indicación:** El texto de la página, tal como está escrito.
+- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p03a-garland.wav`
+- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: playful, funny, warm.
 - **Duración:** 19 palabras, unos 11 s.
 - **Guion:**
 
 > Noelia y Mamá cuelgan la guirnalda. ¡Guau! Coco quiere jugar con la guirnalda. Da vueltas, y vueltas, y vueltas…
 
-### ⬜ `p03b-star`: Página
+### 🔁 `p03b-star`: Página
 
-- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p03b-star.wav` (o `.flac` / `.m4a`)
-- **Indicación:** El texto de la página, tal como está escrito.
+- **Archivo:** `content/stories/noelia-family-christmas/audio/es/p03b-star.wav`
+- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
+- **Indicación:** El texto de la página, tal como está escrito. Ánimo: hushed, magical, glowing.
 - **Duración:** 20 palabras, unos 12 s.
 - **Guion:**
 
 > Ya es de noche. Noelia pone la estrella dorada en la ventana. Mamá prende la luz: ¡clic! ¡La estrella brilla!
 
-### ⬜ `e1-little-tree`: Página (un final)
+### 🔁 `e1-little-tree`: Página (un final)
 
-- **Archivo:** `content/stories/noelia-family-christmas/audio/es/e1-little-tree.wav` (o `.flac` / `.m4a`)
-- **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta.
+- **Archivo:** `content/stories/noelia-family-christmas/audio/es/e1-little-tree.wav`
+- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
+- **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: funny, joyful, welcoming.
 - **Duración:** 35 palabras, unos 20 s.
 - **Guion:**
 
 > "Mira, Mamá: ¡Coco es un arbolito de Navidad!", se ríe Noelia. Suena el timbre: ¡din, don! ¿Quién será? ¡Es la familia! ¡Todos entran y se ríen al ver a Coco hecho un arbolito de Navidad!
 
-### ⬜ `e2-star`: Página (un final)
+### 🔁 `e2-star`: Página (un final)
 
-- **Archivo:** `content/stories/noelia-family-christmas/audio/es/e2-star.wav` (o `.flac` / `.m4a`)
-- **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta.
+- **Archivo:** `content/stories/noelia-family-christmas/audio/es/e2-star.wav`
+- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
+- **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: joyful, warm, welcoming.
 - **Duración:** 39 palabras, unos 22 s.
 - **Guion:**
 

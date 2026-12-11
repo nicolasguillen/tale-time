@@ -4,13 +4,11 @@
 
 Every narration clip *Waiting for Santa* needs in English, with its exact script and voice direction. **No audio in this project is generated: no text-to-speech and no voice models run in the repo or the pipeline.** Each clip is recorded or produced outside the repo and dropped into this folder, named exactly as shown.
 
-**The English text is a draft,** waiting for a native speaker to read every path (the story's `review.md`). Record it once the translation is approved (`"status": "approved"` in `translations/en.json`), so no clip has to be made twice.
-
 This file is generated. To change a request, edit this story's `story/en.json` (the words), `translations/en.json` (names, refrains, personalities and moods in English), or `content/style/voice.json` (the narrator), then run `cd tools && uv run story assets`. Run it again after delivering files, and the ⬜ entries turn ✅. The pictures, the same in every language, are requested in [REQUESTED_ASSETS.md](../../REQUESTED_ASSETS.md); every story and language is listed in the [index](../../../../../REQUESTED_AUDIO.md).
 
 | Title | Pages | Questions | Choice labels | Total |
 |---|---|---|---|---|
-| 0/1 | 0/9 | 0/2 | 0/4 | **0/16** |
+| 1/1 | 9/9 | 2/2 | 4/4 | **16/16** |
 
 On Christmas Eve, Noelia gets a plate of yummy chocolate cookies ready, and Coco would love one too, but they're for Santa. For the reindeer she brings three carrots from the fridge or two red apples, sits on the sofa to wait for Santa, hears a little bell far away, jingle, jingle, and falls asleep. In the morning there are only crumbs: a giant rabbit? Footprints in the snow, or a little golden bell under the tree, say what every child already knows: he came.
 
@@ -68,144 +66,144 @@ Names first, then how each one's lines should color the narrator's voice.
 
 In reading order. A fork's question and its two choice labels follow its page.
 
-### ⬜ `title`: Title
+### ✅ `title`: Title
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/title.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/title.wav`
 - **Direction:** The story's title, as you would read it from a book cover: slowly, with a little wonder. Only the title.
 - **Length:** 3 words, about 2 s.
 - **Script:**
 
 > Waiting for Santa
 
-### ⬜ `p01-cookie`: Page
+### ✅ `p01-cookie`: Page
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p01-cookie.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p01-cookie.wav`
 - **Direction:** The page text, exactly as written. Mood: cozy, tempting, funny.
 - **Length:** 29 words, about 14 s.
 - **Script:**
 
 > It's Christmas Eve! Noelia is getting a plate of yummy chocolate cookies ready. Coco runs over and wants to eat one. "No, Coco! They're for Santa!" Noelia tells him.
 
-### ⬜ `p02-reindeer`: Page (before a choice)
+### ✅ `p02-reindeer`: Page (before a choice)
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p02-reindeer.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p02-reindeer.wav`
 - **Direction:** The page text, exactly as written. The question that follows it is its own clip, so end this one as a statement and stop. Mood: thoughtful, funny, gentle.
 - **Length:** 16 words, about 8 s.
 - **Script:**
 
 > Noelia asks Coco, "What about the reindeer? What should we leave for them? Carrots or apples?"
 
-### ⬜ `p02-reindeer-q`: Question
+### ✅ `p02-reindeer-q`: Question
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p02-reindeer-q.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p02-reindeer-q.wav`
 - **Direction:** A real, open question to the child, warm and curious. Don't lean toward either choice. The two choices: "Carrots" or "Apples".
 - **Length:** 10 words, about 5 s.
 - **Script:**
 
 > What does Noelia leave for the reindeer: carrots, or apples?
 
-### ⬜ `p02-reindeer-a`: Choice label
+### ✅ `p02-reindeer-a`: Choice label
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p02-reindeer-a.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p02-reindeer-a.wav`
 - **Direction:** A choice card's label, like reading a button aloud: short and bright. Read the two labels of a fork the same way. Choice A for *What does Noelia leave for the reindeer: carrots, or apples?* The other label: "Apples".
 - **Length:** 1 word, about 1 s.
 - **Script:**
 
 > Carrots
 
-### ⬜ `p02-reindeer-b`: Choice label
+### ✅ `p02-reindeer-b`: Choice label
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p02-reindeer-b.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p02-reindeer-b.wav`
 - **Direction:** A choice card's label, like reading a button aloud: short and bright. Read the two labels of a fork the same way. Choice B for *What does Noelia leave for the reindeer: carrots, or apples?* The other label: "Carrots".
 - **Length:** 1 word, about 1 s.
 - **Script:**
 
 > Apples
 
-### ⬜ `p03a-carrot`: Page
+### ✅ `p03a-carrot`: Page
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p03a-carrot.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p03a-carrot.wav`
 - **Direction:** The page text, exactly as written. Mood: playful, funny, gentle.
 - **Length:** 29 words, about 14 s.
 - **Script:**
 
 > "Carrots!" Noelia shouts happily, bringing three carrots from the fridge. Coco wags his little tail and sniffs them: sniff, sniff. "No, Coco! They're for the reindeer," Noelia tells him.
 
-### ⬜ `p03b-apple`: Page
+### ✅ `p03b-apple`: Page
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p03b-apple.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p03b-apple.wav`
 - **Direction:** The page text, exactly as written. Mood: playful, funny, gentle.
 - **Length:** 34 words, about 16 s.
 - **Script:**
 
 > Apples! Noelia runs to the table and picks two beautiful red apples. She puts them next to the cookies. Coco touches them with his nose. "No, Coco! They're for the reindeer," Noelia tells him.
 
-### ⬜ `p04-asleep`: Page
+### ✅ `p04-asleep`: Page
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p04-asleep.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p04-asleep.wav`
 - **Direction:** The page text, exactly as written. Mood: sleepy, cozy, hushed.
 - **Length:** 30 words, about 15 s.
 - **Script:**
 
 > Night is falling, and Noelia sits on the sofa to wait for Santa. She waits and waits… She hears a little bell far away… Jingle, jingle… and she falls asleep.
 
-### ⬜ `p05-crumbs`: Page
+### ✅ `p05-crumbs`: Page
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p05-crumbs.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p05-crumbs.wav`
 - **Direction:** The page text, exactly as written. Mood: surprised, curious, bright.
 - **Length:** 27 words, about 13 s.
 - **Script:**
 
 > The next morning, Noelia runs to the plate. "Merry Christmas!" she says happily. "There are only crumbs! Who could have eaten the cookies? Let's find out, Coco!"
 
-### ⬜ `p06-look`: Page (before a choice)
+### ✅ `p06-look`: Page (before a choice)
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p06-look.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p06-look.wav`
 - **Direction:** The page text, exactly as written. The question that follows it is its own clip, so end this one as a statement and stop. Mood: funny, curious, wondering.
 - **Length:** 30 words, about 15 s.
 - **Script:**
 
 > "Did a giant rabbit eat the cookies?" Noelia wonders. Coco sniffs: sniff, sniff. "Coco," says Noelia, "let's find out! Which way should we go? To the window? To the tree?"
 
-### ⬜ `p06-look-q`: Question
+### ✅ `p06-look-q`: Question
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p06-look-q.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p06-look-q.wav`
 - **Direction:** A real, open question to the child, warm and curious. Don't lean toward either choice. The two choices: "Out the window" or "Under the tree".
 - **Length:** 11 words, about 6 s.
 - **Script:**
 
 > Where does Noelia look: out the window, or under the tree?
 
-### ⬜ `p06-look-a`: Choice label
+### ✅ `p06-look-a`: Choice label
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p06-look-a.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p06-look-a.wav`
 - **Direction:** A choice card's label, like reading a button aloud: short and bright. Read the two labels of a fork the same way. Choice A for *Where does Noelia look: out the window, or under the tree?* The other label: "Under the tree".
 - **Length:** 3 words, about 2 s.
 - **Script:**
 
 > Out the window
 
-### ⬜ `p06-look-b`: Choice label
+### ✅ `p06-look-b`: Choice label
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p06-look-b.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/p06-look-b.wav`
 - **Direction:** A choice card's label, like reading a button aloud: short and bright. Read the two labels of a fork the same way. Choice B for *Where does Noelia look: out the window, or under the tree?* The other label: "Out the window".
 - **Length:** 3 words, about 2 s.
 - **Script:**
 
 > Under the tree
 
-### ⬜ `e1-hoofprints`: Page (an ending)
+### ✅ `e1-hoofprints`: Page (an ending)
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/e1-hoofprints.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/e1-hoofprints.wav`
 - **Direction:** The last page of a path, and the last words of the story: the app plays "The End." right after it, and no title follows. Read it like the last page of a bedtime book: settle into it, slow down for its last sentence, and land it on a low, warm, final note, never a lift or a question. Mood: joyful, amazed, magical.
 - **Length:** 22 words, about 11 s.
 - **Script:**
 
 > They run to the window. "Footprints in the snow! Are they rabbit prints? Nooo!! They're reindeer prints!!! Santa came! Merry Christmas, Coco!"
 
-### ⬜ `e2-bell`: Page (an ending)
+### ✅ `e2-bell`: Page (an ending)
 
-- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/e2-bell.wav` (or `.flac` / `.m4a`)
+- **File:** `content/stories/noelia-leaves-a-cookie-for-santa/audio/en/e2-bell.wav`
 - **Direction:** The last page of a path, and the last words of the story: the app plays "The End." right after it, and no title follows. Read it like the last page of a bedtime book: settle into it, slow down for its last sentence, and land it on a low, warm, final note, never a lift or a question. Mood: joyful, magical, warm.
 - **Length:** 39 words, about 19 s.
 - **Script:**

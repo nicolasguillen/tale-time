@@ -65,6 +65,238 @@
       "via": "claude-code",
       "date": "2026-12-10",
       "notes": "Revision: the user asked to act on Sandra Marisa Bigé's six studio notes (2026-12-09), her own words for every page. Applied word for word with the punctuation fixed; e2's second 'Noelia' dropped ('dice'), and 'primero' left out of the question (each path puts up only one decoration). p02, e1 and e2 went over Principiante's 20 words a page: the user kept the category and raised its limit to 5-45 (budgets.py, ages.md version 5). Outline beats and the bible's refrain rule follow the text; structure unchanged; review.md updated."
+    },
+    {
+      "step": "approval",
+      "what": "text",
+      "lang": "es",
+      "by": "Sandra Marisa Bigé",
+      "via": "studio",
+      "date": "2026-12-11",
+      "notes": "Every path read and the text approved in es by Sandra Marisa Bigé, on the studio."
+    },
+    {
+      "step": "bible",
+      "prompt": "bible@7",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-11",
+      "notes": "Revision to follow the six pictures the family described on the studio (by Nico Guillén): a Christmas tree in the hall's corner beside the window (a new prop, pictures only, nothing under it), the garland wound around it instead of on the door, the star a light-up star that Mamá switches on at the wall (the only light on p03b), and Noelia opening the door together with Mamá. The never list and world rules follow; the outline's p03a beat and visual notes too. The text is unchanged."
+    },
+    {
+      "step": "shots",
+      "prompt": "shots@4",
+      "craft": [],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-11",
+      "notes": "Step 5 after the text's approval, following the family's descriptions: the cover Noelia and Mamá hugging in front of the tree, Coco at their legs; p01 Mamá sweeping, Noelia setting cushions on the bench, Coco in his dog bed; p02 Mamá lifting the garland and the star out of the box, one in each hand, no Coco; p03a the garland around the tree, Coco running round it; p03b the dark hall, the star the only light as Mamá presses the switch; e2 Noelia and Mamá opening the door, the grandmother waving. e1 (no description) Coco wrapped in the garland beside the big tree as its little twin. 10 images with Mamá's sheet, plus the front hall's plate; first batch: Mamá, the cover, p02 and its cards."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "mama",
+        "cover",
+        "p01-christmas-eve",
+        "p02-box",
+        "p02-box-a",
+        "p02-box-b",
+        "p03a-garland",
+        "p03b-star",
+        "e1-little-tree",
+        "e2-star"
+      ],
+      "notes": "Every picture of the story, made by Codex (gpt-6.2-astra, medium reasoning, codex exec, one session per picture) with its built-in image tool from the prompts in REQUESTED_ASSETS.md (six following the family's descriptions), with the listed references attached in order (style anchor, Mamá's new sheet, Noelia's and Coco's sheets, the new front-hall plate). Two takes each, reviewed against the shot, the brief and the sheets. Mamá's sheet made twice: both first takes added scenes (a cat, a ladder, a wreath, Noelia), so it was asked again with one sentence appended to the prompt (Mamá alone, only the listed views and poses); take 2 kept (her chestnut hair closest to Noelia's). Kept: take 1 of p02-box (the magnifying glass drawn right), p02-box-b, p03a-garland (the garland's gold reads as tinsel, not lights), p03b-star (the star bigger, its glow on Noelia, the gold fleck on Coco's nose); take 2 of the cover (bigger faces for the shelf), p01-christmas-eve, p02-box-a (an open loop, not a wreath), e1-little-tree (livelier, Coco's bandana showing), e2-star (Mamá's hand on the knob, Noelia's on the door; in take 1 Noelia turned the knob). Pages and the cover returned at 1448×1086 and 1086×1448 and scaled proportionally to 1600×1200 and 1200×1600; Mamá's sheet returned at 1536×1024 and scaled to 2400×1600; the cards delivered as returned, 1254×1254. In p03a the bench stands on the right of the tree, not on the hall's left wall: small, kept."
+    },
+    {
+      "step": "bible",
+      "prompt": "bible@7",
+      "craft": [
+        "values@2",
+        "structures@2",
+        "ages@4"
+      ],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-11",
+      "notes": "Revision the user asked for: the family is Abuela (new, with a sheet) and Abuelo, shared from noelia-and-the-baby-squirrel with his look and sheet (`from`); the little cousin and the `family` extra are gone. The front hall's floor is the honey-colored wood of the Christmas corner (the same house), in places.json and here."
+    },
+    {
+      "step": "shots",
+      "prompt": "shots@4",
+      "craft": [],
+      "model": "claude-opus-5-5",
+      "via": "claude-code",
+      "date": "2026-12-11",
+      "notes": "Revision the user asked for: no Coco on the cover; Abuela and Abuelo in place of the family on e1 and e2; the wooden floor wherever the shots named tiles."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "abuela",
+        "cover",
+        "p01-christmas-eve",
+        "p02-box",
+        "p03a-garland",
+        "p03b-star",
+        "e1-little-tree"
+      ],
+      "notes": "Corrections the user asked for, by Codex (gpt-6.2-astra, medium reasoning) with its built-in image tool, two takes each. Abuela's sheet made new from its request, with one sentence appended (Abuela alone, only the listed views and poses); take 2 kept (no extra earrings), scaled from 1536×1024 to 2400×1600. The rest are narrow edits of the delivered pictures with the Christmas corner's plate attached as the floor's reference: the floor now honey-colored wood on the cover and p01–p03b; Coco removed from the cover; on e1 the little cousin removed and the grandparents redrawn from Abuela's and Abuelo's sheets (both attached). Take 1 kept of each; scaled proportionally as before. e2-star still has the old floor and family: Codex hit its usage limit before making it."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "e2-star"
+      ],
+      "notes": "The last of the user's corrections of 2026-12-11, held back by Codex's usage limit: an edit of the delivered e2-star (codex exec, medium effort, two takes) with christmas-corner.png as the floor reference and the abuela and abuelo sheets. The little cousin removed, the grandparents at the door made Abuela and Abuelo from their sheets, the terracotta tiles turned into the honey wooden floor of the Christmas corner; Noelia, Mamá, Coco, the glowing star and the rug kept. Take 1 picked: both grandparents apart and waving, Abuelo whole on the garden path (take 2 hid him half behind Abuela). Scaled from 1448x1086 to 1600x1200."
+    },
+    {
+      "step": "shots",
+      "date": "2026-12-11",
+      "via": "claude-code",
+      "model": "claude-opus-5-5",
+      "notes": "e1-little-tree: Abuelo one step inside the hall, whole in front of the wall, and a new avoid (anyone half in the doorway and half in front of the wall), after the user saw him with his arm inside the house and his body outside."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "e1-little-tree"
+      ],
+      "notes": "The user's correction: Abuelo stood in the doorway with his right side and arm over the hall wall. An edit of the delivered picture (codex exec, medium effort, two takes) with Abuelo's sheet: he takes one step into the hall, whole in front of the door frame and the wall, beside Abuela; everything else kept. Take 1 picked (take 2 still had him across the frame). Scaled from 1448x1086 to 1600x1200."
+    },
+    {
+      "step": "shots",
+      "date": "2026-12-11",
+      "via": "claude-code",
+      "model": "claude-opus-5-5",
+      "notes": "e1-little-tree: Abuelo outside on the doorstep behind Abuela's shoulder, all of him inside the door opening, in place of the step into the hall (that edit failed)."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "e1-little-tree"
+      ],
+      "notes": "Redone at the user's word: the edit delivered before left Abuelo across the door frame and moved Abuela back instead. Edited again from the picture before that edit (codex exec, medium effort, two takes, with Abuelo's sheet): Abuelo moved left, wholly inside the door opening behind Abuela's shoulder, the right post of the door frame clear from top to floor (checked on the pixels) and the wall beside it empty; Abuela and everything else unchanged. Take 1 picked. Scaled from 1448x1086 to 1600x1200."
+    },
+    {
+      "step": "shots",
+      "date": "2026-12-11",
+      "via": "claude-code",
+      "model": "claude-opus-5-5",
+      "notes": "e1-little-tree and e2-star: a new avoid, any daylight (a sunlit garden in the window or through the door, or squares of sunlight on the floor), since the hall's plate is a sunny afternoon; e1 also avoids a second knob or a stray hand on the door, and Abuelo's state says both his hands stay inside the door opening."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "e1-little-tree"
+      ],
+      "notes": "The user's corrections: Abuelo's hand still lay over the door frame, a second knob with fingers showed on the door's far edge, and the window showed a sunlit garden while the door showed night. Two Codex edits (medium effort, two takes each), from the last good picture: first Abuelo's arm tucked inside the door opening (the frame's right post checked clear on the pixels across its whole width), the second knob and its fingers removed, the window turned to the same night as the door; then the sunlit squares on the floor removed. Take 1 picked both times. Scaled from 1448x1086 to 1600x1200."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "e2-star"
+      ],
+      "notes": "The same daylight as in e1, found while fixing it: the window and the garden through the door were sunlit under a night sky, with squares of sunlight on the floor. Two Codex edits (medium effort, two takes each): the window turned to night, then the garden through the door turned to night (Abuela and Abuelo kept lit by the light from the hall) and the floor squares removed, leaving the star's glow. Take 1 picked both times. Scaled from 1448x1086 to 1600x1200."
+    },
+    {
+      "step": "shots",
+      "date": "2026-12-11",
+      "via": "claude-code",
+      "model": "claude-opus-5-5",
+      "notes": "p03a-garland: a new avoid, a sunlit garden in the window (it is dusk)."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "p03a-garland"
+      ],
+      "notes": "At the user's yes: the window showed a sunlit garden (bright yellow flowers, lit autumn leaves) under the dusk sky, left from the hall's afternoon plate. A Codex edit (medium effort, two takes) from the delivered picture: the garden dimmed to dusky blues and violets, the tree dark against the sky, the flowers soft violet shapes; everything else kept. Take 1 picked. Scaled from 1448x1086 to 1600x1200."
+    },
+    {
+      "step": "narration",
+      "language": "es",
+      "via": "elevenlabs",
+      "model": "eleven_v4",
+      "voice": "zl7szWVBXnpgrJmAalgz (Lily - Spanish Storyteller, ElevenLabs voice library)",
+      "date": "2026-12-11",
+      "clips": [
+        "title",
+        "p01-christmas-eve",
+        "p02-box",
+        "p02-box-q",
+        "p02-box-a",
+        "p02-box-b",
+        "p03a-garland",
+        "p03b-star",
+        "e1-little-tree",
+        "e2-star"
+      ],
+      "notes": "The user asked to make the story production ready and approved the batch. The first Principiante (2-3) story narrated: each script sent exactly as in audio/es/REQUESTED_AUDIO.md (story/es.json), with [warmly] [slowly] in front (plus [curious] on the question); Noelia, Coco and Mamá left as written. p01 recorded first to measure the slow tag: 117 wpm against the band's 110, so the other nine followed the same way. One take per clip, 881 credits; no retakes. Checked before delivery: every word of each script in the take's word timings; pages 106-136 wpm (about 119 on average), the question 123; no cut-off endings, no pause over 0.48 s, noise floor -63 dBFS or lower on the pages. Delivered as WAV mono 24-bit 44.1 kHz from the 128 kbps MP3s: a 10 ms fade on each take's last 10 ms, silence padded to about 0.3 s before and 0.5 s after, gain to -16.0 to -16.3 LUFS with a fast peak limiter (true peak -1.4 dBTP or lower). ElevenLabs flow e6r3Mc40vUrbP3EWpl2W (all 10 clips). Commercial use allowed by the account's Creator plan."
+    },
+    {
+      "step": "shots",
+      "date": "2026-12-11",
+      "via": "claude-code",
+      "model": "claude-opus-5-5",
+      "notes": "The user: the light reflections on the floor in p01-christmas-eve and p02-box make no physical sense. p01's light and setting asked for sunlight falling in squares on the floor from a window out of view, and the light arc asked the same of the cover, p01 and p02: both now ask for an evenly lit floor. p01 and p02 avoid any patches of sunlight or window reflection on the floor."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "p01-christmas-eve",
+        "p02-box"
+      ],
+      "notes": "The user's correction: window-shaped patches of sunlight on the floorboards (in p01 with no window to cast them, in p02 under the tree, away from the window). A Codex edit of each (medium effort, two takes) from the delivered picture: the patches painted out as plain, evenly lit wood with the same grain and plank lines; the shadows under people and furniture, and everything else, kept. Take 1 picked for both. Scaled from 1448x1086 to 1600x1200."
+    },
+    {
+      "step": "shots",
+      "date": "2026-12-11",
+      "via": "claude-code",
+      "model": "claude-opus-5-5",
+      "notes": "cover: a new avoid, patches of sunlight on the wall under the window or on the floor (the user's yes to fixing the cover the same way as p01 and p02)."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "cover"
+      ],
+      "notes": "At the user's yes: window-shaped patches of sunlight on the wall directly under the window, which it can't light, and a grid of them on the floor beside Mamá's slippers. A Codex edit (medium effort, two takes) from the delivered cover: the wall painted as plain cream plaster and the floor as plain, evenly lit wood; the hug, the faces, the window, the lamp and the tree kept. Take 1 picked. Scaled from 1086x1448 to 1200x1600."
     }
   ]
 }
