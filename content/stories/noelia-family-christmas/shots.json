@@ -99,7 +99,7 @@
       "framing": "medium",
       "light": "Christmas Eve, later in the afternoon: low golden light through the tall window, on Mamá's hands and the two decorations",
       "mood": "curious, amazed, sparkly",
-      "scene": "Mamá kneels behind the big open Christmas box and lifts out the two decorations at once: the fluffy green garland in one hand and the golden star in the other, holding them up for Noelia to see. Noelia stands beside the box, looking from one to the other, amazed. The garland and the star, held up side by side, are what the eye goes to first.",
+      "scene": "Mamá kneels behind the big open Christmas box and lifts out the two decorations at once: the fluffy green garland in one hand and the golden star in the other, holding them up for Noelia to see. Noelia stands beside the box, looking from one to the other, amazed, and Coco sits by her feet looking up at them too. The garland and the star, held up side by side, are what the eye goes to first.",
       "setting": "on the rug in front of the tall window, seen from a little to one side: the six-paned window behind Mamá full of golden afternoon light and the garden path, the edge of the Christmas tree's branches at the right edge of the picture; the open box on the rug in the foreground",
       "cast": [
         {
@@ -109,6 +109,10 @@
         {
           "id": "noelia",
           "state": "standing beside the box, hands on her cheeks, a small \"o\" mouth, eyes wide, looking at the garland and the star"
+        },
+        {
+          "id": "coco",
+          "state": "sitting on the rug in front of Noelia's feet, to the left of the box, looking up at the star and the garland, ears perked, tail wagging, snow white"
         },
         {
           "id": "box",
@@ -134,10 +138,10 @@
       "mustShow": [
         "Mamá holding up the green garland in one hand and the golden star in the other",
         "Noelia looking at them, amazed",
-        "the big open box"
+        "the big open box",
+        "Coco sitting by Noelia, looking up at the decorations"
       ],
       "avoid": [
-        "Coco: he isn't in this picture",
         "the family",
         "anything else in the box",
         "snow",
@@ -336,20 +340,20 @@
       "framing": "medium-wide",
       "light": "night: the star glowing warm gold in the window and lighting the hall softly; the open door full of deep-blue sky with stars",
       "mood": "joyful, warm, welcoming",
-      "scene": "Noelia and Mamá open the front door together, and there is Abuela on the doorstep, waving hello with a big smile. Abuelo smiles and waves just behind her on the garden path. Coco sits at Noelia's feet, inside, wagging his tail. Abuela waving in the open doorway is in the very center.",
-      "setting": "inside the hall, beside Noelia and Mamá, looking out through the open front door: Abuela on the doorstep in the middle, the garden path, the low white gate and the deep-blue starry night behind them, the tall window on the right of the door with the star glowing on its sill",
+      "scene": "The family is here. Mamá holds the front door open, and Noelia runs to Abuela on the doorstep and gives her an enormous hug; Abuela bends down and hugs her back, laughing. Abuelo smiles and waves just behind her on the garden path. Coco sits inside, wagging his tail. Noelia hugging Abuela in the open doorway is in the very center.",
+      "setting": "inside the hall, beside Noelia and Mamá, looking out through the open front door: Noelia and Abuela hugging at the threshold in the middle, the garden path, the low white gate and the deep-blue starry night behind them, the tall window on the right of the door with the star glowing on its sill",
       "cast": [
         {
           "id": "mama",
-          "state": "pulling the front door open with her hand on the brass knob, smiling, seen in three-quarter view"
+          "state": "holding the front door open with her hand on the brass knob, smiling at Noelia and Abuela, seen in three-quarter view"
         },
         {
           "id": "noelia",
-          "state": "beside Mamá at the open door, one hand on the door next to Mamá's, beaming at Abuela, seen in three-quarter view"
+          "state": "just inside the threshold, her feet on the hall floor, hugging Abuela tight round her middle with both arms, cheek against Abuela's coat, eyes closed with joy, seen from the side"
         },
         {
           "id": "abuela",
-          "state": "on the doorstep, facing us, waving hello with one hand raised, a big smile"
+          "state": "on the doorstep, bending down to hug Noelia with both arms, laughing, eyes closed with joy"
         },
         {
           "id": "abuelo",
@@ -369,8 +373,8 @@
         }
       ],
       "mustShow": [
-        "Noelia and Mamá opening the front door together",
-        "Abuela on the doorstep, waving, in the very center",
+        "Noelia hugging Abuela in the open doorway, in the very center",
+        "Mamá holding the front door open",
         "the star glowing in the window beside the door"
       ],
       "avoid": [

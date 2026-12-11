@@ -8,7 +8,7 @@ Este archivo se genera solo. Para cambiar un pedido, edita el `story/es.json` de
 
 | Título | Páginas | Preguntas | Opciones | Total |
 |---|---|---|---|---|
-| 1/1 | 0/6 | 0/1 | 2/2 | **3/10** |
+| 1/1 | 6/6 | 1/1 | 2/2 | **10/10** |
 
 It's Christmas Eve, and tonight the whole family is coming, so Noelia, Mamá and Coco get the front hall ready. Mamá brings a box, and what could be in it? A fluffy green garland for the Christmas tree, which Coco wants to play with until he runs round and round himself into a little Christmas tree, or a big golden star for the window, which lights up in the night so the family sees it as they arrive.
 
@@ -80,30 +80,27 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 > Navidad en familia
 
-### 🔁 `p01-christmas-eve`: Página
+### ✅ `p01-christmas-eve`: Página
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/p01-christmas-eve.wav`
-- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: busy, cozy, cheerful.
 - **Duración:** 16 palabras, unos 10 s.
 - **Guion:**
 
 > ¡Es Nochebuena! Esta noche viene la familia a cenar. Noelia, Mamá y Coco preparan la casa.
 
-### 🔁 `p02-box`: Página (antes de elegir)
+### ✅ `p02-box`: Página (antes de elegir)
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box.wav`
-- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
 - **Indicación:** El texto de la página, tal como está escrito. La pregunta que sigue es un clip aparte, así que termina este como una afirmación y detente. Ánimo: curious, amazed, sparkly.
 - **Duración:** 24 palabras, unos 14 s.
 - **Guion:**
 
 > Mamá trae una caja con adornos navideños. "¿Qué habrá? ¡Vamos a ver, Coco!", dice Noelia. "¡Mira, Coco: una guirnalda verde y una estrella dorada!"
 
-### 🔁 `p02-box-q`: Pregunta
+### ✅ `p02-box-q`: Pregunta
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/p02-box-q.wav`
-- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
 - **Indicación:** Una pregunta de verdad, abierta, para el niño o la niña: cálida y curiosa. No te inclines por ninguna de las dos opciones. Las dos opciones: "Guirnalda verde" o "Estrella dorada".
 - **Duración:** 7 palabras, unos 5 s.
 - **Guion:**
@@ -128,40 +125,36 @@ En orden de lectura. La pregunta de una página con opciones y sus dos opciones 
 
 > Estrella dorada
 
-### 🔁 `p03a-garland`: Página
+### ✅ `p03a-garland`: Página
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/p03a-garland.wav`
-- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: playful, funny, warm.
 - **Duración:** 19 palabras, unos 11 s.
 - **Guion:**
 
 > Noelia y Mamá cuelgan la guirnalda. ¡Guau! Coco quiere jugar con la guirnalda. Da vueltas, y vueltas, y vueltas…
 
-### 🔁 `p03b-star`: Página
+### ✅ `p03b-star`: Página
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/p03b-star.wav`
-- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
 - **Indicación:** El texto de la página, tal como está escrito. Ánimo: hushed, magical, glowing.
 - **Duración:** 20 palabras, unos 12 s.
 - **Guion:**
 
 > Ya es de noche. Noelia pone la estrella dorada en la ventana. Mamá prende la luz: ¡clic! ¡La estrella brilla!
 
-### 🔁 `e1-little-tree`: Página (un final)
+### ✅ `e1-little-tree`: Página (un final)
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/e1-little-tree.wav`
-- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
 - **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: funny, joyful, welcoming.
 - **Duración:** 35 palabras, unos 20 s.
 - **Guion:**
 
 > "Mira, Mamá: ¡Coco es un arbolito de Navidad!", se ríe Noelia. Suena el timbre: ¡din, don! ¿Quién será? ¡Es la familia! ¡Todos entran y se ríen al ver a Coco hecho un arbolito de Navidad!
 
-### 🔁 `e2-star`: Página (un final)
+### ✅ `e2-star`: Página (un final)
 
 - **Archivo:** `content/stories/noelia-family-christmas/audio/es/e2-star.wav`
-- **Grabar de nuevo:** el texto cambió desde esta toma. El guion de abajo es el nuevo.
 - **Indicación:** La última página de un camino, y las últimas palabras del cuento: justo después la app pone "Fin.", y no viene ningún título. Léela como la última página de un libro a la hora de dormir: con calma, más despacio en la última oración, y termina en un tono bajo, cálido y final, nunca subiendo ni como pregunta. Ánimo: joyful, warm, welcoming.
 - **Duración:** 39 palabras, unos 22 s.
 - **Guion:**

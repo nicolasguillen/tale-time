@@ -167,19 +167,22 @@ Avoid here: the box, the garland or the star (they come on the next page); the C
   1. `content/stories/noelia-and-the-baby-squirrel/style/style-anchor.png` (style anchor)
   2. `content/stories/noelia-family-christmas/characters/mama.png` (Mamá)
   3. `content/stories/noelia-and-coco/characters/noelia.png` (Noelia)
-  4. `content/characters/noelia/places/front-hall.png` (place plate: front hall)
+  4. `content/stories/noelia-and-coco/characters/coco.png` (Coco)
+  5. `content/characters/noelia/places/front-hall.png` (place plate: front hall)
 
 ```text
 Image 1 is the art style reference: match its medium, brush texture, paper grain, palette and edges, not its subject.
 Image 2 is the character reference for Mamá: keep their face, proportions, colors, clothes and markings exactly.
 Image 3 is the character reference for Noelia: keep their face, proportions, colors, clothes and markings exactly.
-Image 4 is the location reference for the front hall: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
+Image 4 is the character reference for Coco: keep their face, proportions, colors, clothes and markings exactly.
+Image 5 is the location reference for the front hall: use it only for what the place looks like (its landmarks, plants, rocks and colors). Don't copy its view or composition: show the part of the place, the viewpoint and the background that this picture's "Where exactly, and the view" names, with its own characters, poses, light and framing.
 
 Style: Children's picture-book illustration made as a cut-paper collage of hand-painted papers: each shape cut or torn from paper painted with acrylic and printed with simple textures (brushed streaks, sponge dabs, comb lines), layered on a warm white paper ground, matte, with visible paper fibers. Bold, simple, slightly irregular shapes with crisp cut edges and a few soft torn edges; no outlines, shapes separated by color and a very thin soft shadow where one paper sits on another. Characters slightly stylized (round heads, short limbs, eye shapes matching each character’s reference sheet, clear friendly expressions); trees and foliage as big layered paper shapes, not every leaf. Bright, sunny, warm colors, sunlight shown as paler paper pieces where it falls, one clear light idea per picture.
 Palette: paper white #FBF6EC, sky blue #9CCBE4, leaf green #6FA34A, forest green #2F6B45, bark brown #8B5A3B, sand #E8D3A6, autumn yellow #F2C94C, leaf orange #E2853A; story accents: hoodie raspberry #D64571, headband turquoise #2EB2A5, coco's shading blue-gray #DCE4EA, mamá's mustard #E0A526, garland green #3C8A4A, star gold #F2C14E, door cobalt #3557A8, night blue #26346B.
 
 Mamá: Noelia's mother, a woman in her thirties of medium height, with fair skin with a warm peach tone, rosy cheeks, chestnut-brown eyes and thick, wavy chestnut-brown hair pinned up in a loose bun. A soft, mustard-yellow cable-knit sweater with the sleeves pushed up, dark-blue jeans and fluffy red slippers. Small round gold earrings.
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
+Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
 The Christmas box: A big, square cardboard box, kraft brown, about as high as Noelia's knees, with four flaps on top and a wide red stripe painted around its middle.
 The green garland: A long, fluffy tinsel garland in fir green with a few sparkling gold threads, as thick as Noelia's arm and about twice as long as Mamá is tall.
 The golden star: A big star with five rounded points, of glittery gold, about as big as Noelia's head, that lights up from inside: switched on, it glows with a warm golden light.
@@ -192,17 +195,18 @@ Format: 4:3 landscape. Full bleed, no border or vignette. Keep the main action i
 
 Place: The front hall of a small, cozy house, seen from inside, with warm white walls, a honey-colored wooden floor and a round woven rug striped in mustard and berry red. The front wall faces us: on its left, the front door, solid wood painted cobalt blue, with a round brass knob, and beside the door a round white light switch and a wall lamp with a round frosted-glass shade; on its right, a tall window with a white wooden frame of six square panes and a deep, wide windowsill at the height of a small child's chest. Through the glass, a short garden path of flat stones leads to a low white wooden gate, with a round green bush and the sky. Along the left side wall, a low wooden bench with a woven basket under it and a row of three wooden coat pegs above it.
 Where exactly, and the view: on the rug in front of the tall window, seen from a little to one side: the six-paned window behind Mamá full of golden afternoon light and the garden path, the edge of the Christmas tree's branches at the right edge of the picture; the open box on the rug in the foreground.
-Scene: Mamá kneels behind the big open Christmas box and lifts out the two decorations at once: the fluffy green garland in one hand and the golden star in the other, holding them up for Noelia to see. Noelia stands beside the box, looking from one to the other, amazed. The garland and the star, held up side by side, are what the eye goes to first.
+Scene: Mamá kneels behind the big open Christmas box and lifts out the two decorations at once: the fluffy green garland in one hand and the golden star in the other, holding them up for Noelia to see. Noelia stands beside the box, looking from one to the other, amazed, and Coco sits by her feet looking up at them too. The garland and the star, held up side by side, are what the eye goes to first.
 - Mamá: kneeling behind the open box, holding the green garland up in her left hand and the golden star up in her right, smiling at Noelia
 - Noelia: standing beside the box, hands on her cheeks, a small "o" mouth, eyes wide, looking at the garland and the star
+- Coco: sitting on the rug in front of Noelia's feet, to the left of the box, looking up at the star and the garland, ears perked, tail wagging, snow white
 - The Christmas box: open on the rug between them, its four flaps folded out, empty
 - The green garland: held up in Mamá's left hand, hanging down in a long fluffy loop, its gold threads sparkling
 - The golden star: held up in Mamá's right hand, glittering in the sunlight, not lit
 - The Christmas tree: only the edge of its branches, at the right edge of the picture, with its ornaments, no garland and no star
 - Noelia's magnifying glass: handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket
 Framing: medium. Light: Christmas Eve, later in the afternoon: low golden light through the tall window, on Mamá's hands and the two decorations. Mood: curious, amazed, sparkly.
-Must show: Mamá holding up the green garland in one hand and the golden star in the other; Noelia looking at them, amazed; the big open box.
-Avoid here: Coco: he isn't in this picture; the family; anything else in the box; snow; any patches, squares or stripes of sunlight on the floor, or a reflection of a window on the floorboards: no light on the floor that a window in the picture couldn't cast (the user, 2026-12-11); the floor is evenly lit wood.
+Must show: Mamá holding up the green garland in one hand and the golden star in the other; Noelia looking at them, amazed; the big open box; Coco sitting by Noelia, looking up at the decorations.
+Avoid here: the family; anything else in the box; snow; any patches, squares or stripes of sunlight on the floor, or a reflection of a window on the floorboards: no light on the floor that a window in the picture couldn't cast (the user, 2026-12-11); the floor is evenly lit wood.
 ```
 
 - **Story moment** (the page text, for you, not part of the prompt):
@@ -548,17 +552,17 @@ Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures,
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
 Place: The front hall of a small, cozy house, seen from inside, with warm white walls, a honey-colored wooden floor and a round woven rug striped in mustard and berry red. The front wall faces us: on its left, the front door, solid wood painted cobalt blue, with a round brass knob, and beside the door a round white light switch and a wall lamp with a round frosted-glass shade; on its right, a tall window with a white wooden frame of six square panes and a deep, wide windowsill at the height of a small child's chest. Through the glass, a short garden path of flat stones leads to a low white wooden gate, with a round green bush and the sky. Along the left side wall, a low wooden bench with a woven basket under it and a row of three wooden coat pegs above it.
-Where exactly, and the view: inside the hall, beside Noelia and Mamá, looking out through the open front door: Abuela on the doorstep in the middle, the garden path, the low white gate and the deep-blue starry night behind them, the tall window on the right of the door with the star glowing on its sill.
-Scene: Noelia and Mamá open the front door together, and there is Abuela on the doorstep, waving hello with a big smile. Abuelo smiles and waves just behind her on the garden path. Coco sits at Noelia's feet, inside, wagging his tail. Abuela waving in the open doorway is in the very center.
-- Mamá: pulling the front door open with her hand on the brass knob, smiling, seen in three-quarter view
-- Noelia: beside Mamá at the open door, one hand on the door next to Mamá's, beaming at Abuela, seen in three-quarter view
-- Abuela: on the doorstep, facing us, waving hello with one hand raised, a big smile
+Where exactly, and the view: inside the hall, beside Noelia and Mamá, looking out through the open front door: Noelia and Abuela hugging at the threshold in the middle, the garden path, the low white gate and the deep-blue starry night behind them, the tall window on the right of the door with the star glowing on its sill.
+Scene: The family is here. Mamá holds the front door open, and Noelia runs to Abuela on the doorstep and gives her an enormous hug; Abuela bends down and hugs her back, laughing. Abuelo smiles and waves just behind her on the garden path. Coco sits inside, wagging his tail. Noelia hugging Abuela in the open doorway is in the very center.
+- Mamá: holding the front door open with her hand on the brass knob, smiling at Noelia and Abuela, seen in three-quarter view
+- Noelia: just inside the threshold, her feet on the hall floor, hugging Abuela tight round her middle with both arms, cheek against Abuela's coat, eyes closed with joy, seen from the side
+- Abuela: on the doorstep, bending down to hug Noelia with both arms, laughing, eyes closed with joy
 - Abuelo: just behind her on the garden path, smiling and waving
 - Coco: sitting at Noelia's feet inside the door, tail wagging, a fleck of gold glitter on his nose
 - The golden star: on the deep windowsill to the right of the door, glowing warm gold
 - Noelia's magnifying glass: handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket
 Framing: medium-wide. Light: night: the star glowing warm gold in the window and lighting the hall softly; the open door full of deep-blue sky with stars. Mood: joyful, warm, welcoming.
-Must show: Noelia and Mamá opening the front door together; Abuela on the doorstep, waving, in the very center; the star glowing in the window beside the door.
+Must show: Noelia hugging Abuela in the open doorway, in the very center; Mamá holding the front door open; the star glowing in the window beside the door.
 Avoid here: Noelia stepping outside; Coco running out or jumping up on anyone; anyone else at the door: only Abuela and Abuelo; the garland (it stays in the box on this path); presents or Santa; snow; any daylight: a sunlit garden in the window or through the door, bright green or orange leaves, yellow flowers, or squares of sunlight on the floor (it is night: the window and the open door show the same dark night garden under the starry sky).
 ```
 
@@ -578,8 +582,8 @@ Never: any text: letters, numbers, signs, labels, logos, watermarks, signatures,
 Format: 4:3 landscape. Full bleed, no border. Keep the main action inside the middle 80%, and the key moment in the very center: a circle cropped from the middle becomes the ending's badge.
 
 Place: The front hall of a small, cozy house, seen from inside, with warm white walls, a honey-colored wooden floor and a round woven rug striped in mustard and berry red. The front wall faces us: on its left, the front door, solid wood painted cobalt blue, with a round brass knob, and beside the door a round white light switch and a wall lamp with a round frosted-glass shade; on its right, a tall window with a white wooden frame of six square panes and a deep, wide windowsill at the height of a small child's chest. Through the glass, a short garden path of flat stones leads to a low white wooden gate, with a round green bush and the sky. Along the left side wall, a low wooden bench with a woven basket under it and a row of three wooden coat pegs above it.
-Where exactly, and the view: inside the hall, beside Noelia and Mamá, looking out through the open front door: Abuela on the doorstep in the middle, the garden path, the low white gate and the deep-blue starry night behind them, the tall window on the right of the door with the star glowing on its sill.
-Paint only the place and its light for now, with no characters: they are added one at a time next. Leave room for them as this scene will need: Noelia and Mamá open the front door together, and there is Abuela on the doorstep, waving hello with a big smile. Abuelo smiles and waves just behind her on the garden path. Coco sits at Noelia's feet, inside, wagging his tail. Abuela waving in the open doorway is in the very center.
+Where exactly, and the view: inside the hall, beside Noelia and Mamá, looking out through the open front door: Noelia and Abuela hugging at the threshold in the middle, the garden path, the low white gate and the deep-blue starry night behind them, the tall window on the right of the door with the star glowing on its sill.
+Paint only the place and its light for now, with no characters: they are added one at a time next. Leave room for them as this scene will need: The family is here. Mamá holds the front door open, and Noelia runs to Abuela on the doorstep and gives her an enormous hug; Abuela bends down and hugs her back, laughing. Abuelo smiles and waves just behind her on the garden path. Coco sits inside, wagging his tail. Noelia hugging Abuela in the open doorway is in the very center.
 Framing: medium-wide. Light: night: the star glowing warm gold in the window and lighting the hall softly; the open door full of deep-blue sky with stars. Mood: joyful, warm, welcoming.
 ```
 
@@ -588,8 +592,8 @@ Framing: medium-wide. Light: night: the star glowing warm gold in the window and
 ```text
 Add only Mamá to this picture, matching the attached reference image exactly.
 Mamá: Noelia's mother, a woman in her thirties of medium height, with fair skin with a warm peach tone, rosy cheeks, chestnut-brown eyes and thick, wavy chestnut-brown hair pinned up in a loose bun. A soft, mustard-yellow cable-knit sweater with the sleeves pushed up, dark-blue jeans and fluffy red slippers. Small round gold earrings.
-Mamá in this picture: pulling the front door open with her hand on the brass knob, smiling, seen in three-quarter view.
-The finished scene: Noelia and Mamá open the front door together, and there is Abuela on the doorstep, waving hello with a big smile. Abuelo smiles and waves just behind her on the garden path. Coco sits at Noelia's feet, inside, wagging his tail. Abuela waving in the open doorway is in the very center.
+Mamá in this picture: holding the front door open with her hand on the brass knob, smiling at Noelia and Abuela, seen in three-quarter view.
+The finished scene: The family is here. Mamá holds the front door open, and Noelia runs to Abuela on the doorstep and gives her an enormous hug; Abuela bends down and hugs her back, laughing. Abuelo smiles and waves just behind her on the garden path. Coco sits inside, wagging his tail. Noelia hugging Abuela in the open doorway is in the very center.
 Keep everything else exactly the same.
 ```
 
@@ -598,8 +602,8 @@ Keep everything else exactly the same.
 ```text
 Add only Noelia to this picture, matching the attached reference image exactly.
 Noelia: A 6-year-old girl with fair skin with a warm peach tone, rosy cheeks, expressive oval eyes in proportion to her face, with warm white sclera, chestnut-brown irises, dark pupils, a tiny white catchlight and a curved upper lash line, and long, thick, wavy chestnut-brown hair that falls loose past her shoulders, held back from her face by a bright turquoise headband. A raspberry-pink hoodie with the hood down and a big front pocket, navy leggings with small white dots, and white sneakers with turquoise Velcro straps.
-Noelia in this picture: beside Mamá at the open door, one hand on the door next to Mamá's, beaming at Abuela, seen in three-quarter view.
-The finished scene: Noelia and Mamá open the front door together, and there is Abuela on the doorstep, waving hello with a big smile. Abuelo smiles and waves just behind her on the garden path. Coco sits at Noelia's feet, inside, wagging his tail. Abuela waving in the open doorway is in the very center.
+Noelia in this picture: just inside the threshold, her feet on the hall floor, hugging Abuela tight round her middle with both arms, cheek against Abuela's coat, eyes closed with joy, seen from the side.
+The finished scene: The family is here. Mamá holds the front door open, and Noelia runs to Abuela on the doorstep and gives her an enormous hug; Abuela bends down and hugs her back, laughing. Abuelo smiles and waves just behind her on the garden path. Coco sits inside, wagging his tail. Noelia hugging Abuela in the open doorway is in the very center.
 Keep everything else exactly the same.
 ```
 
@@ -608,8 +612,8 @@ Keep everything else exactly the same.
 ```text
 Add only Abuela to this picture, matching the attached reference image exactly.
 Abuela: Noelia's grandmother: short and round, about as tall as Abuelo, with warm light-brown skin, short curly silver-gray hair, rosy cheeks and round red glasses. A long emerald-green wool coat with big round buttons, a cream knitted scarf and brown ankle boots.
-Abuela in this picture: on the doorstep, facing us, waving hello with one hand raised, a big smile.
-The finished scene: Noelia and Mamá open the front door together, and there is Abuela on the doorstep, waving hello with a big smile. Abuelo smiles and waves just behind her on the garden path. Coco sits at Noelia's feet, inside, wagging his tail. Abuela waving in the open doorway is in the very center.
+Abuela in this picture: on the doorstep, bending down to hug Noelia with both arms, laughing, eyes closed with joy.
+The finished scene: The family is here. Mamá holds the front door open, and Noelia runs to Abuela on the doorstep and gives her an enormous hug; Abuela bends down and hugs her back, laughing. Abuelo smiles and waves just behind her on the garden path. Coco sits inside, wagging his tail. Noelia hugging Abuela in the open doorway is in the very center.
 Keep everything else exactly the same.
 ```
 
@@ -619,7 +623,7 @@ Keep everything else exactly the same.
 Add only Abuelo to this picture, matching the attached reference image exactly.
 Abuelo: Noelia's grandfather: short and round, light olive-tan skin, a bushy white mustache, short white hair at the sides, kind crinkly eyes behind round wire glasses. A bright sunflower-yellow flat cap, a navy-blue knitted vest over a white shirt with rolled-up sleeves, brown corduroy trousers and brown walking shoes.
 Abuelo in this picture: just behind her on the garden path, smiling and waving.
-The finished scene: Noelia and Mamá open the front door together, and there is Abuela on the doorstep, waving hello with a big smile. Abuelo smiles and waves just behind her on the garden path. Coco sits at Noelia's feet, inside, wagging his tail. Abuela waving in the open doorway is in the very center.
+The finished scene: The family is here. Mamá holds the front door open, and Noelia runs to Abuela on the doorstep and gives her an enormous hug; Abuela bends down and hugs her back, laughing. Abuelo smiles and waves just behind her on the garden path. Coco sits inside, wagging his tail. Noelia hugging Abuela in the open doorway is in the very center.
 Keep everything else exactly the same.
 ```
 
@@ -629,7 +633,7 @@ Keep everything else exactly the same.
 Add only Coco to this picture, matching the attached reference image exactly.
 Coco: Coco, Noelia's dog: a small, round, fluffy white Maltese boy, about as tall as Noelia's knee. A soft, snow-white coat in a short puppy cut, a round fluffy head, long fluffy ears that hang down, round dark eyes, a little black button nose and a plumed tail that curls over his back. A small turquoise bandana tied around his neck, the same color as Noelia's headband.
 Coco in this picture: sitting at Noelia's feet inside the door, tail wagging, a fleck of gold glitter on his nose.
-The finished scene: Noelia and Mamá open the front door together, and there is Abuela on the doorstep, waving hello with a big smile. Abuelo smiles and waves just behind her on the garden path. Coco sits at Noelia's feet, inside, wagging his tail. Abuela waving in the open doorway is in the very center.
+The finished scene: The family is here. Mamá holds the front door open, and Noelia runs to Abuela on the doorstep and gives her an enormous hug; Abuela bends down and hugs her back, laughing. Abuelo smiles and waves just behind her on the garden path. Coco sits inside, wagging his tail. Noelia hugging Abuela in the open doorway is in the very center.
 Keep everything else exactly the same.
 ```
 
@@ -639,7 +643,7 @@ Keep everything else exactly the same.
 Add only the golden star to this picture.
 The golden star: A big star with five rounded points, of glittery gold, about as big as Noelia's head, that lights up from inside: switched on, it glows with a warm golden light.
 The golden star in this picture: on the deep windowsill to the right of the door, glowing warm gold.
-The finished scene: Noelia and Mamá open the front door together, and there is Abuela on the doorstep, waving hello with a big smile. Abuelo smiles and waves just behind her on the garden path. Coco sits at Noelia's feet, inside, wagging his tail. Abuela waving in the open doorway is in the very center.
+The finished scene: The family is here. Mamá holds the front door open, and Noelia runs to Abuela on the doorstep and gives her an enormous hug; Abuela bends down and hugs her back, laughing. Abuelo smiles and waves just behind her on the garden path. Coco sits inside, wagging his tail. Noelia hugging Abuela in the open doorway is in the very center.
 Keep everything else exactly the same.
 ```
 
@@ -649,7 +653,7 @@ Keep everything else exactly the same.
 Add only Noelia's magnifying glass to this picture.
 Noelia's magnifying glass: A round magnifying glass with a sunflower-yellow frame and handle, about as big as Noelia's hand.
 Noelia's magnifying glass in this picture: handle tucked into Noelia's front hoodie pocket, the round yellow rim showing above the pocket.
-The finished scene: Noelia and Mamá open the front door together, and there is Abuela on the doorstep, waving hello with a big smile. Abuelo smiles and waves just behind her on the garden path. Coco sits at Noelia's feet, inside, wagging his tail. Abuela waving in the open doorway is in the very center.
+The finished scene: The family is here. Mamá holds the front door open, and Noelia runs to Abuela on the doorstep and gives her an enormous hug; Abuela bends down and hugs her back, laughing. Abuelo smiles and waves just behind her on the garden path. Coco sits inside, wagging his tail. Noelia hugging Abuela in the open doorway is in the very center.
 Keep everything else exactly the same.
 ```
 

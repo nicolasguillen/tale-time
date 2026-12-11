@@ -18,7 +18,7 @@ This file is generated. To change a request, edit the narrators in `content/styl
 | [Noelia y la ardillita](content/stories/noelia-and-the-baby-squirrel/audio/es/REQUESTED_AUDIO.md) | es | first | 1/1 | 20/20 | 5/5 | 10/10 | **36/36** |
 | [Noelia und das kleine Eichhörnchen](content/stories/noelia-and-the-baby-squirrel/audio/de/REQUESTED_AUDIO.md) | de | translation | 1/1 | 20/20 | 5/5 | 10/10 | **36/36** |
 | [Noelia and the Little Squirrel](content/stories/noelia-and-the-baby-squirrel/audio/en/REQUESTED_AUDIO.md) | en | draft translation | 0/1 | 7/20 | 5/5 | 8/10 | **20/36** |
-| [Navidad en familia](content/stories/noelia-family-christmas/audio/es/REQUESTED_AUDIO.md) | es | first | 1/1 | 0/6 | 0/1 | 2/2 | **3/10** |
+| [Navidad en familia](content/stories/noelia-family-christmas/audio/es/REQUESTED_AUDIO.md) | es | first | 1/1 | 6/6 | 1/1 | 2/2 | **10/10** |
 | [En la montaña con Noelia](content/stories/noelia-in-the-mountains/audio/es/REQUESTED_AUDIO.md) | es | first | 1/1 | 11/11 | 3/3 | 6/6 | **21/21** |
 | [Esperando a Papá Noel](content/stories/noelia-leaves-a-cookie-for-santa/audio/es/REQUESTED_AUDIO.md) | es | first | 1/1 | 9/9 | 2/2 | 4/4 | **16/16** |
 | [Warten auf den Weihnachtsmann](content/stories/noelia-leaves-a-cookie-for-santa/audio/de/REQUESTED_AUDIO.md) | de | draft translation | 0/1 | 0/9 | 0/2 | 0/4 | **0/16** |

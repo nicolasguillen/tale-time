@@ -1,20 +1,20 @@
 {
   "clips": {
     "e1-little-tree": {
-      "sha256": "70692064e56d981bb51b4c0f7920b981d65ec6b798828f21a86cea39cf07cf21",
-      "words": "¡Coco es un arbolito de Navidad! ¡Din, don! ¿Quién será? ¡Es la familia! Todos se ríen con Coco."
+      "sha256": "71fc49dc1ff88ced4eb88de8298010fb2e32da1ef1300a7f61bac8a7b3603fe3",
+      "words": "\"Mira, Mamá: ¡Coco es un arbolito de Navidad!\", se ríe Noelia. Suena el timbre: ¡din, don! ¿Quién será? ¡Es la familia! ¡Todos entran y se ríen al ver a Coco hecho un arbolito de Navidad!"
     },
     "e2-star": {
-      "sha256": "4cff090468c13d5b19d9884f722447aa69fa032bf7daf3068339254d0e68b47a",
-      "words": "¡Din, don! ¿Quién será? ¡Es la familia! \"¡Vimos tu estrella!\", dice la abuela. ¡Un abrazo grande, grande!"
+      "sha256": "607d5fde7e43f39a1ea6efe913d8f1b04b06d94036385c52aeb6bcb289b29530",
+      "words": "¡Din, don!, escucha Noelia. \"¿Quién será? ¡Es la familia!\", dice. \"¡Vimos tu hermosa estrella de Navidad!\", sonríe la abuela, feliz. ¡Noelia corre y le da un enorme abrazo a su abuela! ¡Qué noche especial van a pasar todos juntos!"
     },
     "p01-christmas-eve": {
-      "sha256": "74f08d1fb10262c692477e1193f3997b81b9345fc7003d7bb11873dea2cc3391",
-      "words": "¡Es Nochebuena! Esta noche viene la familia. Noelia, Mamá y Coco preparan la casa."
+      "sha256": "6876b452fa2a122c22321b61f851f6281574fddc41de95494b82d46e035e252f",
+      "words": "¡Es Nochebuena! Esta noche viene la familia a cenar. Noelia, Mamá y Coco preparan la casa."
     },
     "p02-box": {
-      "sha256": "652e75587684ab1b8c89b04b8ca7cf70087b18ae19372719818419bd21ecabe2",
-      "words": "Mamá trae una caja. \"¿Qué será? ¡Vamos a ver!\", dice Noelia. ¡Una guirnalda verde y una estrella dorada!"
+      "sha256": "44c3ff5f4479f01864f713e2bd1e0db780f32c3957b04eace1dd24703f3e3b88",
+      "words": "Mamá trae una caja con adornos navideños. \"¿Qué habrá? ¡Vamos a ver, Coco!\", dice Noelia. \"¡Mira, Coco: una guirnalda verde y una estrella dorada!\""
     },
     "p02-box-a": {
       "sha256": "7ab93da8eff2a02d4fcf4d3bb8a5f2235960276734a9bf5f578d5f6729b6b925",
@@ -25,16 +25,16 @@
       "words": "Estrella dorada"
     },
     "p02-box-q": {
-      "sha256": "f9715c370a45ba45c43466a1994192dc1d11d1104f90815b71c2e3431562c302",
-      "words": "¿Qué pone Noelia: la guirnalda verde, o la estrella dorada?"
+      "sha256": "a9daa2acc8c856406fbb972bd4ae678e699b15d06d96ab0554d45c857d0cb9e0",
+      "words": "¿Qué ponemos: la guirnalda o la estrella?"
     },
     "p03a-garland": {
-      "sha256": "76f973fdcfa6e222f83bdecd144bffd1ab84c3bde876abffb739195fd0d0b5e1",
-      "words": "Noelia y Mamá cuelgan la guirnalda. ¡Guau! Coco quiere jugar. Da vueltas, y vueltas, y vueltas…"
+      "sha256": "b29cc7a0313f9b281ef3d55ec6d23568812f922c48968d6fd882d706f1ce0268",
+      "words": "Noelia y Mamá cuelgan la guirnalda. ¡Guau! Coco quiere jugar con la guirnalda. Da vueltas, y vueltas, y vueltas…"
     },
     "p03b-star": {
-      "sha256": "4c2a136045c10dc9b7b759ab821e10a55446b6b65b7fb10777b259d50827f6a7",
-      "words": "Ya es de noche. Noelia pone la estrella en la ventana. Mamá prende la luz: ¡clic! ¡La estrella brilla!"
+      "sha256": "9e2322d8bd2e8b4054967326ad35cc6b916a9ce1c580c08f56e7765851769637",
+      "words": "Ya es de noche. Noelia pone la estrella dorada en la ventana. Mamá prende la luz: ¡clic! ¡La estrella brilla!"
     },
     "title": {
       "sha256": "d0e1ff5941eb7aebda07dfd8ec0b382e3ec08ffd3b9a1c1488808f7dd8e45275",

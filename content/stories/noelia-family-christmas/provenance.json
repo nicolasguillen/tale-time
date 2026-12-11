@@ -297,6 +297,42 @@
         "cover"
       ],
       "notes": "At the user's yes: window-shaped patches of sunlight on the wall directly under the window, which it can't light, and a grid of them on the floor beside Mamá's slippers. A Codex edit (medium effort, two takes) from the delivered cover: the wall painted as plain cream plaster and the floor as plain, evenly lit wood; the hug, the faces, the window, the lamp and the tree kept. Take 1 picked. Scaled from 1086x1448 to 1200x1600."
+    },
+    {
+      "step": "narration",
+      "language": "es",
+      "via": "elevenlabs",
+      "model": "eleven_v4",
+      "voice": "zl7szWVBXnpgrJmAalgz (Lily - Spanish Storyteller, ElevenLabs voice library)",
+      "date": "2026-12-11",
+      "clips": [
+        "p01-christmas-eve",
+        "p02-box",
+        "p02-box-q",
+        "p03a-garland",
+        "p03b-star",
+        "e1-little-tree",
+        "e2-star"
+      ],
+      "notes": "Recorded again at the user's yes: the first narration had been made from a clone without Sandra's notes (d65db63), so these seven said the old words. Each script sent exactly as in audio/es/REQUESTED_AUDIO.md, with [warmly] [slowly] in front (plus [curious] on the question). One take per clip, 524 credits (the connector's 50% launch discount); no retakes. Checked before delivery: every word of each script in the take's word timings; 113-142 wpm (about 126 on average; e1 the quickest); no cut-off endings, no pause over 0.58 s. p01, p03a and e1 had a click in the MP3's last 10 ms, after the voice had died away: 20 ms trimmed from their ends before mastering (re-encoded at 192 kbps). Mastered as before: WAV mono 24-bit 44.1 kHz, about 0.3 s before and 0.5 s after, -16.0 to -16.3 LUFS, true peak -1.6 dBTP or lower. ElevenLabs flow e6r3Mc40vUrbP3EWpl2W."
+    },
+    {
+      "step": "shots",
+      "date": "2026-12-11",
+      "via": "claude-code",
+      "model": "claude-opus-5-5",
+      "notes": "Following Sandra's text (d65db63), at the user's yes: e2-star shows Noelia hugging Abuela at the open door (\"¡Noelia corre y le da un enorme abrazo a su abuela!\"), Mamá holding the door; p02-box has Coco sitting by Noelia's feet looking up at the decorations, since Noelia now talks to him (\"¡Vamos a ver, Coco!\", \"¡Mira, Coco…!\"), and no longer avoids him."
+    },
+    {
+      "step": "images",
+      "via": "codex-imagegen",
+      "model": "gpt-6.2-astra",
+      "date": "2026-12-11",
+      "ids": [
+        "e2-star",
+        "p02-box"
+      ],
+      "notes": "Codex edits (medium effort, two takes each) from the delivered pictures. e2-star, with Abuela's and Noelia's sheets attached: Noelia moved to the threshold, her feet on the hall floor, hugging Abuela round her middle; Abuela bending to hug her back; Mamá, Abuelo, Coco, the night and the star kept. Take 1 picked (take 2 had a hand that was hard to place). p02-box, with Coco's sheet attached: Coco added sitting on the rug at Noelia's feet, looking up at the star; take 2 picked (in take 1 he looked out at the reader). Scaled from 1448x1086 to 1600x1200."
     }
   ]
 }

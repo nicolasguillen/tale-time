@@ -1334,16 +1334,16 @@
       "sha256": "4e210235de7c571629d7cd3b1da665784e2a1bc5bd8cb5707250fa80df08785d"
     },
     "stories/noelia-family-christmas/audio/es/e1-little-tree.wav": {
-      "bytes": 1174926,
-      "sha256": "70692064e56d981bb51b4c0f7920b981d65ec6b798828f21a86cea39cf07cf21"
+      "bytes": 2044138,
+      "sha256": "71fc49dc1ff88ced4eb88de8298010fb2e32da1ef1300a7f61bac8a7b3603fe3"
     },
     "stories/noelia-family-christmas/audio/es/e2-star.wav": {
-      "bytes": 1364116,
-      "sha256": "4cff090468c13d5b19d9884f722447aa69fa032bf7daf3068339254d0e68b47a"
+      "bytes": 2487342,
+      "sha256": "607d5fde7e43f39a1ea6efe913d8f1b04b06d94036385c52aeb6bcb289b29530"
     },
     "stories/noelia-family-christmas/audio/es/p01-christmas-eve.wav": {
-      "bytes": 1033366,
-      "sha256": "74f08d1fb10262c692477e1193f3997b81b9345fc7003d7bb11873dea2cc3391"
+      "bytes": 1129944,
+      "sha256": "6876b452fa2a122c22321b61f851f6281574fddc41de95494b82d46e035e252f"
     },
     "stories/noelia-family-christmas/audio/es/p02-box-a.wav": {
       "bytes": 333498,
@@ -1354,20 +1354,20 @@
       "sha256": "0c49a254a542a586bde61409f7f1a8f8c4f13c72350a8209191812608e28b0bb"
     },
     "stories/noelia-family-christmas/audio/es/p02-box-q.wav": {
-      "bytes": 698646,
-      "sha256": "f9715c370a45ba45c43466a1994192dc1d11d1104f90815b71c2e3431562c302"
+      "bytes": 550470,
+      "sha256": "a9daa2acc8c856406fbb972bd4ae678e699b15d06d96ab0554d45c857d0cb9e0"
     },
     "stories/noelia-family-christmas/audio/es/p02-box.wav": {
-      "bytes": 1287382,
-      "sha256": "652e75587684ab1b8c89b04b8ca7cf70087b18ae19372719818419bd21ecabe2"
+      "bytes": 1573150,
+      "sha256": "44c3ff5f4479f01864f713e2bd1e0db780f32c3957b04eace1dd24703f3e3b88"
     },
     "stories/noelia-family-christmas/audio/es/p03a-garland.wav": {
-      "bytes": 1284736,
-      "sha256": "76f973fdcfa6e222f83bdecd144bffd1ab84c3bde876abffb739195fd0d0b5e1"
+      "bytes": 1419682,
+      "sha256": "b29cc7a0313f9b281ef3d55ec6d23568812f922c48968d6fd882d706f1ce0268"
     },
     "stories/noelia-family-christmas/audio/es/p03b-star.wav": {
-      "bytes": 1211970,
-      "sha256": "4c2a136045c10dc9b7b759ab821e10a55446b6b65b7fb10777b259d50827f6a7"
+      "bytes": 1247692,
+      "sha256": "9e2322d8bd2e8b4054967326ad35cc6b916a9ce1c580c08f56e7765851769637"
     },
     "stories/noelia-family-christmas/audio/es/title.wav": {
       "bytes": 354666,
@@ -1390,8 +1390,8 @@
       "sha256": "5ae7dd62f92e8ea17e456bd59f9682e1a909d42cfb83c3a562ea9baf22141862"
     },
     "stories/noelia-family-christmas/images/e2-star.png": {
-      "bytes": 2869671,
-      "sha256": "d647b040f2a3791ee971fb36923a328a27faf9ac4b38d7547e571399d992ed09"
+      "bytes": 2910108,
+      "sha256": "a32a7a6b4f2ebe9620f37129970e0457127840094df3f28aa244b7ba261d1ac7"
     },
     "stories/noelia-family-christmas/images/p01-christmas-eve.png": {
       "bytes": 3025608,
@@ -1406,8 +1406,8 @@
       "sha256": "0346fdcb04ae1b1c9c6b34953a170a3c5d6aee4d89aa67185011243bf9fdef70"
     },
     "stories/noelia-family-christmas/images/p02-box.png": {
-      "bytes": 2958766,
-      "sha256": "a8a5a4cc99ca1b131a3cb60ab1e49e363a96cef705f4d8e27122d03014a88229"
+      "bytes": 2968961,
+      "sha256": "42cb3cb16efee7a1c119d406dfac7573ab49dcb73cb4cd41f79f33e603d4e5ad"
     },
     "stories/noelia-family-christmas/images/p03a-garland.png": {
       "bytes": 2971958,
