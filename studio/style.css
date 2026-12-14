@@ -267,6 +267,48 @@ img[data-media].ready { opacity: 1; }
 .tag.e-silly { background: #e0d4ec; }
 .tag.start { background: var(--night); color: var(--cream); }
 
+/* A page of the story's tree, open over it: grown out of its box (expand.js), closed by tapping outside, × or Escape. */
+html.xopen { overflow: hidden; }
+.xlayer { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: max(1rem, 3vh) max(0.75rem, 2vw); pointer-events: none; }
+.xbackdrop { position: absolute; inset: 0; background: rgba(36, 50, 79, 0.28); backdrop-filter: blur(2px); pointer-events: auto; cursor: zoom-out; }
+.xnode { position: relative; pointer-events: auto; width: min(68rem, 100%); max-height: 100%; overflow: auto; overscroll-behavior: contain; transform-origin: top left;
+  background: var(--cream); border: 2px solid var(--line); border-radius: 18px; box-shadow: 0 24px 60px rgba(36, 50, 79, 0.35); padding: 1rem 1.25rem 1.25rem; }
+.xnode:focus { outline: none; }
+.xnode.k-fork { border-color: var(--amber); }
+.xnode.e-best { border-color: var(--best); } .xnode.e-happy { border-color: var(--happy); }
+.xnode.e-cozy { border-color: var(--cozy); } .xnode.e-silly { border-color: var(--silly); }
+.xhead { position: sticky; top: -1rem; z-index: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; margin: -1rem -1.25rem 0.9rem; padding: 0.8rem 1.25rem 0.6rem; background: var(--cream); border-bottom: 1px solid var(--line); }
+.xhead .tools { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 0.9rem; }
+.xclose { flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.xclose:hover, .xclose:focus-visible { border-color: var(--night); color: var(--night); }
+.xbody { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.25rem; align-items: start; }
+.xside { display: grid; gap: 0.5rem; }
+.xpic { margin: 0; background: var(--mat); border-radius: 12px; overflow: hidden; aspect-ratio: 4 / 3; }
+.xpic .zoom { height: 100%; }
+.xpic img { height: 100%; object-fit: contain; }
+.xmain { min-width: 0; display: grid; gap: 0.75rem; align-content: start; }
+.xmain > * { margin: 0; }
+.xmain .story-text { font-size: 1.12rem; line-height: 1.55; margin: 0; }
+.xmain .question { margin: 0; }
+.xmain .node-notes { max-width: none; }
+.xchoices { display: grid; gap: 0.6rem; }
+.xchoice { display: flex; gap: 0.75rem; align-items: flex-start; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 0.6rem 0.7rem; }
+.xcard { flex: none; width: 6.5rem; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: var(--mat); }
+.xcard .zoom { height: 100%; }
+.xcard img { height: 100%; object-fit: cover; }
+.xchoice-main { flex: 1; min-width: 0; display: grid; gap: 0.4rem; justify-items: start; }
+.xchoice-main .brief, .xchoice-main .brief-form { justify-self: stretch; margin-top: 0; }
+.xchoice-main .brief-by { margin: 0; }
+.xchoice-label { margin: 0; font-weight: 700; }
+.xchoice-label b { display: inline-grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--amber); color: #fff; font-size: 0.75rem; margin-right: 0.2rem; }
+.xmain .fixes { margin: 0; }
+@media (max-width: 760px) {
+  .xbody { grid-template-columns: 1fr; }
+  .xlayer { padding: 0.5rem; }
+  .xnode { padding: 0.8rem 0.9rem 1rem; }
+  .xhead { margin: -0.8rem -0.9rem 0.8rem; padding: 0.7rem 0.9rem 0.5rem; top: -0.8rem; }
+}
+
 @media (max-width: 960px) {
   .tree-wrap { grid-template-columns: 1fr; }
   .tree-scroll { max-height: 70vh; }
@@ -570,7 +612,7 @@ details.archive[open] > summary { margin-bottom: 0.4rem; }
 .scard.idea { background: #fffdf6; border-style: dashed; }
 .scard.done { opacity: 0.8; }
 .scard.done .scard-status::before { content: "✓ "; color: var(--green); font-weight: 700; }
-.scard.approved { border-color: var(--green); }
+.scard.waiting { border-color: var(--green); }
 .scard-cover { flex: none; width: 2.6rem; aspect-ratio: 3 / 4; border-radius: 6px; overflow: hidden; background: var(--mat); }
 .scard-cover img { height: 100%; object-fit: cover; }
 .scard-body { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; flex: 1; }

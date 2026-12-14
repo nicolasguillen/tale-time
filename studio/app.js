@@ -25,6 +25,7 @@ import {
 import { esc, markdown } from "./markdown.js";
 import { STAGES, board, ideaStage, pendingFor as approvalsFor, tasks as allTasks, writtenFrom } from "./stages.js";
 import { excerpt, highlight, kind, layout, position, treeHtml } from "./tree.js";
+import { grow, shrink, swap } from "./expand.js";
 
 // Words --------------------------------------------------------------------------------------------------------------
 
@@ -62,7 +63,8 @@ const STRINGS = {
     references: "Referencias", referencesHint: "Lo que se adjunta a cada prompt: el ancla de estilo y las hojas de referencia.",
     fromStory: (title) => `de «${title}»`,
     noText: "Esta historia todavía no tiene texto.",
-    treeHint: "Toca una página para leerla: se marcan todos los caminos que pasan por ella.",
+    treeHint: "Toca una página para abrirla: su texto, su ilustración, las correcciones y las notas; se marcan todos los caminos que pasan por ella. Toca fuera para cerrarla.",
+    discardTyped: "¿Cerrar la página? Se pierde lo que escribiste y no guardaste.",
     start: "inicio", fork: "decisión",
     kinds: { page: "Página", fork: "Decisión", ending: "Final" },
     endingKinds: { best: "final especial", happy: "final feliz", cozy: "final tranquilo", silly: "final divertido" },
@@ -259,7 +261,8 @@ const STRINGS = {
     references: "References", referencesHint: "What every prompt attaches: the style anchor and the reference sheets.",
     fromStory: (title) => `from “${title}”`,
     noText: "This story has no text yet.",
-    treeHint: "Tap a page to read it: every path through it lights up.",
+    treeHint: "Tap a page to open it: its words, its picture, the corrections and the notes; every path through it lights up. Tap outside to close it.",
+    discardTyped: "Close the page? What you typed and didn't save is lost.",
     start: "start", fork: "choice",
     kinds: { page: "Page", fork: "Choice", ending: "Ending" },
     endingKinds: { best: "special ending", happy: "happy ending", cozy: "cozy ending", silly: "silly ending" },
@@ -457,11 +460,12 @@ const state = {
   ready: false, user: null, data: null, denied: false, error: null, signInError: null,
   lang: storedLang(), textLang: {}, selected: {}, shownRoute: null,
   corrections: {}, // story id -> its pending corrections
-  editing: null, // { story, node, lang } while a page is being corrected
+  editing: null, // { story, node, lang, place } while a page is being corrected (place "tree": in the open page)
+  expanded: null, // { story, node } while a page of the tree is open over it
   notes: {}, // story id -> the notes on its pages
-  noting: null, // { story, node } while a note is being written
+  noting: null, // { story, node, place } while a note is being written
   briefs: {}, // story id -> image id -> its pending brief (Firestore `briefs`)
-  briefing: null, // { story, image } while a picture's description is being written
+  briefing: null, // { story, image, place } while a picture's description is being written
   drafts: null, // the ideas (Firestore `drafts`), newest first, once loaded
   draft: null, // the idea on screen: { id, ...its document }, or { id, missing } / { id, failed }
   approvals: null, // every approval given here and not recorded yet (Firestore `approvals`), once loaded
@@ -686,9 +690,10 @@ async function saveCorrection(form) {
     button.textContent = t().save;
     return;
   }
+  const place = state.editing.place;
   state.editing = null;
   await loadCorrections(story.id); // shows it, pending
-  document.getElementById(`n-${id}`)?.scrollIntoView({ block: "center" });
+  if (place !== "tree") document.getElementById(`n-${id}`)?.scrollIntoView({ block: "center" });
 }
 
 async function withdrawCorrection(correctionId) {
@@ -831,10 +836,14 @@ async function withdrawBrief(image) {
 }
 
 // Opens a picture's description to write it, in the pictures section, and goes there.
-function openBrief(image) {
+function openBrief(image, place = "pictures") {
   if (!current) return;
-  state.briefing = { story: current.story.id, image };
+  state.briefing = { story: current.story.id, image, place };
   render();
+  if (place === "tree") {
+    main().querySelector(`.xnode .brief-form[data-brief-form="${CSS.escape(image)}"] textarea`)?.focus();
+    return;
+  }
   const figure = document.getElementById(`pic-${image}`);
   figure?.scrollIntoView({ behavior: "smooth", block: "center" });
   figure?.querySelector(".brief-form textarea")?.focus({ preventScroll: true });
@@ -886,6 +895,10 @@ function render() {
   if (state.error) { el.innerHTML = `<div class="notice"><p>${esc(state.error)}</p><button type="button" class="btn" data-action="retry">${t().retry}</button></div>`; return; }
   if (!state.data) { el.innerHTML = `<p class="loading">${t().loading}</p>`; return; }
   const r = route();
+  if (state.expanded && !(r.view === "story" && r.id === state.expanded.story)) {
+    state.expanded = null;
+    for (const k of ["editing", "noting", "briefing"]) if (state[k]?.place === "tree") state[k] = null;
+  }
   const key = `${r.view}:${r.id || r.key || r.story || ""}`;
   const arriving = state.shownRoute !== key;
   if (arriving && r.view === "draft") {
@@ -900,11 +913,18 @@ function render() {
   const views = { home: homeView, stories: storiesView, story: storyView, draft: draftView, characters: charactersView, character: characterView };
   nearby?.disconnect(); // the pictures being waited for are about to go
   const forms = keepForms(el);
+  const xTop = el.querySelector(".xnode")?.scrollTop;
   el.innerHTML = views[r.view](r);
   hydrate(el);
   restoreForms(el, forms);
   if (r.view === "story") mountStory(r);
   if (r.view === "draft") mountDraft(r);
+  const card = el.querySelector(".xnode");
+  if (card) {
+    restoreForms(card, forms);
+    if (xTop) card.scrollTop = xTop;
+  }
+  lockPage(Boolean(card));
   const newBox = scrolled && el.querySelector(".tree-scroll:not(.proposal-scroll)");
   if (newBox) [newBox.scrollLeft, newBox.scrollTop] = scrolled;
   if (arriving) {
@@ -1266,7 +1286,7 @@ function boardCard(c) {
   }
   const { story, lang, step } = c;
   const progress = step.total ? `<progress value="${step.done}" max="${step.total}"></progress>` : "";
-  return `<a class="scard${c.done ? " done" : ""}${c.approved ? " approved" : ""}" href="#/story/${encodeURIComponent(story.id)}">
+  return `<a class="scard${c.done ? " done" : ""}${c.approved && !c.done ? " waiting" : ""}" href="#/story/${encodeURIComponent(story.id)}">
       <span class="scard-cover">${img(story.cover, "cover")}</span>
       <span class="scard-body"><span class="scard-title">${langFlag(lang)} ${esc(storyTitle(story))}</span>
         <span class="scard-status">${esc(c.done ? C.done : stepText(story, lang, c.stage, step))}</span>${progress}
@@ -1339,10 +1359,8 @@ function storyView(r) {
   const tree = `<section class="block" id="tree"><h2>${t().tree}</h2>
       <p class="hint">${t().treeHint}</p>
       <div class="legend">${legend}</div>
-      <div class="tree-wrap">
-        <div class="tree-scroll">${treeHtml(doc, lay, t())}</div>
-        <aside class="reader" id="reader" aria-live="polite"></aside>
-      </div></section>`;
+      <div class="tree-scroll tree-full">${treeHtml(doc, lay, t())}</div>
+    </section>`;
   const reading = lay.rows.flatMap((ids) => [...ids].sort((a, b) => lay.pos.get(a).left - lay.pos.get(b).left));
   const fullText = `<section class="block" id="text"><h2>${t().fullText}</h2>
       <div class="fulltext">${reading.map((id) => nodeArticle(story, lang, doc, id)).join("")}</div></section>`;
@@ -1402,12 +1420,12 @@ function picturesSection(story, doc) {
 
 // A picture's description, in the family's words: the one recorded in its shot, or the one waiting for Claude, and the
 // form to write it.
-function briefHtml(story, p) {
+function briefHtml(story, p, place = "pictures") {
   const T = t();
   const pending = pendingBrief(story, p.id);
-  if (state.briefing?.story === story.id && state.briefing.image === p.id) {
+  if (state.briefing?.story === story.id && state.briefing.image === p.id && (state.briefing.place || "pictures") === place) {
     const text = pending ? pending.text : p.brief || "";
-    return `<form class="brief brief-form" data-brief-form="${esc(p.id)}" data-keep="brief:${esc(story.id)}:${esc(p.id)}">
+    return `<form class="brief brief-form" data-brief-form="${esc(p.id)}" data-keep="brief:${esc(story.id)}:${esc(p.id)}:${place}">
         <p class="brief-head">🎨 ${T.brief}</p>
         <textarea name="text" rows="4" maxlength="5000" placeholder="${esc(T.briefPlaceholder)}" aria-label="${esc(T.describe)}">${esc(text)}</textarea>
         <p class="muted small">${T.briefHint}</p>
@@ -1513,7 +1531,7 @@ function editorHtml(lang, node, id) {
   const box = (f) => f === "text" || f === "question"
     ? `<textarea name="${f}" rows="${rows(fields[f], f === "text" ? 62 : 70)}">${esc(fields[f])}</textarea>`
     : `<input name="${f}" value="${esc(fields[f])}">`;
-  return `<form class="editor" data-editor="${esc(id)}" data-keep="fix:${esc(current?.story.id || "")}:${esc(id)}:${esc(lang)}">
+  return `<form class="editor" data-editor="${esc(id)}" data-keep="fix:${esc(current?.story.id || "")}:${esc(id)}:${esc(lang)}:${state.editing?.place || "text"}">
       <p class="edit-lang">${LANGS[lang]?.flag || ""} ${esc(t().fixIn(LANGS[lang]?.name || lang))}</p>
       ${Object.keys(fields).map((f) => `<label><span>${t().fields[f]}</span>${box(f)}</label>`).join("")}
       <label><span>${t().noteLabel}</span><input name="note" placeholder="${esc(t().notePlaceholder)}"></label>
@@ -1526,7 +1544,7 @@ function editorHtml(lang, node, id) {
 
 function nodeArticle(story, lang, doc, id) {
   const node = doc.nodes[id];
-  const editing = state.editing && state.editing.story === story.id && state.editing.node === id && state.editing.lang === lang;
+  const editing = isOpen(state.editing, story, id, "text") && state.editing.lang === lang;
   let after = "";
   if (node.options) {
     after = said(playButton(story, lang, `${id}-q`), `<p class="question">${esc(node.question)}</p>`) +
@@ -1538,7 +1556,7 @@ function nodeArticle(story, lang, doc, id) {
   } else {
     after = `<p class="then"><button type="button" class="link" data-goto="${esc(node.next)}">→ ${esc(node.next)}</button></p>`;
   }
-  const noting = state.noting?.story === story.id && state.noting.node === id;
+  const noting = isOpen(state.noting, story, id, "text");
   const tools = (editing ? "" : `<button type="button" class="link small" data-edit="${esc(id)}">✎ ${t().fix}</button>`) +
     (noting ? "" : `<button type="button" class="link small" data-add-note="${esc(id)}">＋ ${t().addNote}</button>`) +
     `<button type="button" class="link small" data-brief="${esc(node.image)}">🎨 ${t().brief}</button>`;
@@ -1565,7 +1583,7 @@ function notesHtml(story, id, noting) {
           <span>${esc(n.authorName || n.author || "")}${when ? ` · ${esc(when)}` : ""}</span>
           <button type="button" class="link small" data-delete-note="${esc(n.id)}" title="${esc(t().deleteNote)}" aria-label="${esc(t().deleteNote)}">🗑</button></p></li>`;
   }).join("");
-  const form = noting ? `<form class="note-form" data-note-form="${esc(id)}" data-keep="note:${esc(story.id)}:${esc(id)}">
+  const form = noting ? `<form class="note-form" data-note-form="${esc(id)}" data-keep="note:${esc(story.id)}:${esc(id)}:${state.noting?.place || "text"}">
       <textarea name="text" rows="3" maxlength="5000" placeholder="${esc(t().notePlaceholderFree)}" aria-label="${esc(t().addNote)}"></textarea>
       <p class="error small" data-note-error hidden></p>
       <div class="edit-actions"><button type="submit" class="btn small">${t().saveNote}</button>
@@ -1580,33 +1598,65 @@ function cardThumb(story, option) {
   return file ? `<span class="card-thumb">${img(file, "card", option.image)}</span>` : "";
 }
 
-function readerHtml(doc, lay, id) {
+// Whether a correction, a note or a description being written (`state.editing`, `noting`) is this page's, in this place:
+// "tree" (the page open over the tree) or "text" (the full text).
+function isOpen(open, story, id, place) {
+  return Boolean(open) && open.story === story.id && open.node === id && (open.place || "text") === place;
+}
+
+// A page of the tree, open over it: its picture and its description, its words with their ▶, its question and its
+// cards, the corrections waiting and the notes, and everything that can be done with it, there. Tapping outside it,
+// × or Escape closes it back into its box (expand.js).
+function expandedHtml(story, lang, doc, lay, id) {
+  const T = t();
   const node = doc.nodes[id];
-  if (!node) return "";
-  const story = current?.story;
-  const lang = story ? textLang(story) : null;
-  const play = (clip) => (story ? playButton(story, lang, clip) : "");
-  const picture = story && pictureOf(story, node.image)?.file;
+  const k = kind(node);
+  const editing = isOpen(state.editing, story, id, "tree") && state.editing.lang === lang;
+  const noting = isOpen(state.noting, story, id, "tree");
+  const picture = pictureOf(story, node.image);
   let after;
   if (node.options) {
-    after = said(play(`${id}-q`), `<p class="question">${esc(node.question)}</p>`) + `<div class="choices">${node.options.map((o, i) =>
-      `<button type="button" class="choice" data-select="${esc(o.target)}"><b>${"AB"[i]}</b><span>${esc(o.label)}</span><small>${t().goesTo} ${esc(o.target)}</small>${story ? cardThumb(story, o) : ""}</button>`).join("")}</div>`;
+    after = said(playButton(story, lang, `${id}-q`), `<p class="question">${esc(node.question)}</p>`) +
+      `<div class="xchoices">${node.options.map((o, i) => {
+        const card = pictureOf(story, o.image);
+        return `<div class="xchoice">
+          ${card ? `<div class="xcard">${zoomable(card.file, "card", o.image)}</div>` : ""}
+          <div class="xchoice-main">
+            ${said(playButton(story, lang, `${id}-${"ab"[i]}`), `<p class="xchoice-label"><b>${"AB"[i]}</b> ${esc(o.label)}</p>`)}
+            <button type="button" class="btn small" data-select="${esc(o.target)}">${T.goesTo} ${esc(o.target)} →</button>
+            ${card ? briefHtml(story, card, "tree") : ""}
+          </div></div>`;
+      }).join("")}</div>`;
   } else if (node.ending) {
-    after = `<p class="ending-title">★ ${esc(node.ending.title)}</p><button type="button" class="btn small" data-select="${esc(doc.start)}">↺ ${t().backToStart}</button>`;
+    after = `<p class="ending-title">★ ${esc(node.ending.title)}</p>
+      <button type="button" class="btn small" data-select="${esc(doc.start)}">↺ ${T.backToStart}</button>`;
   } else {
-    after = `<button type="button" class="btn small" data-select="${esc(node.next)}">${t().next} ${esc(node.next)} →</button>`;
+    after = `<button type="button" class="btn small" data-select="${esc(node.next)}">${T.next} ${esc(node.next)} →</button>`;
   }
   const from = lay.parents.get(id) || [];
-  return `<div class="rhead"><code>${esc(id)}</code>${kindTag(doc, id)}</div>
-    ${picture ? `<figure class="reader-pic">${zoomable(picture, "page", node.image)}</figure>` : ""}
-    ${said(play(id), `<p class="story-text">${esc(node.text)}</p>`)}${after}
-    ${from.length ? `<p class="from">${t().comesFrom}: ${from.map((p) => `<button type="button" class="link" data-select="${esc(p)}">${esc(p)}</button>`).join(" · ")}</p>` : ""}
-    <p class="from"><button type="button" class="link" data-goto="${esc(id)}">${t().seeInText} ↓</button> ·
-      <button type="button" class="link" data-edit="${esc(id)}">✎ ${t().fix}</button> ·
-      <button type="button" class="link" data-add-note="${esc(id)}">＋ ${t().addNote}</button> ·
-      <button type="button" class="link" data-brief="${esc(node.image)}">🎨 ${t().brief}</button></p>
-    ${current && pendingFor(current.story, id).length ? `<p class="from">✎ ${t().pendingN(pendingFor(current.story, id).length)}</p>` : ""}
-    ${current && notesFor(current.story, id).length ? `<p class="from"><button type="button" class="link" data-goto="${esc(id)}">📝 ${t().notesN(notesFor(current.story, id).length)}</button></p>` : ""}`;
+  const tools = (editing ? "" : `<button type="button" class="link small" data-edit="${esc(id)}">✎ ${T.fix}</button>`) +
+    (noting ? "" : `<button type="button" class="link small" data-add-note="${esc(id)}">＋ ${T.addNote}</button>`) +
+    `<button type="button" class="link small" data-goto="${esc(id)}">${T.seeInText} ↓</button>`;
+  return `<div class="xlayer">
+    <div class="xbackdrop" data-collapse="1"></div>
+    <div class="xnode k-${k}${node.ending ? ` e-${esc(node.ending.kind)}` : ""}" role="dialog" aria-modal="true" aria-labelledby="xnode-id" tabindex="-1" data-xnode="${esc(id)}">
+      <header class="xhead"><code id="xnode-id">${esc(id)}</code>${kindTag(doc, id)}${id === doc.start ? `<span class="tag start">${T.start}</span>` : ""}
+        <span class="tools">${tools}</span>
+        <button type="button" class="xclose" data-collapse="1" title="${esc(T.close)}" aria-label="${esc(T.close)}">×</button></header>
+      <div class="xbody">
+        <div class="xside">
+          ${node.image ? `<figure class="xpic">${zoomable(picture?.file, "page", node.image)}</figure>` : ""}
+          ${picture ? briefHtml(story, picture, "tree") : ""}
+        </div>
+        <div class="xmain">
+          ${editing ? said(playButton(story, lang, id), editorHtml(lang, node, id))
+            : said(playButton(story, lang, id), `<p class="story-text">${esc(node.text)}</p>`) + after}
+          ${fixesHtml(story, id)}
+          ${notesHtml(story, id, noting)}
+          ${from.length ? `<p class="from">${T.comesFrom}: ${from.map((p) => `<button type="button" class="link" data-select="${esc(p)}">${esc(p)}</button>`).join(" · ")}</p>` : ""}
+        </div>
+      </div>
+    </div></div>`;
 }
 
 function mountStory(r) {
@@ -1633,12 +1683,81 @@ function select(id, { scroll = true } = {}) {
   state.selected[story.id] = id;
   const root = main();
   highlight(root, doc, lay, id);
-  const reader = $("#reader", root);
-  reader.innerHTML = readerHtml(doc, lay, id);
-  hydrate(reader);
-  markPlaying();
+  if (state.expanded) {
+    state.expanded.node = id;
+    drawExpanded();
+  }
   history.replaceState(null, "", `#/story/${encodeURIComponent(story.id)}/${encodeURIComponent(id)}`);
   if (scroll) scrollTreeTo(root, id);
+}
+
+// The page open over the tree (state.expanded), drawn again in its card: another page, or the same one changed.
+function drawExpanded() {
+  const root = $("#tree", main());
+  if (!root || !current) return;
+  const old = $(".xlayer", root);
+  const oldCard = old && $(".xnode", old);
+  const forms = old ? keepForms(old) : null;
+  const { story, doc, lay } = current;
+  const id = state.expanded?.node;
+  old?.remove();
+  if (!id || !doc.nodes[id]) {
+    lockPage(false);
+    return;
+  }
+  root.insertAdjacentHTML("beforeend", expandedHtml(story, textLang(story), doc, lay, id));
+  const layer = $(".xlayer", root);
+  hydrate(layer);
+  if (forms) restoreForms(layer, forms);
+  const card = $(".xnode", layer);
+  if (oldCard?.dataset.xnode === id) card.scrollTop = oldCard.scrollTop;
+  else if (oldCard) swap(card);
+  markPlaying();
+  lockPage(true);
+}
+
+// The page behind doesn't scroll while a page of the tree is open over it.
+function lockPage(on) {
+  document.documentElement.classList.toggle("xopen", on);
+}
+
+// Opens a page of the tree over it, grown out of its box.
+function expand(id, box) {
+  if (!current?.doc.nodes[id]) return;
+  state.expanded = { story: current.story.id, node: id };
+  select(id, { scroll: false });
+  const layer = $(".xlayer", main());
+  if (!layer) return;
+  const card = $(".xnode", layer);
+  grow(layer, card, box);
+  card.focus({ preventScroll: true });
+}
+
+// Whether something typed in the open page hasn't been saved.
+function unsaved(card) {
+  return [...card.querySelectorAll("textarea, input")].some((el) => el.value !== el.defaultValue);
+}
+
+// Closes the open page back into its box, after asking if something typed in it would be lost. False if it stays.
+async function collapse({ animate = true } = {}) {
+  if (!state.expanded) return true;
+  const layer = $(".xlayer", main());
+  const card = layer && $(".xnode", layer);
+  if (card && unsaved(card) && !confirm(t().discardTyped)) return false;
+  const id = state.expanded.node;
+  state.expanded = null;
+  for (const k of ["editing", "noting", "briefing"]) if (state[k]?.place === "tree") state[k] = null;
+  lockPage(false);
+  const box = main().querySelector(`.tree .tn[data-node="${CSS.escape(id)}"]`);
+  if (layer) {
+    if (animate && box) {
+      scrollTreeTo(main(), id, "instant");
+      await shrink(layer, card, box);
+    }
+    layer.remove();
+  }
+  box?.focus({ preventScroll: true });
+  return true;
 }
 
 // Plays a CSS animation that comes with a class again, even if the class is still on from the last time.
@@ -1649,13 +1768,13 @@ function replay(el, cls) {
   el.classList.add(cls);
 }
 
-function scrollTreeTo(root, id) {
+function scrollTreeTo(root, id, behavior = "smooth") {
   const box = $(".tree-scroll", root);
   const el = box?.querySelector(`[data-node="${CSS.escape(id)}"]`);
   if (box && el) {
     const left = el.offsetLeft - box.clientWidth / 2 + el.offsetWidth / 2;
     const top = el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2;
-    box.scrollTo({ left, top, behavior: "smooth" });
+    box.scrollTo({ left, top, behavior });
   }
 }
 
@@ -2353,6 +2472,11 @@ document.addEventListener("change", (ev) => {
 });
 
 document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape" && state.expanded && !viewer.open) {
+    ev.preventDefault();
+    collapse();
+    return;
+  }
   if (ev.key === "Escape" && state.linking && state.draft?.nodes) {
     const id = state.linking.id;
     state.linking = null;
@@ -2461,8 +2585,13 @@ function characterView(r) {
 // Events -----------------------------------------------------------------------------------------------------------------
 
 document.addEventListener("click", (ev) => {
-  const el = ev.target.closest("[data-action],[data-select],[data-node],[data-ghost],[data-d],[data-goto],[data-textlang],[data-jump],[data-edit],[data-cancel-edit],[data-withdraw],[data-add-note],[data-cancel-note],[data-delete-note],[data-clip],[data-zoom],[data-copy],[data-approve],[data-withdraw-approval],[data-proposal],[data-pick],[data-pnode],[data-home-lang],[data-brief],[data-cancel-brief],[data-withdraw-brief]");
+  const el = ev.target.closest("[data-action],[data-select],[data-node],[data-ghost],[data-d],[data-goto],[data-textlang],[data-jump],[data-edit],[data-cancel-edit],[data-withdraw],[data-add-note],[data-cancel-note],[data-delete-note],[data-clip],[data-zoom],[data-copy],[data-approve],[data-withdraw-approval],[data-proposal],[data-pick],[data-pnode],[data-home-lang],[data-brief],[data-cancel-brief],[data-withdraw-brief],[data-collapse]");
   if (!el) return;
+  if (el.dataset.collapse) {
+    collapse();
+    return;
+  }
+  const inCard = Boolean(el.closest(".xnode"));
   if (el.dataset.homeLang !== undefined) {
     state.homeLang = el.dataset.homeLang;
     render();
@@ -2473,7 +2602,7 @@ document.addEventListener("click", (ev) => {
     return;
   }
   if (el.dataset.brief) {
-    openBrief(el.dataset.brief);
+    openBrief(el.dataset.brief, inCard ? "tree" : "pictures");
     return;
   }
   if (el.dataset.cancelBrief) {
@@ -2536,8 +2665,12 @@ document.addEventListener("click", (ev) => {
   } else if (el.dataset.edit) {
     if (!current) return;
     const id = el.dataset.edit;
-    state.editing = { story: current.story.id, node: id, lang: textLang(current.story) };
+    state.editing = { story: current.story.id, node: id, lang: textLang(current.story), place: inCard ? "tree" : "text" };
     render();
+    if (inCard) {
+      main().querySelector(".xnode .editor textarea")?.focus();
+      return;
+    }
     const article = document.getElementById(`n-${id}`);
     article?.scrollIntoView({ behavior: "smooth", block: "center" });
     article?.querySelector("textarea, input")?.focus({ preventScroll: true });
@@ -2545,14 +2678,18 @@ document.addEventListener("click", (ev) => {
     const id = state.editing?.node;
     state.editing = null;
     render();
-    if (id) document.getElementById(`n-${id}`)?.scrollIntoView({ block: "center" });
+    if (id && !inCard) document.getElementById(`n-${id}`)?.scrollIntoView({ block: "center" });
   } else if (el.dataset.withdraw) {
     withdrawCorrection(el.dataset.withdraw);
   } else if (el.dataset.addNote) {
     if (!current) return;
     const id = el.dataset.addNote;
-    state.noting = { story: current.story.id, node: id };
+    state.noting = { story: current.story.id, node: id, place: inCard ? "tree" : "text" };
     render();
+    if (inCard) {
+      main().querySelector(".xnode .note-form textarea")?.focus();
+      return;
+    }
     const article = document.getElementById(`n-${id}`);
     article?.scrollIntoView({ behavior: "smooth", block: "center" });
     article?.querySelector(".note-form textarea")?.focus({ preventScroll: true });
@@ -2566,6 +2703,10 @@ document.addEventListener("click", (ev) => {
       if (el.classList.contains("can")) linkTo(el.dataset.node);
       return;
     }
+    if (current) {
+      expand(el.dataset.node, el);
+      return;
+    }
     select(el.dataset.node, { scroll: false });
     if (currentDraft && window.matchMedia("(max-width: 960px)").matches) $("#panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
   } else if (el.dataset.select) {
@@ -2576,15 +2717,26 @@ document.addEventListener("click", (ev) => {
       replay(main().querySelector(`.tn[data-node="${CSS.escape(el.dataset.select)}"]`), "arrive");
     }
   } else if (el.dataset.goto) {
-    const target = document.getElementById(`n-${el.dataset.goto}`);
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
-      replay(target, "flash");
+    if (inCard) {
+      collapse({ animate: false }).then((closed) => {
+        if (closed) gotoNode(el.dataset.goto);
+      });
+      return;
     }
+    gotoNode(el.dataset.goto);
   } else if (el.dataset.jump) {
     document.getElementById(el.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 });
+
+// Scrolls the full text to a page, and makes it flash.
+function gotoNode(id) {
+  const target = document.getElementById(`n-${id}`);
+  if (target) {
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+    replay(target, "flash");
+  }
+}
 
 document.addEventListener("submit", (ev) => {
   const form = ev.target.closest("form[data-editor], form[data-note-form], form[data-brief-form]");
